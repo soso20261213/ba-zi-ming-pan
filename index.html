@@ -312,8 +312,10 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 /* 十神表 */
 .ss-box{border:2.5px solid #b83a26}
 .ss-box .ss-title{background:#b83a26;color:#fff;border-radius:11px;padding:9px 14px;font-size:1.5rem;margin:.05em 0 .6em}
-.ss-box .ss-title .note{color:#ffe9d2}
-.ss-box .ss-title .term{color:#fff;border-bottom:1px dotted #fff}
+.ss-box button.ss-title{display:block;width:100%;text-align:left;border:0;font-family:inherit;font-weight:900;cursor:pointer;line-height:1.35;background:#b83a26;color:#fff;-webkit-appearance:none;appearance:none;opacity:1}
+.ss-box .ss-title .note{display:block;color:#ffe9d2;margin-top:3px;line-height:1.5}
+.ss-box .ss-title .ss-toggle-hint{font-size:.6em;font-weight:700;color:#ffe9d2;white-space:nowrap}
+.term-pop{background:#fdeeda;border:1.5px solid #e07b39;border-radius:12px;padding:11px 14px;margin:9px 0;line-height:1.65}
 /* 剖析結果 */
 .nm-verdict{background:#fff3df;border:2px solid #dfb877;border-radius:12px;padding:11px 15px;font-size:1.2em;font-weight:700}
 .nm-verdict b{color:#8f3410}
@@ -371,7 +373,6 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
 <p class="note" style="margin:2px 0 6px">輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。</p>
 <details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
-<div id="termBox" role="status"></div>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
@@ -1175,7 +1176,9 @@ function wirePurpose(prefix,onChange){
 var SIZI_SPECIAL={"壬酉辰":{words:"輔鼎股肱",
   note:"輔佐重任、能擔大局之象：站在能發揮所長的位置幫人把事情扛起來，名聲與實力一起累積，越到後來份量越重。"},
 "乙丑辰":{words:"身行吳越",
-  note:"照字面白話說：人一生多在外走動、往外發展，離開出生地或熟悉的圈子反而比較得力，機會常在外地、外出或跑動之中出現；守在原地容易覺得綁手綁腳，動起來路就開了。乙木生在寒冬丑月、辰時土重，更要靠走動與外緣把路打開。僅供參考。"}};
+  note:"照字面白話說：人一生多在外走動、往外發展，離開出生地或熟悉的圈子反而比較得力，機會常在外地、外出或跑動之中出現；守在原地容易覺得綁手綁腳，動起來路就開了。乙木生在寒冬丑月、辰時土重，更要靠走動與外緣把路打開。僅供參考。"},
+"丙申辰":{words:"暘秋福冠",
+  note:"白話說：這是黑白兩道都喜歡的人才——人緣廣、黑白通吃，不管是檯面上的正式場合，還是私下的人情往來，都吃得開、受人看重；做人圓融有分寸，朋友多、路子廣，遇到事情常有人願意出面幫忙。提醒一句：人緣越廣越要守住底線，答應人的事量力而為，別因人情把自己綁住。（解說已校準；四字詞句校準中，待確認原文）"}};
 var SIZI_DAY=["松","蘭","暘","燈","嶽","田","劍","玉","江","泉"];
 var SIZI_MONTH={2:"春",3:"花",4:"雨",5:"風",6:"日",7:"雲",8:"秋",9:"月",10:"霜",11:"雪",0:"冬",1:"寒"};
 var SIZI_SS={"比肩":"同","劫財":"競","食神":"福","傷官":"華","偏財":"緣","正財":"實","七殺":"威","正官":"正","偏印":"思","正印":"蔭"};
@@ -1218,7 +1221,7 @@ function siziCardHTML(c){
       +"";
   }
   html+='<details><summary>四字斷終生說明（點開）</summary>'
-    +'<p>這是邵康節「四字斷終生」的形式：用日干（10）×月支（12）×時支（12），共 1440 組，每一組對一句四字，同一組合永遠同一句。本站逐組校準中：已校準「壬日・酉月・辰時 → 輔鼎股肱」「乙日・丑月・辰時 → 身行吳越」，其餘組合先依日主五行性情、月令季節旺衰、時支十神與十二長生狀態組句，之後有校準範例再逐組修正。僅供參考，不要只看四個字決定人生。</p>'
+    +'<p>這是邵康節「四字斷終生」的形式：用日干（10）×月支（12）×時支（12），共 1440 組，每一組對一句四字，同一組合永遠同一句。本站逐組校準中：已校準「壬日・酉月・辰時 → 輔鼎股肱」「乙日・丑月・辰時 → 身行吳越」；「丙日・申月・辰時」解說已校準為黑白兩道都喜歡的人才，四字詞句校準中待確認原文。其餘組合先依日主五行性情、月令季節旺衰、時支十神與十二長生狀態組句，之後有校準範例再逐組修正。僅供參考，不要只看四個字決定人生。</p>'
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
   return html;
 }
@@ -1696,10 +1699,44 @@ var GLOSSARY={
 "四化":"化祿、化權、化科、化忌，由出生年天干決定，代表星曜的變化方向。",
 "大限":"紫微斗數約每十年走一個宮位的運勢階段，以虛歲計算。"};
 function termBtn(name){return '<button type="button" class="term" data-term="'+esc(name)+'">'+esc(name)+'</button>';}
+/* 名詞解釋就地顯示在點的那個詞下方，不跳位、不捲到輸入欄 */
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-term]"):null;
-  if(t){var box=$("termBox");box.innerHTML="<b>"+esc(t.getAttribute("data-term"))+"：</b>"+esc(GLOSSARY[t.getAttribute("data-term")]||"")+' <button type="button" class="btn2" onclick="document.getElementById(\'termBox\').classList.remove(\'on\')">收合</button>';box.classList.add("on");box.scrollIntoView({block:"nearest"});}
+  if(!t)return;
+  e.preventDefault();
+  var name=t.getAttribute("data-term");
+  var old=document.querySelector(".term-pop");
+  var wasSame=old&&old.getAttribute("data-for")===name&&old.getAttribute("data-anchor")===t.getAttribute("data-anchor-id");
+  if(old)old.remove();
+  if(wasSame)return;
+  if(!t.getAttribute("data-anchor-id"))t.setAttribute("data-anchor-id","t"+Math.random().toString(36).slice(2,9));
+  var box=document.createElement("div");
+  box.className="term-pop";box.setAttribute("role","status");
+  box.setAttribute("data-for",name);box.setAttribute("data-anchor",t.getAttribute("data-anchor-id"));
+  box.innerHTML="<b>"+esc(name)+"：</b>"+esc(GLOSSARY[name]||"")
+    +' <button type="button" class="btn2" onclick="this.closest(\'.term-pop\').remove()">收合</button>';
+  var host=t.closest("h2,h3,h4,p,li,.chips,.ss-title,summary")||t.parentNode;
+  if(host.tagName==="SUMMARY")host=host.parentNode;
+  host.parentNode.insertBefore(box,host.nextSibling);
 });
+/* 點「十神」標題條：原地展開／收合十神表＋十神論述，不跳位 */
+function toggleSS(btn){
+  var box=btn.closest(".ss-box");if(!box)return;
+  var dets=box.querySelectorAll("details.lunshu");
+  var anyClosed=false;dets.forEach(function(d){if(!d.open)anyClosed=true;});
+  dets.forEach(function(d){if(anyClosed)d.setAttribute("open","");else d.removeAttribute("open");});
+  var hint=btn.querySelector(".ss-toggle-hint");
+  if(hint)hint.textContent=anyClosed?"點一下收合十神表＋論述 ▴":"點開看十神表＋論述 ▾";
+}
+/* 單獨點開／收合十神表或論述時，標題提示跟著同步 */
+document.addEventListener("toggle",function(e){
+  var d=e.target;
+  if(!d.classList||!d.classList.contains("lunshu"))return;
+  var box=d.closest?d.closest(".ss-box"):null;if(!box)return;
+  var hint=box.querySelector(".ss-toggle-hint");if(!hint)return;
+  var anyClosed=false;box.querySelectorAll("details.lunshu").forEach(function(x){if(!x.open)anyClosed=true;});
+  hint.textContent=anyClosed?"點開看十神表＋論述 ▾":"點一下收合十神表＋論述 ▴";
+},true);
 function formHTML(p,opts){
   opts=opts||{};
   var tzOpts=TZ_LIST.map(function(t,i){return '<option value="'+i+'">'+esc(t[0])+'</option>';}).join("");
@@ -2091,7 +2128,7 @@ function ssTableHTML(c){
     {key:"年柱",p:c.yearP},{key:"月柱",p:c.monthP},{key:"日柱",p:c.dayP},
     c.hourP?{key:"時柱",p:c.hourP}:{key:"時柱",p:null}
   ];
-  var html='<div class="ss-box"><div class="ss-title">'+termBtn("十神")+' <span class="note">（看每個字跟你的關係，以日主 '+GAN[c.dayP.g]+c.dayWx+' 為準）</span></div>';
+  var html='<div class="ss-box"><button type="button" class="ss-title" onclick="toggleSS(this)">十神 <span class="ss-toggle-hint">點開看十神表＋論述 ▾</span><span class="note">看每個字跟你的關係，以日主 '+GAN[c.dayP.g]+c.dayWx+' 為準</span></button>';
   html+='<details class="lunshu"><summary>十神表 <span class="lunshu-hint">點開看表 ▾</span></summary>';
   html+='<p class="note">這張表在看：年、月、日、時四柱的每個字，跟代表你自己的日主是什麼關係（十神），用來判斷性格、事業、財運、感情由什麼力量主導。看不懂表沒關係，下方「十神論述」逐個用白話講。</p>';
   html+='<table class="ss-table"><tr><th></th>'+cols.map(function(col){
@@ -2160,7 +2197,7 @@ function renderBazi(c,inp,keepXi){
   var wxQue=WX.filter(function(w){return c.score[w]===0;});
   html+='<p class="lunshu-conclusion">五行結論：最旺的是<b>'+wxSorted[0]+"</b>（"+WX_PLAIN[wxSorted[0]]+"）"
     +(wxQue.length?"，缺<b>"+wxQue.join("、")+"</b>（缺不代表不好，論述裡有講）":"，五行都有、沒有明顯缺口")+"。</p>";
-  html+='<details class="lunshu"><summary>'+termBtn("五行")+'分佈圖 <span class="lunshu-hint">點開看圖 ▾</span></summary>';
+  html+='<details class="lunshu"><summary>五行分佈圖 <span class="lunshu-hint">點開看圖 ▾</span></summary>';
   html+='<p class="note">這張圖在看：木火土金水五種力量在你命盤裡各佔多少，用來判斷身強身弱與喜用。</p>';
   WX.forEach(function(w){
     var pct=c.total?Math.round(c.score[w]/c.total*100):0;
@@ -4887,7 +4924,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone19</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone20</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
