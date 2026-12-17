@@ -295,15 +295,15 @@ tr.nm-main td{background:#fbe3c2}
 
 <section class="panel" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派（自製）</h2>
-<p class="note" id="mp-intro">主人一欄、想問的名字一欄（想問的名字可加多位逐一分析）；也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
+<p class="note" id="mp-intro">命主一欄、想問的名字一欄（想問的名字可加多位逐一分析）；也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
 <li><b>本站自製派別。</b>「嫻嫻派」是本站自己設計的看法，不是古書或哪一家的算法，標明自製、僅供參考。</li>
 <li><b>只用熊崎三才五格。</b>每個人只算天格、人格、地格、外格、總格與三才配置，不看八字、不看生肖、不看紫微，也不用填生日。</li>
-<li><b>以主人（或我）為「我」，用我生我剋看關係。</b>以總格五行生剋為主、人格五行為輔：對方生我，是他幫我、得力好用；我生對方，是我付出栽培、比較耗心力；我剋對方，是我管得住、壓得住，但對方壓力大；對方剋我，是有摩擦、容易不服或頂撞（例如主人總格屬火、對方總格屬水，水剋火，就容易磨擦）；同五行是同類好溝通，但也可能互不相讓。</li>
-<li><b>兩種關係可選：</b>「主人與對方」看帶人合不合；「朋友與朋友」欄位改成「我」與「朋友」，一樣用我生我剋直白形容，相處建議照朋友關係寫。</li>
+<li><b>以命主（或我）為「我」，用我生我剋看關係。</b>以總格五行生剋為主、人格五行為輔：對方生我，是他幫我、得力好用；我生對方，是我付出栽培、比較耗心力；我剋對方，是我管得住、壓得住，但對方壓力大；對方剋我，是有摩擦、容易不服或頂撞（例如命主總格屬火、對方總格屬水，水剋火，就容易磨擦）；同五行是同類好溝通，但也可能互不相讓。</li>
+<li><b>兩種關係可選：</b>「命主與對方」看帶人合不合；「朋友與朋友」欄位改成「我」與「朋友」，一樣用我生我剋直白形容，相處建議照朋友關係寫。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
 <button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
@@ -2679,7 +2679,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：宜用部首 "+r.yi.join("、")+"；避忌部首 "+r.ji.join("、")+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。主人與對方、朋友與朋友合不合，另有本站自製「嫻嫻派」分頁，只用熊崎三才五格，以主人／我為「我」、總格為主、人格為輔，用我生我剋分析；不看八字、生肖、紫微。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主與對方、朋友與朋友合不合，另有本站自製「嫻嫻派」分頁，只用熊崎三才五格，以命主／我為「我」、總格為主、人格為輔，用我生我剋分析；不看八字、生肖、紫微。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才：天格、人格、地格尾數定五行（1,2木 3,4火 5,6土 7,8金 9,0水），看相生、比和或相剋。</li>"
@@ -2692,26 +2692,26 @@ function nmRulesHTML(){
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81數理吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），短解為本站原創。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合說明</button></details>';
 }
-/* ============ 嫻嫻派（自製）：只用熊崎三才五格，以主人／我為「我」看我生我剋 ============ */
+/* ============ 嫻嫻派（自製）：只用熊崎三才五格，以命主／我為「我」看我生我剋 ============ */
 var mpState=null,mpMode="staff";
 function mpLabels(){
   return mpMode==="friend"
     ?{self:"我",other:"朋友",otherTitle:"朋友姓名",rowLabel:"朋友",addLabel:"＋加一位朋友",fillName:"朋友姓名",fillPerson:"朋友",modeLabel:"朋友與朋友",rankTitle:"總覽排序（最合得來到最摩擦）"}
-    :{self:"主人",other:"對方",otherTitle:"想問的名字",rowLabel:"想問的名字",addLabel:"＋加一位想問的名字",fillName:"想問的名字",fillPerson:"想問的人",modeLabel:"主人與對方",rankTitle:"總覽排序（最得力到最摩擦）"};
+    :{self:"命主",other:"對方",otherTitle:"想問的名字",rowLabel:"想問的名字",addLabel:"＋加一位想問的名字",fillName:"想問的名字",fillPerson:"想問的人",modeLabel:"命主與對方",rankTitle:"總覽排序（最得力到最摩擦）"};
 }
 function mpLetter(i){return String.fromCharCode(65+i);} /*最多20位，A到T*/
 function mpFormHTML(){
   return '<form id="form-mp-inner" autocomplete="off">'
     +'<div class="row"><div class="field"><span class="lab">關係選擇</span>'
-    +'<span class="seg seg-wrap" id="mp-mode"><button type="button" data-v="staff" class="on">主人與對方</button>'
+    +'<span class="seg seg-wrap" id="mp-mode"><button type="button" data-v="staff" class="on">命主與對方</button>'
     +'<button type="button" data-v="friend">朋友與朋友</button></span></div></div>'
     +'<div class="mp-cols">'
-    +'<div class="mp-col owner"><h3 id="mp-self-title">主人姓名</h3>'
+    +'<div class="mp-col owner"><h3 id="mp-self-title">命主姓名</h3>'
     +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
     +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
     +'<div class="field"><label for="mp-owner-giv">名字</label>'
     +'<input type="text" id="mp-owner-giv" placeholder="例：小明" autocomplete="off"></div></div>'
-    +'<p class="note" id="mp-self-note">以主人為「我」，看對方對主人是生、是剋。</p></div>'
+    +'<p class="note" id="mp-self-note">以命主為「我」，看對方對命主是生、是剋。</p></div>'
     +'<div class="mp-col"><h3 id="mp-other-title">想問的名字</h3><div id="mp-others"></div>'
     +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div></div>'
     +"</div>"
@@ -2749,7 +2749,7 @@ function mpSetMode(mode){
   $("mp-other-title").textContent=L.otherTitle;
   $("mp-self-note").textContent=mpMode==="friend"
     ?"以我為「我」，看朋友對我是生、是剋。"
-    :"以主人為「我」，看對方對主人是生、是剋。";
+    :"以命主為「我」，看對方對命主是生、是剋。";
   mpRenumber();
   if(mpState){
     mpState=null;$("out-mp").innerHTML="";
@@ -2844,7 +2844,7 @@ function mpRelText(rel,selfWx,otherWx){
     explain:O+"總格屬"+mpWx(otherWx)+"、"+S+"總格屬"+mpWx(selfWx)+"，"+otherWx+"生"+selfWx+(shengImg?"（"+shengImg+"）":"")
       +"。直白講：他天生就是來幫你的，做事會替你想、補你不足的地方，交代下去比較放心，忙的時候他能扛事，是得力助手型。",
     advice:"相處建議：多信任、給舞台，重要的事可以交辦；好用也要記得肯定和回報，別把他的幫忙當理所當然，人才留得住。"};
-  if(rel==="wosheng")return {badge:"我生・主人付出栽培",cls:"wosheng",
+  if(rel==="wosheng")return {badge:"我生・命主付出栽培",cls:"wosheng",
     verdict:S+"生"+O+"，"+S+"要付出栽培，"+O+"受惠。",
     explain:S+"總格屬"+mpWx(selfWx)+"、"+O+"總格屬"+mpWx(otherWx)+"，"+selfWx+"生"+otherWx+(woShengImg?"（"+woShengImg+"）":"")
       +"。直白講：你像老師又像家長，要教、要帶、要給資源，他跟著你成長很快、也受惠；代價是你比較耗心力，很多事要你盯著才放心。",
@@ -3062,7 +3062,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone7</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone8</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
