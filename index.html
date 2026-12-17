@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>八字命盤網站</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7ead9">
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#faf1e0;--panel:#fffaf0;--panel2:#f8ead2;--line:#e6cda6;--gold:#c2511f;--gold2:#9a4a12;--txt:#3d2b1a;--mut:#7d6444;--red:#b83a26;--green:#35703a;--blue:#2f6f9f;--input:#fffdf7;--sand:#f3dfc0;--cream:#fdf6ea}
@@ -177,6 +180,19 @@ tr.nm-main td{background:#fbe3c2}
 .xi-btn.first{box-shadow:0 0 0 3px #f0c46a}
 .xi-star{font-size:.7em;margin-left:5px;font-weight:800}
 .xi-reset{margin-left:2px}
+.purpose-warn{background:#fdeeda;border:1px solid #e8b07d;border-radius:10px;padding:8px 12px;color:#8a4a12;font-weight:700;line-height:1.6}
+.purpose-order{font-size:1.05em;margin:.35em 0}
+.purpose-order .wx{font-weight:800;font-size:1.18em}
+.xi-box .seg{margin:4px 0 8px}
+.cat-row{display:flex;gap:8px;margin:6px 0 8px}
+.cat-row button{flex:1;background:var(--input);color:#8a5a2b;border:1.5px solid #d9a05b;border-radius:14px;padding:8px 2px 7px;cursor:pointer;font-weight:800;line-height:1.25}
+.cat-row button .cat-big{display:block;font-size:1.7em;line-height:1.15}
+.cat-row button .cat-sub{display:block;font-size:.78em;font-weight:700;color:var(--mut)}
+.cat-row button.open{background:#fdeeda;border-color:var(--gold)}
+.cat-row button.on{background:var(--gold);color:#fff7ea;border-color:var(--gold);box-shadow:0 2px 6px rgba(194,81,31,.35)}
+.cat-row button.on .cat-sub{color:#ffe9d2}
+.purpose-now{margin:.1em 0 .35em;font-size:1.02em}
+.purpose-now b{color:#a63d17}
 .xi-table{font-size:.93em}
 .xi-table td,.xi-table th{padding:5px 6px;text-align:center}
 .sizi{text-align:center;font-size:2.7em;font-weight:800;letter-spacing:.16em;color:#a63d17;margin:.05em 0 .1em;line-height:1.25}
@@ -188,10 +204,6 @@ tr.nm-main td{background:#fbe3c2}
 #nm-xi button.first::after{content:"★"}
 @media print{.tabs,.flexbtns,form{display:none}body{background:#fff;color:#000}}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7ead9">
-<link rel="icon" href="icons/icon-v2-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-v2-512.svg">
 </head>
 <body>
 <div class="wrap">
@@ -645,9 +657,9 @@ function xiCycle(manual,wx,autoXi,autoFirst){
   else{cur.xi.splice(i,1);cur.first=cur.xi[0]||"";}
   return cur;
 }
-function xiSummaryHTML(eff,autoDetail){
+function xiSummaryHTML(eff,autoDetail,label){
   var xiText=eff.xiWx.map(function(w){return w+(w===eff.xiFirst?"★":"");}).join("、")||"未定";
-  return '<p class="xi-sum"><b>喜用五行</b> <b class="xi-val">'+xiText+"</b>"
+  return '<p class="xi-sum"><b>'+(label||"核心喜用五行")+'</b> <b class="xi-val">'+xiText+"</b>"
     +(eff.jiWx.length?'　<b>忌神</b> '+eff.jiWx.join("、"):"")
     +'　<span class="xi-tag'+(eff.manual?" manual":"")+'">'+(eff.manual?"手動設定喜用":"自動判定")+"</span>"
     +(!eff.manual&&autoDetail&&autoDetail.lowConfidence?' <span class="xi-tag warn">喜用需人工確認</span>':"")
@@ -695,6 +707,223 @@ function xiBasisHTML(c){
 function xiBasisDetailsHTML(c){
   return '<details><summary>喜用判定依據（點開）</summary>'+xiBasisHTML(c)
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+}
+/* ============ 姓名學運用取向：依命主想要的方向制定「姓名取向喜用」 ============
+   原則：八字喜用神固定不動（扶抑＋調候），僅供對照；姓名學可以依目的
+   取捨，依方向制定姓名取向喜用（首選★＋輔助）與建議補字優先順序，
+   就算與八字喜用或生肖有衝突也照命主選擇呈現，只小段提醒取捨。
+   手動修正喜用優先於自動制定。此取向只用在姓名分析，八字排盤不加。 */
+/* 方向總概括就是福祿壽喜四種：先選大類，再選子方向 */
+var XI_CATS=[
+  {cat:"福",short:"圓滿・人緣",subs:["圓滿均衡","人緣"]},
+  {cat:"祿",short:"財運・事業",subs:["財運","事業"]},
+  {cat:"壽",short:"健康",subs:["健康"]},
+  {cat:"喜",short:"感情・出名",subs:["感情圓滿","出名"]}
+];
+var XI_PURPOSES=[];
+XI_CATS.forEach(function(g){g.subs.forEach(function(s){XI_PURPOSES.push(s);});});
+function purposeCat(p){
+  for(var i=0;i<XI_CATS.length;i++)if(XI_CATS[i].subs.indexOf(p)>=0)return XI_CATS[i].cat;
+  return "福";
+}
+function purposeLabel(p){return purposeCat(p)+"・"+p;}
+var CAT_DESC={
+  "福":"福是福氣圓滿：生活安穩、衣食無缺、人緣和合。適合想求平安順遂、貴人緣好的人。",
+  "祿":"祿是財祿功名：收入進帳與事業地位。適合求財、求升遷、拚事業的人。",
+  "壽":"壽是健康長壽：身體底子與作息調養（民俗參考，不是醫療判斷）。適合重視健康、想養好底子的人。",
+  "喜":"喜是喜事臨門：感情婚姻順利、名氣曝光被看見。適合求感情圓滿、想出名的人。"
+};
+var SUB_DESC={
+  "圓滿均衡":"圓滿均衡不偏向單一方面，照八字喜用神均衡補，福氣安穩、面面俱到。",
+  "人緣":"人緣優先親和好相處、貴人緣與同輩助力，適合靠人脈做事的人。",
+  "財運":"財運優先財星與食傷生財；身弱先扶身、再求財，不硬補財。",
+  "事業":"事業優先官印相生，看職位、名聲與貴人靠山。",
+  "健康":"健康看五行偏枯與寒暖調候，溫和補弱的那一行（民俗參考，不是醫療判斷）。",
+  "感情圓滿":"感情圓滿看日支夫妻宮與配偶星，滋養感情、避開沖剋。",
+  "出名":"出名優先食傷的表現與火的曝光，像藝人先求被看見、被記住。"
+};
+var nmPurpose="圓滿均衡"; /* 預設福・圓滿均衡 */
+var purposeOpenCat="福"; /* 目前展開子方向的大類 */
+var WX_ORGAN={"木":"肝膽","火":"心與小腸","土":"脾胃","金":"肺與大腸","水":"腎與膀胱"};
+function purposeXi(c,eff,purpose){
+  purpose=XI_PURPOSES.indexOf(purpose)>=0?purpose:"圓滿均衡";
+  var coreXi=eff?eff.xiWx:[],coreJi=eff?eff.jiWx:[],coreFirst=eff?eff.xiFirst:"";
+  var out={purpose:purpose,manual:!!(eff&&eff.manual),xi:[],ji:[],first:"",aux:[],order:[],reasons:[],warn:""};
+  if(!coreXi.length){out.reasons.push("還沒有八字喜用神可以對照：先填生辰自動判定，或自己點選喜用五行，姓名取向喜用再依方向制定。");return out;}
+  if(out.manual){
+    out.xi=coreXi.slice();out.first=coreFirst;out.aux=coreXi.filter(function(w){return w!==coreFirst;});
+    out.order=coreXi.concat(WX.filter(function(w){return coreXi.indexOf(w)<0;}));
+    out.ji=coreJi.filter(function(w){return out.xi.indexOf(w)<0;});
+    out.reasons.push("你已手動修正喜用，手動設定優先於自動制定：姓名取向喜用照你設定的「"+out.xi.join("、")+"」（首選"+out.first+"★），方向「"+purpose+"」只作提醒，不會蓋掉你的設定。");
+    if(c&&purpose==="財運"&&c.strong===false)out.warn="提醒取捨：你身弱，求財先扶身再求財；若手動喜用裡財星排很前面，補字時建議同時帶印或同類五行，不要只補財。";
+    if(c&&purpose==="健康")out.warn="健康取向只是五行偏枯與調候的民俗參考，不是醫療判斷；身體不適請看醫生。";
+    return out;
+  }
+  if(purpose==="圓滿均衡"||!c){
+    out.xi=coreXi.slice();out.first=coreFirst;out.aux=coreXi.filter(function(w){return w!==coreFirst;});
+    out.order=coreXi.concat(WX.filter(function(w){return coreXi.indexOf(w)<0&&coreJi.indexOf(w)<0;})).concat(coreJi);
+    out.ji=coreJi.slice();
+    if(purpose==="圓滿均衡")out.reasons.push("圓滿均衡不偏向單一方面：姓名取向喜用就照八字喜用神（扶抑＋調候）「"+coreXi.join("、")+"」，首選"+coreFirst+"★。想加強某一方面，再選福（人緣）、祿（財運、事業）、壽（健康）或喜（感情圓滿、出名），姓名喜用會依方向重新制定；八字喜用神本身不動。");
+    else out.reasons.push("還沒填生辰，無法依財星、夫妻宮等命盤位置細分方向：姓名取向喜用先照你點選的喜用「"+coreXi.join("、")+"」。填出生年月日後，選方向就會依命盤重新制定姓名喜用。");
+    return out;
+  }
+  var dw=WX.indexOf(c.dayWx);
+  var tong=WX[dw],shi=WX[(dw+1)%5],cai=WX[(dw+2)%5],guan=WX[(dw+3)%5],yin=WX[(dw+4)%5];
+  var boost={};WX.forEach(function(w){boost[w]=0;});
+  var reasons=[],warn="";
+  reasons.push("八字喜用神是「"+coreXi.join("、")+"」（扶抑＋調候），固定不動、僅供對照；下面是姓名學依「"+purpose+"」方向另外制定的姓名取向喜用，姓名剖析與建議補字以姓名取向喜用為準。姓名可以依目的取捨，就算和八字喜用有衝突，也照你選的方向呈現，只提醒取捨、不阻擋。");
+  if(purpose==="財運"){
+    reasons.push("財運方向看兩樣：財星是"+cai+"（日主"+c.dayWx+"剋"+cai+"為財），食傷是"+shi+"（"+shi+"生"+cai+"，食傷生財，靠才華與產出把財生出來）。");
+    if(c.strong===false){
+      boost[yin]+=4;boost[tong]+=3.5;boost[shi]+=1;boost[cai]-=1;
+      warn="身弱求財要先扶身、再求財：財星"+cai+"雖是財的方向，但你現在"+c.strength+"，硬補財只會更耗身、財來了也擔不住。姓名取向喜用先選扶身的"+yin+"（印）和"+tong+"（同類），把自己扶穩，食傷"+shi+"生財只能輕補；等身扶起來，財運才接得住。";
+      reasons.push("你"+c.strength+"，順序要倒過來：先補"+yin+"、"+tong+"扶身，再輕補"+shi+"生財，財星"+cai+"暫緩、不排前面。這是取捨，不是不要財。");
+    }else if(c.strong===true){
+      boost[cai]+=5.5;boost[shi]+=3;boost[guan]+=1;
+      reasons.push("你"+c.strength+"，擔得起財：姓名取向喜用以財星"+cai+"為先、食傷"+shi+"生財為輔，官殺"+guan+"護財、把財守住。");
+    }else{
+      boost[cai]+=4.5;boost[shi]+=2.5;boost[yin]+=1;
+      reasons.push("你強弱接近中和：財星"+cai+"與食傷"+shi+"可以補，但份量不要太重，同時帶一點"+yin+"（印）扶身，進退比較穩。");
+    }
+  }else if(purpose==="健康"){
+    var d=c.xiDetail;
+    WX.forEach(function(w){
+      var t=d&&d.scores[w]?d.scores[w].tiaohou:0;
+      boost[w]+=t>0?t*1.2:t*0.8;
+    });
+    var byScore=WX.slice().sort(function(a,b){return c.score[a]-c.score[b];});
+    var weak=byScore.filter(function(w){return c.total&&c.score[w]/c.total<0.12;});
+    if(weak.length){
+      boost[weak[0]]+=3;if(weak[1])boost[weak[1]]+=1.5;
+      reasons.push("健康方向先看五行偏枯：你的命盤"+weak.map(function(w){return w+"偏弱（"+c.score[w].toFixed(1)+"分，傳統對應"+WX_ORGAN[w]+"）";}).join("、")+"，溫和補弱的那一行，不要一次補太重。");
+    }else{
+      reasons.push("你的五行分布沒有明顯偏枯（最弱的"+byScore[0]+"也有"+c.score[byScore[0]].toFixed(1)+"分），健康方向主要看調候，不必硬補缺的那一行。");
+    }
+    var season=d?d.season:"";
+    if(season.indexOf("冬")===0)reasons.push("你生於"+season+"，命局偏寒，調候以火暖局為先（太寒補火），水再多只會更寒。");
+    else if(season.indexOf("夏")===0)reasons.push("你生於"+season+"，命局偏燥熱，調候以水潤局為先（太燥補水），火、土再多只會更燥。");
+    else reasons.push("你生於"+season+"，寒暖不極端，調候分數已併入姓名取向喜用的排序。");
+    var strongWx=byScore[byScore.length-1];
+    if(c.total&&c.score[strongWx]/c.total>0.35){
+      var xie=WX[(WX.indexOf(strongWx)+1)%5];boost[xie]+=1.5;
+      reasons.push(strongWx+"明顯太旺（"+c.score[strongWx].toFixed(1)+"分），健康方向也宜用"+xie+"洩一洩（"+strongWx+"生"+xie+"），讓氣流通，不要再補"+strongWx+"。");
+    }
+    warn="健康取向只是五行偏枯與調候的民俗參考，不是醫療判斷，也不能取代檢查與治療；身體不適請看醫生。";
+  }else if(purpose==="事業"){
+    reasons.push("事業方向看官印：官殺是"+guan+"（管我者，主職位、名聲、責任），印是"+yin+"（生我者，主貴人、學問、靠山），官印相生是傳統上事業順的搭配。");
+    if(c.strong===false){
+      boost[yin]+=4;boost[tong]+=2;boost[guan]+=1.5;
+      warn="身弱拚事業先扶身：官殺"+guan+"對身弱的人先是壓力、後是職位，硬補官只會更累。姓名取向喜用以印"+yin+"為先（貴人與靠山扶身），官殺"+guan+"為輔，站穩了再擔責任。";
+      reasons.push("你"+c.strength+"，順序是印"+yin+"先、官"+guan+"後：先有人扶、把底子打穩，職位與名聲才接得住。");
+    }else{
+      boost[guan]+=5;boost[yin]+=3;boost[cai]+=1;
+      reasons.push("你"+c.strength+"，擔得起責任：姓名取向喜用以官殺"+guan+"為先、印"+yin+"為輔（官印相生），財"+cai+"生官也小幅加分。");
+      if(coreJi.indexOf(yin)>=0)reasons.push("提醒：印"+yin+"在你的八字喜用神裡屬忌（身強再補印會更旺），所以排序會自動把"+yin+"往後放，不硬湊官印相生；事業先靠官"+guan+"與財"+cai+"。");
+    }
+  }else if(purpose==="感情圓滿"){
+    var fuqiWx=ZHI_WX[c.dayP.z];
+    var shengFuqi=WX[(WX.indexOf(fuqiWx)+4)%5],keFuqi=WX[(WX.indexOf(fuqiWx)+3)%5];
+    var gender=c.birth?c.birth.gender:"";
+    var spouseWx=gender==="男"?cai:(gender==="女"?guan:"");
+    reasons.push("感情方向看日支夫妻宮：你的日支是"+ZHI[c.dayP.z]+"（屬"+fuqiWx+"），代表配偶與相處的位置；補"+fuqiWx+"本身、或補生夫妻宮的"+shengFuqi+"（"+shengFuqi+"生"+fuqiWx+"），傳統上是滋養感情的方向。剋夫妻宮的"+keFuqi+"（"+keFuqi+"剋"+fuqiWx+"）則避開，不要硬補。");
+    boost[fuqiWx]+=2;boost[shengFuqi]+=2;boost[keFuqi]-=2.5;
+    if(spouseWx){
+      boost[spouseWx]+=4.5;
+      reasons.push("你是"+gender+"命，配偶星看"+(gender==="男"?"財星":"官星")+"，五行是"+spouseWx+"，姓名取向喜用把它排前面；同時避開沖日支"+ZHI[c.dayP.z]+"的"+ZHI[(c.dayP.z+6)%12]+"（屬"+ZHI_WX[(c.dayP.z+6)%12]+"）那一類沖剋。");
+      if(coreJi.indexOf(spouseWx)>=0)warn="取捨提醒：配偶星"+spouseWx+"在你的八字喜用神裡屬忌，硬補反而耗身；感情方向改以滋養夫妻宮的"+shengFuqi+"、"+fuqiWx+"為主，"+spouseWx+"只輕帶、不排首選。";
+    }else{
+      boost[cai]+=1.5;boost[guan]+=1.5;
+      reasons.push("還沒選性別，配偶星無法定（男看財星"+cai+"、女看官星"+guan+"），先兩邊各輕帶一點，主要看夫妻宮"+fuqiWx+"與生夫妻宮的"+shengFuqi+"；選了性別會再精準制定。");
+    }
+  }else if(purpose==="出名"){
+    boost[shi]+=5;boost["火"]+=4;boost[guan]+=1.5;
+    reasons.push("出名方向優先名氣與表現：食傷是"+shi+"（日主"+c.dayWx+"生"+shi+"，主才華、表現、被看見，傷官尤其主名氣），火主曝光與熱度（像舞台燈光），官殺"+guan+"主名聲地位、小幅加分。姓名取向喜用就照這個方向制定。");
+    reasons.push("五格也要配合：人格、總格落在吉數（大吉／吉）對名氣與發展較有幫助，下方剖析會列出你這組名字的人格、總格吉凶；取筆畫時可參考吉祥筆畫組合。");
+    if(coreJi.indexOf(shi)>=0||coreJi.indexOf("火")>=0)
+      warn="取捨提醒一小段：出名取向照你的選擇制定，就算與八字喜用神或生肖宜忌有衝突也照樣呈現、不阻擋——像藝人為了出名，名字先求被記住。只是名氣來得快也要守得住，衝突的那部分平常多留意就好。";
+    else
+      warn="出名取向照你的選擇制定，優先被看見與被記住；名氣起來之後，守成與口碑靠自己，名字只是推一把。";
+  }else if(purpose==="人緣"){
+    boost[tong]+=4.5;boost[yin]+=3;boost["木"]+=2;boost["火"]+=2;boost[shi]+=1.5;
+    reasons.push("人緣方向優先和合親和：同類"+tong+"是比肩劫財（同輩、朋友、夥伴的助力，跟人站在一起），印"+yin+"主包容與長輩貴人緣（被照顧、也照顧人），木主仁厚親和、火主溫暖熱情（讓人想靠近），食傷"+shi+"主福氣與好相處。姓名取向喜用就照這個方向制定。");
+    reasons.push("五格也要配合：人格落在吉數（大吉／吉）、三才相生或比和，傳統上主與人相處順、貴人緣佳，下方剖析會列出你這組名字的人格吉凶與三才。");
+    if(coreJi.indexOf(tong)>=0||coreJi.indexOf(yin)>=0)
+      warn="取捨提醒一小段：人緣取向照你的選擇制定，就算與八字喜用神有衝突也照樣呈現、不阻擋；只是同類、印補多了容易變成太重感情、替人操心，交朋友之餘也要留一點給自己。";
+    else
+      warn="人緣取向照你的選擇制定，優先親和好相處；人緣是互相的，名字推一把，待人真誠才是長久的。";
+  }
+  var scored=WX.map(function(w){
+    var base=(coreXi.indexOf(w)>=0?2+(w===coreFirst?0.5:0):(coreJi.indexOf(w)>=0?-2:0));
+    var total=c.xiDetail&&c.xiDetail.scores[w]?c.xiDetail.scores[w].total:0;
+    return {w:w,score:base+boost[w]+total*0.1};
+  }).sort(function(a,b){return b.score-a.score||WX.indexOf(a.w)-WX.indexOf(b.w);});
+  out.order=scored.map(function(x){return x.w;});
+  out.first=scored[0].w;
+  out.aux=scored.slice(1).filter(function(x){return x.score>0.5&&x.score>=scored[0].score-4.5;}).slice(0,2).map(function(x){return x.w;});
+  out.xi=[out.first].concat(out.aux);
+  out.ji=coreJi.filter(function(w){return out.xi.indexOf(w)<0;});
+  if(coreJi.indexOf(out.first)>=0)reasons.push("注意：姓名取向首選"+out.first+"在八字喜用神裡屬忌，這是姓名學依「"+purpose+"」方向的取捨，照你的選擇呈現；只是提醒：名字這樣補是為了這個目的，日常運用仍以八字喜用神為準，份量拿捏看自己。");
+  out.reasons=reasons;out.warn=warn;
+  return out;
+}
+function purposeHTML(prefix,c,eff,purpose,orderLabel){
+  var px=purposeXi(c,eff,purpose);
+  var selCat=purposeCat(purpose);
+  var openCat=XI_CATS.some(function(g){return g.cat===purposeOpenCat;})?purposeOpenCat:selCat;
+  var catBtns=XI_CATS.map(function(g){
+    var cls=(g.cat===selCat?"on":(g.cat===openCat?"open":""));
+    return '<button type="button" data-cat="'+g.cat+'"'+(cls?' class="'+cls+'"':"")
+      +' aria-pressed="'+(g.cat===selCat?"true":"false")+'" aria-expanded="'+(g.cat===openCat?"true":"false")+'">'
+      +'<span class="cat-big">'+g.cat+'</span><span class="cat-sub">'+g.short+"</span></button>";
+  }).join("");
+  var subRows=XI_CATS.map(function(g){
+    var btns=g.subs.map(function(p){
+      return '<button type="button" data-v="'+p+'"'+(p===purpose?' class="on" aria-pressed="true"':' aria-pressed="false"')+">"+p+"</button>";
+    }).join("");
+    return '<div class="seg seg-wrap" data-subrow="'+g.cat+'"'+(g.cat===openCat?"":' style="display:none"')+">"+btns+"</div>";
+  }).join("");
+  var xiText=px.xi.map(function(w){return w+(w===px.first?"★":"");}).join("、")||"未定";
+  var orderText=px.order.slice(0,3).map(function(w){
+    return '<span class="wx" style="color:'+WX_COLOR[w]+'">'+w+"</span>"+(w===px.first?"（首選★）":"");
+  }).join(" ＞ ");
+  var html='<p class="lab" style="margin-top:10px">命主想要的方向：福祿壽喜（姓名學依方向制定姓名喜用；八字喜用神不動）</p>'
+    +'<div class="cat-row" id="'+prefix+'-purpose-cat">'+catBtns+"</div>"
+    +'<div id="'+prefix+'-purpose">'+subRows+"</div>"
+    +'<p class="purpose-now" id="'+prefix+'-purpose-desc">'+esc(SUB_DESC[purpose]||"")+"</p>"
+    +'<p class="purpose-now">目前選：<b>'+purposeLabel(purpose)+"</b></p>"
+    +'<p class="xi-sum"><b>姓名取向喜用（'+purposeLabel(purpose)+'）</b> <b class="xi-val">'+xiText+"</b>"
+    +'　<span class="xi-tag'+(px.manual?" manual":"")+'">'+(px.manual?"手動設定優先":"依方向制定")+"</span></p>"
+    +'<p class="purpose-order"><b>'+orderLabel+"：</b>"+orderText+"</p>"
+    +'<p class="note">八字喜用神固定不動、僅供對照；姓名學可以依目的取捨，姓名取向喜用依你選的方向制定，姓名剖析與建議補字以姓名取向喜用為準。兩者不同是正常的。</p>'
+    +(px.warn?'<p class="purpose-warn">'+esc(px.warn)+"</p>":"")
+    +'<details><summary>為什麼「'+purposeLabel(purpose)+'」方向選這個五行？（點開）</summary>'
+    +numbered(px.reasons.map(function(t){return {t:t};}))
+    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+  return html;
+}
+function wirePurpose(prefix,onChange){
+  var catBox=$(prefix+"-purpose-cat"),box=$(prefix+"-purpose"),desc=$(prefix+"-purpose-desc");
+  if(catBox)catBox.querySelectorAll("button[data-cat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var cat=b.getAttribute("data-cat");
+      purposeOpenCat=cat;
+      catBox.querySelectorAll("button[data-cat]").forEach(function(x){
+        var isSel=x.classList.contains("on");
+        x.classList.toggle("open",!isSel&&x.getAttribute("data-cat")===cat);
+        x.setAttribute("aria-expanded",x.getAttribute("data-cat")===cat?"true":"false");
+      });
+      if(box)box.querySelectorAll("[data-subrow]").forEach(function(r){
+        r.style.display=r.getAttribute("data-subrow")===cat?"":"none";
+      });
+      if(desc)desc.textContent=CAT_DESC[cat]||"";
+    });
+  });
+  if(box)box.querySelectorAll("button[data-v]").forEach(function(b){
+    b.addEventListener("click",function(){
+      purposeOpenCat=purposeCat(b.getAttribute("data-v"));
+      onChange(b.getAttribute("data-v"));
+    });
+  });
 }
 /* ============ 四字論命（本站自編：日干×月支×時支 1440 組合規則生成） ============ */
 var SIZI_SPECIAL={"壬酉辰":{words:"輔鼎股肱",
@@ -1266,7 +1495,8 @@ function renderBazi(c,inp,keepXi){
     +'<span class="chip">'+termBtn("空亡")+' <b>'+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"</b></span>"
     +"</div>";
   if(c.special)html+='<p class="note">五行分布較極端，可能屬特殊格局（如從格），喜用判斷需人工細看，以上僅供參考、非定論。</p>';
-  html+='<div class="xi-box">'+xiSummaryHTML(bzEff,c.xiDetail)+xiEditorHTML("bz",bzEff)+xiBasisDetailsHTML(c)+"</div>";
+  html+='<div class="xi-box">'+xiSummaryHTML(bzEff,c.xiDetail)
+    +xiEditorHTML("bz",bzEff)+xiBasisDetailsHTML(c)+"</div>";
   /* 五行圖 */
   html+="<h3>"+termBtn("五行")+"分佈</h3>";
   WX.forEach(function(w){
@@ -1982,7 +2212,8 @@ function nmBaziVerdictHTML(res,ctx){
       +"<p>還沒有喜用五行可以對照，名字用字的五行組合是「"+esc(combo)+"」。填出生年月日會自動判定喜用；"
       +"也可以直接在上方「喜用五行」按鈕點選你記得的喜用（點一下是喜用、再點是首選★），點了馬上重算。</p>";
   }
-  var xi=ctx.xiWx,ji=ctx.jiWx||[],first=ctx.xiFirst||xi[0];
+  var px=ctx.purposeXi||null;
+  var xi=px&&px.xi.length?px.xi:ctx.xiWx,ji=px?px.ji:(ctx.jiWx||[]),first=(px&&px.first)||ctx.xiFirst||xi[0];
   var bu=giv.filter(function(x){return xi.indexOf(x.wx)>=0;});
   var chong=giv.filter(function(x){return ji.indexOf(x.wx)>=0;});
   var neutral=giv.filter(function(x){return xi.indexOf(x.wx)<0&&ji.indexOf(x.wx)<0;});
@@ -2000,41 +2231,62 @@ function nmBaziVerdictHTML(res,ctx){
   var p="";
   if(ctx.xiManual){
     p+="依你手動設定的喜用五行：喜"+xi.join("、")+"、忌"+ji.join("、")
-      +(xi.length>1?"，其中以"+first+"為先":"")+"。";
+      +(xi.length>1?"，其中以"+first+"為先":"")
+      +"。手動設定優先於自動制定，你選的方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」只作提醒，剖析照手動喜用算。";
   }else if(ctx.bazi){
-    p+="依本站八字排盤自動判定，你的命局喜"+xi.join("、")+"、忌"+ji.join("、")
-      +(xi.length>1?"，其中以"+first+"為先":"")+"。"
+    p+="你的八字喜用神是"+ctx.xiWx.join("、")+"、忌"+(ctx.jiWx||[]).join("、")+"（固定不動，僅供對照）"
+      +"；姓名學可以依目的取捨，你選的方向是「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」，依這個方向制定的姓名取向喜用是"+xi.join("、")
+      +(xi.length>1?"，其中以"+first+"為首選★":"")+"，以下剖析以姓名取向喜用為準。"
       +(ctx.bazi.xiDetail&&ctx.bazi.xiDetail.lowConfidence
-        ?"本站這次判定信心較低（喜用需人工確認）；若你記得別的版本，可在上方按鈕修正，剖析會即時重算。":"");
+        ?"本站八字喜用神這次判定信心較低（喜用需人工確認）；若你記得別的版本，可在上方按鈕修正，剖析會即時重算。":"");
   }else{
     p+="你點選的喜用五行是"+xi.join("、")+"、忌"+ji.join("、")
-      +(xi.length>1?"，其中以"+first+"為先":"")+"。";
+      +(xi.length>1?"，其中以"+first+"為先":"")
+      +"。還沒填生辰，方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」無法依命盤細分，先照點選喜用剖析；填生辰後會依方向重新制定姓名取向喜用。";
   }
+  if(px&&px.warn)p+=px.warn;
   p+="名字用字的五行組合是「"+combo+"」";
   var parts=[];
-  if(bu.length)parts.push(bu.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，正好補到喜用");
+  if(bu.length)parts.push(bu.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，正好補到姓名取向喜用");
   if(chong.length)parts.push(chong.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，落在忌的五行");
   if(neutral.length)parts.push(neutral.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，不補喜也不沖忌，算中性");
   p+="："+parts.join("；")+"。";
   if(bu.some(function(x){return x.wx===first;}))p+="其中補到首選五行"+first+"，加分更明顯。";
   if(word==="大吉"){
-    p+="名字用字全部補到命局喜用，傳統上認為是很好的助力。";
+    p+="名字用字全部補到姓名取向喜用，傳統上認為是很好的助力。";
   }else if(bu.length&&chong.length){
     p+="有喜也有忌，代表這個名字同時帶著助力與牽絆：補喜的部分推你一把，帶忌的部分提醒你多留意，"
       +"兩邊拉扯之下，結果更看自己怎麼用力。";
   }else if(bu.length){
-    p+="名字五行往命局需要的方向補，傳統上認為是加分的助力。";
+    p+="名字五行往你選的方向補，傳統上認為是加分的助力。";
   }else if(chong.length){
     p+="名字五行多落在忌的方向，傳統上認為比較費力；但這是民俗參考，不是定論，"
       +"名字叫了多年、自己和家人喜歡，份量比五行重。";
   }else{
     p+="名字五行和命局喜忌沒有直接關係，好壞主要看字義、讀音和你自己的喜歡。";
   }
+  if(px&&px.purpose==="出名"&&res.grids){
+    p+="出名取向也看五格：你這組人格"+res.grids[1].value+"（"+res.grids[1].luck.label+"）、總格"+res.grids[4].value+"（"+res.grids[4].luck.label+"）"
+      +((res.grids[1].luck.pts===2&&res.grids[4].luck.pts===2)?"，人格總格都是吉數，對名氣發展是加分。"
+        :"，人格總格若能落在吉數（大吉／吉）對名氣較有幫助，取筆畫可參考下方吉祥筆畫組合。");
+  }
+  if(px&&px.purpose==="人緣"&&res.grids){
+    p+="人緣取向也看五格三才：你這組人格"+res.grids[1].value+"（"+res.grids[1].luck.label+"）"
+      +(res.sancai?"、三才"+res.sancai.t+res.sancai.r+res.sancai.d+"（"+res.sancai.label+"）":"")
+      +((res.grids[1].luck.pts===2&&res.sancai&&res.sancai.score>=1)?"，人格吉數、三才又順，對人緣是加分。"
+        :"，人格落在吉數、三才相生或比和，對人緣較有幫助，取筆畫可參考下方吉祥筆畫組合。");
+  }
+  if(px&&px.order.length){
+    p+="依「"+purposeLabel(px.purpose)+"」方向，建議補字優先順序是"+px.order.slice(0,3).join(" ＞ ")
+      +"（"+first+"為首選★"+(px.aux.length?"，"+px.aux.join("、")+"為輔助":"")+"）"
+      +(ji.length?"，避開"+ji.join("、"):"")+"；取名或改名參考時先看這個順序，再看字義與讀音。";
+  }
   p+="名字能幫的是方向與提醒，日子還是自己過出來的：肯努力、把長處用在對的地方，助力才會變成成果；"
     +"若只靠名字不行動，再合的五行也使不上力。";
   return '<p class="nm-verdict"><b>剖析結果：</b><span class="word" style="color:'+color+'">'+word+"</span></p>"
     +"<p>"+esc(p)+"</p>"
-    +'<p class="basis">依據：'+esc(ctx.xiSource||"喜用五行對照")+"；總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權；字義五行判定來源標在上表。</p>";
+    +'<p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
+    +"」制定的姓名取向喜用；總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權；字義五行判定來源標在上表。</p>";
 }
 function nmVerdict(res,ctx){
   if(!res.grids)return "有字查不到筆畫，填好筆畫後馬上算給你看。";
@@ -2172,6 +2424,8 @@ function nmContext(){
   if(!ctx.zodiac&&manualZodiac)ctx.zodiac=manualZodiac;
   var eff=effectiveXi(ctx.autoXi,ctx.autoJi,ctx.autoFirst,nmXiManual);
   ctx.eff=eff;ctx.xiWx=eff.xiWx;ctx.jiWx=eff.jiWx;ctx.xiFirst=eff.xiFirst;ctx.xiManual=eff.manual;
+  ctx.purpose=nmPurpose;
+  ctx.purposeXi=purposeXi(ctx.bazi||null,eff,nmPurpose);
   if(eff.manual)ctx.xiSource="手動設定喜用（你在結果區點選修正）";
   else if(ctx.bazi)ctx.xiSource="本站八字排盤自動判定（日主"+GAN[ctx.bazi.dayP.g]+ctx.bazi.dayWx+"，"+ctx.bazi.strength+"，扶抑為主、調候為輔）";
   else if(formXi.length)ctx.xiSource="你直接點選的喜用五行";
@@ -2196,13 +2450,24 @@ function renderNameResults(){
     /* 八字姓名學展開：逐字字典表＋喜用修正＋剖析結果 */
     html+="<h3>八字姓名學</h3>"+nmBaziTableHTML(res,i);
     if(i===0){
-      html+='<div class="xi-box">'+xiSummaryHTML(ctx.eff,ctx.bazi?ctx.bazi.xiDetail:null)
+      html+='<div class="xi-box">'+xiSummaryHTML(ctx.eff,ctx.bazi?ctx.bazi.xiDetail:null,"八字喜用神（不動，僅供對照）")
+        +purposeHTML("nm",ctx.bazi||null,ctx.eff,nmPurpose,"建議補字優先")
         +xiEditorHTML("nm",ctx.eff)
         +(ctx.bazi?xiBasisDetailsHTML(ctx.bazi):"")
         +(results.length>1?'<p class="note">喜用在這裡修正，'+results.length+" 組一起重算。</p>":"")
         +"</div>";
     }
     html+=nmBaziVerdictHTML(res,ctx);
+    if(i===0){
+      html+='<details><summary>為什麼喜用跟別家會不一樣？（點開）</summary><ol>'
+        +'<li><b>看的東西本來就不同。</b>八字是從出生年月日時排出的四柱，看日主是偏強還是偏弱，要扶一把還是壓一壓，再加上季節冷熱要不要調；姓名學看的是字的形狀、部首、讀音、意思、筆畫，還有生肖的宜忌。兩邊用的尺不一樣，結論對不起來很正常，不能硬把兩邊畫上等號。</li>'
+        +'<li><b>用神跟喜神分工不同。</b>用神是把整個命局拉回平衡的那個關鍵五行，喜神是站在旁邊幫忙的。把喜用五行直接塞進名字，有時會跟姓氏的五行或生肖的禁忌打架，這時候不必硬湊，退一步挑一個兩邊都過得去的折衷字，反而比較實際。</li>'
+        +'<li><b>各派抓法不同。</b>取用神的方法有很多種，有人重強弱、有人重格局、有人重調候，同一組八字，換一位老師來看，抓出來的喜用就可能不一樣，這是命理本身的分歧，不是誰算錯。</li>'
+        +'<li><b>本站的立場：八字為主、姓名為輔。</b>喜用不是命裡缺哪個五行就補哪個——缺的不一定需要，多的也不一定是壞事，要看整體強弱跟季節。本站的自動判定只是一種算法、僅供參考，你記得別的版本（例如老師判的），用上方按鈕手動改，剖析會馬上重算。</li>'
+        +'<li><b>兩邊衝突時怎麼抓重點。</b>先避開明顯的沖剋（跟姓氏五行相沖、犯生肖大忌的字先拿掉），剩下的再看字義好不好、結構順不順、叫起來順不順口，不要只盯著單一個五行。</li>'
+        +'<li><b>八字喜用神不動，姓名學可以依目的取捨。</b>八字喜用神（扶抑調候）是命局本身的平衡，固定不動、僅供對照；但姓名學真的可以動——命主想加強的方向不一樣，補字的優先順序就不一樣。總概括就是福祿壽喜四種：福是福氣圓滿（圓滿均衡照八字喜用神、人緣優先比肩劫財的同輩助力與印的包容、木火親和），祿是財祿功名（財運看財星與食傷生財、身弱要先扶身不可硬補財；事業看官印），壽是健康長壽（看五行偏枯與調候，太寒補火、太燥補水），喜是喜事臨門（感情圓滿看日支夫妻宮與配偶星、避開沖剋；想出名就優先食傷與火的曝光、五格人格總格吉數，像藝人為了出名根本不管其他）。本站讓你先選福祿壽喜哪一類、再選子方向，依方向制定「姓名取向喜用」（首選★＋輔助），剖析與建議補字以姓名取向喜用為準；就算與八字喜用或生肖有衝突也照你的選擇呈現，只提醒取捨、不阻擋。</li>'
+        +"</ol>"+collapseBtn+"</details>";
+    }
     /* 其餘收合 */
     html+='<details><summary>生肖與紫微分項（點開）</summary>'+nmSectionsHTML(res,ctx,i)+collapseBtn+"</details>";
     html+="</div>";
@@ -2243,6 +2508,12 @@ function renderNameResults(){
       nmState.names[ni].overrides[ci]=v===""?null:Number(v);
       renderNameResults();
     });
+  });
+  /* 運用取向即時重算 */
+  wirePurpose("nm",function(p){
+    var y=window.scrollY;nmPurpose=p;
+    renderNameResults();
+    window.scrollTo(0,y);
   });
   /* 喜用修正即時重算 */
   wireXiEditor("nm",function(wx){
@@ -2357,6 +2628,7 @@ function nmRulesHTML(){
     +"<li>字五行判定：以部首為主（如氵水、艹木、日火、玉金），部首不明時用字義五行表，查不到時以筆畫尾數輔助並在表上註明來源。例：小屬金、米屬水，依字義五行表判定。</li>"
     +"<li>逐字字典直接顯示在名字旁邊、不用點開：注音、拼音、部首、康熙筆劃、現代筆劃與主要義項。資料取自教育部《國語辭典簡編本》《重編國語辭典修訂本》開放資料（萌典整理，創用CC姓名標示-禁止改作臺灣3.0版授權）；簡編本沒有的字（如愷）以重編本補齊，再查不到的讀音與現代筆劃以 Unicode Unihan 資料庫補齊（拼音轉注音），涵蓋本站筆畫資料庫全部 13,062 字。極少數字仍查不到時欄位顯示「—」，並附萌典連結備援；姓氏列直接顯示來源簡述（傳統說法），查不到才只給維基百科連結。</li>"
     +"<li>八字喜用判定：扶抑為主（身強宜洩耗制、身弱宜扶）、調候為輔（寒冬喜火、炎夏喜水等寒暖燥濕）、通關與格局小幅調整，透明計分，判定依據收合可看。各派判定可能不同，喜用可點選修正（多選＋首選★），改了剖析結果即時重算並標示「手動設定喜用」；強弱接近中和或格局特殊時標示「喜用需人工確認」。剖析總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權。</li>"
+    +"<li>姓名學運用取向與姓名取向喜用：八字喜用神（扶抑調候）固定不動、僅供對照，八字排盤不依方向改喜用；姓名學可以依目的取捨，命主想要的方向總概括就是福祿壽喜四種，先選大類再選子方向——福（福氣圓滿：圓滿均衡照八字喜用神、人緣看比肩劫財同輩助力＋印的包容＋木火親和＋五格人格吉數與三才相生）、祿（財祿功名：財運看財星＋食傷生財、身弱先扶身不可硬補財；事業看官印相生、身弱先印扶身）、壽（健康長壽：五行偏枯＋調候，太寒補火、太燥補水，溫和補弱，臟腑對應僅民俗參考、非醫療判斷）、喜（喜事臨門：感情圓滿看日支夫妻宮＋配偶星、男看財女看官、避開沖剋夫妻宮；出名看食傷主表現名氣＋火主曝光＋五格人格總格吉數）——網站依方向制定姓名取向喜用（首選★＋輔助）與建議補字優先順序，姓名剖析以姓名取向喜用為準即時重算；就算與八字喜用或生肖有衝突也照命主選擇呈現，只小段提醒取捨。手動修正喜用優先於自動制定並標示。</li>"
     +"<li>紫微派方法：用本站紫微排盤的命宮主星（無主星借對宮）與五行局，對照名字各字五行、人格與總格五行與五行局的生剋關係，並看主星特質與用字傾向是否呼應。這是本站整理的方法，不是任何一家的獨家算法；沒填時辰這一派無法完整判斷。</li>"
     +"<li>生肖宜忌部首表（以字典部首檢查，字中其他偏旁未全查）：</li></ol><ol class=\"num\">"+zodiacRows+"</ol>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81數理吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），短解為本站原創。不同派別可能不同，僅供民俗參考。</p>'
@@ -2430,7 +2702,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone2</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone3</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
