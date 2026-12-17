@@ -225,7 +225,9 @@ tr.nm-main td{background:#fbe3c2}
 .xi-table td,.xi-table th{padding:5px 6px;text-align:center}
 .sizi{text-align:center;font-size:2.7em;font-weight:800;letter-spacing:.16em;color:#a63d17;margin:.05em 0 .1em;line-height:1.25}
 .sizi-key{text-align:center;color:var(--mut);margin:.1em 0 .5em;font-weight:700}
-.nm-summary-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fdf0da;border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:700;margin-bottom:6px}
+/* 主輸入摘要欄：藍色醒目，跟其他暖色內容區別 */
+.nm-summary-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#dbeafe;border:2px solid #2563eb;color:#1e3a8a;border-radius:12px;padding:11px 15px;font-weight:800;margin-bottom:6px}
+.nm-summary-bar .btn2{background:#fff;color:#1d4ed8;border:1.5px solid #2563eb}
 .nm-bz-explain .def-line{display:block}
 .nm-bz-explain .dict-link{font-size:.88em;font-weight:600}
 #nm-xi button.first{box-shadow:inset 0 0 0 3px #ffd98a}
@@ -5190,7 +5192,7 @@ if(mpMode==="peer")
 return {shengwo:"他會挺你、幫你，平輩之間他是你的助力，跟他在一起你比較有力氣。",
 wosheng:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力，久了容易覺得不平衡。",
 woke:"平輩相處多半你說了算，他表面配合，但他不是晚輩、沒有輩份會讓他忍讓，心裡不服悶著記在心裡，壓久了會疏遠或一次爆。",
-kewo:"他不太服你、愛跟你唱反調，照實講就是摩擦大：平輩沒有輩份緩和，吵起來互不相讓、講話擦槍走火，不用修飾。",
+kewo:"他不太服你、愛跟你唱反調，摩擦大：平輩沒有輩份緩和，吵起來互不相讓、講話擦槍走火。",
 tong:"你們脾氣想法很像、聊得來，但也容易比高下、互不相讓，僵起來誰也不先低頭。"}[rel];
 if(mpMode==="child")
 return {shengwo:"這個孩子貼心、跟你親，長大會回報照顧你，你比較安心。",
@@ -5202,7 +5204,7 @@ if(mpMode==="sibling")
 return {shengwo:"這位兄弟姐妹會挺你、幫你，手足親的時候最親，家裡有事有人一起扛；但手足愛恨深，錢與照顧父母先講明，別把好意當理所當然，翻臉也比外人傷。",
 wosheng:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力；手足之間最容易從小事累積不平衡、記在心裡，界線與分工先講明。",
 woke:"手足相處多半你說了算，他表面配合，心裡不服、悶著記仇；他不是晚輩，沒有輩份會讓他忍讓，壓久了翻臉比仇人更仇。",
-kewo:"他不太服你、愛跟你唱反調，照實講就是摩擦大：手足吵起來愛恨深、比仇人更仇，父母夾在中間最為難；錢與照顧父母先講明，保持距離反而保情。",
+kewo:"他不太服你、愛跟你唱反調，摩擦大：手足吵起來愛恨深、比仇人更仇，父母夾在中間最為難；錢與照顧父母先講明，保持距離反而保情。",
 tong:"你們脾氣想法很像，親的時候最親，但也最容易比高下、記舊帳，誰不先低頭就僵到底，愛恨都比平輩深。"}[rel];
 if(mpMode==="colleague")
 return {shengwo:"工作上他會挺你、幫你補位，跟他配合你比較省力，是來幫你的同事。",
@@ -5332,7 +5334,7 @@ function mpPrimary(ownerRes,res){
       prim.t.verdict="整體看手足相處是順的、聽得進話，親的時候很親；只有"+pName+"這一面偶爾有摩擦，手足愛恨深，那一面翻起舊帳比外人傷，錢與照顧父母先講明就好。";
     }else if(mpMode==="peer"){
       prim.t.badge="合得來・整體順";
-      prim.t.verdict="整體看他配合度高、聽得進話，相處是順的；只有"+pName+"這一面偶爾有摩擦，平輩照實講、那一面互不相讓，錢與責任講明就好。";
+      prim.t.verdict="整體看他配合度高、聽得進話，相處是順的；只有"+pName+"這一面偶爾有摩擦，那一面互不相讓，錢與責任講明就好。";
     }else{
       prim.t.badge="合得來・整體順";
       prim.t.verdict="整體看他配合度高、聽得進話，相處是順的；只有"+pName+"這一面偶爾有小摩擦，講理由、給台階就順，不會硬頂。";
@@ -5480,7 +5482,7 @@ function mpRelText(rel,selfWx,otherWx){
         +"。直白講：手足相處多半你說了算，他表面配合，但他不是晚輩，沒有輩份會讓他忍讓；心裡不服、悶著記仇，壓久了一次翻臉，比仇人更仇。",
       advice:"相處建議：少一點強勢，多聽他講完；決定事情前問他的意見，錢與照顧父母先講明，不要在父母面前壓他，免得舊帳一次爆。"};
     if(rel==="kewo")return {badge:"剋我・手足容易摩擦",cls:"kewo",
-      verdict:"兄弟姐妹剋我，他不太服我，照實講就是摩擦大、愛恨深。",
+      verdict:"兄弟姐妹剋我，他不太服我，摩擦大、愛恨深。",
       explain:O+"外格屬"+mpWx(otherWx)+"、我外格屬"+mpWx(selfWx)+"，"+otherWx+"剋"+selfWx+(keImg?"（"+keImg+"）":"")
         +"。直白講：你們容易意見不合、講話擦槍走火，他愛跟你唱反調；手足沒有輩份緩和、愛恨又比一般平輩更深，吵起來舊帳一起算、比仇人更仇，父母夾在中間最為難。這不是修飾幾句就沒事的組合。",
       advice:"相處建議：不要硬碰硬，也不要指望他顧輩份忍讓；錢、財產、照顧父母的責任先講明、白紙黑字，不要讓父母當傳話筒。保持適當距離、少綁在一起，手足感情反而保得住。"};
@@ -5867,7 +5869,7 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated,zod){
       woke:{impact:"平輩相處多半你說了算，他表面配合、心裡不服悶著記在心裡；他不是晚輩，沒有輩份會讓他忍讓，壓久了會疏遠或一次爆。",
         watch:"少一點強勢，多聽他講完；決定事情前問他的意見，錢與責任先講明，不要在親友面前壓他。",
         use:"適合你主導安排的家族事務；需要他出主意時，先讓他知道講錯也沒關係，他才敢開口。"},
-      kewo:{impact:"照實講就是摩擦大：你們容易意見不合、講話擦槍走火，他不太服你；平輩沒有輩份緩和，吵起來互不相讓，情緒也容易被他牽動。",
+      kewo:{impact:"摩擦大：你們容易意見不合、講話擦槍走火，他不太服你；平輩沒有輩份緩和，吵起來互不相讓，情緒也容易被他牽動。",
         watch:"不要硬碰硬，吵架先冷靜再講；把界線講清楚，錢和責任先講明，合不來的事少一起做。",
         use:"保持適當距離反而長久；家族事務分工清楚、公事公辦，少綁太緊。"},
       tong:{impact:"脾氣想法都像，聊得來、默契好，在一起輕鬆；但也容易比高下、爭誰對誰錯，僵起來誰也不先低頭。",
@@ -5918,7 +5920,7 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated,zod){
       woke:{impact:"手足相處多半你說了算，他表面配合、心裡不服悶著記仇；他不是晚輩，沒有輩份會讓他忍讓，壓久了翻臉比仇人更仇。",
         watch:"少一點強勢，多聽他講完；不要在父母面前壓他，決定事情前問他的意見，錢與照顧父母先講明。",
         use:"家族事務不要全由你拍板，分工與決定權先分好；給他能做主的範圍，舊帳才不會一次爆。"},
-      kewo:{impact:"照實講就是摩擦大：他不太服你、愛唱反調，手足吵起來愛恨深、舊帳一起算、比仇人更仇，父母夾在中間最為難。",
+      kewo:{impact:"摩擦大：他不太服你、愛唱反調，手足吵起來愛恨深、舊帳一起算、比仇人更仇，父母夾在中間最為難。",
         watch:"不要硬碰硬，也不要指望他顧輩份忍讓；錢、財產、照顧父母的責任先講明、白紙黑字，不要讓父母當傳話筒、不要拉父母站邊。",
         use:"保持適當距離反而保情；家族事務分工清楚、公事公辦，少綁太緊、少一起投資，合不來的事分開做。"},
       tong:{impact:"脾氣想法都像，親的時候最親、默契好；但也最容易比高下、記舊帳，僵起來誰也不先低頭，愛恨都比平輩深。",
@@ -5988,11 +5990,11 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated,zod){
       use:"適合把經驗直接傳給他、讓他跟著做；重要事講清理由，他信任你就會照做，多肯定關係更親。"};
     else if(mpMode==="sibling")d={
       impact:"整體手足相處是順的、聽得進話，親的時候很親；只有主格那一面偶爾有摩擦，手足愛恨深，那一面翻起舊帳比外人傷。",
-      watch:"不要硬壓，也不要翻舊帳；偶爾意見不同先冷下來，錢與照顧父母先講明。"+(zod&&zod.impact?"":"生肖那邊若有刑沖，手足這裡照實講、不緩和，舊帳不要累積。"),
+      watch:"不要硬壓，也不要翻舊帳；偶爾意見不同先冷下來，錢與照顧父母先講明。"+(zod&&zod.impact?"":"生肖那邊若有刑沖，手足這裡就是會磨，舊帳不要累積。"),
       use:"適合直接溝通、把分工與理由講清；多肯定、少計較，關係更順，距離適當反而保情。"};
     else if(mpMode==="peer")d={
-      impact:"整體配合度高、聽得進話，相處是順的；只有主格那一面偶爾有摩擦，平輩照實講、那一面互不相讓。",
-      watch:"不要硬壓，也不要翻舊帳；錢與責任先講明。"+(zod&&zod.impact?"":"生肖那邊若有刑沖，平輩照實講、不修飾不緩和，疙瘩不要累積。"),
+      impact:"整體配合度高、聽得進話，相處是順的；只有主格那一面偶爾有摩擦，那一面互不相讓。",
+      watch:"不要硬壓，也不要翻舊帳；錢與責任先講明。"+(zod&&zod.impact?"":"生肖那邊若有刑沖就是會磨，疙瘩不要累積。"),
       use:"適合直接溝通、把經驗與理由講清，他多半會配合；多肯定，關係更順。"};
     else d={
       impact:"整體配合度高、聽得進話，相處是順的；只有主格那一面偶爾有小摩擦，講理由、給台階就順。",
@@ -6054,11 +6056,11 @@ function mpZodiacDignity(){
   if(mpMode==="couple"||mpMode==="dating")return {hier:false,note:"生肖想法不同・留面子溝通",shortNote:"留面子溝通",
     soften:"兩人之間也要留尊嚴與面子：意見不同時私下慢慢講，不在親友面前互不給台階，換個說法比爭輸贏有用。",
     advice:"先聽對方講完、給台階，再講你的理由，感情比較不會被小事磨掉。"};
-  if(mpMode==="sibling")return {hier:false,note:"生肖刑沖照實講・手足愛恨深",shortNote:"手足愛恨深・照實講",
-    soften:"兄弟姐妹跟平輩一樣照實講不修飾、沒有輩份可以緩和，愛恨又比一般平輩更深：親的時候最親，翻臉的時候比仇人更仇、舊帳記得最久；生肖刑沖害在手足這裡照實講、就是準，不用修飾成沒事，排序負分也不減半。",
+  if(mpMode==="sibling")return {hier:false,note:"生肖刑沖・手足愛恨深",shortNote:"手足愛恨深",
+    soften:"兄弟姐妹沒有輩份可以緩和，愛恨又比一般平輩更深：親的時候最親，翻臉的時候比仇人更仇、舊帳記得最久；生肖刑沖害在手足這裡就是準，排序負分也不減半。",
     advice:"錢、財產、照顧父母的責任先講明、白紙黑字，不要讓父母當傳話筒或拉父母站邊；合不來的事少綁在一起，保持距離反而保得住手足情。"};
-  if(mpMode==="peer")return {hier:false,note:"生肖刑沖照實講・平輩不修飾",shortNote:"平輩照實講",
-    soften:"平輩沒有輩份可以緩和，就算心裡不認同也不會因為輩份忍讓，生肖刑沖害照實講、就是準，不用修飾成沒事，排序負分也不減半。",
+  if(mpMode==="peer")return {hier:false,note:"生肖刑沖・平輩互不相讓",shortNote:"",
+    soften:"平輩沒有輩份可以緩和，就算心裡不認同也不會因為輩份忍讓，生肖刑沖害就是準，排序負分也不減半。",
     advice:"錢、責任、分工先講明、白紙黑字，合不來的事少綁在一起，保持適當距離反而長久。"};
   if(mpMode==="family")return {hier:false,note:"生肖想法不同・家庭留面子",shortNote:"家庭留面子",
     soften:"家裡顧著面子，就算心裡不完全認同，也多半換個方式慢慢講、讓對方點頭同意；沒選輩分就不硬套輩份講法，以名字為主。",
@@ -6076,16 +6078,16 @@ function mpZodiacRel(a,b){
     if((q[0]===ia&&q[1]===ib)||(q[0]===ib&&q[1]===ia))return true;}return false;}
   if(ia===ib){
     if(ZHI_ZIXING.indexOf(ia)>=0)
-      items.push({name:"自刑",pts:-2,text:sib?"同屬"+a+"又逢自刑，手足脾氣太像、都鑽牛角尖，意見不同時悶著記舊帳，翻臉比仇人更仇；照實講就是容易自己跟自己、也跟對方過不去。":(peer?"同屬"+a+"又逢自刑，平輩脾氣太像、都鑽牛角尖，意見不同時悶著記在心裡；照實講就是容易互相磨、誰也不先低頭，不用修飾成沒事。":"同屬"+a+"又逢自刑，想法節奏很像，意見不同時兩邊都容易先悶著想、自己跟自己過不去；不是誰不好，是太像了反而需要有人先給台階。")});
+      items.push({name:"自刑",pts:-2,text:sib?"同屬"+a+"又逢自刑，手足脾氣太像、都鑽牛角尖，意見不同時悶著記舊帳，翻臉比仇人更仇；就是容易自己跟自己、也跟對方過不去。":(peer?"同屬"+a+"又逢自刑，平輩脾氣太像、都鑽牛角尖，意見不同時悶著記在心裡；就是容易互相磨、誰也不先低頭。":"同屬"+a+"又逢自刑，想法節奏很像，意見不同時兩邊都容易先悶著想、自己跟自己過不去；不是誰不好，是太像了反而需要有人先給台階。")});
     else
       items.push({name:"同生肖",pts:1,text:sib?"同屬"+a+"，手足脾氣節奏像，親的時候最親、好懂對方，但同樣的毛病一起犯、舊帳也記得一樣久，愛恨都深。":(peer?"同屬"+a+"，平輩脾氣節奏像、好懂對方，但同樣的毛病一起犯，僵起來誰也不先低頭。":"同屬"+a+"，脾氣節奏像、好懂對方，但同樣的毛病也會一起犯。")});
   }else{
     if(inPair(ZHI_LIUHE))items.push({name:"六合",pts:3,text:sib?a+b+"六合，手足天生合得來、親的時候最親、願意配合；分工與錢講明，好感情才不被小事磨掉。":(peer?a+b+"六合，平輩天生合得來、願意配合；錢與責任講明，好感情才不被小事磨掉。":a+b+"六合是天生合得來、互相吸引、願意配合，像一拍即合，生肖這邊很合拍。")});
     var sanhe=ZHI_SANHE.some(function(g){return g.indexOf(ia)>=0&&g.indexOf(ib)>=0;});
     if(sanhe)items.push({name:"三合半合",pts:2,text:sib?a+b+"同屬一個三合局、兩支半合，手足是同一隊、親的時候最親，家裡有事一起扛；錢與照顧父母分工講明，默契才長久。":(peer?a+b+"同屬一個三合局、兩支半合，平輩是同一隊、家裡有事一起扛；錢與責任分工講明，默契才長久。":a+b+"同屬一個三合局、兩支半合，是同一隊的夥伴，天生看得順眼，目標一致時互相加分，適合一起做事。")});
-    if(inPair(ZHI_CHONG))items.push({name:"相沖",pts:-3,text:sib?a+b+"相沖，手足想法方向正好相反，一個想快、一個想穩，越催越僵、越講越翻舊帳；沒有輩份緩和，照實講就是容易正面衝突、翻臉比仇人更仇。":(peer?a+b+"相沖，平輩想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，照實講就是容易正面衝突、互不相讓，不用修飾。":a+b+"相沖是想法方向容易不一樣，一個想快、一個想穩，越催越僵，意見不同時需要多一點時間互相說服、不要當場逼表態；不是誰的生肖有問題。")});
-    if(inPair(ZHI_HAI))items.push({name:"相害",pts:-2,text:sib?a+b+"相害，手足容易因為沒講清楚而誤會，疙瘩記得比外人久、舊帳累積；照實講就是暗地裡互相消耗，錢與責任不講明最傷。":(peer?a+b+"相害，平輩容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；照實講就是暗地裡互相消耗，錢與責任不講明最傷。":a+b+"相害是容易因為沒講清楚而誤會，心裡留個小疙瘩；不是誰故意妨礙誰，講明了就沒事。")});
-    if(inPair(ZHI_XING))items.push({name:"相刑",pts:-2,text:sib?a+b+"相刑，手足講話方式與做事節奏就是互相磨、互不服氣，舊帳記得久；沒有輩份緩和，照實講就是準，吵起來愛恨深、比仇人更仇，不用修飾成沒事。":(peer?a+b+"相刑，平輩講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，照實講就是準，吵起來互不相讓，不用修飾成沒事。":a+b+"相刑是講話方式與做事節奏容易互相磨，意見不同時心裡不完全認同、需要時間消化；不是誰不服誰，是需要換個說法慢慢溝通。")});
+    if(inPair(ZHI_CHONG))items.push({name:"相沖",pts:-3,text:sib?a+b+"相沖，手足想法方向正好相反，一個想快、一個想穩，越催越僵、越講越翻舊帳；沒有輩份緩和，就是容易正面衝突、翻臉比仇人更仇。":(peer?a+b+"相沖，平輩想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，就是容易正面衝突、互不相讓。":a+b+"相沖是想法方向容易不一樣，一個想快、一個想穩，越催越僵，意見不同時需要多一點時間互相說服、不要當場逼表態；不是誰的生肖有問題。")});
+    if(inPair(ZHI_HAI))items.push({name:"相害",pts:-2,text:sib?a+b+"相害，手足容易因為沒講清楚而誤會，疙瘩記得比外人久、舊帳累積；就是暗地裡互相消耗，錢與責任不講明最傷。":(peer?a+b+"相害，平輩容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；就是暗地裡互相消耗，錢與責任不講明最傷。":a+b+"相害是容易因為沒講清楚而誤會，心裡留個小疙瘩；不是誰故意妨礙誰，講明了就沒事。")});
+    if(inPair(ZHI_XING))items.push({name:"相刑",pts:-2,text:sib?a+b+"相刑，手足講話方式與做事節奏就是互相磨、互不服氣，舊帳記得久；沒有輩份緩和，就是準，吵起來愛恨深、比仇人更仇。":(peer?a+b+"相刑，平輩講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，就是準，吵起來互不相讓。":a+b+"相刑是講話方式與做事節奏容易互相磨，意見不同時心裡不完全認同、需要時間消化；不是誰不服誰，是需要換個說法慢慢溝通。")});
     if(inPair(ZHI_PO))items.push({name:"相破",pts:-1,text:sib?a+b+"相破，手足小地方容易沒接好、計畫被打折，小事也容易翻成舊帳；細節與分工先確認、白紙黑字，免得小破變大仇。":(peer?a+b+"相破，平輩小地方容易沒接好、計畫被打折，小事也容易記成疙瘩；細節與分工先確認、白紙黑字。":a+b+"相破是小地方容易沒接好、計畫被打折，細節先確認就好；不是誰故意破壞。")});
   }
   if(!items.length)items.push({name:"無特殊合沖",pts:0,
@@ -6097,9 +6099,9 @@ function mpZodiacRel(a,b){
   /* short 直接講清是哪一組生肖、什麼關係（如狗牛相刑、狗龍相沖、狗虎三合），判定與排序都照這個講，不再只寫「生肖想法不同」 */
   var short=plain?"生肖平平":(a+b+items.map(function(it){return it.name;}).join("＋"));
   var main=items.slice().sort(function(x,y){return Math.abs(y.pts)-Math.abs(x.pts);})[0];
-  var label=plain?"生肖平平（無合沖）"
+  var label=plain?"生肖平平"
     :(score>0?short+"・生肖合拍"
-    :(score<0?short+"・"+dignity.shortNote
+    :(score<0?short+(dignity.shortNote?"・"+dignity.shortNote:"")
     :short+"・一合一不同"));
   return {items:items,score:score,label:label,short:short,main:main,plain:plain,
     mixed:hasGood&&hasBad,hasBad:hasBad,hier:dignity.hier,dignity:dignity};
@@ -6133,29 +6135,29 @@ function mpZodiacClause(rel){
   var main=rel.main.name,short=rel.short;
   var sib=mpMode==="sibling",peer=mpMode==="peer";
   if(sib&&rel.mixed)return {
-    clause:"生肖"+short+"：手足有合的那一面、也有刑沖害的那一面，親的時候最親，翻臉的時候舊帳一起算、比仇人更仇；合的那面保得住情，刑沖那面照實講、不緩和，錢與照顧父母先講明。",
+    clause:"生肖"+short+"：手足有合的那一面、也有刑沖害的那一面，親的時候最親，翻臉的時候舊帳一起算、比仇人更仇；錢與照顧父母先講明。",
     badgeSuffix:"・手足一合一刑沖",
     impact:"生肖"+short+"，日常親時很親、磨時也磨得比外人深；不要拉父母站邊，錢、財產、照顧父母白紙黑字，距離適當，合的那面才保得住。"};
   if(peer&&rel.mixed)return {
-    clause:"生肖"+short+"：平輩有合的那一面、也有刑沖害的那一面，合的時候願意配合，磨的時候互不相讓；刑沖那面照實講、不修飾，錢與責任先講明。",
+    clause:"生肖"+short+"：平輩有合的那一面、也有刑沖害的那一面，合的時候願意配合，磨的時候互不相讓；錢與責任先講明。",
     badgeSuffix:"・平輩一合一刑沖",
-    impact:"生肖"+short+"，日常有默契、也有磨的時候；平輩沒有輩份緩和，磨的那面照實看，錢、責任、分工白紙黑字，距離適當，合的那面才保得住。"};
+    impact:"生肖"+short+"，日常有默契、也有磨的時候，磨的那面就是會磨，錢、責任、分工白紙黑字，距離適當，合的那面才保得住。"};
   if(sib&&(main==="相沖"||main==="相刑"||main==="自刑"||main==="相害"||main==="相破"))return {
-    clause:"生肖"+short+"：手足這裡照實講、就是準，沒有輩份可以緩和，"
+    clause:"生肖"+short+"："
       +(main==="相沖"?"想法方向正好相反，越催越僵、越講越翻舊帳，正面衝突起來比仇人更仇。"
         :(main==="相害"?"容易沒講清就誤會，疙瘩記得比外人久，暗地裡互相消耗，舊帳累積最傷。"
         :(main==="相破"?"小地方沒接好就容易翻成舊帳，小破累積成大仇，細節與分工要白紙黑字。"
         :"講話與做事節奏就是互相磨、互不服氣，吵起來愛恨深、舊帳一起算，比仇人更仇。"))),
-    badgeSuffix:"・手足照實講",
-    impact:"生肖"+short+"的影響照實看：手足愛恨深，親時最親，翻臉時比仇人更仇、父母夾在中間最為難；排序因此排在生肖合拍的後面，負分不減半。錢、財產、照顧父母先講明、白紙黑字，不要讓父母當傳話筒，合不來的事少綁在一起，保持距離反而保情。"};
+    badgeSuffix:"",
+    impact:"生肖"+short+"的影響：手足愛恨深，親時最親，翻臉時比仇人更仇、父母夾在中間最為難；排序因此排在生肖合拍的後面，負分不減半。錢、財產、照顧父母先講明、白紙黑字，不要讓父母當傳話筒，合不來的事少綁在一起，保持距離反而保情。"};
   if(peer&&(main==="相沖"||main==="相刑"||main==="自刑"||main==="相害"||main==="相破"))return {
-    clause:"生肖"+short+"：平輩這裡照實講、就是準，沒有輩份可以緩和，"
+    clause:"生肖"+short+"："
       +(main==="相沖"?"想法方向正好相反，越催越僵，正面衝突起來互不相讓。"
         :(main==="相害"?"容易沒講清就誤會，疙瘩悶在心裡記得久，暗地裡互相消耗。"
         :(main==="相破"?"小地方沒接好就容易記成疙瘩，細節與分工要白紙黑字。"
-        :"講話與做事節奏就是互相磨、互不服氣，吵起來互不相讓，不用修飾。"))),
-    badgeSuffix:"・平輩照實講",
-    impact:"生肖"+short+"的影響照實看：平輩沒有輩份緩和，摩擦就是摩擦；排序因此排在生肖合拍的後面，負分不減半。錢、責任、分工先講明、白紙黑字，合不來的事少綁在一起，保持距離反而保情。"};
+        :"講話與做事節奏就是互相磨、互不服氣，吵起來互不相讓。"))),
+    badgeSuffix:"",
+    impact:"生肖"+short+"的影響：摩擦就是摩擦、互不相讓；排序因此排在生肖合拍的後面，負分不減半。錢、責任、分工先講明、白紙黑字，合不來的事少綁在一起，保持距離反而保情。"};
   if(sib&&(main==="六合"||main==="三合半合"))return {
     clause:"生肖"+short+"：手足天生合得來、親的時候最親，家裡有事願意一起扛；錢與照顧父母分工講明，好感情才不被小事磨掉。",
     badgeSuffix:"・生肖合拍",
@@ -6297,9 +6299,9 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
           :(colleague?"工作上分工與界線先講清、公事公辦，意見不同私下講。"
           :(friend?"保持適當距離、少綁太緊，感情反而長久。":"工作分配想好位置與界線，不要勉強硬撐。")))))));
     else if(gridS>0&&zodS<0)
-      total=sibling?("名字這邊順，但生肖刑沖在手足這裡照實講、不緩和（"+gridWord+"；"+zodWord+"）。"
+      total=sibling?("名字這邊順，但生肖刑沖在手足這裡就是會磨、愛恨深（"+gridWord+"；"+zodWord+"）。"
         +"判定大方向以名字整體為準，日常親的時候可以很親，翻臉時舊帳一起算、比仇人更仇；判定講法、影響與排序都照生肖調整，負分不減半。")
-        :(peer?("名字這邊順，但生肖刑沖在平輩這裡照實講、不修飾不緩和（"+gridWord+"；"+zodWord+"）。"
+         :(peer?("名字這邊順，但生肖刑沖就是會磨、互不相讓（"+gridWord+"；"+zodWord+"）。"
         +"判定大方向以名字整體為準，日常可以配合，磨起來互不相讓；判定講法、影響與排序都照生肖調整，負分不減半。")
         :("名字這邊順，生肖只是想法節奏不同（"+gridWord+"；"+zodWord+"）。"
         +"判定大方向以名字整體為準，生肖不改大方向，但判定講法、影響與排序都照生肖調整；更不能因此說誰的生肖有問題，日常"+dailyWord+"靠名字這邊撐著。")
@@ -6336,8 +6338,9 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
        名字判定相近時生肖合的排前面、相沖相刑排後面；名字大方向不因生肖翻盤 */
     adjust:Math.max(-2.5,Math.min(2.5,zodSum)),
     clause:cz.clause,badgeSuffix:cz.badgeSuffix,impact:cz.impact,
-    zodNote:rel?("生肖"+rel.label.replace(/^生肖/,""))
-      :((rad||radOwner)?(radPts>0?"名字部首合拍":(radPts<0?"名字部首次要提醒":"名字部首中性")):"")};
+    /* 判定句已講生肖關係時，句尾不再重複貼括號註記；只有生肖平平（判定句沒講）或沒填齊生肖時才顯示 */
+    zodNote:cz.clause?"":(rel?("生肖"+rel.label.replace(/^生肖/,""))
+      :((rad||radOwner)?(radPts>0?"名字部首合拍":(radPts<0?"名字部首次要提醒":"名字部首中性")):""))};
 }
 function renderMpResults(){
   if(!mpState)return;
@@ -6965,7 +6968,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone38</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone39</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
