@@ -455,14 +455,14 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；夫妻與男女朋友方向地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
 <li><b>結果先講人話，分析收合在下面。</b>每位想問的名字先顯示判定一句話，再來是「影響與注意事項」為主，用最直白的話講這個人對你怎樣、要注意什麼、怎麼相處最好；姓名分析細節（分層生剋、五格三才、生肖層、通關）全部收合在下方「分析解釋」，點了才展開，裡面有收合鈕。總覽排序放在結果上方，一眼可見。</li>
 <li><b>每位都有「影響與注意事項」</b>：依方向講影響、相處要注意什麼與建議（雇傭講工作分配、朋友同學講相處、家人講家庭分工、男女朋友講感情、夫妻講婚姻家庭子女），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序。</li>
-<li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
+<li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；同一命主同一方向只留一筆，加人再存會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
 <button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="out-mp"></div>
 <div id="mp-quick-add"></div>
 <details id="mp-saved-box"><summary><span>★ 已存紀錄</span><span class="saved-count" id="mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
-<p class="note">問過的分析存在這台裝置的瀏覽器裡，不上傳。點一筆看摘要，可載入重新分析或刪除；清除瀏覽器資料會一併刪掉。</p>
+<p class="note">問過的分析存在這台裝置的瀏覽器裡，不上傳。同一命主同一方向只留一筆，加人再存會更新同一筆，舊的重複會自動合併留最新。點一筆看摘要，可載入重新分析或刪除；清除瀏覽器資料會一併刪掉。</p>
 <div id="mp-saved-list"></div>
 <button class="btn2" type="button" data-close="details">收合</button></details>
 </div>
@@ -5658,7 +5658,37 @@ function mpQuickAddSubmit(){
 }
 /* ============ 嫻嫻派存檔：存在這台裝置 localStorage，不上傳 ============ */
 var MP_LS_KEY="xianxian-pai-saved-v1";
-function mpLoadRecords(){try{var v=JSON.parse(localStorage.getItem(MP_LS_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+/* 同一命主（姓名相同）同一方向只留一筆：加人、改生肖或筆畫再存，都是更新同一筆，不另開新筆。
+   生肖不算進識別，免得補上生肖後又變成另一筆；不同方向（家人／朋友…）才分開存。 */
+function mpOwnerKey(mode,owner){
+if(!owner)return "";
+var name=((owner.surname||"")+(owner.given||"")).replace(/\s+/g,"");
+if(!name)return "";
+var m=["friend","classmate","family","dating","couple"].indexOf(mode)>=0?mode:"staff";
+return m+"|"+name;
+}
+function mpRecordKey(rec){return rec?mpOwnerKey(rec.mode,rec.owner):"";}
+/* 舊重複自動合併：同命主同方向只留存檔時間最新的一筆，其餘刪掉，順序照最新在前 */
+function mpDedupeRecords(list){
+var best={},order=[];
+list.forEach(function(rec){
+var key=mpRecordKey(rec);
+if(!key){order.push(rec);return;}
+var cur=best[key];
+if(!cur){best[key]=rec;order.push(rec);return;}
+if((rec.savedAt||0)>(cur.savedAt||0)){
+order[order.indexOf(cur)]=rec;best[key]=rec;
+}
+});
+return order.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0);});
+}
+function mpLoadRecords(){
+try{var v=JSON.parse(localStorage.getItem(MP_LS_KEY)||"[]");if(!Array.isArray(v))return [];
+var deduped=mpDedupeRecords(v);
+if(deduped.length!==v.length)mpStoreRecords(deduped); /* 合併結果寫回裝置，舊重複不會再出現 */
+return deduped;
+}catch(e){return [];}
+}
 function mpStoreRecords(list){try{localStorage.setItem(MP_LS_KEY,JSON.stringify(list));return true;}catch(e){return false;}}
 function mpCloneEntry(e){return {surname:e.surname,given:e.given,zodiac:e.zodiac||"",overrides:Object.assign({},e.overrides||{})};}
 function mpRecordSig(rec){return JSON.stringify({mode:rec.mode,owner:mpCloneEntry(rec.owner),others:rec.others.map(mpCloneEntry)});}
@@ -5696,38 +5726,40 @@ var ranked=rows.filter(function(r){return r.score!=null;}).slice()
 .sort(function(a,b){return b.score-a.score;});
 return {labels:L,ownerRes:ownerRes,rows:rows,ranked:ranked};
 }
-/* 主旨：日期＋命主（我）姓名＋想問的幾人＋總覽第一名 */
-function mpRecordTitle(rec){
-var L=mpLabelsFor(rec.mode);
+/* 存檔日期（收進展開摘要，不放標題） */
+function mpRecordDate(rec){
 var d=new Date(rec.savedAt);
-var date=isNaN(d)?"":d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()
+return isNaN(d)?"":d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()
 +" "+pad(d.getHours())+":"+pad(d.getMinutes());
-var first=mpComputeSummary(rec.mode,rec.owner,rec.others).ranked[0];
-var firstText=first?("第一名 "+first.label+" "+first.name+"（"+first.badge+"）"):"第一名待填筆畫";
-return date+"｜"+L.self+" "+rec.owner.surname+rec.owner.given
-+(rec.owner.zodiac?"（屬"+rec.owner.zodiac+"）":"")
-+"｜"+L.rowLabel+" "+rec.others.length+" 人｜"+firstText;
+}
+/* 標題簡化：命主-對方 判定（例：簡愷嫻-朱姷綺 你說了算）；
+   多人時列總覽第一名，日期、生肖、人數收進展開摘要 */
+function mpRecordTitle(rec,sum){
+var ownerName=rec.owner.surname+rec.owner.given;
+var first=(sum||mpComputeSummary(rec.mode,rec.owner,rec.others)).ranked[0];
+if(first)return ownerName+"-"+first.name+" "+first.badge;
+var other=rec.others&&rec.others[0];
+if(other)return ownerName+"-"+other.surname+other.given+" 待填筆畫";
+return ownerName;
 }
 function mpSaveMsg(text){
 document.querySelectorAll(".mp-save-msg").forEach(function(el){el.textContent=text;});
 }
 function mpSaveCurrent(){
 if(!mpState)return;
-var sig=mpStateSig(),list=mpLoadRecords();
-var existing=-1;
-list.forEach(function(r,i){if(mpRecordSig(r)===sig)existing=i;});
-if(existing>=0){ /* 同內容已存過：更新日期、移到最上面，不重複存 */
-var rec=list.splice(existing,1)[0];rec.savedAt=Date.now();list.unshift(rec);
-}else{
+var key=mpOwnerKey(mpState.mode,mpState.owner),list=mpLoadRecords();
+var hadExisting=!!key&&list.some(function(r){return mpRecordKey(r)===key;});
+/* 同命主同方向的舊筆先拿掉，換成這次完整內容（加的人都在裡面），永遠只剩一筆 */
+list=list.filter(function(r){return !key||mpRecordKey(r)!==key;});
 list.unshift({savedAt:Date.now(),mode:mpState.mode,
 owner:mpCloneEntry(mpState.owner),others:mpState.others.map(mpCloneEntry)});
-}
 if(!mpStoreRecords(list)){
 mpSaveMsg("存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");return;
 }
 renderMpSaved();
 renderMpResults(); /* 更新存檔按鈕成「已存檔 ✓」 */
-mpSaveMsg("已存檔，在下方「已存紀錄」點開看。");
+mpSaveMsg(hadExisting?"已更新同一筆存檔（同命主同方向不重複），在下方「已存紀錄」點開看。"
+:"已存檔，在下方「已存紀錄」點開看。");
 }
 function mpSavedGridNote(mode,grids){
 var idx=(mode==="couple"||mode==="dating")?[2,3]
@@ -5746,10 +5778,11 @@ box.innerHTML=list.map(function(rec,i){
 var L=mpLabelsFor(rec.mode);
 var sum=mpComputeSummary(rec.mode,rec.owner,rec.others);
 var o=sum.ownerRes;
-var html='<details class="mp-saved-item"><summary>'+esc(mpRecordTitle(rec))+'</summary>';
-html+='<p class="note">方向：'+esc(L.modeLabel)+'｜'+esc(L.self)+' '
+var html='<details class="mp-saved-item"><summary>'+esc(mpRecordTitle(rec,sum))+'</summary>';
+html+='<p class="note">存檔：'+esc(mpRecordDate(rec))+'｜方向：'+esc(L.modeLabel)+'｜'+esc(L.self)+' '
 +esc(rec.owner.surname+rec.owner.given)
 +(rec.owner.zodiac?"（屬"+esc(rec.owner.zodiac)+"）":"")
++'｜'+esc(L.rowLabel)+' '+rec.others.length+' 人'
  +(o.grids?("｜"+mpSavedGridNote(rec.mode,o.grids)):"｜筆畫未填齊")
 +'</p><ol class="mp-rank">'
 +sum.rows.map(function(r){
@@ -5925,7 +5958,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone25</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone26</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
