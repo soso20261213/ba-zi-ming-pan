@@ -47,8 +47,8 @@ select{width:auto;max-width:100%}
 details{border:1px solid var(--line);border-radius:12px;padding:4px 13px;margin:9px 0;background:var(--cream)}
 summary{cursor:pointer;color:#a63d17;font-weight:700;padding:7px 0}
 details p,details li{color:#5d4630}
-ol.num{margin:.3em 0 .6em;padding-left:1.5em}
-ol.num li{margin:.34em 0}
+ol.num,ul.num{margin:.3em 0 .6em;padding-left:1.5em}
+ol.num li,ul.num li{margin:.34em 0}
 .basis{color:var(--mut);font-size:.9em}
 .basis-off{display:none}
 .show-basis .basis-off{display:inline}
@@ -77,16 +77,24 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .term{background:none;border:0;border-bottom:1px dotted var(--gold);color:#a63d17;font:inherit;padding:2px 1px;cursor:pointer;min-height:2rem}
 #termBox{display:none;background:#fdeeda;border:1.5px solid #e07b39;border-radius:12px;padding:11px 14px;margin:9px 0}
 #termBox.on{display:block}
-.zwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
-.zwcell{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:7px;min-height:96px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;width:100%}
-.zwcell .pn{font-weight:800;color:#a63d17;font-size:.95em}
-.zwcell .gz2{color:var(--mut);font-size:.82em}
-.zwcell .stars{font-size:.92em;line-height:1.55;margin-top:2px}
-.zwcell .aux{color:var(--mut);font-size:.82em;line-height:1.45}
+.zwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
+.zwcell{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:6px;min-height:158px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;width:100%;overflow-wrap:anywhere}
+.zwcell .pn{font-weight:900;color:#a63d17;font-size:.95em;line-height:1.3}
+.zwcell .gz2{color:var(--mut);font-size:.78em;line-height:1.4}
+.zwcell .stars{color:#8f2f12;font-weight:800;font-size:1em;line-height:1.5;margin-top:3px}
+.zwcell .aux{color:#2e6b34;font-weight:700;font-size:.82em;line-height:1.5}
+.zwcell .sha{color:#b83a26;font-weight:700;font-size:.82em;line-height:1.5}
+.zwcell .misc{color:#7a5a33;font-size:.76em;line-height:1.55;margin-top:3px;padding-top:3px;border-top:1px dotted #e5cfa8}
+.zwcell .rings{color:#8a7a63;font-size:.72em;line-height:1.6;margin-top:3px;padding-top:3px;border-top:1px dotted #e5cfa8}
+.zwcell .rings b{color:#a63d17}
+.zwcell .sihua{color:#fff;background:#c0392b;border-radius:4px;padding:0 3px;margin-left:1px;font-size:.78em}
+.zwgrid.hide-misc .misc,.zwgrid.hide-rings .rings{display:none}
+.zwlegend .lg-main{color:#8f2f12;font-weight:800}.zwlegend .lg-aux{color:#2e6b34;font-weight:700}
+.zwlegend .lg-sha{color:#b83a26;font-weight:700}.zwlegend .lg-misc{color:#7a5a33}.zwlegend .lg-ring{color:#8a7a63}
 .zwcell.ming{border:2px solid var(--gold);background:#fdeeda}
 .zwcell.sel{background:#fbe3c2}
-.zwcenter{grid-column:2/4;grid-row:2/4;background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-@media(max-width:560px){.zwcell{min-height:104px;padding:6px 5px}.zwcell .stars{font-size:.86em}.zwcell .pn{font-size:.88em}}
+.zwcenter{grid-column:2/4;grid-row:2/4;background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:3px}
+@media(max-width:560px){.zwgrid{gap:4px}.zwcell{min-height:0;padding:5px 4px}.zwcell .stars{font-size:.88em}.zwcell .pn{font-size:.86em}.zwcell .gz2{font-size:.7em}.zwcell .aux,.zwcell .sha{font-size:.73em}.zwcell .misc{font-size:.69em}.zwcell .rings{font-size:.65em}}
 .saved-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:7px 0;background:#fffdf7}
 .note{font-size:.9em;color:var(--mut)}
 .pickwrap{display:flex;gap:4px;align-items:stretch}
@@ -315,6 +323,13 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .ss-box button.ss-title{display:block;width:100%;text-align:left;border:0;font-family:inherit;font-weight:900;cursor:pointer;line-height:1.35;background:#b83a26;color:#fff;-webkit-appearance:none;appearance:none;opacity:1}
 .ss-box .ss-title .note{display:block;color:#ffe9d2;margin-top:3px;line-height:1.5}
 .ss-box .ss-title .ss-toggle-hint{font-size:.6em;font-weight:700;color:#ffe9d2;white-space:nowrap}
+/* 一層收合：標題條本身就是開關，裡面不再套第二層同名收合 */
+.fold-body[hidden]{display:none}
+.fold-title,summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ss-subhead{font-size:1.12rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;padding:7px 12px;margin:.9em 0 .5em;line-height:1.4}
+.card button.fold-h2{display:block;width:100%;text-align:left;font-family:inherit;font-size:1.38rem;font-weight:900;color:#8f3410;background:#f6e3c2;border:1.5px solid #dfb877;border-radius:12px;padding:9px 14px;margin:.05em 0 .7em;line-height:1.35;cursor:pointer;-webkit-appearance:none;appearance:none}
+.fold-hint{font-size:.66em;font-weight:700;color:#8a5a2b;white-space:nowrap}
+@media(max-width:560px){.card button.fold-h2{font-size:1.26rem}}
 .term-pop{background:#fdeeda;border:1.5px solid #e07b39;border-radius:12px;padding:11px 14px;margin:9px 0;line-height:1.65}
 /* 剖析結果 */
 .nm-verdict{background:#fff3df;border:2px solid #dfb877;border-radius:12px;padding:11px 15px;font-size:1.2em;font-weight:700}
@@ -372,7 +387,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
 <p class="note" style="margin:2px 0 6px">輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。</p>
-<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
@@ -405,7 +420,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 
 <section class="panel" id="panel-name">
 <div class="card"><h2>姓名分析（四派一起看）</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
@@ -415,7 +430,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：雇傭關係／朋友／同學／家人／男女朋友／夫妻，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）收合在下方「分析解釋」，點開才看。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：雇傭關係／朋友／同學／家人／男女朋友／夫妻，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）收合在下方「分析解釋」，點開才看。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -430,19 +445,19 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
-<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="out-mp"></div>
 <div id="mp-quick-add"></div>
 <details id="mp-saved-box"><summary><span>★ 已存紀錄</span><span class="saved-count" id="mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
 <p class="note">問過的分析存在這台裝置的瀏覽器裡，不上傳。點一筆看摘要，可載入重新分析或刪除；清除瀏覽器資料會一併刪掉。</p>
 <div id="mp-saved-list"></div>
-<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<button class="btn2" type="button" data-close="details">收合</button></details>
 </div>
 </section>
 
 <section class="panel" id="panel-saved">
 <div class="card saved-card"><h2 class="saved-h2"><span>★ 已存命盤</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details><summary>說明（點開）</summary><p class="note">存在這台裝置的瀏覽器裡，不上傳。清除瀏覽器資料會一併刪掉。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<details><summary>說明（點開）</summary><p class="note">存在這台裝置的瀏覽器裡，不上傳。清除瀏覽器資料會一併刪掉。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -456,11 +471,11 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <li>真太陽時校正＝經度差（每度 4 分鐘）＋均時差，是選項，預設不開啟。</li>
 <li>排盤（曆法計算）和解讀（傳統命理參考）是兩回事：四柱只要出生時間正確就能核對；解讀是依傳統規則整理的白話參考，不是定論。醫療、法律、投資等重要決定請聽專業人士意見。</li>
 </ol>
-<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合說明</button>
+<button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
 <details><summary>名詞白話解釋（點開）</summary>
 <ol class="num" id="glossary"></ol>
-<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合說明</button>
+<button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
 </div>
 <script>
@@ -953,7 +968,7 @@ function xiBasisHTML(c){
 }
 function xiBasisDetailsHTML(c){
   return '<details><summary>喜用判定依據（點開）</summary>'+xiBasisHTML(c)
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
 }
 /* ============ 姓名學運用取向：依命主想要的方向制定「姓名取向喜用」 ============
    原則：八字喜用神固定不動（調候、扶抑、病藥三法），僅供對照；姓名學可以依目的
@@ -1141,11 +1156,11 @@ function purposeHTML(prefix,c,eff,purpose,orderLabel){
     +'<p class="xi-sum"><b>姓名取向喜用（'+purposeLabel(purpose)+'）</b> <b class="xi-val">'+xiText+"</b>"
     +'　<span class="xi-tag'+(px.manual?" manual":"")+'">'+(px.manual?"手動設定優先":"依方向制定")+"</span></p>"
     +'<p class="purpose-order"><b>'+orderLabel+"：</b>"+orderText+"</p>"
-    +'<details><summary>姓名喜用與八字喜用的關係（點開）</summary><p class="note">八字喜用神固定不動、僅供對照；姓名學可以依目的取捨，姓名取向喜用依你選的方向制定，姓名剖析與建議補字以姓名取向喜用為準。兩者不同是正常的。</p>'+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>'
+    +'<details><summary>姓名喜用與八字喜用的關係（點開）</summary><p class="note">八字喜用神固定不動、僅供對照；姓名學可以依目的取捨，姓名取向喜用依你選的方向制定，姓名剖析與建議補字以姓名取向喜用為準。兩者不同是正常的。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details>'
     +(px.warn?'<p class="purpose-warn">'+esc(px.warn)+"</p>":"")
     +'<details><summary>為什麼「'+purposeLabel(purpose)+'」方向選這個五行？（點開）</summary>'
     +numbered(px.reasons.map(function(t){return {t:t};}))
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   return html;
 }
 function wirePurpose(prefix,onChange){
@@ -1214,6 +1229,126 @@ function siziLunming(c){
   if(words.indexOf("�")>=0)note="原始條文此處有亂碼，照原文呈現，字義無法確定，不自編更正。"+note;
   return {words:words,note:note,keyText:keyText};
 }
+var SIZI_ALLUSION={
+"吳越":"吳越是古代吳國與越國之地，大約是現在的江蘇、浙江一帶。在古人眼中，吳越位處東南方、水鄉澤國，氣候溫暖、商業發達、文風鼎盛；越王勾踐臥薪嘗膽、范蠡功成身退泛舟五湖，故事都發生在這一帶",
+"卞和":"卞和是楚國人，抱著玉璞獻給楚王，前兩次被當成石頭、還被砍了腳，第三次才被認出是稀世美玉（和氏璧）：真才華要等識貨的人，前期被低估不要灰心",
+"南柯":"南柯一夢：夢裡做官享福，醒來才發現只是樹洞裡的螞蟻國。提醒名利如夢，不要把人生全押在面子上",
+"桑榆":"桑榆是日落之處，指晚年；「東隅已逝，桑榆非晚」是說早年錯過的，晚年還來得及補回來",
+"蓬萊":"蓬萊是傳說中的海上仙山，主長壽與清福",
+"瀟湘":"瀟湘是湖南湘江一帶，古人寫離愁與清雅風景最愛用這個地名",
+"洞庭":"洞庭湖水天一色，是古人眼中開闊大氣的湖景",
+"藍田":"藍田產美玉，「藍田種玉」比喻人才與好姻緣在好地方生根",
+"崑山":"崑山是產玉的仙山；「火炎昆崗，玉石俱焚」提醒好東西也要防一把火全燒掉",
+"昆崗":"昆崗是產玉的山岡；「火炎昆崗，玉石俱焚」提醒再好的東西，一把火不防也會全毀",
+"衡陽":"古人說雁不過衡陽，衡陽是候鳥南飛的終點，常比喻遠行與音訊斷絕",
+"陽關":"「西出陽關無故人」，陽關是古代往西域的關口，比喻遠行離別",
+"秦樓":"秦樓望月是古人寫思念與等待的畫面",
+"吳江":"吳江是江南水鄉，古人寫風月與離別常用",
+"淮河":"淮河是南北分界的河，古人以淮分南北",
+"海岱":"海岱是海與泰山之間，大約現在山東一帶",
+"輔弼":"輔弼是輔佐君王的重臣，股肱是得力助手：是別人倚重的人物",
+"股肱":"股肱是得力助手，輔弼是輔佐君王的重臣：站在能發揮的位置幫人扛事",
+"草堂":"草堂是隱士的住處，主清閒自在、不愛爭搶",
+"刻舟":"刻舟求劍：船都開走了還在船邊刻記號找劍，提醒方法不對、固執不知變通",
+"緣木":"緣木求魚：爬到樹上找魚，提醒方向方法錯了，再努力也白費",
+"楚":"楚地是南方水鄉，古人印象中浪漫、有文采、重感情"};
+var SIZI_WX_WORDS={
+"木":"木林松柏竹梅蘭菊桂桃李柳楊桑梧桐荷蓮蓉葵蘆葦萍草花葉枝果苗芽根春東",
+"火":"日陽火炎燈燭霞紅夏南",
+"土":"山嶺巖岩石土田園牆庭堂門橋路徑中",
+"金":"金銀玉珠寶劍鏡鐵秋西",
+"水":"江河海湖泉溪澗潭井池浪波潮雨雪霜寒夜月舟船帆冬北水"};
+var SIZI_WX_DIR={"木":"東","火":"南","土":"中","金":"西","水":"北"};
+var SIZI_WX_ENV={
+"木":"綠意盎然、樹木多的地方（木）","火":"陽光溫暖、明亮熱鬧的地方（火）",
+"土":"穩重踏實、靠山或近田園的地方（土）","金":"乾淨俐落、秋高氣爽、近山石的地方（金）",
+"水":"近水邊的地方，海邊、湖泊、河邊、溫泉都算（水）"};
+var SIZI_WX_HEAVY={
+"木":"木很重，個性固執、認定的事不回頭，也容易鑽牛角尖",
+"火":"火很重，脾氣急、想表現，熱情來得快去得也快，要防衝動",
+"土":"土很重，早年跟原生家庭或傳統環境連結深，但容易有一種被綁住、施展不開的沉重感",
+"金":"金很重，講原則、重面子、做事俐落，但容易太硬、傷到人際",
+"水":"水很重，想法多、漂浮不定，適合流動與變化，守在原地反而悶"};
+function siziWordsWx(words){
+  var out=[];
+  if(/吳越|吳江|瀟湘|洞庭|楚天|楚水/.test(words))return ["木","火","水"];
+  ["木","火","土","金","水"].forEach(function(w){
+    var chars=SIZI_WX_WORDS[w];
+    for(var i=0;i<words.length;i++)if(chars.indexOf(words[i])>=0){out.push(w);break;}
+  });
+  return out;
+}
+function siziWxRel(dayWx,otherWx){
+  var order=["木","火","土","金","水"];
+  var d=order.indexOf(dayWx),o=order.indexOf(otherWx);
+  if(o===d)return "同類，幫自己站穩";
+  if((o+1)%5===d)return "生扶自己，是助力";
+  if((d+1)%5===o)return "洩耗自己，才華與表現往外流";
+  if((d+2)%5===o)return "是自己能掌握的財與目標";
+  return "剋制自己，是壓力也是磨練";
+}
+function siziDeepHTML(c,s){
+  var words=s.words,wordsWx=siziWordsWx(words);
+  var allusions=[];
+  Object.keys(SIZI_ALLUSION).forEach(function(k){
+    if(words.indexOf(k)>=0)allusions.push(SIZI_ALLUSION[k]+"。");
+  });
+  var imgs=[],used={};
+  for(var i=0;i<SIZI_IMG.length&&imgs.length<3;i++){
+    var k=SIZI_IMG[i][0];
+    if(words.indexOf(k)>=0&&!used[k]){used[k]=1;imgs.push(SIZI_IMG[i][1]);}
+  }
+  var xiHit=wordsWx.filter(function(w){return c.xiWx.indexOf(w)>=0;});
+  var jiHit=wordsWx.filter(function(w){return c.jiWx.indexOf(w)>=0;});
+  var html="<h3>一、「"+esc(words)+"」的字面與典故</h3><ul class=\"num\">";
+  html+="<li><b>字面意思：</b>"+esc(allusions.length?allusions.join(""):("這句的畫面是"+(imgs.join("；")||"以日常景物比喻人生")+"。"))+"</li>";
+  var seWater=/吳越|吳江/.test(words);
+  html+="<li><b>方位與五行暗喻：</b>"+(wordsWx.length
+    ?(seWater?"吳越一帶在東南方，是水鄉澤國：東（木）、南（火）、水鄉（水），正好是木、火、水三種意象。"
+      :"這句帶"+wordsWx.map(function(w){return w+"（"+SIZI_WX_DIR[w]+"方）";}).join("、")+"的意象。")
+      +(xiHit.length?"對照你的八字，正好補到你最需要、也最能開運的「"+xiHit.join("、")+"」，這是這句對你最有利的地方。":"")
+      +(jiHit.length?"也要留意它帶「"+jiHit.join("、")+"」，是你八字比較忌的五行，提醒你這方面不要過頭、要留餘地。":"")
+      +(!xiHit.length&&!jiHit.length?"跟你的喜用五行不直接重疊，當作人生畫面參考就好，不必硬套。":"")
+    :"這句沒有明顯的方位五行字眼，當作人生畫面參考就好。")+"</li></ul>";
+  var pillarsText=c.pillars.map(function(it){return pillarText(it.p);}).join("、");
+  var zhiCount={};
+  c.pillars.forEach(function(it){var w=ZHI_WX[it.p.z];zhiCount[w]=(zhiCount[w]||0)+1;});
+  var heavyWx="",heavyN=0;
+  Object.keys(zhiCount).forEach(function(w){if(zhiCount[w]>heavyN){heavyN=zhiCount[w];heavyWx=w;}});
+  var hourSS=shiShen(c.dayP.g,c.hourP.g);
+  html+="<h3>二、對應八字（"+esc(pillarsText)+"）的深層涵義</h3><ol class=\"num\">";
+  html+="<li><b>你的底子：</b>日主是"+GAN[c.dayP.g]+c.dayWx+"，出生在"+ZHI[c.monthP.z]+"月，月令屬"+ZHI_WX[c.monthP.z]
+    +"，對日主是「"+siziWxRel(c.dayWx,ZHI_WX[c.monthP.z])+"」；整體"+esc(c.strength)+"，格局參考「"+esc(c.geju)+"」。"
+    +(heavyN>=3?"地支"+heavyN+"個"+heavyWx+"，"+SIZI_WX_HEAVY[heavyWx]+"。":"")
+    +"所以「"+esc(words)+"」不是叫你死守一成不變的環境，而是提醒你順著自己的底子找對舞台。</li>";
+  html+="<li><b>靠什麼立足：</b>時柱"+pillarText(c.hourP)+"，時干是"+hourSS+"（"+SS_PLAIN[hourSS]+"），時支"+ZHI[c.hourP.z]
+    +"屬"+ZHI_WX[c.hourP.z]+"，對日主是「"+siziWxRel(c.dayWx,ZHI_WX[c.hourP.z])+"」。直白講，你後半生與成果靠的是這一塊：把這方面的長處練成專業，比什麼都想沾更實在。</li>";
+  html+="<li><b>人生節奏：</b>喜用參考是「"+(c.xiWx.join("、")||"未定")+"」"
+    +(xiHit.length?"，這句四字正好帶喜用的"+xiHit.join("、")+"，前期就算要隱忍累積、經歷奔波或考試，一旦走到對的環境，中晚年就比較從容順暢。":"，前期先累積實力、不要急著證明自己，找到對的環境與方向後，後段會比前段順。")
+    +"</li></ol>";
+  var dirs=[];
+  if(seWater)dirs=["東","東南","南"];
+  else c.xiWx.concat(wordsWx).forEach(function(w){
+    var d=SIZI_WX_DIR[w];if(d&&d!=="中"&&dirs.indexOf(d)<0)dirs.push(d);
+  });
+  var envWx=c.xiWx.length?c.xiWx:wordsWx;
+  html+="<h3>三、生活中的對照參考</h3><ul class=\"num\">";
+  html+="<li><b>方位利好：</b>以出生地為中心，往"+(dirs.length?dirs.join("、"):"喜用五行對應的")+"方向旅遊、發展、置產或求學工作，通常對你的氣場與運勢更有幫助（參考就好，不必為了方位搬家）。</li>";
+  html+="<li><b>環境偏好：</b>適合親近"+(envWx.length?envWx.map(function(w){return SIZI_WX_ENV[w];}).join("，或"):"讓你心情放鬆")+"的地方，這正呼應「"+esc(words)+"」的五行意象；住得舒服、心定得下來，運就順一半。</li></ul>";
+  html+='<p class="note">以上是本站依詞意＋日主、月令、時辰五行生成的白話解讀，僅供參考，不要只看四個字決定人生。</p>';
+  return html;
+}
+function siziCopyText(c){
+  var s=siziLunming(c),b=c.birth,lines=[];
+  lines.push("請用白話文深入解讀這句四字斷終生「"+s.words+"」，照三段講：一、字面與歷史典故；二、方位與五行暗喻，對照我的八字喜用；三、對應八字的深層涵義，再加生活對照參考（方位利好、環境偏好）。對我性格、事業、財運、感情、健康的生活影響直白講，不要術語堆砌，講人話、講重點：");
+  lines.push("四字："+s.words+"（"+s.keyText+"查表）");
+  lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+" "+pad(b.hh)+":"+pad(b.mm)+(b.gender?"，"+b.gender:""));
+  lines.push("八字四柱："+c.pillars.map(function(it){return it.key+" "+pillarText(it.p);}).join("、"));
+  lines.push("日主："+GAN[c.dayP.g]+c.dayWx+"，"+c.strength+"，格局 "+c.geju
+    +"；喜用參考："+(c.xiWx.join("、")||"未定")+"；忌神參考："+(c.jiWx.join("、")||"未定"));
+  lines.push("我的問題是：");
+  return lines.join("\n");
+}
 function siziCardHTML(c){
   var html='<div class="card"><h2>四字斷終生</h2>';
   if(!c.hourP){
@@ -1221,11 +1356,14 @@ function siziCardHTML(c){
   }else{
     var s=siziLunming(c);
     html+='<div class="sizi">'+esc(s.words)+'</div><p class="sizi-key">'+esc(s.keyText)+"</p>"
-      +"<p>"+esc(s.note)+"</p>";
+      +"<p>"+esc(s.note)+"</p>"+siziDeepHTML(c,s)
+      +'<div class="flexbtns"><button class="btn2" type="button" id="sizi-copy">複製四字追問詞（可貼給 AI 深入解）</button></div>'
+      +'<p class="note" id="sizi-action-msg"></p>'
+      +'<p class="note">複製內容含出生資料與八字，貼給 AI 或傳給別人前請先想清楚隱私。追問詞已經寫在最前面，貼上就能問。</p>';
   }
   html+='<details><summary>四字斷終生說明與來源（點開）</summary>'
     +'<p>邵康節「四字斷終生」：用日干（10）×月支（12）×時支（12）共 1440 組查表，每一組對一句四字，同一組合永遠同一句。本站四字採傳易居原始1440四季條文（春、夏、秋、冬四篇）全表查表，不自編組句；原文缺詞3組以另一傳本（人人文库全本）補齊並註明（甲亥卯古鏡重磨、乙亥丑靜聽曉鐘、己申酉跨鶴乘風；丙申辰草堂鷗鶩兩版一致）；缺字2組、亂碼1組照原文標示，不自編。下方白話解說為本站依詞意原創說明。僅供參考，不要只看四個字決定人生。</p>'
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
   return html;
 }
 
@@ -1244,6 +1382,103 @@ var ZW_STAR_PLAIN={
 "貪狼":"慾望星：多才多藝、社交強、興趣廣","巨門":"口才星：善表達、也容易有口舌是非",
 "天相":"印星：重規矩、樂於助人、做事有條理","天梁":"蔭星：老成、重原則、遇事有人幫",
 "七殺":"將星：果斷、衝勁強、不喜歡被管","破軍":"變動星：敢衝敢改、人生起伏較大"};
+var ZW_MINOR_PLAIN={
+"左輔":"有人幫忙分擔，做事容易得到平輩、朋友或同事出力相助，不用什麼都自己扛",
+"右弼":"暗中有人幫忙，遇到困難常有人默默拉一把，人緣是你的助力",
+"文昌":"讀書、考試、文件、名聲方面有幫助，做事有條理，講話寫字容易被肯定",
+"文曲":"口才與才藝好，講話有感染力，喜歡音樂藝術，感情表達也比較感性",
+"天魁":"明著來的貴人，遇到事情容易有長輩、上司或有份量的人出面幫忙",
+"天鉞":"暗中來的貴人，平常不顯眼，關鍵時刻有人幫你一把",
+"祿存":"錢財守得住，有固定收入或存錢能力，生活比較安定；也要防太保守、不敢花不敢衝",
+"天馬":"坐不住、愛往外跑，工作與生活容易變動，動起來反而有機會；一直待在家容易煩躁",
+"擎羊":"脾氣衝、個性硬，容易跟人起衝突或受傷，做事太急要先停三秒",
+"陀羅":"事情容易拖延糾纏，心裡悶著放不下，錢與感情都要防被拖住耗掉",
+"火星":"脾氣來得快、爆發力強，容易突然發火或遇到突發狀況，衝動時不要做決定",
+"鈴星":"悶燒型脾氣，心裡糾結很久才爆發，容易失眠想太多，要找人講出來",
+"地空":"想法跳躍、愛做夢，計畫容易落空，錢不要投在沒把握的夢想上",
+"地劫":"計畫容易生變、錢財容易耗損，做事要留備案，不要把全部押在一次機會",
+"紅鸞":"感情與喜事緣分，單身容易遇到對象，有伴的容易有喜事氣氛，家裡熱鬧",
+"天喜":"喜事與好人緣，容易有好消息，別人喜歡找你一起開心",
+"咸池":"桃花魅力強，容易吸引異性，也要防感情糾纏、玩樂花錢沒節制",
+"華蓋":"喜歡獨處、愛想事情，對宗教藝術有興趣；熱鬧場合容易覺得累，不是不合群",
+"孤辰":"容易覺得孤單，跟人保持距離，熱鬧時也像局外人，要主動開口不要悶著",
+"寡宿":"人際與感情偏冷清，容易獨來獨往；有伴的要多陪伴，不要各過各的",
+"龍池":"才藝與品味好，喜歡漂亮有質感的東西，做事有面子緣",
+"鳳閣":"氣質與才華，喜歡藝術美感，別人看你比較有氣質、好相處",
+"天哭":"心情容易低落想哭，遇到事情往心裡放，要找人說、不要一個人扛",
+"天虛":"容易覺得空虛、想太多，計畫容易變卦，做事要一步一步落實",
+"蜚廉":"容易有是非口舌、小人騷擾，講話留三分，不要跟著傳話",
+"破碎":"事情容易破耗不順、東西容易壞，重要計畫多檢查，錢留一點備用",
+"劫煞":"容易遇到突發阻礙或被搶機會，出門在外小心，重要東西看好",
+"災煞":"容易有意外波折與小災小難，開車騎車小心，危險的事不要逞強",
+"大耗":"錢容易大進大出、破耗花費多，大筆支出先冷靜，不要衝動買",
+"天德":"有福氣與化解力，遇到困難容易大事化小，待人厚道福氣更明顯",
+"月德":"心地柔軟、有人緣，遇到困難容易有人幫忙化解，家裡氣氛比較和氣",
+"天空":"容易想太多、計畫落空，錢與承諾不要講太滿，落實比想像重要",
+"年解":"困難有轉圜機會，卡住的事情慢慢會解開，不要在最急的時候亂做決定",
+"天官":"容易得到肯定與地位，做事有責任感，長輩上司看重你",
+"天福":"天生有福氣，心地善良，遇到困難容易有人幫、事情有轉機",
+"天廚":"有口福，喜歡吃也懂吃，靠飲食、手藝或照顧人吃飯方面容易有緣",
+"截路":"事情走到一半容易被卡住、路被截斷，計畫要留備案，不要只靠一條路",
+"空亡":"努力容易落空、好處打折，錢與承諾要落實，不要只聽好聽話（截路與空亡合稱截空）",
+"旬空":"這方面容易覺得虛、使不上力，好處打折；凶的方面也跟著減輕，穩穩做就好",
+"天刑":"做事講規矩原則，也容易跟規定、法律、紀律打交道，不要貪小便宜走偏門",
+"天姚":"魅力與桃花，喜歡打扮、社交，異性緣好，也要防感情太隨意",
+"解神":"困難有解、有人幫忙化解，卡住時找對人講，事情會慢慢鬆開",
+"天巫":"直覺強、機緣來得突然，升遷或機會常在意想不到的時候出現，要把握",
+"天月":"身體容易有小毛病提醒，作息飲食要顧，不舒服看醫生不要拖",
+"陰煞":"暗中阻礙與說不清的小麻煩，容易被小人或誤會困擾，事情講清楚、留證據",
+"三台":"地位與面子，做事容易被看見、被肯定，適合站出來負責",
+"八座":"有地位與靠山感，做事穩重，別人願意給你位置與尊重",
+"恩光":"容易得到賞識與恩惠，長輩上司願意提拔你，要懂得感謝回報",
+"天貴":"貴氣與名聲，容易被看重，遇到事情有人給面子幫忙",
+"台輔":"有人輔助、做事有幫手，適合團隊合作，不要什麼都自己來",
+"封誥":"容易得到肯定、表揚或正式名分，做事照規矩走會有好結果",
+"天才":"聰明有天分，學東西快，想法比別人靈活，要把聰明用在正事上",
+"天壽":"做事穩定有耐力，生活規律對你最有幫助，不要熬夜透支身體",
+"天傷":"人際上容易受傷或被朋友拖累，借錢合夥先講清楚，不要不好意思",
+"天使":"身體與作息要多留意，累了就休息，不舒服看醫生，不要硬撐"};
+var ZW_RING_PLAIN={
+"長生":"氣勢正在生長，做事有活力、適合開始新計畫","沐浴":"桃花與變動多，心情起伏，感情與玩樂要節制",
+"冠帶":"慢慢成熟有面子，適合學習打扮、建立形象","臨官":"事業運往上走，做事有魄力，適合爭取位置",
+"帝旺":"氣勢最旺，做事強勢有成，但脾氣也大，要留餘地給人","衰":"氣勢轉弱，做事不要硬衝，守成休息比較好",
+"病":"身體與心情容易累，作息要顧，不要硬撐","死":"事情容易停滯，做事不要鑽牛角尖，換個方法",
+"墓":"錢與心事容易藏起來，適合存錢守成，不要悶著不講","絕":"容易覺得走投無路，其實是轉機前，冷靜不要亂做決定",
+"胎":"新計畫在醞釀，適合準備學習，不要急著出手","養":"慢慢養成、有人照顧，適合休養與培養實力",
+"博士":"聰明有學問，講話有道理，適合讀書考試","力士":"有力氣有執行力，做事肯拚，但脾氣硬要收",
+"青龍":"喜事與財氣，做事順利、容易有好消息","小耗":"小錢一直花出去，日常開銷要管，不要小看小錢",
+"將軍":"有魄力敢負責，適合帶人做事，脾氣不要太衝","奏書":"文件、考試、講話有幫助，適合寫東西與報告",
+"飛廉":"是非口舌小人，講話小心，不要傳話惹事","喜神":"喜事開心，人緣好，家裡容易有好氣氛",
+"病符":"身體小毛病提醒，作息飲食要顧，不舒服看醫生","大耗":"錢容易大筆花出去，大支出先冷靜",
+"伏兵":"暗中有阻礙，做事要防小人與突發狀況，留備案","官府":"容易跟規定、合約、罰單、文件打交道，做事照規矩",
+"將星":"有領導力，別人願意聽你的，適合負責帶頭","攀鞍":"容易升遷進步，做事有靠山，機會來要把握",
+"歲驛":"奔波變動，常常往外跑，動起來反而有機會","息神":"心情容易低落想休息，不要一個人悶著",
+"天煞":"容易遇到阻礙與不順，做事低調小心，不要逞強","指背":"容易被人在背後講話，做事光明正大，不要理閒話",
+"月煞":"心情與身體容易不舒服，作息要顧，情緒不要悶著","亡神":"容易破財耗神，錢與文件看緊，不要貪快",
+"歲建":"這方面是人生重點，做事要認真經營","晦氣":"容易倒楣不順、心情悶，做事低調，過了就好",
+"喪門":"家裡長輩健康與喪事話題要多留意，多陪伴長輩","貫索":"容易被事情綁住糾纏，做事不要拖，講清楚",
+"官符":"容易跟規定、合約、罰單打交道，文件看清楚","龍德":"有福氣化解，遇到困難容易大事化小",
+"白虎":"容易有血光小傷與衝突，開車騎車小心，脾氣收一點","天德":"有福氣化解，待人厚道，困難容易解開",
+"弔客":"家裡長輩與喪事話題多留意，多關心長輩身體","華蓋":"喜歡獨處想事情，對藝術宗教有興趣",
+"劫煞":"突發阻礙，出門小心，重要東西看好","災煞":"意外波折，開車騎車小心，不要逞強",
+"咸池":"桃花魅力強，防感情糾纏與玩樂花錢"};
+var ZW_PALACE_LIFE={
+"命宮":"這是你本人性格與做事方式，別人怎麼看你、你怎麼過日子，先看這裡。",
+"兄弟宮":"這影響你跟兄弟姊妹、平輩朋友相處，借錢合夥先講清楚。",
+"夫妻宮":"這影響感情與配偶相處，脾氣與溝通先講開，不要悶著猜。",
+"子女宮":"這影響孩子、晚輩與管教相處，孩子不乖先看陪伴與規矩是否一致。",
+"財帛宮":"這影響你怎麼賺錢、花錢、存錢，錢進來留不留得住看這裡。",
+"疾厄宮":"這影響身體弱點與作息提醒，不是看病診斷，不舒服還是看醫生。",
+"遷移宮":"這影響出門在外、搬家、換工作換環境時順不順。",
+"交友宮":"這影響朋友、下屬與人際，誰能幫你、誰會拖累你看這裡。",
+"官祿宮":"這影響工作事業、升遷與做事態度。",
+"田宅宮":"這影響家裡氣氛、房子與家人相處，家裡安不安穩看這裡。",
+"福德宮":"這影響心情、享受與福氣，睡不睡得好、想不想得開看這裡。",
+"父母宮":"這影響跟父母長輩的緣分與相處，長輩幫不幫得上忙看這裡。"};
+function zwTianmaNote(palaceName){
+if(["命宮","子女宮","田宅宮"].indexOf(palaceName)<0)return "";
+return "江沅璟老師說法（參考）：有些人命盤家裡不能養動物，若養了孩子會很不乖，就是命盤有天馬。你的天馬在"+palaceName+"，家裡要養動物前多留意，先想清楚孩子與動物的相處和管教，再決定。";
+}
 var ZW_SIHUA=[ /*年干：祿 權 科 忌*/
 ["廉貞","破軍","武曲","太陽"],["天機","天梁","紫微","太陰"],["天同","天機","文昌","廉貞"],
 ["太陰","天同","天機","巨門"],["貪狼","太陰","右弼","天機"],["武曲","貪狼","天梁","文曲"],
@@ -1298,13 +1533,52 @@ function calcZiwei(b){
   var huoLing={2:[1,3],6:[1,3],10:[1,3],8:[2,10],0:[2,10],4:[2,10],5:[3,10],9:[3,10],1:[3,10],11:[9,10],3:[9,10],7:[9,10]}[yearZhi];
   put(huoLing[0]+hourZhi,"火星","sha"); put(huoLing[1]+hourZhi,"鈴星","sha");
   put(11-hourZhi,"地空","sha"); put(11+hourZhi,"地劫","sha");
-  /* 四化標記 */
+  /* 雜曜小星全套（通行安星訣） */
+var m1=effMonth-1,dd=lunar.d;
+put(3-yearZhi,"紅鸞","misc"); put(9-yearZhi,"天喜","misc");
+put([9,6,3,0][yearZhi%4],"咸池","misc"); put([4,1,10,7][yearZhi%4],"華蓋","misc");
+put([2,2,5,5,5,8,8,8,11,11,11,2][yearZhi],"孤辰","misc");
+put([10,10,1,1,1,4,4,4,7,7,7,10][yearZhi],"寡宿","misc");
+put(4+yearZhi,"龍池","misc"); put(10-yearZhi,"鳳閣","misc");
+put(6-yearZhi,"天哭","misc"); put(6+yearZhi,"天虛","misc");
+put([8,9,10,5,6,7,2,3,4,11,0,1][yearZhi],"蜚廉","misc");
+put([5,1,9][yearZhi%3],"破碎","misc");
+put([5,2,11,8][yearZhi%4],"劫煞","misc"); put([5,2,11,8][yearZhi%4]+1,"災煞","misc");
+put(yearZhi+6,"大耗","misc"); put(9+yearZhi,"天德","misc"); put(5+yearZhi,"月德","misc");
+put(1+yearZhi,"天空","misc"); put(10-yearZhi,"年解","misc");
+put([7,4,5,2,3,9,11,9,10,6][yearGan],"天官","misc");
+put([9,8,0,11,3,2,6,5,6,5][yearGan],"天福","misc");
+put([5,6,0,5,6,8,2,6,9,11][yearGan],"天廚","misc");
+var jieBase=[8,6,4,2,0][yearGan%5]; /*截路空亡，合稱截空*/
+put(jieBase,"截路","misc"); put(jieBase+1,"空亡","misc");
+var xunFirst=((yearZhi-yearGan)%12+12)%12+10; /*旬空：取與年支同陰陽者*/
+put(yearZhi%2===0?xunFirst:xunFirst+1,"旬空","misc");
+put(9+m1,"天刑","misc"); put(1+m1,"天姚","misc");
+put(8+2*Math.floor(m1/2),"解神","misc");
+put([5,8,2,11][m1%4],"天巫","misc");
+put([10,5,4,2,7,3,11,7,2,6,10,2][m1],"天月","misc");
+put(2-2*m1,"陰煞","misc");
+put(4+m1+dd-1,"三台","misc"); put(10-m1-(dd-1),"八座","misc");
+put(10-hourZhi+dd-2,"恩光","misc"); put(4+hourZhi+dd-2,"天貴","misc");
+put(6+hourZhi,"台輔","misc"); put(2+hourZhi,"封誥","misc");
+put(mingZhi+yearZhi,"天才","misc"); put(shenZhi+yearZhi,"天壽","misc");
+put(mingZhi-7,"天傷","misc"); put(mingZhi-5,"天使","misc");
+/* 四化標記 */
   var sihua=ZW_SIHUA[yearGan],sihuaNames=["化祿","化權","化科","化忌"];
   var sihuaMap={};
   sihua.forEach(function(st,i){sihuaMap[st]=sihuaNames[i];});
   /* 宮位與大限 */
   var yangYear=yearGan%2===0;
   var forward=(yangYear&&b.gender==="男")||(!yangYear&&b.gender==="女");
+/* 四組十二神 */
+var rings={};
+function ring(start,seq,dir,key){for(var k=0;k<12;k++){var zz=((start+dir*k)%12+12)%12;(rings[zz]=rings[zz]||{})[key]=seq[k];}}
+ring({"水":8,"木":11,"金":5,"土":8,"火":2}[bureauWx],
+["長生","沐浴","冠帶","臨官","帝旺","衰","病","死","墓","絕","胎","養"],forward?1:-1,"changsheng");
+ring(lucun,["博士","力士","青龍","小耗","將軍","奏書","飛廉","喜神","病符","大耗","伏兵","官府"],forward?1:-1,"boshi");
+ring([0,9,6,3][yearZhi%4],
+["將星","攀鞍","歲驛","息神","華蓋","劫煞","災煞","天煞","指背","咸池","月煞","亡神"],1,"jiangqian");
+ring(yearZhi,["歲建","晦氣","喪門","貫索","官符","小耗","大耗","龍德","白虎","天德","弔客","病符"],1,"suiqian");
   var palaces=[];
   for(var i=0;i<12;i++){
     var zhi=((mingZhi-i)%12+12)%12;
@@ -1312,7 +1586,7 @@ function calcZiwei(b){
     var ageFrom=bureau+step*10;
     palaces.push({name:ZW_PALACES[i],zhi:zhi,gan:palaceGan(zhi),
       isMing:i===0,isShen:zhi===shenZhi,
-      stars:stars[zhi]||[],ageFrom:ageFrom,ageTo:ageFrom+9});
+      stars:stars[zhi]||[],rings:rings[zhi]||{},ageFrom:ageFrom,ageTo:ageFrom+9});
   }
   return {birth:b,lunar:lunar,effMonth:effMonth,leapNote:leapNote,rolled:rolled,
     hourZhi:hourZhi,mingZhi:mingZhi,shenZhi:shenZhi,yearGan:yearGan,yearZhi:yearZhi,
@@ -1559,7 +1833,7 @@ function buildLunshu(c){
   /* 6 十神重點 */
   var tg=tenGodCounts(c),g=tg.groups;
   var gSorted=Object.keys(g).sort(function(a,b){return g[b]-g[a];});
-  items.push({t:"【十神重點】十神是「其他字跟你的關係名稱」，用來看性格、事業、財運、感情各由什麼力量主導。你命盤最突出的是"+gSorted[0]+"（合計"+g[gSorted[0]].toFixed(1)+"），其次是"+gSorted[1]+"（合計"+g[gSorted[1]].toFixed(1)+"）；最弱的是"+gSorted[gSorted.length-1]+"（合計"+(g[gSorted[gSorted.length-1]]||0).toFixed(1)+"）。每個十神在你命裡有沒有、在哪裡、影響什麼，收合在十神表下方的「十神論述」逐個講。",
+  items.push({t:"【十神重點】十神是「其他字跟你的關係名稱」，用來看性格、事業、財運、感情各由什麼力量主導。你命盤最突出的是"+gSorted[0]+"（合計"+g[gSorted[0]].toFixed(1)+"），其次是"+gSorted[1]+"（合計"+g[gSorted[1]].toFixed(1)+"）；最弱的是"+gSorted[gSorted.length-1]+"（合計"+(g[gSorted[gSorted.length-1]]||0).toFixed(1)+"）。每個十神在你命裡有沒有、在哪裡、影響什麼，點上方「十神」標題條，表和論述一起展開逐個講。",
     b:"十神計數：天干1、藏干本氣1／其他0.5"});
   /* 7 大運流年 */
   if(c.dayun){
@@ -1588,7 +1862,7 @@ function buildLunshu(c){
 function lunshuDetailsHTML(title,items){
   return '<details class="lunshu"><summary>'+title+' <span class="lunshu-hint">點開看論述 ▾</span></summary>'
     +numbered(items,true)
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合論述</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合論述</button></details>';
 }
 function ssLunshuHTML(c){
   var pos=tenGodPositions(c);
@@ -1596,7 +1870,7 @@ function ssLunshuHTML(c){
   var absent=SS_ORDER.filter(function(k){return pos[k].count===0;});
   var top=present.slice().sort(function(a,b){return pos[b].count-pos[a].count;})[0];
   var html='<p class="lunshu-conclusion">十神結論：你命裡最明顯的是<b>'+top+'</b>（'+SS_PLAIN[top].split("：")[1]+'）；十神共有'
-    +present.length+'種出現'+(absent.length?"，沒有的是"+absent.join("、")+"（沒有不代表不好，大運流年走到時會帶來）":"，十種都有")+'。下表在看「每個字跟你的關係」，論述逐個講它對性格、事業、財運、感情的影響。</p>';
+    +present.length+'種出現'+(absent.length?"，沒有的是"+absent.join("、")+"（沒有不代表不好，大運流年走到時會帶來）":"，十種都有")+'。上表在看「每個字跟你的關係」，下面論述逐個講它對性格、事業、財運、感情的影響。</p>';
   var items=SS_ORDER.map(function(k){
     var p=pos[k],d=SS_DETAIL[k];
     var t="【"+k+"】代表什麼："+d.what+"。在你命裡："+ssLevel(p.count)
@@ -1604,7 +1878,7 @@ function ssLunshuHTML(c){
       +"。對你的影響："+(p.count>=1?d.strong:(p.count>0?d.strong+"。不過力量藏在地支裡，表現比較內斂，要等大運流年引動才明顯":d.weak+"。命盤沒有不代表一生沒有，大運或流年走到這個十神的年份，這方面的課題就會出現"))+"。";
     return {t:t,b:"十神計數"+p.count.toFixed(1)};
   });
-  html+=lunshuDetailsHTML("十神論述（逐個講）",items);
+  html+='<div class="ss-subhead">十神論述（逐個講）</div>'+numbered(items,true);
   return html;
 }
 
@@ -1717,28 +1991,48 @@ document.addEventListener("click",function(e){
   box.className="term-pop";box.setAttribute("role","status");
   box.setAttribute("data-for",name);box.setAttribute("data-anchor",t.getAttribute("data-anchor-id"));
   box.innerHTML="<b>"+esc(name)+"：</b>"+esc(GLOSSARY[name]||"")
-    +' <button type="button" class="btn2" onclick="this.closest(\'.term-pop\').remove()">收合</button>';
+    +' <button type="button" class="btn2" data-term-close="1">收合</button>';
   var host=t.closest("h2,h3,h4,p,li,.chips,.ss-title,summary")||t.parentNode;
   if(host.tagName==="SUMMARY")host=host.parentNode;
   host.parentNode.insertBefore(box,host.nextSibling);
 });
-/* 點「十神」標題條：原地展開／收合十神表＋十神論述，不跳位 */
-function toggleSS(btn){
-  var box=btn.closest(".ss-box");if(!box)return;
-  var dets=box.querySelectorAll("details.lunshu");
-  var anyClosed=false;dets.forEach(function(d){if(!d.open)anyClosed=true;});
-  dets.forEach(function(d){if(anyClosed)d.setAttribute("open","");else d.removeAttribute("open");});
-  var hint=btn.querySelector(".ss-toggle-hint");
-  if(hint)hint.textContent=anyClosed?"點一下收合十神表＋論述 ▴":"點開看十神表＋論述 ▾";
+/* 一層收合：點標題條直接展開／收合內容（十神、命盤論述、白話解讀共用），不跳位 */
+function toggleFold(btn){
+  var box=btn.closest("[data-fold]");if(!box)return;
+  var body=box.querySelector(".fold-body");if(!body)return;
+  var open=body.hidden;
+  body.hidden=!open;
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  var hint=btn.querySelector(".fold-hint");
+  if(hint)hint.textContent=open?btn.getAttribute("data-hint-open"):btn.getAttribute("data-hint-closed");
+  if(!open)btn.scrollIntoView({block:"nearest"});
 }
-/* 單獨點開／收合十神表或論述時，標題提示跟著同步 */
+/* 全站收合按鈕統一用事件委派（不用 inline onclick），收合後把標題條捲回眼前，看得出已收起 */
+document.addEventListener("click",function(e){
+  var t=e.target;if(!t.closest)return;
+  var ft=t.closest(".fold-title");if(ft){toggleFold(ft);return;}
+  var fc=t.closest("[data-fold-close]");
+  if(fc){var box=fc.closest("[data-fold]");if(box)toggleFold(box.querySelector(".fold-title"));return;}
+  var dc=t.closest("[data-close]");
+  if(dc){var d=dc.closest(dc.getAttribute("data-close")||"details");
+    if(d){d.removeAttribute("open");var sm=d.querySelector(":scope > summary");if(sm)sm.scrollIntoView({block:"nearest"});}
+    return;}
+  var bt=t.closest("[data-basis-toggle]");
+  if(bt){var w=bt.closest(".basis-wrap");if(w){w.classList.toggle("show-basis");
+    bt.textContent=w.classList.contains("show-basis")?"收合依據":"依據（點開）";}return;}
+  var tc=t.closest("[data-term-close]");
+  if(tc){var pop=tc.closest(".term-pop");if(pop)pop.remove();return;}
+  var my=t.closest("[data-mp-year]");
+  if(my){mpFortuneSetYear(my,Number(my.getAttribute("data-mp-year")));return;}
+});
+/* 收合條展開後，提示字改成「點一下收合」，收起再換回來 */
 document.addEventListener("toggle",function(e){
-  var d=e.target;
-  if(!d.classList||!d.classList.contains("lunshu"))return;
-  var box=d.closest?d.closest(".ss-box"):null;if(!box)return;
-  var hint=box.querySelector(".ss-toggle-hint");if(!hint)return;
-  var anyClosed=false;box.querySelectorAll("details.lunshu").forEach(function(x){if(!x.open)anyClosed=true;});
-  hint.textContent=anyClosed?"點開看十神表＋論述 ▾":"點一下收合十神表＋論述 ▴";
+  var d=e.target;if(!d.querySelector)return;
+  var hint=d.querySelector(":scope > summary .lunshu-hint, :scope > summary .saved-hint");
+  if(!hint)return;
+  if(d.open){if(!hint.getAttribute("data-closed-hint"))hint.setAttribute("data-closed-hint",hint.textContent);
+    hint.textContent="點一下收合 ▴";}
+  else if(hint.getAttribute("data-closed-hint"))hint.textContent=hint.getAttribute("data-closed-hint");
 },true);
 function formHTML(p,opts){
   opts=opts||{};
@@ -2131,8 +2425,8 @@ function ssTableHTML(c){
     {key:"年柱",p:c.yearP},{key:"月柱",p:c.monthP},{key:"日柱",p:c.dayP},
     c.hourP?{key:"時柱",p:c.hourP}:{key:"時柱",p:null}
   ];
-  var html='<div class="ss-box"><button type="button" class="ss-title" onclick="toggleSS(this)">十神 <span class="ss-toggle-hint">點開看十神表＋論述 ▾</span><span class="note">看每個字跟你的關係，以日主 '+GAN[c.dayP.g]+c.dayWx+' 為準</span></button>';
-  html+='<details class="lunshu"><summary>十神表 <span class="lunshu-hint">點開看表 ▾</span></summary>';
+  var html='<div class="ss-box" data-fold><button type="button" class="ss-title fold-title" aria-expanded="false" data-hint-closed="點開看十神表＋論述 ▾" data-hint-open="點一下收合 ▴">十神 <span class="ss-toggle-hint fold-hint">點開看十神表＋論述 ▾</span><span class="note">看每個字跟你的關係，以日主 '+GAN[c.dayP.g]+c.dayWx+' 為準</span></button>';
+  html+='<div class="fold-body" hidden><div class="ss-subhead">十神表</div>';
   html+='<p class="note">這張表在看：年、月、日、時四柱的每個字，跟代表你自己的日主是什麼關係（十神），用來判斷性格、事業、財運、感情由什麼力量主導。看不懂表沒關係，下方「十神論述」逐個用白話講。</p>';
   html+='<table class="ss-table"><tr><th></th>'+cols.map(function(col){
     return '<th'+(col.key==="日柱"?' class="ss-day"':"")+">"+col.key+"</th>";}).join("")+"</tr>";
@@ -2152,9 +2446,8 @@ function ssTableHTML(c){
   }).join("")+"</tr></table>";
   html+='<p class="note">顏色分組：<span class="ss-name ss-比劫">比劫</span> <span class="ss-name ss-食傷">食傷</span> '
     +'<span class="ss-name ss-財">財</span> <span class="ss-name ss-官殺">官殺</span> <span class="ss-name ss-印">印</span>。日柱天干是日主（自己），不標十神。</p>';
-  html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合十神表</button></details>';
   html+=ssLunshuHTML(c);
-  html+="</div>";
+  html+='<button class="btn2" type="button" data-fold-close="1">收合十神</button></div></div>';
   return html;
 }
 function numbered(items,hideBasis){
@@ -2163,7 +2456,7 @@ function numbered(items,hideBasis){
   }).join("")+"</ol>";
   if(!hideBasis)return ol;
   return '<div class="basis-wrap">'+ol
-    +'<button class="btn2 basis-toggle" type="button" onclick="var w=this.closest(\'.basis-wrap\');w.classList.toggle(\'show-basis\');this.textContent=w.classList.contains(\'show-basis\')?\'收合依據\':\'依據（點開）\'">依據（點開）</button></div>';
+    +'<button class="btn2 basis-toggle" type="button" data-basis-toggle="1">依據（點開）</button></div>';
 }
 function renderBazi(c,inp,keepXi){
   lastBazi=c;lastBaziInput=inp;
@@ -2208,13 +2501,13 @@ function renderBazi(c,inp,keepXi){
       +'<div class="bar-track"><div class="bar-fill" style="width:'+pct+"%;background:"+WX_COLOR[w]+'"></div></div>'
       +"<span>"+c.score[w].toFixed(1)+"分 "+pct+"%</span></div>";
   });
-  html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合五行圖</button></details>';
+  html+='<button class="btn2" type="button" data-close="details">收合五行圖</button></details>';
   html+='<details><summary>計分方法與強弱依據（點開）</summary><ol class="num">'
     +"<li>天干每字 2 分；地支藏干本氣 2 分、中氣 1 分、餘氣 0.5 分；月支（月令）加倍。</li>"
     +"<li>扶助日主的力量（同五行＋生我者）佔 "+Math.round(c.supportRatio*100)+"%，判斷為"+c.strength+"。</li>"
     +"<li>月令本氣十神是"+c.monthSS+"，故格局為"+esc(c.geju)+"。</li>"
     +"<li>不同流派計分略有差異，這是透明的參考算法，不是唯一標準。</li></ol>"
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   /* 干支關係 */
   var relLines=[];
   for(var i=0;i<c.pillars.length;i++)for(var j=i+1;j<c.pillars.length;j++){
@@ -2235,7 +2528,7 @@ function renderBazi(c,inp,keepXi){
   if(relLines.length)html+='<details class="lunshu"><summary>干支合沖刑害 <span class="lunshu-hint">點開看 ▾</span></summary>'
     +'<p class="note">合是牽引、沖是變動、刑害是小摩擦；有沖刑不代表不好，代表那方面需要溝通與空間。</p>'
     +numbered(relLines.map(function(t){return {t:t};}))
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   /* 排盤依據 */
   html+='<details><summary>排盤依據（點開核對）</summary><ol class="num">'
     +"<li>出生地標準時間："+b.wallText+"（"+esc(b.tzName)+"）"+(b.corrNote?"；"+esc(b.corrNote)+"，校正後 "+b.effWallText:"")+"。</li>"
@@ -2243,13 +2536,14 @@ function renderBazi(c,inp,keepXi){
     +"<li>月柱：出生時最近的節是"+c.curJie.name+"（約 "+fmtInstantLocal(c.curJie.t,b.offset)+"），月支"+ZHI[c.monthP.z]+"，依五虎遁月干"+GAN[c.monthP.g]+"，月柱 "+pillarText(c.monthP)+"。</li>"
     +"<li>日柱："+(c.rolled?"23:00 後換日，":"")+"以 "+c.dayDate.y+"-"+c.dayDate.m+"-"+c.dayDate.d+" 計算，日柱 "+pillarText(c.dayP)+"。</li>"
     +(c.hourP?"<li>時柱："+pad(b.effWall.getUTCHours())+":"+pad(b.effWall.getUTCMinutes())+" 為"+ZHI[c.hourP.z]+"時，依五鼠遁時干"+GAN[c.hourP.g]+"，時柱 "+pillarText(c.hourP)+"。</li>":"<li>時柱：不知道時辰，不排。</li>")
-    +"</ol>"+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +"</ol>"+'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
   /* 命盤論述：先結論，論述收合 */
-  html+='<div class="card"><h2>命盤論述</h2>';
+  html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title" aria-expanded="false" data-hint-closed="點開看完整版 ▾" data-hint-open="點一下收合 ▴">命盤論述 <span class="fold-hint">點開看完整版 ▾</span></button>';
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
   html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。術語第一次出現都有白話解釋。</p>';
-  html+=lunshuDetailsHTML("命盤論述（完整版）",buildLunshu(c));
+  html+='<div class="fold-body" hidden>'+numbered(buildLunshu(c),true)
+    +'<button class="btn2" type="button" data-fold-close="1">收合命盤論述</button></div>';
   html+='<p class="note">論述是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
   html+=chengguCardHTML(b);
   html+=siziCardHTML(c);
@@ -2271,7 +2565,7 @@ function renderBazi(c,inp,keepXi){
       +"<li>年干"+GAN[c.yearP.g]+"屬"+(c.yearP.g%2?"陰":"陽")+"，"+b.gender+"命"+(d.forward?"順行":"逆行")+"（陽男陰女順、陰男陽女逆）。</li>"
       +"<li>出生到"+(d.forward?"下一個":"上一個")+"節氣「"+d.targetJie.name+"」約 "+d.diffDays.toFixed(1)+" 天。</li>"
       +"<li>換算：3 天＝1 年、1 天＝4 個月、1 時辰＝10 天，得起運年齡約"+d.startText+"。</li></ol>"
-      +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+      +'<button class="btn2" type="button" data-close="details">收合</button></details>';
     /* 大運表收合 */
     html+='<details class="lunshu"><summary>大運表（每十年一步的年份與歲數） <span class="lunshu-hint">點開看表 ▾</span></summary>';
     html+='<p class="note">這張表在看：你一生十步大運各是哪十年、幾歲到幾歲、主題是什麼。紅色標示的是目前走的這一步。</p>';
@@ -2280,7 +2574,7 @@ function renderBazi(c,inp,keepXi){
       html+='<tr'+(s.cur?' class="cur"':"")+'><td><b class="big">'+gzSpan(s)+"</b> "+wxSpan(GAN_WX[s.g],GAN_WX[s.g])+wxSpan(ZHI_WX[s.z],ZHI_WX[s.z])+(s.cur?' <span class="cur-badge">目前</span>':"")+"</td><td>"+shiShen(c.dayP.g,s.g)+"／"+shiShen(c.dayP.g,CANG_MAP[s.z][0][0])+"<br><span class=\"note\">"+SS_PLAIN[shiShen(c.dayP.g,s.g)].split("：")[1]+"</span></td><td><b>"+dayunYearText(s)+"</b></td><td><b>"+dayunAgeText(s)+"</b></td></tr>";
     });
     html+="</table>";
-    html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合大運表</button></details>';
+    html+='<button class="btn2" type="button" data-close="details">收合大運表</button></details>';
     /* 節奏圖收合，圖上標年份歲數 */
     var pts=d.steps.map(function(s,i){
       var sc=50;
@@ -2311,8 +2605,8 @@ function renderBazi(c,inp,keepXi){
       return '<span class="dayun-chip'+(s.cur?" cur":"")+'"><b>'+pillarText(s)+"</b> "+dayunYearText(s)+"・"+dayunAgeText(s)+(s.cur?' <span class="cur-badge">目前</span>':"")+"</span>";
     }).join("")+"</div>";
     html+='<details><summary>節奏圖評分依據（點開）</summary><p>每步大運以 50 分為基準，大運天干、地支五行屬喜用各加 16 分、屬忌神各減 16 分。這是依喜用推算的參考圖，不是命運定論；中和命盤喜用不明時分數會接近持平。</p>'
-      +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
-    html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合節奏圖</button></details>';
+      +'<button class="btn2" type="button" data-close="details">收合</button></details>';
+    html+='<button class="btn2" type="button" data-close="details">收合節奏圖</button></details>';
     /* 流年 */
     var nowY=new Date().getFullYear();
     html+="<h3>"+termBtn("流年")+"查詢（看某一年）</h3>";
@@ -2323,13 +2617,13 @@ function renderBazi(c,inp,keepXi){
     html+="</div>";
   }
   /* 解讀：先結論，分項論述收合 */
-  html+='<div class="card"><h2>白話解讀（性格・事業・財運・感情・健康・時機）</h2>';
+  html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title" aria-expanded="false" data-hint-closed="點開看分項逐條 ▾" data-hint-open="點一下收合 ▴">白話解讀（性格・事業・財運・感情・健康・時機） <span class="fold-hint">點開看分項逐條 ▾</span></button>';
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
-  html+='<details class="lunshu"><summary>白話解讀（分項逐條） <span class="lunshu-hint">點開看論述 ▾</span></summary>';
+  html+='<div class="fold-body" hidden>';
   buildReading(c).forEach(function(sec){
     html+="<h3>"+sec.title+"</h3>"+numbered(sec.items,true);
   });
-  html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合論述</button></details>';
+  html+='<button class="btn2" type="button" data-fold-close="1">收合白話解讀</button></div>';
   html+='<p class="note">參考解讀，不是定論。重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
   html+='<div class="card"><div class="flexbtns">'
@@ -2366,6 +2660,14 @@ function renderBazi(c,inp,keepXi){
         function(){$("bz-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text);});
     }else showCopyFallback(text);
   });
+  var siziBtn=$("sizi-copy");
+  if(siziBtn)siziBtn.addEventListener("click",function(){
+    var text=siziCopyText(c);
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){$("sizi-action-msg").textContent="已複製，可貼給 AI 深入解四字。";},
+        function(){$("sizi-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text,"sizi-action-msg");});
+    }else showCopyFallback(text,"sizi-action-msg");
+  });
   wireXiEditor("bz",function(wx){
     var y=window.scrollY;
     if(wx===null)bzXiManual=null;
@@ -2378,15 +2680,15 @@ function renderBazi(c,inp,keepXi){
   });
   if(!keepXi)$("out-bz").scrollIntoView({block:"start"});
 }
-function showCopyFallback(text){
-  var el=document.createElement("textarea");
-  el.value=text;el.style.width="100%";el.rows=10;
-  el.style.background="var(--input)";el.style.color="var(--txt)";
-  $("bz-action-msg").after(el);el.select();
+function showCopyFallback(text,msgId){
+var el=document.createElement("textarea");
+el.value=text;el.style.width="100%";el.rows=10;
+el.style.background="var(--input)";el.style.color="var(--txt)";
+$(msgId||"bz-action-msg").after(el);el.select();
 }
 function baziCopyText(c){
   var b=c.birth,lines=[];
-  lines.push("請依以下八字命盤，用白話回答我的問題，並說明依據：");
+  lines.push("請用白話文直白解讀這張八字命盤，先講命主性格、事業、財運、感情、健康，再逐項講十神、大運、流年對生活的影響，不要術語堆砌，講人話、講重點：");
   lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+(b.unknownTime?"（時辰未知）":" "+pad(b.hh)+":"+pad(b.mm))+(b.gender?"，"+b.gender:"")+"，出生地時區 "+b.tzName+(b.corrNote?"，"+b.corrNote:""));
   lines.push("四柱："+c.pillars.map(function(it){return it.key+" "+pillarText(it.p);}).join("、")+(c.hourP?"":"、時柱未知"));
   lines.push("日主："+GAN[c.dayP.g]+c.dayWx+"，"+c.strength+"，格局 "+c.geju);
@@ -2443,12 +2745,12 @@ function renderHepan(){
   html+='<details class="lunshu"><summary>兩人命盤四柱 <span class="lunshu-hint">點開看表 ▾</span></summary>'
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
     +wxLegendHTML()+miniPillars(A.bazi,nameA)+miniPillars(B.bazi,nameB)
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合命盤表</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合命盤表</button></details>';
   html+="<h3>最大支撐</h3>"+(r.support.length?numbered(r.support.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的支撐點，靠日常經營累積。</p>');
   html+="<h3>主要摩擦</h3>"+(r.friction.length?numbered(r.friction.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的摩擦點。</p>');
   html+="<h3>下一步建議</h3>"+numbered([{t:r.advice},{t:"把上面摩擦點逐項講開：每人說出自己最在意的一件事，約定一個具體做法，比算分數有用。"}]);
   html+='<div class="bar-row"><span>參考</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100</span></div>";
-  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
+  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
   $("out-hp").innerHTML=html;
   $("out-hp").scrollIntoView({block:"start"});
 }
@@ -2490,7 +2792,19 @@ function ziweiLunshu(z){
       +"。大限走到這裡是"+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲，那十年這個主題會特別明顯。",
       b:pn+"在"+ZHI[p.zhi]+"宮"});
   });
-  return {conclusion:conclusion,items:items};
+  var mingAux=ming.stars.filter(function(s){return s.kind==="aux";});
+var mingSha=ming.stars.filter(function(s){return s.kind==="sha";});
+var mingMisc=ming.stars.filter(function(s){return s.kind==="misc";});
+items.push({t:"命宮除了主星，還有"
++(mingAux.length?"吉星"+mingAux.map(function(s){return s.name+"（"+ZW_MINOR_PLAIN[s.name]+"）";}).join("；"):"沒有六吉星")
++(mingSha.length?"。煞星"+mingSha.map(function(s){return s.name+"（"+ZW_MINOR_PLAIN[s.name]+"）";}).join("；"):"。沒有六煞星")
++(mingMisc.length?"。小星雜曜"+mingMisc.map(function(s){return s.name+"（"+ZW_MINOR_PLAIN[s.name]+"）";}).join("；"):"")
++"。小星是形容詞，主星決定大方向，小星補細節，不要只看一顆小星就嚇自己。",
+b:"命宮輔星煞星雜曜"});
+var tianmaPal=starLoc("天馬");
+if(["命宮","子女宮","田宅宮"].indexOf(tianmaPal)>=0)
+items.push({t:""+zwTianmaNote(tianmaPal),b:"天馬在"+tianmaPal+"，江沅璟老師說法參考"});
+return {conclusion:conclusion,items:items};
 }
 var lastZiwei=null;
 function renderZiwei(z){
@@ -2514,42 +2828,59 @@ function renderZiwei(z){
     +"</div>";
   html+='<p class="note">'+termBtn("大限")+"是每十年一個人生階段，以虛歲計算，"+(z.forward?"順行":"逆行")+"；每宮都標了年份與歲數。</p>";
   html+='<details class="lunshu"><summary>紫微命盤十二宮（點宮位看解讀） <span class="lunshu-hint">點開看盤 ▾</span></summary>';
-  html+='<p class="note">這張盤在看：人生十二個主題（自己、感情、財運、事業、健康等）各坐什麼星。看不懂盤沒關係，上方論述已用白話講重點；想細看再點任一宮位。</p>';
+  html+='<p class="note">這張盤在看：人生十二個主題（自己、感情、財運、事業、健康等）各坐什麼星，主星、輔星、小星雜曜、四組十二神全都排出來了。看不懂盤沒關係，上方論述已用白話講重點；想細看再點任一宮位，下面直接白話講每顆星對生活的影響。</p>';
+html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫）</span>　<span class="lg-misc">小字＝雜曜小星</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
+html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-misc">雜曜小星：顯示中（點一下隱藏）</button>'
++'<button class="btn2" type="button" id="zw-toggle-rings">十二神：顯示中（點一下隱藏）</button></div>';
   /* 4x4 宮位格 */
   var byZhi={};z.palaces.forEach(function(p){byZhi[p.zhi]=p;});
   var layout=[5,6,7,8,4,-1,-1,9,3,-1,-1,10,2,1,0,11];
-  html+='<div class="zwgrid">';
+  html+='<div class="zwgrid" id="zw-grid">';
   layout.forEach(function(zhi,i){
     if(zhi<0){
       if(i===5)html+='<div class="zwcenter"><div class="big gold">'+(b.name?esc(b.name):"紫微命盤")+'</div>'
         +"<div>農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時</div>"
-        +"<div>"+z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu+"</div>"
-        +'<div class="note">點宮位看解讀</div></div>';
++"<div>"+z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu+"</div>"
++"<div>生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]+"｜四化 "+z.sihua.map(function(s,i){return s+["化祿","化權","化科","化忌"][i];}).join("、")+"</div>"
++'<div class="note">點宮位看白話解讀</div></div>';
       return;
     }
-    var p=byZhi[zhi];
-    var main=p.stars.filter(function(s){return s.kind==="main";});
-    var aux=p.stars.filter(function(s){return s.kind!=="main";});
-    function starText(s){
-      var h=z.sihuaMap[s.name];
-      return esc(s.name)+(h?'<b class="gold">'+h.slice(1)+"</b>":"");
-    }
-    html+='<button type="button" class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
-      +'<div class="pn">'+p.name+(p.isShen?"·身":"")+'</div>'
-      +'<div class="gz2">'+GAN[p.gan]+ZHI[p.zhi]+"｜大限 "+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲</div>"
-      +'<div class="stars">'+(main.length?main.map(starText).join(" "):'<span class="mut">無主星</span>')+"</div>"
-      +'<div class="aux">'+aux.map(starText).join(" ")+"</div></button>";
+var p=byZhi[zhi];
+var main=p.stars.filter(function(s){return s.kind==="main";});
+var aux=p.stars.filter(function(s){return s.kind==="aux";});
+var sha=p.stars.filter(function(s){return s.kind==="sha";});
+var misc=p.stars.filter(function(s){return s.kind==="misc";});
+function starText(s){
+var h=z.sihuaMap[s.name];
+return esc(s.name)+(h?'<b class="sihua">'+h+"</b>":"");
+}
+html+='<button type="button" class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
++'<div class="pn">'+p.name+(p.isShen?"・身宮":"")+'</div>'
++'<div class="gz2">'+GAN[p.gan]+ZHI[p.zhi]+"宮｜大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲<br>"+ziweiPalaceYears(z,p)+"</div>"
++'<div class="stars">'+(main.length?main.map(starText).join(" "):'<span class="mut">無主星</span>')+"</div>"
++(aux.length?'<div class="aux">'+aux.map(starText).join(" ")+"</div>":"")
++(sha.length?'<div class="sha">'+sha.map(starText).join(" ")+"</div>":"")
++(misc.length?'<div class="misc">'+misc.map(starText).join(" ")+"</div>":"")
++'<div class="rings"><b>長生</b>'+p.rings.changsheng+' <b>博士</b>'+p.rings.boshi
++' <b>將前</b>'+p.rings.jiangqian+' <b>歲前</b>'+p.rings.suiqian+"</div></button>";
   });
   html+="</div>";
   html+='<div id="zw-detail"></div>';
-  html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合十二宮盤</button></details>';
+  html+='<button class="btn2" type="button" data-close="details">收合十二宮盤</button></details>';
+html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-copy">複製紫微命盤文字（可貼給 AI 追問）</button></div>'
++'<p class="note" id="zw-action-msg"></p>'
++'<p class="note">複製內容含出生資料與完整星盤（含小星雜曜、十二神），貼給 AI 或傳給別人前請先想清楚隱私。追問詞已經寫在最前面，貼上就能問。</p>';
   html+='<details><summary>紫微排盤規則（點開）</summary><ol class="num">'
     +"<li>命宮由農曆出生月與時辰決定：寅宮起正月順數到出生月，再逆數時辰。</li>"
     +"<li>閏月規則：閏月十五日前作本月、十六日起作下一個月。</li>"
     +"<li>23:00 起換日，農曆日期進到下一日。</li>"
     +"<li>五行局由命宮干支納音決定，大限起始歲數等於局數（虛歲），陽男陰女順行、陰男陽女逆行。</li>"
-    +"<li>主星十四顆、輔星含左右昌曲魁鉞祿馬與羊陀火鈴空劫；四化依出生年天干。</li></ol>"
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +"<li>主星十四顆、六吉星左輔右弼文昌文曲天魁天鉞、祿存天馬、六煞星擎羊陀羅火星鈴星地空地劫；四化依出生年天干。</li>"
++"<li>雜曜小星全套依通行安星訣：紅鸞天喜咸池華蓋孤辰寡宿龍池鳳閣天哭天虛蜚廉破碎劫煞災煞大耗天德月德天空年解（依生年支）、天官天福天廚截路空亡（合稱截空，依生年干）、旬空（依生年干支所在旬，取與年支同陰陽者）、天刑天姚解神天巫天月陰煞（依生月）、三台八座恩光天貴（依輔弼昌曲與生日）、台輔封誥（依生時）、天才天壽天傷天使（依命宮身宮）。</li>"
++"<li>四組十二神：長生十二神依五行局起長生、博士十二神依祿存起博士，陽男陰女順行、陰男陽女逆行；將前十二神依生年支三合起將星順行；歲前十二神依生年支起歲建順行。</li>"
++"<li>天馬在命宮、子女宮、田宅宮時的養動物提醒，標明是江沅璟老師說法，僅供參考，不是定論。</li>"
++"<li>解讀一律直白講對生活的影響；小星份量輕，主星與四化決定大方向，不要只看一顆小星就下結論。重要決定請結合實際情況與專業意見。</li></ol>"
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
   $("out-zw").innerHTML=html;
   function showPalace(zhi){
@@ -2557,23 +2888,77 @@ function renderZiwei(z){
     document.querySelectorAll(".zwcell").forEach(function(el){
       el.classList.toggle("sel",Number(el.getAttribute("data-zhi"))===zhi);});
     var main=p.stars.filter(function(s){return s.kind==="main";});
-    var items=[{t:ZW_PALACE_PLAIN[p.name]+"。大限 "+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲走這個宮位，那十年這個主題特別明顯。",b:p.name+"在"+ZHI[p.zhi]+"宮"}];
+    var items=[{t:ZW_PALACE_PLAIN[p.name]+"。"+ZW_PALACE_LIFE[p.name]+"大限 "+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲走這個宮位，那十年這個主題特別明顯。",b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮"}];
     if(main.length)main.forEach(function(s){
       items.push({t:s.name+"："+ZW_STAR_PLAIN[s.name]+(z.sihuaMap[s.name]?"，生年"+z.sihuaMap[s.name]+"，這顆星的力量被加強，相關主題更明顯。":"。"),b:s.name+"坐"+p.name});
     });
     else items.push({t:"這個宮位沒有主星（空宮），傳統上借對宮的主星來看，力量較受環境影響。",b:p.name+"無十四主星"});
-    var aux=p.stars.filter(function(s){return s.kind!=="main";});
-    if(aux.length)items.push({t:"輔星："+aux.map(function(s){return s.name;}).join("、")+"。吉星（左輔右弼文昌文曲天魁天鉞祿存天馬）代表助力，煞星（擎羊陀羅火星鈴星地空地劫）代表挑戰與變動，吉煞同宮要一起看。",b:"輔星安星表"});
+p.stars.filter(function(s){return s.kind==="aux";}).forEach(function(s){
+items.push({t:s.name+"（吉星）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]
++(z.sihuaMap[s.name]?"，生年"+z.sihuaMap[s.name]+"，這顆星力量被加強，這方面更明顯":"")+"。"
++(s.name==="天馬"?zwTianmaNote(p.name):""),b:s.name+"坐"+p.name});
+});
+p.stars.filter(function(s){return s.kind==="sha";}).forEach(function(s){
+items.push({t:s.name+"（煞星）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]+"。煞星不是壞事，是提醒這方面要多留意、不要硬衝。",b:s.name+"坐"+p.name});
+});
+p.stars.filter(function(s){return s.kind==="misc";}).forEach(function(s){
+items.push({t:s.name+"（小星雜曜）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]+"。",b:s.name+"坐"+p.name});
+});
+[["長生十二神","changsheng","看人生氣勢旺衰"],["博士十二神","boshi","看做事與財氣細節"],
+["將前十二神","jiangqian","看外在際遇與人際"],["歲前十二神","suiqian","看家運與長輩緣分"]].forEach(function(r){
+var nm=p.rings[r[1]];
+if(nm)items.push({t:r[0]+"走到「"+nm+"」："+(ZW_RING_PLAIN[nm]||"")+"（"+r[2]+"，份量最輕，當參考就好）。",b:r[0]+"・"+nm});
+});
     if(p.isShen)items.push({t:"身宮在這裡，代表後天努力與中年後的人生重心偏向這個宮位的主題。",b:"身宮與"+p.name+"同宮"});
     $("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"）</h3>"+numbered(items,true);
   }
   document.querySelectorAll(".zwcell").forEach(function(el){
     el.addEventListener("click",function(){showPalace(Number(el.getAttribute("data-zhi")));});
   });
-  showPalace(z.mingZhi);
-  $("out-zw").scrollIntoView({block:"start"});
+showPalace(z.mingZhi);
+function wireToggle(btnId,cls,label){
+var btn=$(btnId);if(!btn)return;
+btn.addEventListener("click",function(){
+var grid=$("zw-grid"),off=grid.classList.toggle(cls);
+btn.textContent=label+"："+(off?"已隱藏（點一下顯示）":"顯示中（點一下隱藏）");
+});
+}
+wireToggle("zw-toggle-misc","hide-misc","雜曜小星");
+wireToggle("zw-toggle-rings","hide-rings","十二神");
+var copyBtn=$("zw-copy");
+if(copyBtn)copyBtn.addEventListener("click",function(){
+var text=ziweiCopyText(z);
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){$("zw-action-msg").textContent="已複製，可貼給 AI 追問。";},
+function(){$("zw-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text,"zw-action-msg");});
+}else showCopyFallback(text,"zw-action-msg");
+});
+$("out-zw").scrollIntoView({block:"start"});
 }
 
+function ziweiCopyText(z){
+var b=z.birth,lines=[];
+lines.push("請用白話文直白解讀這張紫微命盤，先講命主性格、事業、財運、感情、健康，再逐宮講主星、輔星、小星雜曜對生活的影響，不要術語堆砌，講人話、講重點：");
+lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+" "+pad(b.hh)+":"+pad(b.mm)
++"，農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時，"+b.gender
++"，生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]);
+lines.push("五行局："+z.bureauWx+z.bureau+"局；命宮在"+ZHI[z.mingZhi]+"宮，身宮在"+ZHI[z.shenZhi]+"宮"
++"；命主"+z.mingzhu+"，身主"+z.shenzhu
++"；生年四化："+z.sihua.map(function(s,i){return s+["化祿","化權","化科","化忌"][i];}).join("、")
++"；大限"+(z.forward?"順行":"逆行"));
+z.palaces.forEach(function(p){
+function names(kind){return p.stars.filter(function(s){return s.kind===kind;})
+.map(function(s){return s.name+(z.sihuaMap[s.name]?"（"+z.sihuaMap[s.name]+"）":"");}).join("、")||"無";}
+lines.push(p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"宮"+(p.isShen?"，身宮":"")
++"，大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲・"+ziweiPalaceYears(z,p)+"）"
++"主星："+names("main")+"；吉星："+names("aux")+"；煞星："+names("sha")
++"；雜曜小星："+names("misc")
++"；長生十二神："+p.rings.changsheng+"；博士十二神："+p.rings.boshi
++"；將前十二神："+p.rings.jiangqian+"；歲前十二神："+p.rings.suiqian);
+});
+lines.push("我的問題是：");
+return lines.join("\n");
+}
 /* 秤骨不設分頁：排八字時依同一組生辰順道算出，放在命盤下方 */
 function chengguCardHTML(b){
   var r=calcChenggu(b);
@@ -2587,7 +2972,7 @@ function chengguCardHTML(b){
   html+="<table><tr><th>項目</th><th>重量</th></tr>";
   r.parts.forEach(function(p){html+="<tr><td>"+esc(p.label)+"</td><td>"+qianText(p.q)+"</td></tr>";});
   html+='<tr class="cur"><td>總重</td><td class="big">'+qianText(r.totalQ)+"</td></tr></table>";
-  html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合重量表</button></details>';
+  html+='<button class="btn2" type="button" data-close="details">收合重量表</button></details>';
   html+='<details><summary>秤骨算法與重量表說明（點開）</summary><ol class="num">'
     +"<li>農民曆口徑：年重以農曆年干支查表，年界是農曆正月初一，不是八字的立春換年；春節前出生用前一農曆年。</li>"
     +"<li>月重查農曆月，閏月按本月計（閏四月作四月）。</li>"
@@ -2595,7 +2980,7 @@ function chengguCardHTML(b){
     +"<li>時重查十二時辰。四項逐項顯示再加總，十錢為一兩。</li>"
     +"<li>重量表採通行多數本（年60／月12／日30／時12，共114項）。三處異說取多數：癸亥年六錢（另有七錢說）、己丑年七錢（另有八錢說）、二十日一兩五錢（另有一兩說）；若你對照的農民曆採另一說，總重會差幾錢。</li>"
     +"<li>秤骨是民間習俗，重量表為傳統流傳版本；解讀為本站原創短文，僅供民俗參考，不是命運定論。</li></ol>"
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
   return html;
 }
@@ -2608,7 +2993,7 @@ function renderSaved(){
     return '<div class="saved-item"><div><b>'+esc(savedTitle(it))+'</b>'
       +'<details><summary>細節</summary><p class="note">時區：'+esc(TZ_LIST[it.input.tzIndex||0][0])
       +(it.input.trueSolar?"｜真太陽時校正":"")+"</p>"
-      +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>'
+      +'<button class="btn2" type="button" data-close="details">收合</button></details></div>'
       +'<div class="flexbtns" style="margin:0">'
       +'<button class="btn2" type="button" data-load="'+i+'">載入排盤</button>'
       +'<button class="btn2" type="button" data-del="'+i+'">刪除</button></div></div>';
@@ -3095,7 +3480,7 @@ function nmBaziVerdictHTML(res,ctx){
     +"<p>"+esc(p)+"</p>"
     +'<details><summary>剖析依據（點開）</summary><p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
     +"」制定的姓名取向喜用；總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權；字義五行判定來源標在上表。</p>"
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
 }
 function nmVerdict(res,ctx){
   if(!res.grids)return "有字查不到筆畫，填好筆畫後馬上算給你看。";
@@ -3193,7 +3578,7 @@ function nmComboHTML(surStrokes,surname){
     +"<h3>雙名組合</h3><div class=\"flexbtns\">"+combos.dbl.map(btn).join("")+"</div>"
     +"<h3>單名組合</h3><div class=\"flexbtns\">"+combos.single.map(btn).join("")+"</div>"
     +'<div id="nm-trial"></div>'
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
+    +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 
 function nmContext(){
@@ -3247,7 +3632,7 @@ function renderNameResults(){
   if(ctx.birthError){$("nm-err").textContent="出生日期有誤："+ctx.birthError;$("out-nm").innerHTML="";return;}
   $("nm-err").textContent="";
   var results=nmState.names.map(function(entry){return nmAnalyzeName(entry);});
-  var collapseBtn='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button>';
+  var collapseBtn='<button class="btn2" type="button" data-close="details">收合</button>';
   var html="";
   results.forEach(function(res,i){
     var full=res.entry.surname+res.entry.given;
@@ -3302,7 +3687,7 @@ function renderNameResults(){
     });
     html+="</table>"
       +'<p class="lunshu-conclusion">比較論述：先比<b>人格</b>（自己與主運）和<b>總格</b>（後半生總運），這兩格吉凶最重要；再看三才（天人地三格五行）相生或比和比較順，相剋要留意。數字只是傳統數理參考，名字叫得順口、自己與家人喜歡，同樣重要。</p>'
-      +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，三才看相生比和。數字只是傳統數理參考。</p><button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
+      +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，三才看相生比和。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
   }
   var first=results[0];
   if(first&&!first.missing.length){
@@ -3382,7 +3767,7 @@ function nameFormHTML(){
     +'<p class="note">填了生日會自動判定喜用，鑑定後也能在結果區修正；這裡的點選是不填生日時用的。</p>'
     +'<p class="lab">生肖（點一個）</p><div class="seg seg-wrap" id="nm-zodiac">'+zodiacBtns+"</div>"
     +'<p class="lab" style="margin-top:8px">喜用五行（可多選；再點一下設為首選★，再點取消）</p><div class="seg seg-wrap" id="nm-xi">'+xiBtns+"</div>"
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>'
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>'
     +'<div class="row" style="margin-top:10px"><button class="btn" type="submit">開始鑑定</button></div>'
     +'<p class="err" id="nm-err" role="alert"></p>'
     +"</form>";
@@ -3454,7 +3839,7 @@ function nmRulesHTML(){
     +"<li>紫微派方法：用本站紫微排盤的命宮主星（無主星借對宮）與五行局，對照名字各字五行、人格與總格五行與五行局的生剋關係，並看主星特質與用字傾向是否呼應。這是本站整理的方法，不是任何一家的獨家算法；沒填時辰這一派無法完整判斷。</li>"
     +"<li>生肖宜忌部首表（以字典部首檢查，字中其他偏旁未全查）：</li></ol><ol class=\"num\">"+zodiacRows+"</ol>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81數理吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），短解為本站原創。不同派別可能不同，僅供民俗參考。</p>'
-    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合說明</button></details>';
+    +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
 }
 /* ============ 嫻嫻派：只用熊崎三才五格，以命主／我為「我」看我生我剋 ============ */
 var mpState=null,mpMode="staff";
@@ -4122,10 +4507,10 @@ function mpFortuneInner(sel,year){
   var years=mpFortuneWindow();
   if(years.indexOf(year)<0)years=MP_FORTUNE_YEAR_LIST.slice();
   var html='<div class="mp-fortune-years" role="group" aria-label="選擇運勢年份">'
-    +years.map(function(y){return '<button type="button" class="mp-fortune-year" aria-pressed="'+(y===year)+'" onclick="mpFortuneSetYear(this,'+y+')">'+y+' 年'+(y===today?"（當年）":"")+'</button>';}).join("")
+    +years.map(function(y){return '<button type="button" class="mp-fortune-year" aria-pressed="'+(y===year)+'" data-mp-year="'+y+'">'+y+' 年'+(y===today?"（當年）":"")+'</button>';}).join("")
     +'</div>';
   if(!z){return html+'<p class="note">屬'+esc(sel)+' '+year+' 年運勢資料還沒整理好。</p>'
-    +'<button class="btn2" type="button" onclick="this.closest(\'details.mp-fortune\').removeAttribute(\'open\')">收合運勢</button>';}
+    +'<button class="btn2" type="button" data-close="details.mp-fortune">收合運勢</button>';}
   html+='<h4 class="mp-fortune-title">屬'+esc(sel)+'・'+year+' 年運勢'+(year===today?"（當年）":"")+'（'+esc(meta.label)+'）</h4>'
     +'<p><span class="mp-fortune-level">'+esc(z.yearLevel||z.level||"")+'</span></p>'
     +'<p>'+esc(z.yearSummary||z.summary||"")+'</p>';
@@ -4151,8 +4536,8 @@ function mpFortuneInner(sel,year){
     +'<p><b>生活化善事：</b>'+esc(mpKindnessText(MP_ZODIAC_WX[sel]||"土",false))+'</p></div>';
   html+='<details class="mp-fortune-src"><summary>資料來源與年份範圍（點開）</summary>'
     +'<p class="note">運勢資料年份範圍 2025–2030 年，照前一後四顯示（當年依今天年份，今年是 '+today+' 年）。2027 年為崇星堂黃正版；2025、2026、2028、2029、2030 年為公開資料與地支關係整理參考，不是通書原文。'+esc(meta.source)+'僅供參考。</p>'
-    +'<button class="btn2" type="button" onclick="this.closest(\'details.mp-fortune-src\').removeAttribute(\'open\')">收合</button></details>'
-    +'<div class="flexbtns"><button class="btn2" type="button" onclick="this.closest(\'details.mp-fortune\').removeAttribute(\'open\')">收合運勢</button></div>';
+    +'<button class="btn2" type="button" data-close="details.mp-fortune-src">收合</button></details>'
+    +'<div class="flexbtns"><button class="btn2" type="button" data-close="details.mp-fortune">收合運勢</button></div>';
   return html;
 }
 function mpFortuneSetYear(btn,year){
@@ -4540,13 +4925,13 @@ if(ranked.length<otherRes.length)
 html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
 html+='<details><summary>排序說明（點開）</summary><p class="note">排序照合不合的程度排'
 +"，有填生肖的再把生肖合不合一起算進去（沒填生肖的只算名字，比較時請留意）。細節在每位下方的「分析解釋」。</p>"
-+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
++'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
 if(ownerRes.grids)
 html+='<details class="mp-detail"><summary>分析解釋：'+esc(L.self)+'的姓名怎麼算的（點開）</summary>'
 +mpPersonDetailHTML(ownerRes,"owner")
-+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
++'<button class="btn2" type="button" data-close="details">收合</button></details>';
 else
 html+=mpPersonDetailHTML(ownerRes,"owner");
 html+="</div>";
@@ -4569,7 +4954,7 @@ html+="<h4>分層看（逐層比）</h4>"+mpLayersHTML(ownerRes,res);
 html+=mpTongguanHTML(totalRel,res,ownerRes);
 if(c.zod)html+=c.zod.html;
 html+="<h4>"+esc(L.other)+"的五格與三才</h4>"+mpPersonDetailHTML(res,String(i));
-html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合分析解釋</button></details>';
+html+='<button class="btn2" type="button" data-close="details">收合分析解釋</button></details>';
 html+="</div>";
 });
 html+=addMoreBtn;
@@ -4585,7 +4970,7 @@ html+=addMoreBtn;
     +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌，並與五格一起給總評。"
       :"生肖沒填，這次只看五格；填了生肖會多看生肖關係與名字部首宜忌。")
     +"僅供參考，人合不合還是看實際相處。</p>"
- +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+ +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
 btn.addEventListener("click",mpShowQuickAdd);
 });
@@ -4927,7 +5312,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone21</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone22</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
