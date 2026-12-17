@@ -8,6 +8,7 @@
 <title>嫻嫻算算</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7ead9">
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#faf1e0;--panel:#fffaf0;--panel2:#f8ead2;--line:#e6cda6;--gold:#c2511f;--gold2:#9a4a12;--txt:#3d2b1a;--mut:#7d6444;--red:#b83a26;--green:#35703a;--blue:#2f6f9f;--input:#fffdf7;--sand:#f3dfc0;--cream:#fdf6ea}
@@ -299,12 +300,11 @@ details.mp-detail h4{margin:.7em 0.25em;color:#a63d17}
 <div class="wrap">
 <h1>嫻嫻算算</h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・秤骨・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="termBox" role="status"></div>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
-<button data-tab="chenggu">秤骨</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
 <button data-tab="name">姓名分析</button>
@@ -314,11 +314,6 @@ details.mp-detail h4{margin:.7em 0.25em;color:#a63d17}
 <section class="panel" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
 <div id="out-bz"></div>
-</section>
-
-<section class="panel" id="panel-chenggu">
-<div class="card"><h2>秤骨（民俗參考）</h2><div id="form-cg"></div></div>
-<div id="out-cg"></div>
 </section>
 
 <section class="panel" id="panel-hepan">
@@ -1413,6 +1408,9 @@ function formHTML(p,opts){
   opts=opts||{};
   var tzOpts=TZ_LIST.map(function(t,i){return '<option value="'+i+'">'+esc(t[0])+'</option>';}).join("");
   return '<form id="form-'+p+'" autocomplete="off">'
+  +(opts.share?'<div class="row"><label class="chk"><input type="checkbox" id="'+p+'-share" checked>延用同一組生辰</label>'
+    +'<span class="seg" id="'+p+'-mode" style="align-self:center"><button type="button" data-v="all" class="on">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
+    +'<span class="note" id="'+p+'-share-note" style="align-self:center"></span></div>':"")
   +'<div class="row">'
   +'<div class="field"><label for="'+p+'-name">姓名（選填）</label><input type="text" id="'+p+'-name" style="width:8em" placeholder="選填"></div>'
   +'<div class="field"><span class="lab">性別（大運順逆要用）</span><span class="seg" id="'+p+'-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div>'
@@ -1494,6 +1492,7 @@ function openPicker(p,key,decade){
     b.addEventListener("click",function(){
       $(p+"-"+key).value=b.getAttribute("data-val");
       box.classList.remove("on");box.innerHTML="";
+      shareSyncFrom(p);
     });
   });
   box.querySelectorAll("[data-dec]").forEach(function(b){
@@ -1518,7 +1517,7 @@ function wireForm(p){
   if(saved)saved.addEventListener("change",function(){
     if(saved.value==="")return;
     var list=loadSaved();var item=list[Number(saved.value)];
-    if(item)fillForm(p,item.input);
+    if(item){fillForm(p,item.input);shareSyncFrom(p);}
   });
 }
 function refreshSavedSelects(){
@@ -1528,6 +1527,105 @@ function refreshSavedSelects(){
     sel.innerHTML='<option value="">— 選擇 —</option>'+list.map(function(it,i){
       return '<option value="'+i+'">'+esc(savedTitle(it))+'</option>';}).join("");
   });
+}
+/* ============ 生辰延用：八字／合盤第一人／紫微／姓名分析共用同一組 ============ */
+/* 勾選「延用同一組生辰」的盤互相同步（國曆/農曆、年月日時分、性別；姓名不延用）；
+   取消勾選的盤可手動修改、不影響其他盤，重新勾選同步回來。合盤第二人獨立。 */
+var SHARE_TABS={bz:"八字排盤",hpa:"雙人合盤第一個人",zw:"紫微斗數",nm:"姓名分析"};
+var sharedBirth=null; /* {cal,leap,y,m,d,hh,mm,unknownTime,gender,src} */
+function shareOn(p){var el=$(p+"-share");return !!(el&&el.checked);}
+function shareRead(p){
+  if(p==="nm"){
+    function num(id){var v=$(id).value.trim();return v===""?null:Number(v);}
+    return {cal:"solar",leap:false,y:num("nm-y"),m:num("nm-m"),d:num("nm-d"),
+      hh:num("nm-hh"),mm:num("nm-mm")===null?0:num("nm-mm"),
+      unknownTime:$("nm-unknown").checked,gender:segValue("nm-gender")};
+  }
+  var r=readForm(p);
+  return {cal:r.cal,leap:r.leap,y:r.y,m:r.m,d:r.d,hh:r.hh,mm:r.mm,
+    unknownTime:r.unknownTime,gender:r.gender};
+}
+function shareWrite(p,s){
+  if(p==="nm"){
+    /* 姓名分析只有國曆欄位：共用的是農曆時換算成國曆同一天帶入 */
+    var y=s.y,m=s.m,d=s.d;
+    if(s.cal==="lunar"){
+      if(y&&m&&d){var sol=lunarToSolar(y,m,d,s.leap);if(sol){y=sol.y;m=sol.m;d=sol.d;}}
+      else return; /* 農曆還沒填完，先不動這裡的日期 */
+    }
+    $("nm-y").value=y==null?"":y;$("nm-m").value=m==null?"":m;$("nm-d").value=d==null?"":d;
+    $("nm-hh").value=s.hh==null?"":s.hh;$("nm-mm").value=s.mm==null?"":s.mm;
+    $("nm-unknown").checked=!!s.unknownTime;segSet("nm-gender",s.gender||"");
+    return;
+  }
+  segSet(p+"-cal",s.cal||"solar");segSet(p+"-gender",s.gender||"");
+  $(p+"-y").value=s.y==null?"":s.y;$(p+"-m").value=s.m==null?"":s.m;$(p+"-d").value=s.d==null?"":s.d;
+  $(p+"-leap").checked=!!s.leap;
+  $(p+"-hh").value=s.hh==null?"":s.hh;$(p+"-mm").value=s.mm==null?"":s.mm;
+  $(p+"-unknown").checked=!!s.unknownTime;
+  updateLeap(p);
+}
+function shareHasValue(s){return !!(s&&(s.y!=null||s.m!=null||s.d!=null||s.hh!=null||s.gender));}
+function shareText(s){
+  if(!shareHasValue(s))return "";
+  var date=(s.cal==="lunar"?"農曆 ":"國曆 ")
+    +[s.y,s.m,s.d].filter(function(v){return v!=null;}).join("-")
+    +(s.cal==="lunar"&&s.leap?"（閏月）":"");
+  var time=s.unknownTime?"時辰未知":(s.hh!=null?pad(s.hh)+":"+pad(s.mm||0):"");
+  return date+(time?" "+time:"")+(s.gender?"・"+s.gender:"");
+}
+function shareNotes(){
+  Object.keys(SHARE_TABS).forEach(function(p){
+    var el=$(p+"-share-note");if(!el)return;
+    segSet(p+"-mode",shareOn(p)?"all":"one");
+    if(!shareOn(p))el.textContent="單項修正中：只改這一盤，其他盤不動；按「全盤修正」會同步回來。";
+    else if(!shareHasValue(sharedBirth))el.textContent="全盤修正中：還沒填生辰，任一盤填了，其他盤自動帶入同一組。";
+    else el.textContent="目前延用："+shareText(sharedBirth)+"（在"+SHARE_TABS[sharedBirth.src]+"填的）"
+      +(p==="nm"&&sharedBirth.cal==="lunar"?"，這裡以國曆顯示":"")
+      +"；全盤修正中，改任一盤全部一起更新。";
+  });
+}
+/* 全盤修正＝勾選延用（同步回來、改了全部更新）；單項修正＝取消延用（只改這一盤） */
+function shareSetOn(p,on){
+  $(p+"-share").checked=on;
+  if(on){
+    if(shareHasValue(sharedBirth))shareWrite(p,sharedBirth);
+    else shareSyncFrom(p); /* 還沒有共用生辰：這一盤填的成為共用組 */
+  }
+  shareNotes();
+}
+function shareSyncFrom(p){
+  if(!SHARE_TABS[p]||!shareOn(p))return;
+  sharedBirth=shareRead(p);sharedBirth.src=p;
+  Object.keys(SHARE_TABS).forEach(function(q){
+    if(q!==p&&shareOn(q))shareWrite(q,sharedBirth);
+  });
+  shareNotes();
+}
+function wireShare(){
+  Object.keys(SHARE_TABS).forEach(function(p){
+    ["y","m","d","hh","mm"].forEach(function(k){
+      $(p+"-"+k).addEventListener("input",function(){shareSyncFrom(p);});
+    });
+    $(p+"-unknown").addEventListener("change",function(){shareSyncFrom(p);});
+    if(p!=="nm"){
+      $(p+"-leap").addEventListener("change",function(){shareSyncFrom(p);});
+      [p+"-gender",p+"-cal"].forEach(function(id){
+        $(id).querySelectorAll("button").forEach(function(b){
+          b.addEventListener("click",function(){shareSyncFrom(p);});
+        });
+      });
+    }else{
+      $("nm-gender").querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){shareSyncFrom(p);});
+      });
+    }
+    $(p+"-share").addEventListener("change",function(){shareSetOn(p,shareOn(p));});
+    $(p+"-mode").querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){shareSetOn(p,b.getAttribute("data-v")==="all");});
+    });
+  });
+  shareNotes();
 }
 /* 已存命盤 localStorage */
 var LS_KEY="bazi-saved-charts-v1";
@@ -1659,6 +1757,7 @@ function renderBazi(c,inp,keepXi){
     +(c.hourP?"<li>時柱："+pad(b.effWall.getUTCHours())+":"+pad(b.effWall.getUTCMinutes())+" 為"+ZHI[c.hourP.z]+"時，依五鼠遁時干"+GAN[c.hourP.g]+"，時柱 "+pillarText(c.hourP)+"。</li>":"<li>時柱：不知道時辰，不排。</li>")
     +"</ol>"+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
   html+="</div>";
+  html+=chengguCardHTML(b);
   html+=siziCardHTML(c);
   /* 大運與節奏圖 */
   if(c.dayun){
@@ -1902,8 +2001,11 @@ function renderZiwei(z){
   $("out-zw").scrollIntoView({block:"start"});
 }
 
-function renderChenggu(r){
-  var b=r.birth,html='<div class="card"><h2>秤骨結果</h2>';
+/* 秤骨不設分頁：排八字時依同一組生辰順道算出，放在命盤下方 */
+function chengguCardHTML(b){
+  var r=calcChenggu(b);
+  if(r.error)return '<div class="card"><h2>秤骨（民俗參考）</h2><p class="note">'+esc(r.error)+"</p></div>";
+  var html='<div class="card"><h2>秤骨（民俗參考）</h2>';
   html+='<p class="note">國曆 '+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+" "+pad(b.hh)+":"+pad(b.mm)
     +"｜農曆 "+r.lunar.y+"年"+(r.lunar.leap?"閏":"")+r.lunar.m+"月"+r.lunar.d+"日（秤骨以農曆年月日時計）</p>";
   html+="<table><tr><th>項目</th><th>重量</th></tr>";
@@ -1919,8 +2021,7 @@ function renderChenggu(r){
     +"<li>秤骨是民間習俗，重量表為傳統流傳版本；解讀為本站原創短文，僅供民俗參考，不是命運定論。</li></ol>"
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
   html+="</div>";
-  $("out-cg").innerHTML=html;
-  $("out-cg").scrollIntoView({block:"start"});
+  return html;
 }
 function renderSaved(){
   var list=loadSaved(),box=$("saved-list");
@@ -1938,7 +2039,7 @@ function renderSaved(){
     btn.addEventListener("click",function(){
       var item=loadSaved()[Number(btn.getAttribute("data-load"))];
       if(!item)return;
-      fillForm("bz",item.input);switchTab("bazi");
+      fillForm("bz",item.input);shareSyncFrom("bz");switchTab("bazi");
       $("form-bz").dispatchEvent(new Event("submit",{cancelable:true}));
     });
   });
@@ -2675,6 +2776,9 @@ function nameFormHTML(){
   var xiBtns=WX.map(function(w){return '<button type="button" data-v="'+w+'">'+w+"</button>";}).join("");
   return '<form id="form-nm-inner" autocomplete="off">'+rows
     +'<div class="flexbtns" style="margin:2px 0 10px"><button class="btn2" type="button" id="nm-add-compare">＋加入比較</button></div>'
+    +'<div class="row"><label class="chk"><input type="checkbox" id="nm-share" checked>延用同一組生辰</label>'
+    +'<span class="seg" id="nm-mode" style="align-self:center"><button type="button" data-v="all" class="on">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
+    +'<span class="note" id="nm-share-note" style="align-self:center"></span></div>'
     +'<div class="row"><div class="field"><span class="lab">性別（紫微派要用，選填）</span>'
     +'<span class="seg" id="nm-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div></div>'
     +'<h3>出生年月日時（選填，填了可看八字、生肖、紫微三派）</h3>'
@@ -4152,14 +4256,13 @@ function initMp(){
   });
 }
 function init(){
-  $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤"});
-  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,savedSelect:true});
+  $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤",share:true});
+  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,savedSelect:true,share:true});
   $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true,savedSelect:true});
-  $("form-zw").innerHTML=formHTML("zw",{submitText:"排紫微命盤"});
-  $("form-cg").innerHTML=formHTML("cg",{submitText:"秤骨"});
+  $("form-zw").innerHTML=formHTML("zw",{submitText:"排紫微命盤",share:true});
   $("form-nm").innerHTML=nameFormHTML();
   $("nm-rules").innerHTML=nmRulesHTML();
-  ["bz","hpa","hpb","zw","cg"].forEach(wireForm);
+  ["bz","hpa","hpb","zw"].forEach(wireForm);
   /* 姓名表單點選與切換 */
   document.querySelectorAll("#form-nm [data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -4169,6 +4272,7 @@ function init(){
     });
   });
   wireSeg("nm-gender");wireSeg("nm-zodiac");
+  wireShare();
   document.querySelectorAll("#nm-xi button").forEach(function(b){
     b.addEventListener("click",function(){
       var wx=b.getAttribute("data-v");
@@ -4227,18 +4331,10 @@ function init(){
       flagField($("zw-unknown"),z.error,$("zw-err"));$("out-zw").innerHTML="";return;}
     $("zw-err").textContent="";renderZiwei(z);
   });
-  $("form-cg").addEventListener("submit",function(e){
-    e.preventDefault();
-    var r1=computeFromForm("cg",false);if(!r1)return;
-    var r=calcChenggu(r1.birth);
-    if(r.error){
-      flagField($("cg-unknown"),r.error,$("cg-err"));$("out-cg").innerHTML="";return;}
-    $("cg-err").textContent="";renderChenggu(r);
-  });
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone13</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone14</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
