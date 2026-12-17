@@ -43,6 +43,22 @@ select{width:auto;max-width:100%}
 .btn{background:var(--gold);color:#fff7ea;border:0;border-radius:999px;padding:10px 28px;font-size:1.05em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(194,81,31,.35)}
 .btn2{background:#fffdf7;color:var(--gold2);border:1.5px solid #d9a05b;border-radius:999px;padding:8px 17px;font-size:.98em;font-weight:700;cursor:pointer}
 .btn:active,.btn2:active,.tabs button:active{transform:translateY(1px)}
+.btn-copy{flex:1 1 100%;background:var(--gold);color:#fff7ea;border:0;border-radius:14px;padding:16px 18px;font-size:1.18em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(194,81,31,.35);min-height:3.6rem;line-height:1.35}
+.btn-copy.done{background:var(--green);box-shadow:0 2px 6px rgba(53,112,58,.35)}
+.btn-share{flex:1 1 100%;background:#fffdf7;color:var(--gold2);border:2px solid #d9a05b;border-radius:14px;padding:13px 18px;font-size:1.08em;font-weight:800;cursor:pointer;min-height:3.3rem;line-height:1.35}
+.copy-msg{display:none;font-size:1.12em;font-weight:800;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.45}
+.copy-msg.ok{display:block;background:#e3f0e0;color:#245c2a;border:1.5px solid #7fae7a}
+.copy-msg.bad{display:block;background:#fbe3c2;color:#7a3f10;border:1.5px solid #d9a05b}
+.copy-fallback{width:100%;background:var(--input);color:var(--txt);border:2px solid #d9a05b;border-radius:12px;padding:10px;font-size:1em;line-height:1.5}
+.copy-fallback-wrap{margin:8px 0}
+.btn-ai{flex:1 1 42%;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:14px;padding:14px 10px;font-size:1.12em;font-weight:800;min-height:3.4rem;line-height:1.35;color:#fff}
+.btn-ai.chatgpt{background:#0f766e}
+.btn-ai.gemini{background:#2f6f9f}
+.ai-hint{flex:1 1 100%;font-weight:800;color:#a63d17;margin:2px 0 0}
+.ask-lab{flex:1 1 100%;font-weight:800;color:#a63d17;font-size:1.05em}
+.ask-input{flex:1 1 100%;padding:13px 14px!important;font-size:1.1em!important;border-radius:12px!important}
+.ai-row{display:none;flex:1 1 100%;flex-wrap:wrap;gap:8px}
+.ai-row.on{display:flex}
 .err{color:var(--red);font-weight:700;min-height:1.2em}
 details{border:1px solid var(--line);border-radius:12px;padding:4px 13px;margin:9px 0;background:var(--cream)}
 summary{cursor:pointer;color:#a63d17;font-weight:700;padding:7px 0}
@@ -1357,8 +1373,14 @@ function siziCardHTML(c){
     var s=siziLunming(c);
     html+='<div class="sizi">'+esc(s.words)+'</div><p class="sizi-key">'+esc(s.keyText)+"</p>"
       +"<p>"+esc(s.note)+"</p>"+siziDeepHTML(c,s)
-      +'<div class="flexbtns"><button class="btn2" type="button" id="sizi-copy">複製四字追問詞（可貼給 AI 深入解）</button></div>'
-      +'<p class="note" id="sizi-action-msg"></p>'
+      +'<div class="flexbtns"><label class="ask-lab" for="sizi-ask">想問什麼？（選填）</label>'
+      +'<input class="ask-input" type="text" id="sizi-ask" placeholder="例：這四個字對我事業有什麼影響？">'
+      +'<button class="btn-copy" type="button" id="sizi-copy">一按複製四字追問詞（貼給 AI 深入解）</button>'
+      +'<button class="btn-share" type="button" id="sizi-share">↗ 分享出去（選 LINE／AI 等）</button>'
+      +'<div class="ai-row" id="sizi-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
+      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
+      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'+'</div>'
+      +'<p class="copy-msg" id="sizi-action-msg" role="status"></p>'
       +'<p class="note">複製內容含出生資料與八字，貼給 AI 或傳給別人前請先想清楚隱私。追問詞已經寫在最前面，貼上就能問。</p>';
   }
   html+='<details><summary>四字斷終生說明與來源（點開）</summary>'
@@ -2628,8 +2650,14 @@ function renderBazi(c,inp,keepXi){
   /* 操作 */
   html+='<div class="card"><div class="flexbtns">'
     +'<button class="btn2" type="button" id="bz-save">儲存這張命盤</button>'
-    +'<button class="btn2" type="button" id="bz-copy">複製命盤文字（可貼給 AI 追問）</button>'
-    +'</div><p class="note" id="bz-action-msg"></p>'
+    +'<label class="ask-lab" for="bz-ask">想問什麼？（選填）</label>'
+    +'<input class="ask-input" type="text" id="bz-ask" placeholder="例：何時會賺錢？今年感情如何？">'
+    +'<button class="btn-copy" type="button" id="bz-copy">一按複製八字命盤（貼給 AI 追問）</button>'
+    +'<button class="btn-share" type="button" id="bz-share">↗ 分享出去（選 LINE／AI 等）</button>'
+    +'<div class="ai-row" id="bz-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
+      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
+      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'
+    +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p>'
     +'<p class="note">複製內容含出生資料，貼給 AI 或傳給別人前請先想清楚隱私。</p></div>';
   $("out-bz").innerHTML=html;
   if(c.dayun){
@@ -2651,23 +2679,12 @@ function renderBazi(c,inp,keepXi){
   $("bz-save").addEventListener("click",function(){
     var list=loadSaved();list.unshift({input:lastBaziInput,savedAt:Date.now()});storeSaved(list);
     refreshSavedSelects();renderSaved();
-    $("bz-action-msg").textContent="已儲存到這台裝置，可在「已存命盤」載入。";
+    copyMsg("bz-action-msg","✓ 已儲存到這台裝置，可在「已存命盤」載入。",true);
   });
-  $("bz-copy").addEventListener("click",function(){
-    var text=baziCopyText(c);
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){$("bz-action-msg").textContent="已複製，可貼給 AI 追問。";},
-        function(){$("bz-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text);});
-    }else showCopyFallback(text);
-  });
-  var siziBtn=$("sizi-copy");
-  if(siziBtn)siziBtn.addEventListener("click",function(){
-    var text=siziCopyText(c);
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){$("sizi-action-msg").textContent="已複製，可貼給 AI 深入解四字。";},
-        function(){$("sizi-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text,"sizi-action-msg");});
-    }else showCopyFallback(text,"sizi-action-msg");
-  });
+  wireCopyShare("bz-copy","bz-share","bz-action-msg",
+    function(){return baziCopyText(c);},"八字命盤","已複製八字命盤，可貼給 AI 追問。","bz-ask","bz-ai");
+  wireCopyShare("sizi-copy","sizi-share","sizi-action-msg",
+    function(){return siziCopyText(c);},"四字斷終生","已複製四字追問詞，可貼給 AI 深入解。","sizi-ask","sizi-ai");
   wireXiEditor("bz",function(wx){
     var y=window.scrollY;
     if(wx===null)bzXiManual=null;
@@ -2680,11 +2697,115 @@ function renderBazi(c,inp,keepXi){
   });
   if(!keepXi)$("out-bz").scrollIntoView({block:"start"});
 }
-function showCopyFallback(text,msgId){
+/* 複製三重備援：1 同步 execCommand（在點擊當下做，最穩）
+   2 navigator.clipboard 3 文字框自動全選＋分享按鈕 */
+function copyMsg(msgId,text,ok){
+var m=$(msgId);if(!m)return;
+m.textContent=text;m.className="copy-msg "+(ok?"ok":"bad");
+}
+function execCopy(text){
 var el=document.createElement("textarea");
-el.value=text;el.style.width="100%";el.rows=10;
-el.style.background="var(--input)";el.style.color="var(--txt)";
-$(msgId||"bz-action-msg").after(el);el.select();
+el.value=text;el.setAttribute("readonly","");
+el.style.position="fixed";el.style.top="0";el.style.left="0";
+el.style.width="2px";el.style.height="2px";el.style.opacity="0.01";
+document.body.appendChild(el);
+var ok=false;
+try{
+  el.focus();el.select();el.setSelectionRange(0,text.length);
+  ok=document.execCommand("copy");
+}catch(e){ok=false;}
+document.body.removeChild(el);
+return ok;
+}
+function removeCopyFallback(){
+document.querySelectorAll(".copy-fallback-wrap,.copy-fallback").forEach(function(n){n.remove();});
+}
+function showCopyFallback(text,msgId){
+/* 全站永遠只留一個文字框：先清掉舊的，平常不顯示 */
+removeCopyFallback();
+var wrap=document.createElement("div");
+wrap.className="copy-fallback-wrap";
+var el=document.createElement("textarea");
+el.className="copy-fallback";el.value=text;el.rows=8;
+el.setAttribute("readonly","");
+el.setAttribute("aria-label","命盤文字，已全選，長按選複製");
+function selAll(){try{el.focus();el.select();el.setSelectionRange(0,text.length);}catch(e){}}
+el.addEventListener("click",selAll);
+el.addEventListener("focus",selAll);
+var closeBtn=document.createElement("button");
+closeBtn.type="button";closeBtn.className="btn2";closeBtn.textContent="收合文字框";
+closeBtn.addEventListener("click",removeCopyFallback);
+wrap.appendChild(el);wrap.appendChild(closeBtn);
+$(msgId).after(wrap);
+selAll();
+wrap.scrollIntoView({block:"center"});
+}
+function copyDone(btn,msgId,okText,aiId,text){
+var carried=revealAI(aiId,text);
+copyMsg(msgId,"✓ "+okText+(carried
+  ?" 點下面「開 ChatGPT」問題會自動帶入，送出就好；Gemini 到對話框長按選「貼上」送出。"
+  :" 點下面 AI 按鈕開 ChatGPT 或 Gemini，到對話框長按選「貼上」送出就好。"),true);
+if(btn){
+  if(!btn.dataset.origLabel)btn.dataset.origLabel=btn.textContent;
+  btn.classList.add("done");btn.textContent="✓ 已複製成功！";
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer=setTimeout(function(){
+    btn.classList.remove("done");btn.textContent=btn.dataset.origLabel;
+  },2600);
+}
+removeCopyFallback();
+}
+function revealAI(aiId,text){
+var row=aiId?$(aiId):null;if(!row)return false;
+var cg=row.querySelector('.chatgpt'),carried=false;
+if(cg&&text){
+  var enc=encodeURIComponent(text);
+  if(enc.length<=7000){cg.href='https://chatgpt.com/?q='+enc;cg.textContent='開 ChatGPT（問題已帶入）↗';carried=true;}
+  else{cg.href='https://chatgpt.com/';cg.textContent='開 ChatGPT 貼上 ↗';}
+}
+row.classList.add('on');
+row.scrollIntoView({block:'center'});
+return carried;
+}
+function doCopy(text,btn,msgId,okText,aiId){
+/* 先同步試 execCommand，點擊手勢還在，成功率最高 */
+if(execCopy(text)){copyDone(btn,msgId,okText,aiId,text);return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(
+    function(){copyDone(btn,msgId,okText,aiId,text);},
+    function(){copyFail(text,msgId,aiId);});
+}else copyFail(text,msgId,aiId);
+}
+function copyFail(text,msgId,aiId){
+copyMsg(msgId,"這台裝置擋住自動複製。下方文字已經全選好了，長按文字選「複製」；也可以按上面「分享出去」。",false);
+showCopyFallback(text,msgId);
+revealAI(aiId,text);
+}
+function doShare(text,title,msgId,aiId){
+if(navigator.share){
+  navigator.share({title:title,text:text}).then(
+    function(){copyMsg(msgId,"✓ 已分享出去。",true);revealAI(aiId,text);},
+    function(e){
+      if(e&&e.name==="AbortError")return;
+      copyFail(text,msgId,aiId);
+    });
+}else{
+  copyMsg(msgId,"這台裝置沒有分享功能，改用複製：",false);
+  doCopy(text,null,msgId,"已複製，可貼給 AI 追問。",aiId);
+}
+}
+function wireCopyShare(copyId,shareId,msgId,getText,title,okText,askId,aiId){
+var c=$(copyId),sh=$(shareId);
+function fullText(){
+  var t=getText(),ask=askId&&$(askId)?$(askId).value.trim():"";
+  if(ask)t=t.replace(/我的問題是：\s*$/,"我的問題是："+ask);
+  return t;
+}
+if(c)c.addEventListener("click",function(){doCopy(fullText(),c,msgId,okText,aiId);});
+if(sh){
+  if(!navigator.share)sh.style.display="none";
+  else sh.addEventListener("click",function(){doShare(fullText(),title,msgId,aiId);});
+}
 }
 function baziCopyText(c){
   var b=c.birth,lines=[];
@@ -2867,8 +2988,14 @@ html+='<button type="button" class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'
   html+="</div>";
   html+='<div id="zw-detail"></div>';
   html+='<button class="btn2" type="button" data-close="details">收合十二宮盤</button></details>';
-html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-copy">複製紫微命盤文字（可貼給 AI 追問）</button></div>'
-+'<p class="note" id="zw-action-msg"></p>'
+html+='<div class="flexbtns"><label class="ask-lab" for="zw-ask">想問什麼？（選填）</label>'
++'<input class="ask-input" type="text" id="zw-ask" placeholder="例：何時會賺錢？家裡能養動物嗎？">'
++'<button class="btn-copy" type="button" id="zw-copy">一按複製紫微命盤（貼給 AI 追問）</button>'
++'<button class="btn-share" type="button" id="zw-share">↗ 分享出去（選 LINE／AI 等）</button>'
++'<div class="ai-row" id="zw-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
+      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
+      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'+'</div>'
++'<p class="copy-msg" id="zw-action-msg" role="status"></p>'
 +'<p class="note">複製內容含出生資料與完整星盤（含小星雜曜、十二神），貼給 AI 或傳給別人前請先想清楚隱私。追問詞已經寫在最前面，貼上就能問。</p>';
   html+='<details><summary>紫微排盤規則（點開）</summary><ol class="num">'
     +"<li>命宮由農曆出生月與時辰決定：寅宮起正月順數到出生月，再逆數時辰。</li>"
@@ -2925,14 +3052,8 @@ btn.textContent=label+"："+(off?"已隱藏（點一下顯示）":"顯示中（�
 }
 wireToggle("zw-toggle-misc","hide-misc","雜曜小星");
 wireToggle("zw-toggle-rings","hide-rings","十二神");
-var copyBtn=$("zw-copy");
-if(copyBtn)copyBtn.addEventListener("click",function(){
-var text=ziweiCopyText(z);
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(function(){$("zw-action-msg").textContent="已複製，可貼給 AI 追問。";},
-function(){$("zw-action-msg").textContent="複製失敗，請長按下方文字手動複製。";showCopyFallback(text,"zw-action-msg");});
-}else showCopyFallback(text,"zw-action-msg");
-});
+wireCopyShare("zw-copy","zw-share","zw-action-msg",
+function(){return ziweiCopyText(z);},"紫微命盤","已複製紫微命盤，可貼給 AI 追問。","zw-ask","zw-ai");
 $("out-zw").scrollIntoView({block:"start"});
 }
 
@@ -5312,7 +5433,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone22</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone23</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
