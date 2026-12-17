@@ -201,6 +201,43 @@ tr.nm-main td{background:#fbe3c2}
 .nm-bz-explain .dict-link{font-size:.88em;font-weight:600}
 #nm-xi button.first{box-shadow:inset 0 0 0 3px #ffd98a}
 #nm-xi button.first::after{content:"★"}
+/* 嫻嫻派（自製） */
+.mp-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}
+.mp-col{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--cream)}
+.mp-col>h3{margin:.05em 0 .55em}
+.mp-col.owner{background:#fdeeda;border-color:#e8b877}
+.mp-name-row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+.mp-name-row .field{flex:1 1 6.5em}
+.mp-emp{border-top:1px dashed var(--line);padding:10px 0 2px;margin-top:10px}
+.mp-emp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.mp-emp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.mp-emp-head b{color:#a63d17}
+.mp-del{background:#fffdf7;color:var(--red);border:1.5px solid #e0a08a;border-radius:999px;padding:4px 14px;font-size:.92em;font-weight:700;cursor:pointer;min-height:2.2rem}
+.mp-person{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0;background:#fffdf7}
+.mp-person.owner{background:#fdeeda;border-color:#e8b877}
+.mp-person h3{margin:.05em 0 .4em}
+.mp-strokes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.mp-stroke-item{display:inline-flex;align-items:center;gap:4px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:3px 6px 3px 10px}
+.mp-stroke-item .c{font-size:1.25em;font-weight:800}
+.mp-stroke-item input{width:3.6em;text-align:center;padding:4px 1px;font-weight:700}
+.mp-grids{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:9px 0 4px}
+.mp-grid{border:1px solid var(--line);border-radius:11px;background:var(--cream);text-align:center;padding:8px 2px;line-height:1.45}
+.mp-grid.main{border:2px solid var(--gold);background:#fbe3c2}
+.mp-grid .gn{font-weight:800;color:#a63d17;font-size:.92em}
+.mp-grid .gv{font-size:1.45em;font-weight:800;line-height:1.25}
+.mp-grid .gw{font-weight:800;font-size:1.1em}
+.mp-vs{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.mp-vs-box{flex:1 1 12em;border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--cream);line-height:1.65}
+.mp-vs-box.owner{background:#fdeeda;border-color:#e8b877}
+.mp-vs-arrow{align-self:center;font-weight:900;color:var(--gold);font-size:1.3em}
+.mp-verdict{font-size:1.14em;font-weight:800;line-height:1.6;margin:.45em 0 .25em}
+.mp-badge{display:inline-block;border-radius:999px;padding:2px 15px;color:#fff;font-weight:800;white-space:nowrap}
+.mp-badge.shengwo{background:#2e7d32}.mp-badge.tong{background:#5b8c5a}.mp-badge.wosheng{background:#b8860b}
+.mp-badge.woke{background:#d2691e}.mp-badge.kewo{background:#b83a26}
+.mp-rank{margin:.4em 0 .6em;padding-left:1.6em}
+.mp-rank li{margin:.42em 0;line-height:1.6}
+@media(max-width:720px){.mp-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.mp-grids{gap:4px}.mp-grid{padding:6px 1px;font-size:.88em}.mp-grid .gv{font-size:1.2em}.mp-grid .luck{padding:1px 7px;font-size:.9em}}
 @media print{.tabs,.flexbtns,form{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -240,11 +277,26 @@ tr.nm-main td{background:#fbe3c2}
 </section>
 
 <section class="panel" id="panel-name">
-<div class="card"><h2>姓名分析（四派一起看）</h2>
-<p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定，最多比 3 組；按鑑定後輸入區會自動收合。</p>
+<div class="card"><h2>姓名分析（五派一起看）</h2>
+<p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定，最多比 3 組；按鑑定後輸入區會自動收合。第五派「嫻嫻派」在下方另外輸入主人與員工（或我與朋友）分析。</p>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
+</div>
+<div class="card"><h2>嫻嫻派（自製）</h2>
+<p class="note" id="mp-intro">主人一欄、員工一欄（員工可加多位逐一分析）；也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
+<div id="mp-summary" style="display:none"></div>
+<div id="form-mp"></div>
+<details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
+<ol class="num">
+<li><b>本站自製派別。</b>「嫻嫻派」是本站自己設計的看法，不是古書或哪一家的算法，標明自製、僅供參考。</li>
+<li><b>只用熊崎三才五格。</b>每個人只算天格、人格、地格、外格、總格與三才配置，不看八字、不看生肖、不看紫微，也不用填生日。</li>
+<li><b>以主人（或我）為「我」，用我生我剋看關係。</b>以總格五行生剋為主、人格五行為輔：對方生我，是他幫我、得力好用；我生對方，是我付出栽培、比較耗心力；我剋對方，是我管得住、壓得住，但對方壓力大；對方剋我，是有摩擦、容易不服或頂撞（例如主人總格屬火、員工總格屬水，水剋火，就容易磨擦）；同五行是同類好溝通，但也可能互不相讓。</li>
+<li><b>兩種關係可選：</b>「主人與員工」看帶人合不合；「朋友與朋友」欄位改成「我」與「朋友」，一樣用我生我剋直白形容，相處建議照朋友關係寫。</li>
+<li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
+</ol>
+<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
+<div id="out-mp"></div>
 </div>
 <div id="out-nm"></div>
 </section>
@@ -2620,7 +2672,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：宜用部首 "+r.yi.join("、")+"；避忌部首 "+r.ji.join("、")+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。</li>"
+    +"<li>五派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應），加上本站自製的嫻嫻派（主人與員工、或朋友與朋友，只用熊崎三才五格，以主人／我為「我」，總格為主、人格為輔，用我生我剋看兩人合不合；不看八字、生肖、紫微）。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才：天格、人格、地格尾數定五行（1,2木 3,4火 5,6土 7,8金 9,0水），看相生、比和或相剋。</li>"
@@ -2632,6 +2684,288 @@ function nmRulesHTML(){
     +"<li>生肖宜忌部首表（以字典部首檢查，字中其他偏旁未全查）：</li></ol><ol class=\"num\">"+zodiacRows+"</ol>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81數理吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），短解為本站原創。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合說明</button></details>';
+}
+/* ============ 嫻嫻派（自製）：只用熊崎三才五格，以主人／我為「我」看我生我剋 ============ */
+var mpState=null,mpMode="staff";
+function mpLabels(){
+  return mpMode==="friend"
+    ?{self:"我",other:"朋友",modeLabel:"朋友與朋友",rankTitle:"總覽排序（最合得來到最摩擦）"}
+    :{self:"主人",other:"員工",modeLabel:"主人與員工",rankTitle:"總覽排序（最得力到最摩擦）"};
+}
+function mpFormHTML(){
+  return '<form id="form-mp-inner" autocomplete="off">'
+    +'<div class="row"><div class="field"><span class="lab">關係選擇</span>'
+    +'<span class="seg seg-wrap" id="mp-mode"><button type="button" data-v="staff" class="on">主人與員工</button>'
+    +'<button type="button" data-v="friend">朋友與朋友</button></span></div></div>'
+    +'<div class="mp-cols">'
+    +'<div class="mp-col owner"><h3 id="mp-self-title">主人姓名</h3>'
+    +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
+    +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
+    +'<div class="field"><label for="mp-owner-giv">名字</label>'
+    +'<input type="text" id="mp-owner-giv" placeholder="例：小明" autocomplete="off"></div></div>'
+    +'<p class="note" id="mp-self-note">以主人為「我」，看員工對主人是生、是剋。</p></div>'
+    +'<div class="mp-col"><h3 id="mp-other-title">員工姓名</h3><div id="mp-others"></div>'
+    +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位員工</button></div></div>'
+    +"</div>"
+    +'<div class="row" style="margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
+    +'<p class="err" id="mp-err" role="alert"></p></form>';
+}
+function mpOtherRowHTML(){
+  return '<div class="mp-emp"><div class="mp-emp-head"><b class="mp-emp-label">員工 1</b>'
+    +'<button class="mp-del" type="button">刪除</button></div>'
+    +'<div class="mp-name-row"><div class="field"><label>姓氏</label>'
+    +'<input type="text" class="mp-sur" placeholder="例：林／歐陽" autocomplete="off"></div>'
+    +'<div class="field"><label>名字</label>'
+    +'<input type="text" class="mp-giv" placeholder="例：小華" autocomplete="off"></div></div></div>';
+}
+function mpRenumber(){
+  var L=mpLabels(),rows=document.querySelectorAll("#mp-others .mp-emp");
+  rows.forEach(function(row,i){
+    row.querySelector(".mp-emp-label").textContent=L.other+" "+(i+1);
+    row.querySelector(".mp-del").style.display=rows.length>1?"":"none";
+  });
+  $("mp-add").textContent="＋加一位"+L.other;
+}
+function mpAddOther(){
+  var rows=document.querySelectorAll("#mp-others .mp-emp");
+  if(rows.length>=20){$("mp-err").textContent="最多先分析 20 位，分批看比較清楚。";return;}
+  $("mp-err").textContent="";
+  $("mp-others").insertAdjacentHTML("beforeend",mpOtherRowHTML());
+  mpRenumber();
+}
+function mpSetMode(mode){
+  if(mode===mpMode)return;
+  mpMode=mode;
+  var L=mpLabels();
+  $("mp-self-title").textContent=L.self+"姓名";
+  $("mp-other-title").textContent=L.other+"姓名";
+  $("mp-self-note").textContent=mpMode==="friend"
+    ?"以我為「我」，看朋友對我是生、是剋。"
+    :"以主人為「我」，看員工對主人是生、是剋。";
+  mpRenumber();
+  if(mpState){
+    mpState=null;$("out-mp").innerHTML="";
+    $("mp-err").textContent="已切換成「"+L.modeLabel+"」，按開始分析重新看。";
+  }
+}
+function mpCheckName(surEl,givEl,who){
+  var sur=surEl.value.trim(),giv=givEl.value.trim();
+  if(!sur&&!giv)return null;
+  if(!sur){flagField(surEl,who+"還沒填姓氏。",$("mp-err"));return false;}
+  if(!giv){flagField(givEl,who+"還沒填名字。",$("mp-err"));return false;}
+  if(Array.from(sur).length>2){flagField(surEl,who+"姓氏最多兩個字（單姓或複姓），請檢查。",$("mp-err"));return false;}
+  if(Array.from(giv).length>3){flagField(givEl,who+"名字最多三個字，請檢查。",$("mp-err"));return false;}
+  return {surname:sur,given:giv,overrides:{}};
+}
+function mpSubmit(){
+  var L=mpLabels();
+  var owner=mpCheckName($("mp-owner-sur"),$("mp-owner-giv"),L.self);
+  if(owner===false)return;
+  if(!owner){flagField($("mp-owner-sur"),"還沒填"+L.self+"的姓氏，先填"+L.self+"姓名再分析。",$("mp-err"));return;}
+  var others=[],rows=document.querySelectorAll("#mp-others .mp-emp");
+  for(var i=0;i<rows.length;i++){
+    var entry=mpCheckName(rows[i].querySelector(".mp-sur"),rows[i].querySelector(".mp-giv"),L.other+" "+(i+1));
+    if(entry===false)return;
+    if(entry)others.push(entry);
+  }
+  if(!others.length){
+    flagField(rows[0].querySelector(".mp-sur"),"還沒填"+L.other+"姓名，至少填一位"+L.other+"再分析。",$("mp-err"));return;
+  }
+  $("mp-err").textContent="";
+  mpState={mode:mpMode,owner:owner,others:others};
+  renderMpResults();
+  var summary="嫻嫻派｜"+L.modeLabel+"："+L.self+" "+owner.surname+owner.given
+    +"｜"+L.other+" "+others.map(function(o){return o.surname+o.given;}).join("、");
+  $("mp-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summary)
+    +'</span><button type="button" class="btn2" id="mp-edit-btn">更改</button></div>';
+  $("mp-summary").style.display="block";
+  $("form-mp").style.display="none";
+  $("mp-intro").style.display="none";
+  $("mp-about").style.display="none";
+  $("mp-edit-btn").addEventListener("click",function(){
+    $("mp-summary").style.display="none";
+    $("form-mp").style.display="";
+    $("mp-intro").style.display="";
+    $("mp-about").style.display="";
+    $("form-mp").scrollIntoView({block:"start"});
+  });
+  $("out-mp").scrollIntoView({block:"start"});
+}
+/* 以「我」為準：對方五行相對我的關係 */
+function mpRel(selfWx,otherWx){
+  var r=(WX.indexOf(otherWx)-WX.indexOf(selfWx)+5)%5;
+  return ["tong","wosheng","woke","kewo","shengwo"][r]; /*同／我生／我剋／剋我／生我*/
+}
+var MP_SCORE={shengwo:4,tong:3,wosheng:2,woke:1,kewo:0};
+var MP_SHENG_IMG={"木火":"像添柴，火越燒越旺","火土":"像火燒完留下灰土","土金":"像土裡生出礦金","金水":"像金屬凝出水珠","水木":"像澆水，樹木長大"};
+var MP_KE_IMG={"水火":"像水澆火，火被壓下去","火金":"像火燒鐵器，鐵被燒得變形","金木":"像刀砍木頭","木土":"像樹根抓住泥土","土水":"像土擋住水流"};
+function mpWx(w){return '<b style="color:'+WX_COLOR[w]+'">'+w+"</b>";}
+function mpRelText(rel,selfWx,otherWx){
+  /* 回傳 {badge,verdict,explain,advice}，依關係模式用直白話講 */
+  var L=mpLabels(),S=L.self,O=L.other;
+  var shengImg=MP_SHENG_IMG[otherWx+selfWx]||"",keImg=MP_KE_IMG[otherWx+selfWx]||"";
+  var woShengImg=MP_SHENG_IMG[selfWx+otherWx]||"",woKeImg=MP_KE_IMG[selfWx+otherWx]||"";
+  if(mpMode==="friend"){
+    if(rel==="shengwo")return {badge:"生我・他幫我",cls:"shengwo",
+      verdict:"朋友生我，這位朋友是來幫我的。",
+      explain:"朋友總格屬"+mpWx(otherWx)+"、我總格屬"+mpWx(selfWx)+"，"+otherWx+"生"+selfWx+(shengImg?"（"+shengImg+"）":"")
+        +"。直白講：他對你好、願意挺你，你有事他會幫、心情不好他接得住，跟他在一起你比較有力氣，是貴人型朋友。",
+      advice:"相處建議：珍惜這份好意，有來有往、適時回報，不要只接受不付出；他幫你時記在心裡，朋友才走得長久。"};
+    if(rel==="wosheng")return {badge:"我生・我付出照顧",cls:"wosheng",
+      verdict:"我生朋友，我付出照顧他比較多。",
+      explain:"我總格屬"+mpWx(selfWx)+"、朋友總格屬"+mpWx(otherWx)+"，"+selfWx+"生"+otherWx+(woShengImg?"（"+woShengImg+"）":"")
+        +"。直白講：多半是你在照顧他、替他想、幫他收尾，他跟你在一起受惠；你不計較時很溫暖，但久了你會累，也可能覺得不平衡。",
+      advice:"相處建議：付出要有界線，幫忙量力而為；也讓他有機會回報你，不要什麼都自己扛，關係才不會一面倒。"};
+    if(rel==="woke")return {badge:"我剋・我壓得住他",cls:"woke",
+      verdict:"我剋朋友，我壓得住他，他比較聽我的。",
+      explain:"我總格屬"+mpWx(selfWx)+"、朋友總格屬"+mpWx(otherWx)+"，"+selfWx+"剋"+otherWx+(woKeImg?"（"+woKeImg+"）":"")
+        +"。直白講：相處時多半你說了算，他會配合、不太敢反對；但他心裡可能有壓力或委屈，不敢講出來，久了會悶著疏遠。",
+      advice:"相處建議：少一點強勢，多聽他講完；決定事情前問他的意見，給他面子和台階，他才敢跟你講真心話。"};
+    if(rel==="kewo")return {badge:"剋我・容易摩擦",cls:"kewo",
+      verdict:"朋友剋我，他跟我容易摩擦、不太服我。",
+      explain:"朋友總格屬"+mpWx(otherWx)+"、我總格屬"+mpWx(selfWx)+"，"+otherWx+"剋"+selfWx+(keImg?"（"+keImg+"）":"")
+        +"。直白講：你們容易意見不合、講話擦槍走火，他不太服你、愛跟你唱反調，親近時開心，吵起來也傷。不是誰對誰錯，是氣場先打架。",
+      advice:"相處建議：不要硬碰硬，吵架先冷靜再講；把界線講清楚，合不來的事少一起做。真心朋友不怕距離，適當保持距離反而長久。"};
+    return {badge:"同五行・好聊",cls:"tong",
+      verdict:"同五行，同類好聊，但可能互不相讓。",
+      explain:"你們總格同屬"+mpWx(selfWx)+"，興趣、脾氣、笑點都像，聊得來、默契好，在一起輕鬆；但同類也容易比高下、爭誰對誰錯，僵起來誰也不先低頭。",
+      advice:"相處建議：有爭執先退一步，誰先讓誰不吃虧；分工或出錢的事先講清楚，不要讓面子傷了感情。"};
+  }
+  if(rel==="shengwo")return {badge:"生我・得力好用",cls:"shengwo",
+    verdict:O+"生"+S+"，這位"+O+"是來幫"+S+"的，得力好用。",
+    explain:O+"總格屬"+mpWx(otherWx)+"、"+S+"總格屬"+mpWx(selfWx)+"，"+otherWx+"生"+selfWx+(shengImg?"（"+shengImg+"）":"")
+      +"。直白講：他天生就是來幫你的，做事會替你想、補你不足的地方，交代下去比較放心，忙的時候他能扛事，是得力助手型。",
+    advice:"相處建議：多信任、給舞台，重要的事可以交辦；好用也要記得肯定和回報，別把他的幫忙當理所當然，人才留得住。"};
+  if(rel==="wosheng")return {badge:"我生・主人付出栽培",cls:"wosheng",
+    verdict:S+"生"+O+"，"+S+"要付出栽培，"+O+"受惠。",
+    explain:S+"總格屬"+mpWx(selfWx)+"、"+O+"總格屬"+mpWx(otherWx)+"，"+selfWx+"生"+otherWx+(woShengImg?"（"+woShengImg+"）":"")
+      +"。直白講：你像老師又像家長，要教、要帶、要給資源，他跟著你成長很快、也受惠；代價是你比較耗心力，很多事要你盯著才放心。",
+    advice:"相處建議：先把方法教清楚、標準講明白，再慢慢放手，設好期限檢查，不要事事代勞；栽培的同時也講清期待，免得你付出很多、他卻覺得理所當然。"};
+  if(rel==="woke")return {badge:"我剋・管得住但壓力大",cls:"woke",
+    verdict:S+"剋"+O+"，"+S+"管得住，"+O+"服從但壓力大。",
+    explain:S+"總格屬"+mpWx(selfWx)+"、"+O+"總格屬"+mpWx(otherWx)+"，"+selfWx+"剋"+otherWx+(woKeImg?"（"+woKeImg+"）":"")
+      +"。直白講：你講話他會聽、規矩壓得住，不太敢造反，帶起來省事；但他心裡壓力大、怕你，有話不敢講，悶久了可能想離開。",
+    advice:"相處建議：規矩清楚就好，少用罵的；多給肯定、留台階，重要話私下講。壓得住之外，也讓他敢講真話，團隊才走得久。"};
+  if(rel==="kewo")return {badge:"剋我・有摩擦",cls:"kewo",
+    verdict:O+"剋"+S+"，容易有摩擦、不服或頂撞。",
+    explain:O+"總格屬"+mpWx(otherWx)+"、"+S+"總格屬"+mpWx(selfWx)+"，"+otherWx+"剋"+selfWx+(keImg?"（"+keImg+"）":"")
+      +"。直白講：你講東他想西，不太服管、容易頂嘴，你越壓他越反彈，管他最花力氣；不是他一定不好，是你們的氣場先打架。",
+    advice:"相處建議：不要硬碰硬，講道理、給理由，把規矩先講明、白紙黑字，功過分明；給他能發揮又不越界的位置。若長期磨擦又改不了，不要勉強，換位置或放手都比硬撐好。"};
+  return {badge:"同五行・好溝通",cls:"tong",
+    verdict:"同五行，同類好溝通，但可能互不相讓。",
+    explain:"你們總格同屬"+mpWx(selfWx)+"，想法、脾氣、做事節奏都像，講話一聽就懂、默契好，帶起來順；但同類也容易比高下，意見不同時誰也不服誰，會僵住。",
+    advice:"相處建議：分工先講清楚，誰負責什麼、誰做最後決定；有爭執看規矩和結果，不要比面子，默契就能變成戰力。"};
+}
+function mpRenNote(totalRel,renRel){
+  var L=mpLabels();
+  if(renRel===totalRel)return "輔助看人格：人格也是同樣的關係，這個味道更明顯，平常相處就感覺得出來。";
+  if(renRel==="shengwo")return "輔助看人格：人格是"+L.other+"生"+L.self+"，私下他其實願意挺你，能緩和總格的關係。";
+  if(renRel==="wosheng")return "輔助看人格：人格是"+L.self+"生"+L.other+"，平常你還要多教、多照顧他一點。";
+  if(renRel==="woke")return "輔助看人格：人格是"+L.self+"剋"+L.other+"，個性上你壓得住他，講話他多半會聽。";
+  if(renRel==="kewo")return "輔助看人格：人格是"+L.other+"剋"+L.self+"，個性上他也容易頂你，講話要留餘地。";
+  return "輔助看人格：人格同五行，想法接近、好溝通，能緩和不少。";
+}
+function mpPersonHTML(res,roleLabel,isOwner,personKey){
+  var full=res.entry.surname+res.entry.given;
+  var html='<div class="mp-person'+(isOwner?" owner":"")+'"><h3>'+esc(roleLabel)+"："+esc(full)+"</h3>";
+  html+='<div class="mp-strokes"><span class="note">康熙筆畫（可修正）：</span>'
+    +res.infos.map(function(info){
+      return '<span class="mp-stroke-item"><span class="c">'+esc(info.ch)+"</span>"
+        +'<input type="number" min="1" max="40" class="mp-stroke" data-person="'+personKey+'" data-idx="'+info.idx
+        +'" value="'+(info.strokes||"")+'" placeholder="填" aria-label="'+esc(info.ch)+'的康熙筆畫，可修正"></span>';
+    }).join("")+"</div>";
+  var notes=[];
+  res.infos.forEach(function(info){
+    if(info.dbStrokes==null)notes.push("「"+info.ch+"」資料庫查不到筆畫，請自己填（不亂猜）");
+    else if(info.strokes!==info.dbStrokes)notes.push("「"+info.ch+"」筆畫已修正為 "+info.strokes+" 畫（資料庫 "+info.dbStrokes+" 畫）");
+  });
+  if(notes.length)html+='<p class="note"><span class="red">'+esc(notes.join("；"))+"。</span></p>";
+  if(!res.grids){
+    html+='<p class="note">筆畫填好後，這裡會顯示五格、三才與關係分析。</p></div>';
+    return html;
+  }
+  html+='<div class="mp-grids">'+res.grids.map(function(g){
+    return '<div class="mp-grid'+(g.main?" main":"")+'"><div class="gn">'+g.name+(g.main?"★":"")+'</div>'
+      +'<div class="gv">'+g.value+'</div><div>【<span class="gw" style="color:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>】</div>"
+      +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></div>";
+  }).join("")+"</div>";
+  var sc=res.sancai;
+  html+='<p class="nm-sancai">三才配置：天格'+wxSpan(sc.t,sc.t)+" → 人格"+wxSpan(sc.r,sc.r)+" → 地格"+wxSpan(sc.d,sc.d)
+    +' <span class="luck '+(sc.score===2?"luck-ji":(sc.score===1?"luck-ban":"luck-xiong"))+'">'+esc(sc.label)+"</span></p></div>";
+  return html;
+}
+function mpVsBox(label,res){
+  var ren=res.grids[1],zong=res.grids[4];
+  return '<div class="mp-vs-box"><b>'+esc(label)+" "+esc(res.entry.surname+res.entry.given)+"</b><br>"
+    +"總格 "+zong.value+"【"+mpWx(zong.wx)+"】（"+zong.luck.label+"）<br>"
+    +"人格 "+ren.value+"【"+mpWx(ren.wx)+"】（"+ren.luck.label+"）</div>";
+}
+function renderMpResults(){
+  if(!mpState)return;
+  mpMode=mpState.mode;
+  var L=mpLabels();
+  var ownerRes=nmAnalyzeName(mpState.owner);
+  var otherRes=mpState.others.map(function(entry){return nmAnalyzeName(entry);});
+  var html="<h3>嫻嫻派分析結果（"+L.modeLabel+"）</h3>";
+  html+=mpPersonHTML(ownerRes,L.self,true,"owner");
+  var ranked=[];
+  otherRes.forEach(function(res,i){
+    html+=mpPersonHTML(res,L.other+" "+(i+1),false,String(i));
+    if(!ownerRes.grids||!res.grids){
+      html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看關係分析。</p>";
+      return;
+    }
+    var selfZong=ownerRes.grids[4].wx,otherZong=res.grids[4].wx;
+    var selfRen=ownerRes.grids[1].wx,otherRen=res.grids[1].wx;
+    var totalRel=mpRel(selfZong,otherZong),renRel=mpRel(selfRen,otherRen);
+    var t=mpRelText(totalRel,selfZong,otherZong);
+    html+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
+      +'<span class="mp-vs-arrow">對</span>'+mpVsBox(L.other,res)+"</div>";
+    html+='<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+esc(t.verdict)+"</p>";
+    html+="<p>"+t.explain+"</p>";
+    html+="<p>"+esc(mpRenNote(totalRel,renRel))+"</p>";
+    html+="<p>"+esc(t.advice)+"</p>";
+    ranked.push({name:res.entry.surname+res.entry.given,badge:t.badge,cls:t.cls,verdict:t.verdict,
+      score:MP_SCORE[totalRel]*2+MP_SCORE[renRel]});
+  });
+  if(otherRes.length>1&&ranked.length){
+    ranked.sort(function(a,b){return b.score-a.score;});
+    html+='<div class="mp-person"><h3>'+esc(L.rankTitle)+"</h3><ol class=\"mp-rank\">"
+      +ranked.map(function(r){
+        return "<li><b>"+esc(r.name)+'</b> <span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+esc(r.verdict)+"</li>";
+      }).join("")+"</ol>";
+    if(ranked.length<otherRes.length)
+      html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
+    html+='<p class="note">排序以總格五行生剋為主、人格五行為輔。</p></div>';
+  }
+  html+='<p class="basis">依據：嫻嫻派（本站自製）只用熊崎三才五格，不看八字、生肖、紫微；以'+esc(L.self)
+    +"為「我」，總格為主、人格為輔，用我生我剋直白形容。僅供參考，人合不合還是看實際相處。</p>";
+  $("out-mp").innerHTML=html;
+  document.querySelectorAll(".mp-stroke").forEach(function(input){
+    input.addEventListener("change",function(){
+      var y=window.scrollY;
+      var person=input.getAttribute("data-person"),idx=Number(input.getAttribute("data-idx"));
+      var v=input.value.trim();
+      var entry=person==="owner"?mpState.owner:mpState.others[Number(person)];
+      entry.overrides[idx]=v===""?null:Number(v);
+      renderMpResults();
+      window.scrollTo(0,y);
+    });
+  });
+}
+function initMp(){
+  $("form-mp").innerHTML=mpFormHTML();
+  mpAddOther();
+  wireSeg("mp-mode",mpSetMode);
+  $("mp-add").addEventListener("click",mpAddOther);
+  $("mp-others").addEventListener("click",function(e){
+    if(!e.target.classList.contains("mp-del"))return;
+    var rows=document.querySelectorAll("#mp-others .mp-emp");
+    if(rows.length<=1)return;
+    e.target.closest(".mp-emp").remove();
+    mpRenumber();
+  });
+  $("form-mp-inner").addEventListener("submit",function(e){e.preventDefault();mpSubmit();});
 }
 function init(){
   $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤"});
@@ -2667,6 +3001,7 @@ function init(){
     });
   });
   $("form-nm-inner").addEventListener("submit",function(e){e.preventDefault();submitName();});
+  initMp();
   refreshSavedSelects();renderSaved();
   $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k){
     return "<li><b>"+esc(k)+"</b>："+esc(GLOSSARY[k])+"</li>";}).join("");
@@ -2701,7 +3036,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone4</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone5</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
