@@ -250,6 +250,11 @@ tr.nm-main td{background:#fbe3c2}
 .mp-total{font-size:1.05em;line-height:1.65}
 .mp-fortune-btn{text-decoration:none;display:inline-block}
 .mp-person .flexbtns{align-items:center;margin:4px 0 8px}
+#mp-saved-box{margin-top:14px}
+.mp-saved-item{background:#fffdf7;margin:8px 0}
+.mp-saved-item>summary{color:var(--txt);line-height:1.55}
+.mp-saved-item .flexbtns{margin:8px 0 6px;align-items:center}
+.mp-save-msg{color:var(--green);font-weight:700}
 @media(max-width:720px){.mp-cols{grid-template-columns:1fr}}
 @media(max-width:560px){.mp-grids{gap:4px}.mp-grid{padding:6px 1px;font-size:.88em}.mp-grid .gv{font-size:1.2em}.mp-grid .luck{padding:1px 7px;font-size:.9em}}
 @media print{.tabs,.flexbtns,form{display:none}body{background:#fff;color:#000}}
@@ -308,21 +313,26 @@ tr.nm-main td{background:#fbe3c2}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<p class="note" id="mp-intro">命主一欄、想問的名字一欄（想問的名字可加多位逐一分析，結果出來後也能隨時再加）；生肖選填，填了多看生肖關係與名字部首宜忌。也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
+<p class="note" id="mp-intro">命主（我）一欄、想問的名字一欄（想問的名字最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔）；生肖選填，填了多看生肖關係與名字部首宜忌。也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
-<li><b>專看合不合。</b>「嫻嫻派」專門看命主與對方、朋友與朋友合不合，僅供參考。</li>
-<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：命主與想問的名字都點了生肖，就多看兩層——生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首對該生肖的宜忌，並與五格生剋一起給總評，衝突時會講清哪邊強哪邊弱；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，連到肉丸擇日天書的生肖運勢（該站不支援網址帶生肖，開過去後到「生肖運勢」選該生肖）。</li>
-<li><b>以命主（或我）為「我」，用我生我剋看關係。</b>以總格五行生剋為主、人格五行為輔：對方生我，是他幫我、得力好用；我生對方，是我付出栽培、比較耗心力；我剋對方，是我管得住、壓得住，但對方壓力大；對方剋我，是有摩擦、容易不服或頂撞（例如命主總格屬火、對方總格屬水，水剋火，就容易磨擦）；同五行是同類好溝通，但也可能互不相讓。</li>
-<li><b>兩種關係可選：</b>「命主與對方」看帶人合不合；「朋友與朋友」欄位改成「我」與「朋友」，一樣用我生我剋直白形容，相處建議照朋友關係寫。</li>
-<li><b>每位都有「影響與注意事項」</b>：這個名字對命主的影響、相處要注意什麼、適合怎麼用他（朋友模式是適合怎麼相處），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主與已有名字，新名字會併入結果與總覽排序。</li>
+<li><b>專看合不合。</b>「嫻嫻派」專門看命主（我）與對方、朋友與朋友合不合，僅供參考。</li>
+<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：命主（我）與想問的名字都點了生肖，就多看兩層——生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首對該生肖的宜忌，並與五格生剋一起給總評，衝突時會講清哪邊強哪邊弱；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，連到肉丸擇日天書的生肖運勢（該站不支援網址帶生肖，開過去後到「生肖運勢」選該生肖）。</li>
+<li><b>以命主（我）為準，用我生我剋看關係。</b>以總格五行生剋為主、人格五行為輔：對方生我，是他幫我、得力好用；我生對方，是我付出栽培、比較耗心力；我剋對方，是我管得住、壓得住，但對方壓力大；對方剋我，是有摩擦、容易不服或頂撞（例如命主（我）總格屬火、對方總格屬水，水剋火，就容易磨擦）；同五行是同類好溝通，但也可能互不相讓。</li>
+<li><b>兩種關係可選：</b>「命主（我）與對方」看帶人合不合；「朋友與朋友」欄位改成「我」與「朋友」，一樣用我生我剋直白形容，相處建議照朋友關係寫。</li>
+<li><b>每位都有「影響與注意事項」</b>：這個名字對命主（我）的影響、相處要注意什麼、適合怎麼用他（朋友模式是適合怎麼相處），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序。</li>
+<li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
 <button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="out-mp"></div>
 <div id="mp-quick-add"></div>
+<details id="mp-saved-box"><summary>已存紀錄（點開）</summary>
+<p class="note">問過的分析存在這台裝置的瀏覽器裡，不上傳。點一筆看摘要，可載入重新分析或刪除；清除瀏覽器資料會一併刪掉。</p>
+<div id="mp-saved-list"></div>
+<button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 </div>
 </section>
 
@@ -2694,7 +2704,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：宜用部首 "+r.yi.join("、")+"；避忌部首 "+r.ji.join("、")+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以熊崎三才五格為主，以命主／我為「我」、總格為主、人格為輔，用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌、與五格一起給總評；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以熊崎三才五格為主，以命主（我）為準、總格為主、人格為輔，用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌、與五格一起給總評；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才：天格、人格、地格尾數定五行（1,2木 3,4火 5,6土 7,8金 9,0水），看相生、比和或相剋。</li>"
@@ -2709,11 +2719,12 @@ function nmRulesHTML(){
 }
 /* ============ 嫻嫻派：只用熊崎三才五格，以命主／我為「我」看我生我剋 ============ */
 var mpState=null,mpMode="staff";
-function mpLabels(){
-  return mpMode==="friend"
+function mpLabelsFor(mode){
+return mode==="friend"
     ?{self:"我",other:"朋友",otherTitle:"朋友姓名",rowLabel:"朋友",addLabel:"＋加一位朋友",addMoreLabel:"＋再加一位朋友",fillName:"朋友姓名",fillPerson:"朋友",modeLabel:"朋友與朋友",rankTitle:"總覽排序（最合得來到最摩擦）"}
-    :{self:"命主",other:"對方",otherTitle:"想問的名字",rowLabel:"想問的名字",addLabel:"＋加一位想問的名字",addMoreLabel:"＋再加一個想問的名字",fillName:"想問的名字",fillPerson:"想問的人",modeLabel:"命主與對方",rankTitle:"總覽排序（最得力到最摩擦）"};
+    :{self:"命主（我）",other:"對方",otherTitle:"想問的名字",rowLabel:"想問的名字",addLabel:"＋加一位想問的名字",addMoreLabel:"＋再加一個想問的名字",fillName:"想問的名字",fillPerson:"想問的人",modeLabel:"命主（我）與對方",rankTitle:"總覽排序（最得力到最摩擦）"};
 }
+function mpLabels(){return mpLabelsFor(mpMode);}
 function mpLetter(i){return String.fromCharCode(65+i);} /*最多20位，A到T*/
 function mpZodiacPickerHTML(id){
   return '<div class="mp-zodiac"><span class="lab">生肖（選填，再點一次取消）</span><br>'
@@ -2728,18 +2739,19 @@ function mpZodiacOf(scopeEl){
 function mpFormHTML(){
   return '<form id="form-mp-inner" autocomplete="off">'
     +'<div class="row"><div class="field"><span class="lab">關係選擇</span>'
-    +'<span class="seg seg-wrap" id="mp-mode"><button type="button" data-v="staff" class="on">命主與對方</button>'
+    +'<span class="seg seg-wrap" id="mp-mode"><button type="button" data-v="staff" class="on">命主（我）與對方</button>'
     +'<button type="button" data-v="friend">朋友與朋友</button></span></div></div>'
     +'<div class="mp-cols">'
-    +'<div class="mp-col owner"><h3 id="mp-self-title">命主姓名</h3>'
+    +'<div class="mp-col owner"><h3 id="mp-self-title">命主（我）姓名</h3>'
     +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
     +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
     +'<div class="field"><label for="mp-owner-giv">名字</label>'
     +'<input type="text" id="mp-owner-giv" placeholder="例：小明" autocomplete="off"></div></div>'
     +mpZodiacPickerHTML("mp-owner-zodiac")
-    +'<p class="note" id="mp-self-note">以命主為「我」，看對方對命主是生、是剋。</p></div>'
+    +'<p class="note" id="mp-self-note">以命主（我）為準，看對方對我是生、是剋。</p></div>'
     +'<div class="mp-col"><h3 id="mp-other-title">想問的名字</h3><div id="mp-others"></div>'
-    +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div></div>'
+    +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div>'
++'<p class="note" id="mp-max-note">想問的名字最多 20 人（A–T）。</p></div>'
     +"</div>"
     +'<div class="row" style="margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
     +'<p class="err" id="mp-err" role="alert"></p></form>';
@@ -2758,8 +2770,9 @@ function mpRenumber(){
   rows.forEach(function(row,i){
     row.querySelector(".mp-emp-label").textContent=L.rowLabel+" "+mpLetter(i);
     row.querySelector(".mp-del").style.display=rows.length>1?"":"none";
-  });
-  $("mp-add").textContent=L.addLabel;
+  }); $("mp-add").textContent=L.addLabel;
+var mn=$("mp-max-note");
+if(mn)mn.textContent=L.rowLabel+"最多 20 人（A–T），目前 "+rows.length+" 人。";
 }
 function mpAddOther(){
   var rows=document.querySelectorAll("#mp-others .mp-emp");
@@ -2768,16 +2781,21 @@ function mpAddOther(){
   $("mp-others").insertAdjacentHTML("beforeend",mpOtherRowHTML());
   mpRenumber();
 }
+function mpApplyModeUI(){
+var L=mpLabels();
+segSet("mp-mode",mpMode);
+$("mp-self-title").textContent=L.self+"姓名";
+$("mp-other-title").textContent=L.otherTitle;
+$("mp-self-note").textContent=mpMode==="friend"
+?"以我為準，看朋友對我是生、是剋。"
+:"以命主（我）為準，看對方對我是生、是剋。";
+mpRenumber();
+}
 function mpSetMode(mode){
-  if(mode===mpMode)return;
-  mpMode=mode;
-  var L=mpLabels();
-  $("mp-self-title").textContent=L.self+"姓名";
-  $("mp-other-title").textContent=L.otherTitle;
-  $("mp-self-note").textContent=mpMode==="friend"
-    ?"以我為「我」，看朋友對我是生、是剋。"
-    :"以命主為「我」，看對方對命主是生、是剋。";
-  mpRenumber();
+if(mode===mpMode)return;
+mpMode=mode;
+var L=mpLabels();
+mpApplyModeUI();
   if(mpState){
     mpState=null;$("out-mp").innerHTML="";$("mp-quick-add").innerHTML="";
     $("mp-err").textContent="已切換成「"+L.modeLabel+"」，按開始分析重新看。";
@@ -2813,13 +2831,12 @@ function mpUpdateSummary(){
 function mpSubmit(){
   var L=mpLabels();
   var owner=mpCheckName($("mp-owner-sur"),$("mp-owner-giv"),L.self,segValue("mp-owner-zodiac"));
-  if(owner===false)return;
-  if(!owner){flagField($("mp-owner-sur"),"還沒填"+L.self+"的姓氏，先填"+L.self+"姓名再分析。",$("mp-err"));return;}
+  if(owner===false)return; if(!owner){flagField($("mp-owner-sur"),"還沒填"+L.self+"的姓氏，先填"+L.self+"姓名再分析。",$("mp-err"));return;}
+mpApplyDatasetOv($("mp-owner-sur"),owner);
   var others=[],rows=document.querySelectorAll("#mp-others .mp-emp");
   for(var i=0;i<rows.length;i++){
-    var entry=mpCheckName(rows[i].querySelector(".mp-sur"),rows[i].querySelector(".mp-giv"),L.rowLabel+" "+mpLetter(i),mpZodiacOf(rows[i]));
-    if(entry===false)return;
-    if(entry)others.push(entry);
+    var entry=mpCheckName(rows[i].querySelector(".mp-sur"),rows[i].querySelector(".mp-giv"),L.rowLabel+" "+mpLetter(i),mpZodiacOf(rows[i])); if(entry===false)return;
+if(entry){mpApplyDatasetOv(rows[i],entry);others.push(entry);}
   }
   if(!others.length){
     flagField(rows[0].querySelector(".mp-sur"),"還沒填"+L.fillName+"，至少填一位"+L.fillPerson+"再分析。",$("mp-err"));return;
@@ -2879,7 +2896,7 @@ function mpRelText(rel,selfWx,otherWx){
     explain:O+"總格屬"+mpWx(otherWx)+"、"+S+"總格屬"+mpWx(selfWx)+"，"+otherWx+"生"+selfWx+(shengImg?"（"+shengImg+"）":"")
       +"。直白講：他天生就是來幫你的，做事會替你想、補你不足的地方，交代下去比較放心，忙的時候他能扛事，是得力助手型。",
     advice:"相處建議：多信任、給舞台，重要的事可以交辦；好用也要記得肯定和回報，別把他的幫忙當理所當然，人才留得住。"};
-  if(rel==="wosheng")return {badge:"我生・命主付出栽培",cls:"wosheng",
+  if(rel==="wosheng")return {badge:"我生・命主（我）付出栽培",cls:"wosheng",
     verdict:S+"生"+O+"，"+S+"要付出栽培，"+O+"受惠。",
     explain:S+"總格屬"+mpWx(selfWx)+"、"+O+"總格屬"+mpWx(otherWx)+"，"+selfWx+"生"+otherWx+(woShengImg?"（"+woShengImg+"）":"")
       +"。直白講：你像老師又像家長，要教、要帶、要給資源，他跟著你成長很快、也受惠；代價是你比較耗心力，很多事要你盯著才放心。",
@@ -3118,8 +3135,11 @@ function renderMpResults(){
   mpMode=mpState.mode;
   var L=mpLabels();
   var ownerRes=nmAnalyzeName(mpState.owner);
-  var otherRes=mpState.others.map(function(entry){return nmAnalyzeName(entry);});
-  var addMoreBtn='<div class="flexbtns"><button type="button" class="btn2 mp-add-more">'+esc(L.addMoreLabel)+"</button></div>";
+  var otherRes=mpState.others.map(function(entry){return nmAnalyzeName(entry);}); var mpSig=mpStateSig();
+var mpAlreadySaved=!!mpSig&&mpLoadRecords().some(function(r){return mpRecordSig(r)===mpSig;});
+var addMoreBtn='<div class="flexbtns"><button type="button" class="btn2 mp-add-more">'+esc(L.addMoreLabel)+"</button>"
++'<button type="button" class="btn2 mp-save-btn">'+(mpAlreadySaved?"已存檔 ✓":"存檔這次分析")+"</button>"
++'<span class="mp-save-msg" role="status"></span></div>';
   var html="<h3>嫻嫻派分析結果（"+L.modeLabel+"）</h3>"+addMoreBtn;
   html+=mpPersonHTML(ownerRes,L.self,true,"owner");
   var ranked=[];
@@ -3164,18 +3184,23 @@ function renderMpResults(){
     +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌，並與五格一起給總評。"
       :"生肖沒填，這次只看五格；填了生肖會多看生肖關係與名字部首宜忌。")
     +"僅供參考，人合不合還是看實際相處。</p>";
-  $("out-mp").innerHTML=html;
-  document.querySelectorAll(".mp-add-more").forEach(function(btn){
-    btn.addEventListener("click",mpShowQuickAdd);
-  });
+  $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
+btn.addEventListener("click",mpShowQuickAdd);
+});
+document.querySelectorAll(".mp-save-btn").forEach(function(btn){
+btn.addEventListener("click",mpSaveCurrent);
+});
   document.querySelectorAll(".mp-stroke").forEach(function(input){
     input.addEventListener("change",function(){
       var y=window.scrollY;
       var person=input.getAttribute("data-person"),idx=Number(input.getAttribute("data-idx"));
       var v=input.value.trim();
-      var entry=person==="owner"?mpState.owner:mpState.others[Number(person)];
-      entry.overrides[idx]=v===""?null:Number(v);
-      renderMpResults();
+      var entry=person==="owner"?mpState.owner:mpState.others[Number(person)]; entry.overrides[idx]=v===""?null:Number(v);
+var ovData=JSON.stringify({name:entry.surname+entry.given,overrides:entry.overrides});
+if(person==="owner")$("mp-owner-sur").dataset.ov=ovData;
+else{var rowEl=document.querySelectorAll("#mp-others .mp-emp")[Number(person)];
+if(rowEl)rowEl.dataset.ov=ovData;}
+renderMpResults();
       window.scrollTo(0,y);
     });
   });
@@ -3231,6 +3256,157 @@ function mpQuickAddSubmit(){
   var anchor=$("mp-person-"+(mpState.others.length-1));
   if(anchor)anchor.scrollIntoView({block:"start"});
 }
+/* ============ 嫻嫻派存檔：存在這台裝置 localStorage，不上傳 ============ */
+var MP_LS_KEY="xianxian-pai-saved-v1";
+function mpLoadRecords(){try{var v=JSON.parse(localStorage.getItem(MP_LS_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+function mpStoreRecords(list){try{localStorage.setItem(MP_LS_KEY,JSON.stringify(list));return true;}catch(e){return false;}}
+function mpCloneEntry(e){return {surname:e.surname,given:e.given,zodiac:e.zodiac||"",overrides:Object.assign({},e.overrides||{})};}
+function mpRecordSig(rec){return JSON.stringify({mode:rec.mode,owner:mpCloneEntry(rec.owner),others:rec.others.map(mpCloneEntry)});}
+function mpStateSig(){return mpState?mpRecordSig(mpState):"";}
+/* 筆畫修正跟著輸入欄位走：載入存檔或改過筆畫後，按「更改」重新分析也不會遺失 */
+function mpApplyDatasetOv(el,entry){
+if(!el||!el.dataset||!el.dataset.ov)return;
+try{var d=JSON.parse(el.dataset.ov);
+if(d.name===entry.surname+entry.given&&d.overrides)entry.overrides=Object.assign({},d.overrides);
+}catch(e){}
+}
+/* 依指定關係模式算每位結果摘要（暫時切換 mpMode，算完還原，不動畫面狀態） */
+function mpComputeSummary(mode,owner,others){
+var prev=mpMode;mpMode=mode;
+var L=mpLabels();
+var ownerRes=nmAnalyzeName(owner);
+var rows=others.map(function(entry,i){
+var res=nmAnalyzeName(entry);
+var row={label:L.rowLabel+" "+mpLetter(i),name:entry.surname+entry.given,zodiac:entry.zodiac||"",
+badge:"",cls:"",verdict:"",zodNote:"",score:null,
+zong:res.grids?res.grids[4]:null,ren:res.grids?res.grids[1]:null};
+if(ownerRes.grids&&res.grids){
+var totalRel=mpRel(ownerRes.grids[4].wx,res.grids[4].wx);
+var renRel=mpRel(ownerRes.grids[1].wx,res.grids[1].wx);
+var t=mpRelText(totalRel,ownerRes.grids[4].wx,res.grids[4].wx);
+var zod=mpZodiacAnalysis(owner,entry,res,totalRel,renRel);
+row.badge=t.badge;row.cls=t.cls;row.verdict=t.verdict;
+row.zodNote=zod?zod.zodNote:"";
+row.score=MP_SCORE[totalRel]*2+MP_SCORE[renRel]+(zod?zod.adjust:0);
+}
+return row;
+});
+mpMode=prev;
+var ranked=rows.filter(function(r){return r.score!=null;}).slice()
+.sort(function(a,b){return b.score-a.score;});
+return {labels:L,ownerRes:ownerRes,rows:rows,ranked:ranked};
+}
+/* 主旨：日期＋命主（我）姓名＋想問的幾人＋總覽第一名 */
+function mpRecordTitle(rec){
+var L=mpLabelsFor(rec.mode);
+var d=new Date(rec.savedAt);
+var date=isNaN(d)?"":d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()
++" "+pad(d.getHours())+":"+pad(d.getMinutes());
+var first=mpComputeSummary(rec.mode,rec.owner,rec.others).ranked[0];
+var firstText=first?("第一名 "+first.label+" "+first.name+"（"+first.badge+"）"):"第一名待填筆畫";
+return date+"｜"+L.self+" "+rec.owner.surname+rec.owner.given
++(rec.owner.zodiac?"（屬"+rec.owner.zodiac+"）":"")
++"｜"+L.rowLabel+" "+rec.others.length+" 人｜"+firstText;
+}
+function mpSaveMsg(text){
+document.querySelectorAll(".mp-save-msg").forEach(function(el){el.textContent=text;});
+}
+function mpSaveCurrent(){
+if(!mpState)return;
+var sig=mpStateSig(),list=mpLoadRecords();
+var existing=-1;
+list.forEach(function(r,i){if(mpRecordSig(r)===sig)existing=i;});
+if(existing>=0){ /* 同內容已存過：更新日期、移到最上面，不重複存 */
+var rec=list.splice(existing,1)[0];rec.savedAt=Date.now();list.unshift(rec);
+}else{
+list.unshift({savedAt:Date.now(),mode:mpState.mode,
+owner:mpCloneEntry(mpState.owner),others:mpState.others.map(mpCloneEntry)});
+}
+if(!mpStoreRecords(list)){
+mpSaveMsg("存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");return;
+}
+renderMpSaved();
+renderMpResults(); /* 更新存檔按鈕成「已存檔 ✓」 */
+mpSaveMsg("已存檔，在下方「已存紀錄」點開看。");
+}
+function renderMpSaved(){
+var box=$("mp-saved-list");if(!box)return;
+var list=mpLoadRecords();
+if(!list.length){
+box.innerHTML='<p class="note">還沒有存檔。分析後按結果區的「存檔這次分析」，問過的就會存在這裡。</p>';
+return;
+}
+box.innerHTML=list.map(function(rec,i){
+var L=mpLabelsFor(rec.mode);
+var sum=mpComputeSummary(rec.mode,rec.owner,rec.others);
+var o=sum.ownerRes;
+var html='<details class="mp-saved-item"><summary>'+esc(mpRecordTitle(rec))+'</summary>';
+html+='<p class="note">關係：'+esc(L.modeLabel)+'｜'+esc(L.self)+' '
++esc(rec.owner.surname+rec.owner.given)
++(rec.owner.zodiac?"（屬"+esc(rec.owner.zodiac)+"）":"")
++(o.grids?"｜總格 "+o.grids[4].value+"【"+o.grids[4].wx+"】人格 "+o.grids[1].value+"【"+o.grids[1].wx+"】":"｜筆畫未填齊")
++'</p><ol class="mp-rank">'
++sum.rows.map(function(r){
+return '<li><b>'+esc(r.label)+'：'+esc(r.name)+'</b>'
++(r.zodiac?"（屬"+esc(r.zodiac)+"）":"")
++(r.badge?' <span class="mp-badge '+r.cls+'">'+esc(r.badge)+'</span> '+esc(r.verdict)
++(r.zodNote?' <span class="note">（'+esc(r.zodNote)+'）</span>':"")
++(r.zong?' <span class="note">總格 '+r.zong.value+'【'+r.zong.wx+'】人格 '+r.ren.value+'【'+r.ren.wx+'】</span>':"")
+:' <span class="note">筆畫未填齊，載入後填好筆畫再看。</span>')
++'</li>';
+}).join("")+'</ol>';
+if(sum.ranked.length>1)
+html+='<p class="note">總覽排序：'
++sum.ranked.map(function(r){return esc(r.label+" "+r.name);}).join(" ＞ ")+'</p>';
+html+='<div class="flexbtns"><button type="button" class="btn2" data-mp-load="'+i+'">載入重新分析</button>'
++'<button type="button" class="btn2" data-mp-del="'+i+'">刪除這筆</button></div></details>';
+return html;
+}).join("");
+box.querySelectorAll("[data-mp-load]").forEach(function(btn){
+btn.addEventListener("click",function(){mpLoadRecord(Number(btn.getAttribute("data-mp-load")));});
+});
+box.querySelectorAll("[data-mp-del]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var list2=mpLoadRecords();
+list2.splice(Number(btn.getAttribute("data-mp-del")),1);
+mpStoreRecords(list2);
+renderMpSaved();
+if(mpState)renderMpResults(); /* 目前結果若剛被刪，存檔按鈕恢復可存 */
+});
+});
+}
+/* 載入存檔回輸入欄並重新分析（含關係模式、姓名、生肖、筆畫修正） */
+function mpLoadRecord(idx){
+var rec=mpLoadRecords()[idx];if(!rec)return;
+mpMode=rec.mode==="friend"?"friend":"staff";
+$("mp-owner-sur").value=rec.owner.surname;
+$("mp-owner-giv").value=rec.owner.given;
+segSet("mp-owner-zodiac",rec.owner.zodiac||"");
+$("mp-owner-sur").dataset.ov=JSON.stringify(
+{name:rec.owner.surname+rec.owner.given,overrides:rec.owner.overrides||{}});
+var box=$("mp-others");box.innerHTML="";
+rec.others.forEach(function(entry){
+box.insertAdjacentHTML("beforeend",mpOtherRowHTML());
+var row=box.lastElementChild;
+row.querySelector(".mp-sur").value=entry.surname;
+row.querySelector(".mp-giv").value=entry.given;
+row.querySelectorAll(".mp-zodiac button").forEach(function(b){
+b.classList.toggle("on",b.getAttribute("data-v")===(entry.zodiac||""));
+});
+row.dataset.ov=JSON.stringify(
+{name:entry.surname+entry.given,overrides:entry.overrides||{}});
+});
+mpApplyModeUI();
+mpState={mode:mpMode,owner:mpCloneEntry(rec.owner),others:rec.others.map(mpCloneEntry)};
+$("mp-quick-add").innerHTML="";
+$("mp-err").textContent="";
+renderMpResults();
+mpUpdateSummary();
+$("form-mp").style.display="none";
+$("mp-intro").style.display="none";
+$("mp-about").style.display="none";
+$("out-mp").scrollIntoView({block:"start"});
+}
 function initMp(){
   $("form-mp").innerHTML=mpFormHTML();
   mpAddOther();
@@ -3244,8 +3420,8 @@ function initMp(){
     mpRenumber();
   });
   $("form-mp-inner").addEventListener("submit",function(e){e.preventDefault();mpSubmit();});
-  /* 生肖選填：點選、再點一次取消（輸入表單與結果區快速加名字都適用） */
-  ["form-mp","mp-quick-add"].forEach(function(id){
+  /* 生肖選填：點選、再點一次取消（輸入表單與結果區快速加名字都適用） */ renderMpSaved();
+["form-mp","mp-quick-add"].forEach(function(id){
     $(id).addEventListener("click",function(e){
       var btn=e.target.closest?e.target.closest(".mp-zodiac button"):null;
       if(!btn)return;
@@ -3342,7 +3518,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone9</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone10</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
