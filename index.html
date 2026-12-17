@@ -275,8 +275,10 @@ tr.nm-main td{background:#fbe3c2}
 .mp-age-kind button{background:transparent;color:#8a5a2b;border:0;padding:5px 12px;font-size:.95em;cursor:pointer;font-weight:700}
 .mp-age-kind button.on{background:var(--gold);color:#fff7ea}
 .mp-age-input{flex:1 1 9.5em;min-width:9.5em;max-width:14em}
+.mp-age-md{flex:0 0 3.6em;width:3.6em;text-align:center}
+.mp-age-hint{flex:1 1 100%;font-size:.88em;color:#8a5a2b;font-weight:700}
 .mp-age-go{background:#fffdf7;color:#a63d17;border:1.5px solid #d9a05b;border-radius:999px;padding:6px 15px;font-weight:800;cursor:pointer;min-height:2.3rem}
-.mp-age-result{font-weight:800;color:#2e7d32}
+.mp-age-result{font-weight:800;color:#2e7d32;flex:1 1 14em;line-height:1.5}
 .mp-age-result.err{color:#b83a26}
 @media(min-width:900px){.mp-zodiac .seg button{padding:7px 16px}}
 .mp-impact{border:1.5px solid #e8b877;background:#fdf0da;border-radius:12px;padding:10px 14px;margin:10px 0}
@@ -463,13 +465,13 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：朋友／同學／家人／男女朋友／夫妻／同事／雇傭關係，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌，不知道生肖可用旁邊「年歲查生肖」輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：朋友／同學／家人／男女朋友／夫妻／同事／雇傭關係，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌，不知道生肖可用旁邊「年歲查生肖」輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
 <li><b>專看合不合。</b>「嫻嫻派」專門看兩個人合不合，依方向分朋友、同學、家人、男女朋友、夫妻、同事、雇傭關係，講法圓融調整，僅供參考。</li>
-<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，生肖旁邊有「年歲查生肖」，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；兩邊都點了生肖，就多看兩層——生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首對該生肖的宜忌，並與五格生剋一起給總評，衝突時會講清哪邊強哪邊弱；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
+<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，生肖旁邊有「年歲查生肖」，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看兩層——生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首對該生肖的宜忌，並與五格生剋一起給總評，衝突時會講清哪邊強哪邊弱；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
 <li><b>以命主（我）為準，用我生我剋分層看關係。</b>依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數力量較強、凶數較弱）。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。每人三才另有簡評：環環相生或人格被天地下夾剋。</li>
 <li><b>七個方向可選，重點格與講法不同：</b>「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「雇傭關係」放最後，命主（我）與想問的名字，總格人格為主，影響講工作分配；「家人」我與家人，地格天格為主，講家庭；「男女朋友」「夫妻」男方女方（女方一位就好，也可加幾位比較），地格外格為主——夫妻看地格（子女宮、配偶子女家庭基礎）與外格（夫妻宮），再看人格對外格（婚姻相處，相生為佳、相剋易吵架）與人格對地格（與子女家庭互動），逐項編號最後總評，任一方外格是凶數會明顯提醒（外格兇婚後人緣親友助力弱、婚姻要特別留意），地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫（相處、婆媳親友、婚後分工）；男女朋友講感情（相處基礎、外格兇提醒較圓融）。生肖三合六合沖害一起看，存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；夫妻與男女朋友方向地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
@@ -4573,25 +4575,61 @@ function mpZodiacPickerHTML(id){
     +'<span class="mp-age-kind"><button type="button" data-kind="year" class="on">出生年</button>'
     +'<button type="button" data-kind="age">歲數</button></span>'
     +'<input type="number" class="mp-age-input" inputmode="numeric" min="1" placeholder="例：1990 或民國79" aria-label="輸入出生年查生肖">'
+    +'<input type="number" class="mp-age-md mp-age-month" inputmode="numeric" min="1" max="12" placeholder="月" aria-label="出生月（1、2月請填）">'
+    +'<input type="number" class="mp-age-md mp-age-day" inputmode="numeric" min="1" max="31" placeholder="日" aria-label="出生日（1、2月請填）">'
     +'<button type="button" class="mp-age-go">查詢帶入</button>'
+    +'<span class="mp-age-hint">1、2月出生請填月日：農曆新年前屬前一年生肖</span>'
     +'<span class="mp-age-result" role="status"></span></div></div>';
 }
 function mpZodiacOfYear(y){return SHENGXIAO[((y-4)%12+12)%12];}
-/* 年歲查生肖：出生年（西元或民國）或歲數（虛歲）→ 查到直接帶入上方生肖 */
+/* 年歲查生肖：出生年（西元或民國）或歲數（虛歲）→ 查到直接帶入上方生肖。
+   生肖以農曆新年（正月初一）換年：1、2月出生填月日，用農曆年精確判定
+   （例：民國59年1月19日還在農曆1969年，屬雞不是狗）。 */
 function mpAgeLookupRun(box){
   var input=box.querySelector(".mp-age-input"),result=box.querySelector(".mp-age-result");
+  var monthInp=box.querySelector(".mp-age-month"),dayInp=box.querySelector(".mp-age-day");
   var kindBtn=box.querySelector(".mp-age-kind button.on");
   var kind=kindBtn?kindBtn.getAttribute("data-kind"):"year";
-  var v=parseInt(input.value,10),nowY=new Date().getFullYear(),year,msg;
-  function fail(t){result.textContent=t;result.classList.add("err");input.focus();}
+  var v=parseInt(input.value,10),year,msg;
+  function fail(t,el){result.textContent=t;result.classList.add("err");(el||input).focus();}
   if(isNaN(v)||v<1){fail(kind==="age"?"請輸入歲數，例：37（虛歲）":"請輸入出生年，例：1990 或民國79");return;}
   if(kind==="age"){
     if(v>150){fail("歲數請輸入 1–150（虛歲）");return;}
-    year=nowY-v+1;msg="虛歲"+v+"屬"+mpZodiacOfYear(year)+"，已帶入";
+    /* 虛歲以今年農曆年推算：農曆新年前，今年還算前一農曆年 */
+    var now=new Date(),lt=solarToLunar(now.getFullYear(),now.getMonth()+1,now.getDate());
+    year=(lt?lt.y:now.getFullYear())-v+1;
+    msg="虛歲"+v+"屬"+mpZodiacOfYear(year)+"，已帶入";
   }else{
     year=v<=150?v+1911:v; /* 150 以下當民國年 */
     if(year<1900||year>2100){fail("出生年請輸入西元（如1990）或民國（如79）");return;}
-    msg=year+"年屬"+mpZodiacOfYear(year)+"，已帶入（農曆年前出生屬"+mpZodiacOfYear(year-1)+"）";
+    var mo=monthInp?parseInt(monthInp.value,10):NaN;
+    var dy=dayInp?parseInt(dayInp.value,10):NaN;
+    var roc=year-1911,label=(v<=150?"民國"+roc+"年":year+"年");
+    if(!isNaN(mo)&&(mo<1||mo>12)){fail("月份請輸入 1–12",monthInp);return;}
+    if(!isNaN(dy)&&isNaN(mo)){fail("有填日期也要填月份",monthInp);return;}
+    if(!isNaN(mo)&&mo<=2&&isNaN(dy)){
+      fail(label+mo+"月出生要填日期，才能分農曆新年前／年後（年前屬"+mpZodiacOfYear(year-1)+"、年後屬"+mpZodiacOfYear(year)+"）",dayInp);
+      return;
+    }
+    if(!isNaN(mo)&&!isNaN(dy)){
+      var dim=new Date(year,mo,0).getDate();
+      if(dy<1||dy>dim){fail(label+mo+"月沒有"+dy+"日，請檢查日期",dayInp);return;}
+      var lunar=solarToLunar(year,mo,dy);
+      if(!lunar){fail("農曆換算失敗，請改直接點選生肖");return;}
+      var cny=lunarToSolar(year,1,1,false);
+      var cnyTxt=cny?"（"+year+"年農曆新年"+cny.m+"月"+cny.d+"日）":"";
+      if(lunar.y<year){
+        msg=label+mo+"月"+dy+"日在農曆新年前"+cnyTxt+"，屬"+mpZodiacOfYear(lunar.y)+"不是"+mpZodiacOfYear(year)+"，已帶入";
+      }else{
+        msg=label+mo+"月"+dy+"日在農曆新年後"+cnyTxt+"，屬"+mpZodiacOfYear(lunar.y)+"，已帶入";
+      }
+      year=lunar.y;
+    }else if(!isNaN(mo)){
+      /* 3月以後一定在農曆新年後，不用日期也能定 */
+      msg=label+mo+"月出生屬"+mpZodiacOfYear(year)+"，已帶入";
+    }else{
+      msg=label+"屬"+mpZodiacOfYear(year)+"，已帶入；1、2月農曆新年前出生屬"+mpZodiacOfYear(year-1)+"，請填月日再查一次";
+    }
   }
   var z=mpZodiacOfYear(year);
   box.querySelectorAll(".mp-zodiac-seg button").forEach(function(b){
@@ -6024,7 +6062,11 @@ function initMp(){
           b.classList.toggle("on",b===kindBtn);
         });
         var inp=lookup.querySelector(".mp-age-input");
-        if(kindBtn.getAttribute("data-kind")==="age"){
+        var isAge=kindBtn.getAttribute("data-kind")==="age";
+        lookup.querySelectorAll(".mp-age-md,.mp-age-hint").forEach(function(el){
+          el.style.display=isAge?"none":"";
+        });
+        if(isAge){
           inp.placeholder="例：37（虛歲）";inp.setAttribute("aria-label","輸入歲數（虛歲）查生肖");
         }else{
           inp.placeholder="例：1990 或民國79";inp.setAttribute("aria-label","輸入出生年查生肖");
@@ -6040,7 +6082,7 @@ function initMp(){
       if(!wasOn)btn.classList.add("on");
     });
     $(id).addEventListener("keydown",function(e){
-      if(e.key!=="Enter"||!e.target.classList||!e.target.classList.contains("mp-age-input"))return;
+      if(e.key!=="Enter"||!e.target.classList||!(e.target.classList.contains("mp-age-input")||e.target.classList.contains("mp-age-md")))return;
       e.preventDefault();
       mpAgeLookupRun(e.target.closest(".mp-zodiac"));
     });
@@ -6134,7 +6176,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone27</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone28</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
