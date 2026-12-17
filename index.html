@@ -284,6 +284,11 @@ tr.nm-main td{background:#fbe3c2}
 .mp-age-go{background:#fffdf7;color:#a63d17;border:1.5px solid #d9a05b;border-radius:999px;padding:6px 15px;font-weight:800;cursor:pointer;min-height:2.3rem}
 .mp-age-result{font-weight:800;color:#2e7d32;flex:1 1 14em;line-height:1.5}
 .mp-age-result.err{color:#b83a26}
+/* 年歲查生肖：先收合成按鈕，點了才展開輸入（我方、對方一樣） */
+details.mp-age-fold{border:none;background:transparent;padding:0;margin:7px 0 0}
+details.mp-age-fold>summary{list-style:none;display:inline-block;cursor:pointer;border:1.5px solid #d9a05b;background:#fffdf7;color:#a63d17;border-radius:999px;padding:5px 16px;font-size:.95em;font-weight:800}
+details.mp-age-fold>summary::-webkit-details-marker{display:none}
+details.mp-age-fold[open]>summary{margin-bottom:2px}
 @media(min-width:900px){.mp-zodiac .seg button{padding:7px 16px}}
 .mp-impact{border:1.5px solid #e8b877;background:#fdf0da;border-radius:12px;padding:10px 14px;margin:10px 0}
 .mp-impact h4,.mp-zodiac-box h4{margin:.1em 0 .35em;color:#a63d17;font-size:1.02em}
@@ -469,13 +474,13 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：家庭（預設）／朋友／同學／男女朋友／夫妻／同事／雇傭關係（選家庭時，每位家庭成員可再選長輩／平輩／晚輩／子女／兄弟姐妹；沒選輩分就用家庭通用講法（地格、天格為主）；沒填生肖只是少看生肖關係，名字與輩分照算，都不用硬填。平輩與兄弟姐妹都不修飾、照實講：生肖刑沖不緩和、負分不減半；兄弟姐妹愛恨又比一般平輩更深，親時最親翻臉比仇人更仇），欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與兩邊名字部首宜忌，不知道生肖可用旁邊「年歲查生肖」輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：家庭（預設）／朋友／同學／男女朋友／夫妻／同事／雇傭關係（選家庭時，每位家庭成員可再選長輩／平輩／晚輩／子女／兄弟姐妹；沒選輩分就用家庭通用講法（地格、天格為主）；沒填生肖只是少看生肖關係，名字與輩分照算，都不用硬填。平輩與兄弟姐妹都不修飾、照實講：生肖刑沖不緩和、負分不減半；兄弟姐妹愛恨又比一般平輩更深，親時最親翻臉比仇人更仇），欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與兩邊名字部首宜忌，不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
 <li><b>專看合不合。</b>「嫻嫻派」專門看兩個人合不合，依方向分家庭（預設）、朋友、同學、男女朋友、夫妻、同事、雇傭關係，家庭裡面每位再分長輩、平輩、晚輩、子女、兄弟姐妹；平輩與兄弟姐妹照實講不修飾，長輩、晚輩、子女照輩份婉轉，僅供參考。</li>
-<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，生肖旁邊有「年歲查生肖」，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看兩層——生肖關係（六合、三合半合、相沖、相害、相刑、相破、自刑、同生肖）與兩邊各自名字部首對自己生肖的宜忌，並與五格生剋一起給總評，判定一句話、影響與排序都會把生肖算進去（合的往前、沖刑害往後），衝突時會講清哪邊強哪邊弱；生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題，有輩份或身分時（子女晚輩對父母長輩、你對長輩、雇傭關係）更會顧著尊嚴與面子，就算心裡不完全認同也不會當面頂撞，多半換個方式慢慢講、讓對方點頭同意，解釋與扣分都會照這個輩份禮數婉轉緩和；平輩與兄弟姐妹沒有輩份緩和，生肖刑沖照實講不修飾、扣分不減半；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
+<li><b>以熊崎三才五格為主。</b>每個人算天格、人格、地格、外格、總格與三才配置，不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，點生肖下方「年歲查生肖」展開，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看兩層——生肖關係（六合、三合半合、相沖、相害、相刑、相破、自刑、同生肖）與兩邊各自名字部首對自己生肖的宜忌，並與五格生剋一起給總評，判定一句話、影響與排序都會把生肖算進去（合的往前、沖刑害往後），衝突時會講清哪邊強哪邊弱；生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題，有輩份或身分時（子女晚輩對父母長輩、你對長輩、雇傭關係）更會顧著尊嚴與面子，就算心裡不完全認同也不會當面頂撞，多半換個方式慢慢講、讓對方點頭同意，解釋與扣分都會照這個輩份禮數婉轉緩和；平輩與兄弟姐妹沒有輩份緩和，生肖刑沖照實講不修飾、扣分不減半；沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
 <li><b>以命主（我）為準，用我生我剋分層看關係。</b>依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數助力較強、凶數助力較弱（凶數不是影響小，而是比較不順、更要經營））。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。每人三才另有簡評：環環相生或人格被天地下夾剋。</li>
 <li><b>七個方向可選，重點格與講法不同：</b>「家庭」我與家庭成員，每位再選輩分——長輩（天格權威、長輩緣，講話有份量，人格為輔，講敬重與照顧）、平輩（外格人格為主，講平輩相處，照實講不修飾、生肖負分不減半）、晚輩（地格晚輩互動、家庭基礎，人格為輔，講陪伴教導）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、兄弟姐妹（外格手足緣，人格為輔，講手足相處與照顧父母分工；跟平輩一樣照實講不修飾，但手足愛恨比一般平輩更深、親時最親翻臉比仇人更仇，生肖刑沖害照實講準、不緩和、負分不減半），每位可各自選、講法跟著輩分走，沒選輩分用家庭通用講法、沒填生肖少看生肖關係；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」「夫妻」男方、女方，地格外格為主——夫妻看地格（子女宮、配偶子女家庭基礎）與外格（夫妻宮），再看人格對外格（婚姻相處，相生為佳、相剋易吵架）與人格對地格（與子女家庭互動），逐項編號最後總評，任一方外格是凶數會明顯提醒（外格兇婚後人緣親友助力弱、婚姻要特別留意），地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫（相處、婆媳親友、婚後分工）；男女朋友講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。生肖關係（六合、三合半合、沖害刑破自刑、同生肖）一起看，存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；夫妻與男女朋友方向地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
@@ -4630,7 +4635,8 @@ function mpZodiacPickerHTML(id){
     +'<span class="seg seg-wrap mp-zodiac-seg"'+(id?' id="'+id+'"':"")+'>'
     +SHENGXIAO.map(function(z){return '<button type="button" data-v="'+z+'">'+z+"</button>";}).join("")
     +"</span>"
-    +'<div class="mp-age-lookup"><span class="lab">年歲查生肖</span>'
+    +'<details class="mp-age-fold"><summary>年歲查生肖 ▾</summary>'
+    +'<div class="mp-age-lookup">'
     +'<span class="mp-age-kind"><button type="button" data-kind="year" class="on">出生年</button>'
     +'<button type="button" data-kind="age">歲數</button></span>'
     +'<input type="number" class="mp-age-input" inputmode="numeric" min="1" placeholder="例：1990 或民國79" aria-label="輸入出生年查生肖">'
@@ -4638,7 +4644,7 @@ function mpZodiacPickerHTML(id){
     +'<input type="number" class="mp-age-md mp-age-day" inputmode="numeric" min="1" max="31" placeholder="日" aria-label="出生日（1、2月請填）">'
     +'<button type="button" class="mp-age-go">查詢帶入</button>'
     +'<span class="mp-age-hint">1、2月出生請填月日：農曆新年前屬前一年生肖</span>'
-    +'<span class="mp-age-result" role="status"></span></div></div>';
+    +'<span class="mp-age-result" role="status"></span></div></details></div>';
 }
 function mpZodiacOfYear(y){return SHENGXIAO[((y-4)%12+12)%12];}
 /* 年歲查生肖：出生年（西元或民國）或歲數（虛歲）→ 查到直接帶入上方生肖。
@@ -4717,10 +4723,10 @@ function mpFormHTML(){
     +'<div class="field"><label for="mp-owner-giv">名字</label>'
     +'<input type="text" id="mp-owner-giv" placeholder="例：小明" autocomplete="off"></div></div>'
     +mpZodiacPickerHTML("mp-owner-zodiac")
-    +"<p class=\"note\" id=\"mp-self-note\">家庭每位可選長輩／平輩／晚輩／子女／兄弟姐妹，沒選輩分用家庭通用講法、沒填生肖少看生肖關係：長輩看天格（講話有份量）、平輩看外格（人緣，照實講不修飾）、兄弟姐妹看外格（手足緣，愛恨深照實講）、晚輩與子女看地格（晚輩互動、子女宮）。</p></div>"
+    +"<details class=\"note-fold\"><summary>說明 ▾</summary><p class=\"note\" id=\"mp-self-note\">家庭每位可選長輩／平輩／晚輩／子女／兄弟姐妹，沒選輩分用家庭通用講法、沒填生肖少看生肖關係：長輩看天格（講話有份量）、平輩看外格（人緣，照實講不修飾）、兄弟姐妹看外格（手足緣，愛恨深照實講）、晚輩與子女看地格（晚輩互動、子女宮）。</p></details></div>"
     +'<div class="mp-col"><h3 id="mp-other-title">家庭成員姓名</h3><div id="mp-others"></div>'
     +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位家庭成員</button></div>'
-+'<p class="note" id="mp-max-note">家庭最多 20 人（A–T），目前 1 人。</p></div>'
++'<details class="note-fold"><summary>說明 ▾</summary><p class="note" id="mp-max-note">家庭最多 20 人（A–T），目前 1 人。</p></details></div>'
     +"</div>"
     +'<div class="row" style="margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
     +'<p class="err" id="mp-err" role="alert"></p></form>';
@@ -6504,6 +6510,8 @@ function mpRestart(keepOwner){
       if(inp){inp.placeholder="例：1990 或民國79";inp.setAttribute("aria-label","輸入出生年查生肖");}
     }
   }
+  /* 回到輸入時年歲查生肖先收合，要用再點開（我方、對方一樣） */
+  document.querySelectorAll("#form-mp details.mp-age-fold").forEach(function(d){d.removeAttribute("open");});
   /* 對方回到一位空白，姓名、生肖、輩分、筆畫修正、年歲查詢全部清掉 */
   var othersBox=$("mp-others");
   othersBox.innerHTML="";
@@ -6957,7 +6965,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone37</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone38</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
