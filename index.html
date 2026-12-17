@@ -201,6 +201,7 @@ tr.nm-main td{background:#fbe3c2}
 .nm-bz-explain .dict-link{font-size:.88em;font-weight:600}
 #nm-xi button.first{box-shadow:inset 0 0 0 3px #ffd98a}
 #nm-xi button.first::after{content:"★"}
+.nm-remove{padding:6px 14px;font-size:.92em}
 /* 嫻嫻派（自製） */
 .mp-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}
 .mp-col{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--cream)}
@@ -244,20 +245,26 @@ tr.nm-main td{background:#fbe3c2}
 <body>
 <div class="wrap">
 <h1>嫻嫻算算</h1>
-<p class="sub">八字排盤・雙人合盤・紫微斗數・姓名分析・秤骨。輸入出生年月日時，馬上排盤。用白話講，依據都寫出來。免登入、免付費，資料只存在你這台裝置。</p>
+<p class="sub">八字排盤・秤骨・雙人合盤・紫微斗數・姓名分析・嫻嫻派。輸入出生年月日時，馬上排盤。用白話講，依據都寫出來。免登入、免付費，資料只存在你這台裝置。</p>
 <div id="termBox" role="status"></div>
 <nav class="tabs" id="tabs">
 <button data-tab="bazi" class="on">八字排盤</button>
+<button data-tab="chenggu">秤骨</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
 <button data-tab="name">姓名分析</button>
-<button data-tab="chenggu">秤骨</button>
+<button data-tab="xianxian">嫻嫻派</button>
 <button data-tab="saved">已存命盤</button>
 </nav>
 
 <section class="panel on" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
 <div id="out-bz"></div>
+</section>
+
+<section class="panel" id="panel-chenggu">
+<div class="card"><h2>秤骨（民俗參考）</h2><div id="form-cg"></div></div>
+<div id="out-cg"></div>
 </section>
 
 <section class="panel" id="panel-hepan">
@@ -277,12 +284,16 @@ tr.nm-main td{background:#fbe3c2}
 </section>
 
 <section class="panel" id="panel-name">
-<div class="card"><h2>姓名分析（五派一起看）</h2>
-<p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定，最多比 3 組；按鑑定後輸入區會自動收合。第五派「嫻嫻派」在下方另外輸入主人與員工（或我與朋友）分析。</p>
+<div class="card"><h2>姓名分析（四派一起看）</h2>
+<p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
 </div>
+<div id="out-nm"></div>
+</section>
+
+<section class="panel" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派（自製）</h2>
 <p class="note" id="mp-intro">主人一欄、員工一欄（員工可加多位逐一分析）；也可以切換成朋友模式，測我和朋友合不合。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
 <div id="mp-summary" style="display:none"></div>
@@ -298,12 +309,6 @@ tr.nm-main td{background:#fbe3c2}
 <button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="out-mp"></div>
 </div>
-<div id="out-nm"></div>
-</section>
-
-<section class="panel" id="panel-chenggu">
-<div class="card"><h2>秤骨（民俗參考）</h2><div id="form-cg"></div></div>
-<div id="out-cg"></div>
 </section>
 
 <section class="panel" id="panel-saved">
@@ -2593,14 +2598,16 @@ function renderNameResults(){
 function nameFormHTML(){
   var rows="";
   for(var i=0;i<3;i++){
-    rows+='<div class="row"><div class="field"><label for="nm-sur-'+i+'">姓氏'+(i?"（比較用，選填）":"")+'</label>'
+    rows+='<div class="row nm-group" id="nm-group-'+i+'"'+(i?' style="display:none"':"")+'><div class="field"><label for="nm-sur-'+i+'">姓氏'+(i?"（比較用）":"")+'</label>'
       +'<input type="text" id="nm-sur-'+i+'" style="width:7em" placeholder="例：陳／歐陽" autocomplete="off"></div>'
-      +'<div class="field"><label for="nm-giv-'+i+'">名字'+(i?"（選填）":"")+'</label>'
-      +'<input type="text" id="nm-giv-'+i+'" style="width:9em" placeholder="例：小明" autocomplete="off"></div></div>';
+      +'<div class="field"><label for="nm-giv-'+i+'">名字'+(i?"（比較用）":"")+'</label>'
+      +'<input type="text" id="nm-giv-'+i+'" style="width:9em" placeholder="例：小明" autocomplete="off"></div>'
+      +(i?'<button class="btn2 nm-remove" type="button" data-i="'+i+'">移除這組</button>':"")+"</div>";
   }
   var zodiacBtns=SHENGXIAO.map(function(z){return '<button type="button" data-v="'+z+'">'+z+"</button>";}).join("");
   var xiBtns=WX.map(function(w){return '<button type="button" data-v="'+w+'">'+w+"</button>";}).join("");
   return '<form id="form-nm-inner" autocomplete="off">'+rows
+    +'<div class="flexbtns" style="margin:2px 0 10px"><button class="btn2" type="button" id="nm-add-compare">＋加入比較</button></div>'
     +'<div class="row"><div class="field"><span class="lab">性別（紫微派要用，選填）</span>'
     +'<span class="seg" id="nm-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div></div>'
     +'<h3>出生年月日時（選填，填了可看八字、生肖、紫微三派）</h3>'
@@ -2672,7 +2679,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：宜用部首 "+r.yi.join("、")+"；避忌部首 "+r.ji.join("、")+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>五派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應），加上本站自製的嫻嫻派（主人與員工、或朋友與朋友，只用熊崎三才五格，以主人／我為「我」，總格為主、人格為輔，用我生我剋看兩人合不合；不看八字、生肖、紫微）。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（三才五格＋81靈動數）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。主人與員工、朋友與朋友合不合，另有本站自製「嫻嫻派」分頁，只用熊崎三才五格，以主人／我為「我」、總格為主、人格為輔，用我生我剋分析；不看八字、生肖、紫微。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才：天格、人格、地格尾數定五行（1,2木 3,4火 5,6土 7,8金 9,0水），看相生、比和或相剋。</li>"
@@ -3001,6 +3008,24 @@ function init(){
     });
   });
   $("form-nm-inner").addEventListener("submit",function(e){e.preventDefault();submitName();});
+  /* 加入比較：原則上一組，點了才展開下一組，最多 3 組 */
+  $("nm-add-compare").addEventListener("click",function(){
+    for(var i=1;i<3;i++){
+      if($("nm-group-"+i).style.display==="none"){
+        $("nm-group-"+i).style.display="";$("nm-sur-"+i).focus();break;
+      }
+    }
+    if($("nm-group-1").style.display!=="none"&&$("nm-group-2").style.display!=="none")
+      $("nm-add-compare").style.display="none";
+  });
+  document.querySelectorAll(".nm-remove").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i=btn.getAttribute("data-i");
+      $("nm-sur-"+i).value="";$("nm-giv-"+i).value="";
+      $("nm-group-"+i).style.display="none";
+      $("nm-add-compare").style.display="";
+    });
+  });
   initMp();
   refreshSavedSelects();renderSaved();
   $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k){
@@ -3036,7 +3061,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone5</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone6</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
