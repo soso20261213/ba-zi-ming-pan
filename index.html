@@ -315,24 +315,34 @@ details.mp-age-fold[open]>summary{margin-bottom:2px}
 .mp-total{font-size:1.05em;line-height:1.65}
 .mp-layers{margin:.35em 0 .6em;padding-left:1.5em}
 .mp-layers li{margin:.45em 0;line-height:1.7}
+/* 逐層對照：一層一塊——先看格名，再一排對照（我／關係／對方），解讀整寬在下面，不擠成窄欄 */
 .mp-layer-title{margin:.7em 0 .35em;color:#a63d17;font-size:1.08em}
-.mp-layer-table{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.3em 0 .6em;background:#fffdf7}
-.mp-layer-row{display:grid;grid-template-columns:7.5em 6.5em 6.5em 8.5em 1fr;gap:0;border-top:1px solid var(--line)}
+.mp-layer-table{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:.3em 0 .6em;background:#fffdf7}
+.mp-layer-row{display:grid;grid-template-areas:"grid grid grid" "self rel other" "read read read";grid-template-columns:minmax(0,1fr) minmax(6.6em,auto) minmax(0,1fr);gap:9px 10px;padding:14px 16px 16px;border-top:1.5px solid var(--line)}
 .mp-layer-row:first-child{border-top:0}
-.mp-layer-row>div{padding:8px 10px;line-height:1.6;min-width:0}
-.mp-layer-head{background:#fdeeda;font-weight:800;color:#a63d17}
-.mp-layer-grid{font-weight:900;color:#a63d17}
-.mp-layer-grid small{display:block;font-weight:700;color:#8a5a2b}
-.mp-layer-num{font-size:1.12em;font-weight:800;white-space:nowrap}
-.mp-layer-rel{font-weight:800}
-.mp-layer-read b{display:block;color:#7a3410}
-@media(max-width:720px){.mp-layer-row{grid-template-columns:1fr 1fr}.mp-layer-head{display:none}
-.mp-layer-grid{grid-column:1/-1;background:#fdf0da;padding-bottom:2px}
-.mp-layer-read{grid-column:1/-1;padding-top:2px}
-.mp-layer-num::before,.mp-layer-rel::before{display:block;font-size:.82em;color:#8a5a2b;font-weight:800}
-.mp-layer-num.self::before{content:attr(data-lab)}
-.mp-layer-num.other::before{content:attr(data-lab)}
-.mp-layer-rel::before{content:"五行關係"}}
+.mp-layer-row:nth-child(even){background:#fdf8ee}
+.mp-layer-head{display:none}
+.mp-layer-grid{grid-area:grid;font-weight:900;color:#a63d17;font-size:1.22em;line-height:1.4}
+.mp-layer-grid small{margin-left:.45em;font-size:.72em;font-weight:700;color:#8a5a2b}
+.mp-layer-num,.mp-layer-rel{text-align:center;background:#fdf0da;border:1px solid #eccfa0;border-radius:11px;padding:8px 6px;line-height:1.45;min-width:0}
+.mp-layer-num.self{grid-area:self}
+.mp-layer-num.other{grid-area:other}
+.mp-layer-rel{grid-area:rel;background:#fbe3c2;border-color:#e0b57e}
+.mp-layer-who{display:block;font-size:.84em;font-weight:800;color:#8a5a2b;line-height:1.45;overflow-wrap:anywhere}
+.mp-layer-who .pname{display:block;font-size:1.14em}
+.mp-layer-val{display:block;font-size:1.28em;font-weight:900;white-space:nowrap}
+.mp-layer-relword{display:block;font-size:1.14em;font-weight:900;color:#8f3410;line-height:1.45}
+.mp-layer-pair{display:block;font-weight:800;white-space:nowrap}
+.mp-layer-read{grid-area:read;line-height:1.8;font-size:1.03em;min-width:0}
+.mp-layer-read b{display:block;color:#7a3410;font-size:1.14em;line-height:1.5;margin-bottom:.25em}
+.mp-layer-read p{margin:0}
+@media(max-width:560px){.mp-layer-row{grid-template-columns:minmax(0,1fr) minmax(5.2em,6em) minmax(0,1fr);gap:8px 6px;padding:12px 12px 14px}
+.mp-layer-grid{font-size:1.14em}
+.mp-layer-grid small{display:block;margin-left:0;font-size:.78em}
+.mp-layer-num,.mp-layer-rel{padding:8px 3px}
+.mp-layer-who{font-size:.8em}
+.mp-layer-val{font-size:1.1em}
+.mp-layer-relword{font-size:.94em}}
 .mp-warn{color:#b83a26;font-weight:800}
 .mp-impact li.mp-warn-li{background:#fbe3d8;border:1.5px solid #d98a6a;border-radius:10px;padding:7px 10px;list-style:none;margin-left:-1.35em}
 .mp-fortune-btn{text-decoration:none;display:inline-block}
@@ -5742,7 +5752,8 @@ function mpLayerRows(ownerRes,res){
     else if(sg.luck.pts>og.luck.pts)strength="這格你是"+mpLuckWord(sg.luck.label)+"、助力較強，他是"+mpLuckWord(og.luck.label)+"、助力較弱。";
     else if(sg.luck.pts===2)strength="兩邊這格都是吉數、助力都強，這層感受特別明顯。";
     else if(sg.luck.pts===0)strength="兩邊這格都是凶數、助力都弱，這層比較不順、更要多經營，不能忽略。";
-    var explain=MP_GRID_SCENE[idx]+"：你屬"+sg.wx+"（"+MP_WX_TRAIT[sg.wx]+"），他屬"+og.wx+"（"+MP_WX_TRAIT[og.wx]+"），"
+    /* 格的場景已在該層標題旁，解讀不再重複一遍，直接講人話 */
+    var explain="你屬"+sg.wx+"（"+MP_WX_TRAIT[sg.wx]+"），他屬"+og.wx+"（"+MP_WX_TRAIT[og.wx]+"），"
       +pair.word+"。這層"+mpRelPhrase(rel)+"。"+strength;
     return {idx:idx,name:sg.name,scene:MP_GRID_SCENE[idx],sg:sg,og:og,rel:rel,
       relWord:relWord,pairWord:pair.word,headline:mpLayerHeadline(idx,rel),explain:explain};
@@ -5754,18 +5765,18 @@ function mpLayerTableHTML(ownerRes,res){
   var otherName=res.entry.surname+res.entry.given;
   var otherLab=mpOtherShortLabel();
   var title="逐層對照：五格關係 × "+(mpMode==="sibling"?(mpSibKind?"手足長幼":"兄弟姐妹（未分長幼）"):mpLabels().modeLabel);
-  var html='<h4 class="mp-layer-title">'+esc(title)+'</h4><div class="mp-layer-table">'
-    +'<div class="mp-layer-row mp-layer-head"><div>觀察層面</div>'
-    +'<div>我（<span class="pname">'+esc(selfName)+'</span>）</div>'
-    +'<div>'+esc(otherLab)+'（<span class="pname">'+esc(otherName)+'</span>）</div>'
-    +'<div>五行關係</div><div>互動解讀</div></div>';
+  var html='<h4 class="mp-layer-title">'+esc(title)+'</h4><div class="mp-layer-table">';
   rows.forEach(function(r){
     html+='<div class="mp-layer-row"><div class="mp-layer-grid">'+esc(r.name)
       +'<small>（'+esc(r.scene)+'）</small></div>'
-      +'<div class="mp-layer-num self" data-lab="我 '+esc(selfName)+'">'+r.sg.value+'【'+mpWx(r.sg.wx)+'】</div>'
-      +'<div class="mp-layer-num other" data-lab="'+esc(otherLab)+' '+esc(otherName)+'">'+r.og.value+'【'+mpWx(r.og.wx)+'】</div>'
-      +'<div class="mp-layer-rel">'+esc(r.relWord)+'<br>'+esc(r.pairWord)+'</div>'
-      +'<div class="mp-layer-read"><b>'+esc(r.headline)+'</b>'+esc(r.explain)+'</div></div>';
+      +'<div class="mp-layer-num self"><span class="mp-layer-who">我 <span class="pname">'+esc(selfName)+'</span></span>'
+      +'<span class="mp-layer-val">'+r.sg.value+'【'+mpWx(r.sg.wx)+'】</span></div>'
+      +'<div class="mp-layer-num other"><span class="mp-layer-who">'+esc(otherLab)+' <span class="pname">'+esc(otherName)+'</span></span>'
+      +'<span class="mp-layer-val">'+r.og.value+'【'+mpWx(r.og.wx)+'】</span></div>'
+      +'<div class="mp-layer-rel"><span class="mp-layer-who">五行關係</span>'
+      +'<span class="mp-layer-relword">'+esc(r.relWord)+'</span>'
+      +'<span class="mp-layer-pair">'+esc(r.pairWord)+'</span></div>'
+      +'<div class="mp-layer-read"><b>'+esc(r.headline)+'</b><p>'+esc(r.explain)+'</p></div></div>';
   });
   html+='</div>';
   var keRows=rows.filter(function(r){return r.rel==="woke"||r.rel==="kewo";});
@@ -7717,7 +7728,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone51</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone52</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
