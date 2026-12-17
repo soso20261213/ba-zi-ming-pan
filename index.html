@@ -8,7 +8,6 @@
 <title>嫻嫻算算</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7ead9">
-
 <style>
 *{box-sizing:border-box}
 :root{--bg:#faf1e0;--panel:#fffaf0;--panel2:#f8ead2;--line:#e6cda6;--gold:#c2511f;--gold2:#9a4a12;--txt:#3d2b1a;--mut:#7d6444;--red:#b83a26;--green:#35703a;--blue:#2f6f9f;--input:#fffdf7;--sand:#f3dfc0;--cream:#fdf6ea}
@@ -53,6 +52,9 @@ details p,details li{color:#5d4630}
 ol.num{margin:.3em 0 .6em;padding-left:1.5em}
 ol.num li{margin:.34em 0}
 .basis{color:var(--mut);font-size:.9em}
+.basis-off{display:none}
+.show-basis .basis-off{display:inline}
+.basis-toggle{margin-top:2px}
 .big{font-size:1.18em;font-weight:800;line-height:1.5}
 .gold{color:var(--gold2)} .mut{color:var(--mut)} .red{color:var(--red)} .green{color:var(--green)}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
@@ -255,6 +257,14 @@ tr.nm-main td{background:#fbe3c2}
 .mp-impact li.mp-warn-li{background:#fbe3d8;border:1.5px solid #d98a6a;border-radius:10px;padding:7px 10px;list-style:none;margin-left:-1.35em}
 .mp-fortune-btn{text-decoration:none;display:inline-block}
 .mp-person .flexbtns{align-items:center;margin:4px 0 8px}
+.mp-verdict{font-size:1.22em}
+.mp-impact{font-size:1.06em}
+.mp-impact h4{font-size:1.12em}
+details.mp-detail{margin:10px 0 2px;background:#fffdf7}
+details.mp-detail>summary{font-weight:800;color:#a63d17;cursor:pointer;padding:7px 2px;font-size:1.02em}
+details.mp-detail h4{margin:.7em 0.25em;color:#a63d17}
+.mp-rank-box{border:2px solid #e8b877;background:#fdf0da}
+.mp-owner-line h3{margin-bottom:.2em}
 #mp-saved-box{margin-top:14px}
 .mp-saved-item{background:#fffdf7;margin:8px 0}
 .mp-saved-item>summary{color:var(--txt);line-height:1.55}
@@ -268,7 +278,8 @@ tr.nm-main td{background:#fbe3c2}
 <body>
 <div class="wrap">
 <h1>嫻嫻算算</h1>
-<p class="sub">嫻嫻派・八字排盤・秤骨・雙人合盤・紫微斗數・姓名分析。輸入出生年月日時，馬上排盤。用白話講，依據都寫出來。免登入、免付費，資料只存在你這台裝置。</p>
+<p class="sub">輸入出生年月日時，馬上排盤。</p>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・秤骨・雙人合盤・紫微斗數・姓名分析。用白話講，依據收合在各結果下方，點開才看。免登入、免付費，資料只存在你這台裝置。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="termBox" role="status"></div>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
@@ -308,7 +319,7 @@ tr.nm-main td{background:#fbe3c2}
 
 <section class="panel" id="panel-name">
 <div class="card"><h2>姓名分析（四派一起看）</h2>
-<p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p>
+<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
@@ -318,7 +329,7 @@ tr.nm-main td{background:#fbe3c2}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<p class="note" id="mp-intro">先選方向：雇傭關係／朋友／同學／家人／男女朋友／夫妻，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌。按「開始分析」直接出結果，輸入區會收合成摘要。</p>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：雇傭關係／朋友／同學／家人／男女朋友／夫妻，欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加；分析後可存檔，紀錄含方向）；生肖選填，填了多看生肖關係與名字部首宜忌。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話與「影響與注意事項」，用最直白的話講；姓名怎麼算的（分層生剋、五格三才、生肖、通關）收合在下方「分析解釋」，點開才看。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -328,6 +339,7 @@ tr.nm-main td{background:#fbe3c2}
 <li><b>以命主（我）為準，用我生我剋分層看關係。</b>依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數力量較強、凶數較弱）。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。每人三才另有簡評：環環相生或人格被天地下夾剋。</li>
 <li><b>六個方向可選，重點格與講法不同：</b>「雇傭關係」命主（我）與想問的名字，總格人格為主，影響講工作分配；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「家人」我與家人，地格天格為主，講家庭；「男女朋友」「夫妻」男方女方（女方一位就好，也可加幾位比較），地格外格為主——夫妻看地格（子女宮、配偶子女家庭基礎）與外格（夫妻宮），再看人格對外格（婚姻相處，相生為佳、相剋易吵架）與人格對地格（與子女家庭互動），逐項編號最後總評，任一方外格是凶數會明顯提醒（外格兇婚後人緣親友助力弱、婚姻要特別留意），地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫（相處、婆媳親友、婚後分工）；男女朋友講感情（相處基礎、外格兇提醒較圓融）。生肖三合六合沖害一起看，存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；夫妻與男女朋友方向地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
+<li><b>結果先講人話，分析收合在下面。</b>每位想問的名字先顯示判定一句話，再來是「影響與注意事項」為主，用最直白的話講這個人對你怎樣、要注意什麼、怎麼相處最好；姓名分析細節（分層生剋、五格三才、生肖層、通關）全部收合在下方「分析解釋」，點了才展開，裡面有收合鈕。總覽排序放在結果上方，一眼可見。</li>
 <li><b>每位都有「影響與注意事項」</b>：依方向講影響、相處要注意什麼與建議（雇傭講工作分配、朋友同學講相處、家人講家庭分工、男女朋友講感情、夫妻講婚姻家庭子女），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序。</li>
 <li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
@@ -344,7 +356,7 @@ tr.nm-main td{background:#fbe3c2}
 
 <section class="panel" id="panel-saved">
 <div class="card"><h2>已存命盤</h2>
-<p class="note">存在這台裝置的瀏覽器裡，不上傳。清除瀏覽器資料會一併刪掉。</p>
+<details><summary>說明（點開）</summary><p class="note">存在這台裝置的瀏覽器裡，不上傳。清除瀏覽器資料會一併刪掉。</p><button class="btn2" type="button" onclick="this.closest('details').removeAttribute('open')">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -973,7 +985,7 @@ function purposeHTML(prefix,c,eff,purpose,orderLabel){
   var orderText=px.order.slice(0,3).map(function(w){
     return '<span class="wx" style="color:'+WX_COLOR[w]+'">'+w+"</span>"+(w===px.first?"（首選★）":"");
   }).join(" ＞ ");
-  var html='<p class="lab" style="margin-top:10px">命主想要的方向：福祿壽喜（姓名學依方向制定姓名喜用；八字喜用神不動）</p>'
+  var html='<p class="lab" style="margin-top:10px">命主想要的方向：福祿壽喜</p>'
     +'<div class="cat-row" id="'+prefix+'-purpose-cat">'+catBtns+"</div>"
     +'<div id="'+prefix+'-purpose">'+subRows+"</div>"
     +'<p class="purpose-now" id="'+prefix+'-purpose-desc">'+esc(SUB_DESC[purpose]||"")+"</p>"
@@ -981,7 +993,7 @@ function purposeHTML(prefix,c,eff,purpose,orderLabel){
     +'<p class="xi-sum"><b>姓名取向喜用（'+purposeLabel(purpose)+'）</b> <b class="xi-val">'+xiText+"</b>"
     +'　<span class="xi-tag'+(px.manual?" manual":"")+'">'+(px.manual?"手動設定優先":"依方向制定")+"</span></p>"
     +'<p class="purpose-order"><b>'+orderLabel+"：</b>"+orderText+"</p>"
-    +'<p class="note">八字喜用神固定不動、僅供對照；姓名學可以依目的取捨，姓名取向喜用依你選的方向制定，姓名剖析與建議補字以姓名取向喜用為準。兩者不同是正常的。</p>'
+    +'<details><summary>姓名喜用與八字喜用的關係（點開）</summary><p class="note">八字喜用神固定不動、僅供對照；姓名學可以依目的取捨，姓名取向喜用依你選的方向制定，姓名剖析與建議補字以姓名取向喜用為準。兩者不同是正常的。</p>'+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>'
     +(px.warn?'<p class="purpose-warn">'+esc(px.warn)+"</p>":"")
     +'<details><summary>為什麼「'+purposeLabel(purpose)+'」方向選這個五行？（點開）</summary>'
     +numbered(px.reasons.map(function(t){return {t:t};}))
@@ -1049,12 +1061,12 @@ function siziLunming(c){
 function siziCardHTML(c){
   var html='<div class="card"><h2>四字論命</h2>';
   if(!c.hourP){
-    html+='<p>需要時辰才能算四字：四字依日干、月支、時支三者組合，不知道時辰先不編。知道大概時辰後重新排盤就會出現。</p>';
+    html+='<p>需要時辰才能算四字，知道大概時辰後重新排盤就會出現。</p>';
   }else{
     var s=siziLunming(c);
     html+='<div class="sizi">'+esc(s.words)+'</div><p class="sizi-key">'+esc(s.keyText)+"</p>"
       +"<p>"+esc(s.note)+"</p>"
-      +(s.special?'<p class="note">這一組為星僑公開範例校準保留。</p>':"");
+      +"";
   }
   html+='<details><summary>四字論命說明（點開）</summary>'
     +'<p>形式仿邵康節四字斷終生，以日干（10）×月支（12）×時支（12）共 1440 種組合，依日主五行性情、月令季節旺衰、時支十神與十二長生狀態組句，同一組合永遠同一句。詞句為本站依命盤規則自編，非星僑原表；僅「壬日・酉月・辰時 → 輔鼎股肱」一組為星僑公開範例校準保留。僅供參考，不要只看四個字決定人生。</p>'
@@ -1553,10 +1565,13 @@ function ssTableHTML(c){
     +'</ol><button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
   return html;
 }
-function numbered(items){
-  return '<ol class="num">'+items.map(function(it){
-    return "<li>"+(it.h||esc(it.t))+(it.b?' <span class="basis">（依據：'+esc(it.b)+"）</span>":"")+"</li>";
+function numbered(items,hideBasis){
+  var ol='<ol class="num">'+items.map(function(it){
+    return "<li>"+(it.h||esc(it.t))+(it.b?' <span class="basis'+(hideBasis?" basis-off":"")+'">（依據：'+esc(it.b)+"）</span>":"")+"</li>";
   }).join("")+"</ol>";
+  if(!hideBasis)return ol;
+  return '<div class="basis-wrap">'+ol
+    +'<button class="btn2 basis-toggle" type="button" onclick="var w=this.closest(\'.basis-wrap\');w.classList.toggle(\'show-basis\');this.textContent=w.classList.contains(\'show-basis\')?\'收合依據\':\'依據（點開）\'">依據（點開）</button></div>';
 }
 function renderBazi(c,inp,keepXi){
   lastBazi=c;lastBaziInput=inp;
@@ -1671,9 +1686,9 @@ function renderBazi(c,inp,keepXi){
     html+="</div>";
   }
   /* 解讀 */
-  html+='<div class="card"><h2>白話解讀</h2><p class="note">依命盤規則產生的參考解讀，每項附依據；不是定論。</p>';
+  html+='<div class="card"><h2>白話解讀</h2><p class="note">參考解讀，不是定論。</p>';
   buildReading(c).forEach(function(sec){
-    html+="<h3>"+sec.title+"</h3>"+numbered(sec.items);
+    html+="<h3>"+sec.title+"</h3>"+numbered(sec.items,true);
   });
   html+='<p class="note">重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
@@ -1693,7 +1708,7 @@ function renderBazi(c,inp,keepXi){
       $("ln-out").innerHTML=numbered([
         {h:y+"年流年<b class=\"big\">"+gzSpan(ln)+"</b>（"+wxSpan(GAN_WX[ln.g],GAN_WX[ln.g])+wxSpan(ZHI_WX[ln.z],ZHI_WX[ln.z])+"，生肖"+SHENGXIAO[ln.z]+"），天干十神是"+ss+"：今年主題偏向"+esc(SS_PLAIN[ss].split("：")[1])+"。",b:"流年以立春換年"},
         {t:xiNote+"。",b:"喜用"+(c.xiWx.join("、")||"未定")+"、忌神"+(c.jiWx.join("、")||"未定")},
-        {t:rels.length?("流年地支與日支"+rels.join("、")+"，感情與生活面留意溝通與變動。"):"流年地支與日支無明顯合沖，相對平穩。",b:"地支關係表"}]);
+        {t:rels.length?("流年地支與日支"+rels.join("、")+"，感情與生活面留意溝通與變動。"):"流年地支與日支無明顯合沖，相對平穩。",b:"地支關係表"}],true);
     };
     $("ln-go").addEventListener("click",showLn);
     $("ln-year").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();showLn();}});
@@ -1783,12 +1798,12 @@ function renderHepan(){
   if(A.birth.unknownTime||B.birth.unknownTime)
     html+='<p class="red"><b>有人不知道時辰：以三柱合盤，時柱相關（晚年、子女）無法判斷。</b></p>';
   html+='<p class="big">'+esc(r.mode)+"</p>";
-  html+=numbered(r.items);
+  html+=numbered(r.items,true);
   html+="<h3>最大支撐</h3>"+(r.support.length?numbered(r.support.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的支撐點，靠日常經營累積。</p>');
   html+="<h3>主要摩擦</h3>"+(r.friction.length?numbered(r.friction.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的摩擦點。</p>');
   html+="<h3>下一步建議</h3>"+numbered([{t:r.advice},{t:"把上面摩擦點逐項講開：每人說出自己最在意的一件事，約定一個具體做法，比算分數有用。"}]);
   html+='<div class="bar-row"><span>參考</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100</span></div>";
-  html+='<p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p></div>';
+  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
   $("out-hp").innerHTML=html;
   $("out-hp").scrollIntoView({block:"start"});
 }
@@ -1858,7 +1873,7 @@ function renderZiwei(z){
     var aux=p.stars.filter(function(s){return s.kind!=="main";});
     if(aux.length)items.push({t:"輔星："+aux.map(function(s){return s.name;}).join("、")+"。吉星（左輔右弼文昌文曲天魁天鉞祿存天馬）代表助力，煞星（擎羊陀羅火星鈴星地空地劫）代表挑戰與變動，吉煞同宮要一起看。",b:"輔星安星表"});
     if(p.isShen)items.push({t:"身宮在這裡，代表後天努力與中年後的人生重心偏向這個宮位的主題。",b:"身宮與"+p.name+"同宮"});
-    $("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"）</h3>"+numbered(items);
+    $("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"）</h3>"+numbered(items,true);
   }
   document.querySelectorAll(".zwcell").forEach(function(el){
     el.addEventListener("click",function(){showPalace(Number(el.getAttribute("data-zhi")));});
@@ -1874,16 +1889,16 @@ function renderChenggu(r){
   html+="<table><tr><th>項目</th><th>重量</th></tr>";
   r.parts.forEach(function(p){html+="<tr><td>"+esc(p.label)+"</td><td>"+qianText(p.q)+"</td></tr>";});
   html+='<tr class="cur"><td>總重</td><td class="big">'+qianText(r.totalQ)+"</td></tr></table>";
-  html+=numbered([{t:cgReading(r.totalQ),b:"總重"+qianText(r.totalQ)+"，依重量區間的原創白話解讀"}]);
+  html+=numbered([{t:cgReading(r.totalQ),b:"總重"+qianText(r.totalQ)+"，依重量區間的原創白話解讀"}],true);
   html+='<details><summary>秤骨算法與重量表說明（點開）</summary><ol class="num">'
     +"<li>農民曆口徑：年重以農曆年干支查表，年界是農曆正月初一，不是八字的立春換年；春節前出生用前一農曆年。</li>"
     +"<li>月重查農曆月，閏月按本月計（閏四月作四月）。</li>"
     +"<li>日重查農曆日，以出生當天農曆日期為準；23:00 子時不進位到隔日（這點與八字排盤 23 時換日不同，兩邊分開算）。</li>"
     +"<li>時重查十二時辰。四項逐項顯示再加總，十錢為一兩。</li>"
     +"<li>重量表採通行多數本（年60／月12／日30／時12，共114項）。三處異說取多數：癸亥年六錢（另有七錢說）、己丑年七錢（另有八錢說）、二十日一兩五錢（另有一兩說）；若你對照的農民曆採另一說，總重會差幾錢。</li>"
-    +"</ol>"
+    +"<li>秤骨是民間習俗，重量表為傳統流傳版本；解讀為本站原創短文，僅供民俗參考，不是命運定論。</li></ol>"
     +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
-  html+='<p class="note">秤骨是民間習俗，重量表為傳統流傳版本；解讀為本站原創短文，僅供民俗參考，不是命運定論。</p></div>';
+  html+="</div>";
   $("out-cg").innerHTML=html;
   $("out-cg").scrollIntoView({block:"start"});
 }
@@ -2372,8 +2387,9 @@ function nmBaziVerdictHTML(res,ctx){
     +"若只靠名字不行動，再合的五行也使不上力。";
   return '<p class="nm-verdict"><b>剖析結果：</b><span class="word" style="color:'+color+'">'+word+"</span></p>"
     +"<p>"+esc(p)+"</p>"
-    +'<p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
-    +"」制定的姓名取向喜用；總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權；字義五行判定來源標在上表。</p>";
+    +'<details><summary>剖析依據（點開）</summary><p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
+    +"」制定的姓名取向喜用；總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權；字義五行判定來源標在上表。</p>"
+    +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
 }
 function nmVerdict(res,ctx){
   if(!res.grids)return "有字查不到筆畫，填好筆畫後馬上算給你看。";
@@ -2573,7 +2589,7 @@ function renderNameResults(){
     rows.forEach(function(row){
       html+="<tr><td><b>"+row[0]+"</b></td>"+results.map(function(r){return "<td>"+esc(row[1](r))+"</td>";}).join("")+"</tr>";
     });
-    html+="</table><p class=\"note\">人格與總格最重要，三才看相生比和。數字只是傳統數理參考。</p></div>";
+    html+="</table><details><summary>比較說明（點開）</summary><p class=\"note\">人格與總格最重要，三才看相生比和。數字只是傳統數理參考。</p><button class=\"btn2\" type=\"button\" onclick=\"this.closest('details').removeAttribute('open')\">收合</button></details></div>";
   }
   var first=results[0];
   if(first&&!first.missing.length){
@@ -3104,12 +3120,75 @@ function mpFamilyText(ownerRes,res){
     +"；家族長輩（天格）"+mpRelWord(tianRel,ownerRes.grids[0].wx,res.grids[0].wx)+"，"+mpRelPhrase(tianRel)+"。";
   return {badge:badge,cls:diRel,verdict:verdict,diRel:diRel,tianRel:tianRel};
 }
+
+/* 判定一句話與徽章改最直白的話（一般人一看就懂，不用術語）；術語版判定留到「分析解釋」裡 */
+function mpPlainBadge(rel){
+if(mpMode==="couple"||mpMode==="dating")
+return {shengwo:"合得來・女方幫男方",wosheng:"合得來・男方多付出",
+woke:"男方說了算",kewo:"容易摩擦",tong:"脾氣很像"}[rel];
+if(mpMode==="family")
+return {shengwo:"合得來・家人幫你",wosheng:"你要多照顧他",
+woke:"你說了算",kewo:"容易摩擦",tong:"脾氣很像"}[rel];
+return {shengwo:"合得來・他幫你",wosheng:"你要多付出",
+woke:"你說了算",kewo:"容易摩擦",tong:"脾氣很像"}[rel];
+}
+function mpPlainVerdict(rel){
+if(mpMode==="couple")
+return {shengwo:"女方比較照顧、支持男方，男方有靠山感，這段婚姻女方是助力。",
+wosheng:"男方付出、照顧女方比較多，女方被疼愛，男方是這段婚姻的支柱。",
+woke:"男方比較強勢、說了算，女方會配合，但壓力大、有話不敢講。",
+kewo:"女方有主見、比較強勢，兩人容易摩擦頂嘴，要多留餘地。",
+tong:"兩人脾氣想法很像、好懂對方，但吵起來誰也不先低頭。"}[rel];
+if(mpMode==="dating")
+return {shengwo:"女方比較照顧、支持男方，男方比較安心，女方是這段感情的助力。",
+wosheng:"男方付出、照顧女方比較多，女方被疼愛，男方是這段感情的支柱。",
+woke:"男方比較強勢、說了算，女方會配合，但壓力大、有話不敢講。",
+kewo:"女方有主見、比較強勢，兩人容易摩擦頂嘴，要多留餘地。",
+tong:"兩人脾氣想法很像、好懂對方，但吵起來誰也不先低頭。"}[rel];
+if(mpMode==="family")
+return {shengwo:"這位家人會照顧、支持你，家裡有事他會幫忙分擔，你比較安心。",
+wosheng:"多半是你在照顧這位家人、替他想，他受惠，你比較耗心力。",
+woke:"家裡多半你說了算，他會配合你，但心裡可能有壓力、有話不敢講。",
+kewo:"這位家人有主見、比較強勢，你容易被壓，兩人容易摩擦頂嘴。",
+tong:"你們脾氣想法很像、好懂對方，但吵起來誰也不先低頭。"}[rel];
+if(mpMode==="friend"||mpMode==="classmate")
+return {shengwo:"他會挺你、幫你，跟他在一起你比較有力氣，是來幫你的。",
+wosheng:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力。",
+woke:"相處時多半你說了算，他會配合你，但心裡可能有壓力、有話不敢講。",
+kewo:"你們容易意見不合、講話擦槍走火，他不太服你，親近時開心、吵起來傷。",
+tong:"你們興趣脾氣都很像、聊得來，但也容易互不相讓、誰也不先低頭。"}[rel];
+return {shengwo:"這個人是來幫你的，會替你分擔補位，用起來順手、你比較省力。",
+wosheng:"這個人要你花時間教、花心力帶，教好了他會成長，短期你比較累。",
+woke:"這個人你管得住、規矩推得動，但他壓力大、有話不敢講。",
+kewo:"這個人不太服你，容易頂嘴摩擦，管他最花力氣。",
+tong:"你們想法節奏很像、好溝通，但意見不同時誰也不服誰。"}[rel];
+}
+function mpPlainify(t,rel){
+t.techVerdict=t.verdict;t.techBadge=t.badge;
+t.badge=mpPlainBadge(rel);t.verdict=mpPlainVerdict(rel);
+return t;
+}
+/* 通關化解：放在收合的「分析解釋」裡，不佔影響與注意事項 */
+function mpTongguanHTML(totalRel,res,ownerRes){
+if(totalRel!=="woke"&&totalRel!=="kewo")return "";
+var aGrid,bGrid,label;
+if(mpMode==="couple"||mpMode==="dating"){
+aGrid=ownerRes.grids[3];bGrid=res.grids[3];
+label=mpMode==="dating"?"外格":"夫妻宮（外格）";
+}else{
+var pIdx=mpMode==="staff"?4:((mpMode==="friend"||mpMode==="classmate")?3:2);
+aGrid=ownerRes.grids[pIdx];bGrid=res.grids[pIdx];label=res.grids[pIdx].name;
+}
+var tg=MP_TONGGUAN[(totalRel==="woke"?aGrid.wx:bGrid.wx)+(totalRel==="woke"?bGrid.wx:aGrid.wx)];
+return '<div class="mp-zodiac-box"><h4>通關化解（相剋時怎麼緩和）</h4><p>'
++esc(label+"相剋，中間加"+tg+"就一路相生。"+MP_TONGGUAN_LIFE[tg]+"。")+"</p></div>";
+}
 /* 各方向主格：回傳 {totalRel:主格關係,renRel:輔格關係,t:判定,score,primaryIdx} */
 function mpPrimary(ownerRes,res){
   if(mpMode==="couple"||mpMode==="dating"){
     var t=mpCoupleText(ownerRes,res);
     var cs=function(a,b){var k=mpPairWord(a,b).kind;return k==="sheng"?2:(k==="tong"?1:0);};
-    return {totalRel:t.waiRel,renRel:t.diRel,t:t,primaryIdx:3,
+    return {totalRel:t.waiRel,renRel:t.diRel,t:mpPlainify(t,t.waiRel),primaryIdx:3,
       score:MP_SCORE[t.waiRel]*2+MP_SCORE[t.diRel]*2
         +(cs(ownerRes.grids[1].wx,res.grids[3].wx)+cs(res.grids[1].wx,ownerRes.grids[3].wx))/2};
   }
@@ -3117,18 +3196,18 @@ function mpPrimary(ownerRes,res){
     var waiRel=mpRel(ownerRes.grids[3].wx,res.grids[3].wx);
     var renRel=mpRel(ownerRes.grids[1].wx,res.grids[1].wx);
     return {totalRel:waiRel,renRel:renRel,primaryIdx:3,
-      t:mpRelText(waiRel,ownerRes.grids[3].wx,res.grids[3].wx),
+      t:mpPlainify(mpRelText(waiRel,ownerRes.grids[3].wx,res.grids[3].wx),waiRel),
       score:MP_SCORE[waiRel]*2+MP_SCORE[renRel]};
   }
   if(mpMode==="family"){
     var ft=mpFamilyText(ownerRes,res);
-    return {totalRel:ft.diRel,renRel:ft.tianRel,t:ft,primaryIdx:2,
+    return {totalRel:ft.diRel,renRel:ft.tianRel,t:mpPlainify(ft,ft.diRel),primaryIdx:2,
       score:MP_SCORE[ft.diRel]*2+MP_SCORE[ft.tianRel]};
   }
   var zongRel=mpRel(ownerRes.grids[4].wx,res.grids[4].wx);
   var renRel2=mpRel(ownerRes.grids[1].wx,res.grids[1].wx);
   return {totalRel:zongRel,renRel:renRel2,primaryIdx:4,
-    t:mpRelText(zongRel,ownerRes.grids[4].wx,res.grids[4].wx),
+    t:mpPlainify(mpRelText(zongRel,ownerRes.grids[4].wx,res.grids[4].wx),zongRel),
     score:MP_SCORE[zongRel]*2+MP_SCORE[renRel2]};
 }
 
@@ -3197,48 +3276,52 @@ function mpRenNote(totalRel,renRel){
   if(renRel==="kewo")return "輔助看人格：人格是"+L.other+"剋"+L.self+"，個性上他也容易頂你，講話要留餘地。";
   return "輔助看人格：人格同五行，想法接近、好溝通，能緩和不少。";
 }
-function mpPersonHTML(res,roleLabel,isOwner,personKey){
-  var full=res.entry.surname+res.entry.given;
-  var html='<div class="mp-person'+(isOwner?" owner":"")+'" id="mp-person-'+personKey+'"><h3>'+esc(roleLabel)+"："+esc(full)
-    +(res.entry.zodiac?"（屬"+esc(res.entry.zodiac)+"）":"")+"</h3>";
-  if(res.entry.zodiac)
-    html+='<div class="flexbtns"><a class="btn2 mp-fortune-btn" href="https://soso20261213.github.io/rou-wan-ze-ri/" target="_blank" rel="noopener">看屬'
-      +esc(res.entry.zodiac)+'今年運勢</a><span class="note">開肉丸擇日天書，到「生肖運勢」選屬'
-      +esc(res.entry.zodiac)+"</span></div>";
-  html+='<div class="mp-strokes"><span class="note">康熙筆畫（可修正）：</span>'
-    +res.infos.map(function(info){
-      return '<span class="mp-stroke-item"><span class="c">'+esc(info.ch)+"</span>"
-        +'<input type="number" min="1" max="40" class="mp-stroke" data-person="'+personKey+'" data-idx="'+info.idx
-        +'" value="'+(info.strokes||"")+'" placeholder="填" aria-label="'+esc(info.ch)+'的康熙筆畫，可修正"></span>';
-    }).join("")+"</div>";
-  var notes=[];
-  res.infos.forEach(function(info){
-    if(info.dbStrokes==null)notes.push("「"+info.ch+"」資料庫查不到筆畫，請自己填（不亂猜）");
-    else if(info.strokes!==info.dbStrokes)notes.push("「"+info.ch+"」筆畫已修正為 "+info.strokes+" 畫（資料庫 "+info.dbStrokes+" 畫）");
-  });
-  if(notes.length)html+='<p class="note"><span class="red">'+esc(notes.join("；"))+"。</span></p>";
-  if(!res.grids){
-    html+='<p class="note">筆畫填好後，這裡會顯示五格、三才與關係分析。</p></div>';
-    return html;
-  }
-  html+='<div class="mp-grids">'+res.grids.map(function(g){
-    return '<div class="mp-grid'+(g.main?" main":"")+'"><div class="gn">'+g.name+(g.main?"★":"")+'</div>'
-      +'<div class="gv">'+g.value+'</div><div>【<span class="gw" style="color:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>】</div>"
-      +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></div>";
-  }).join("")+"</div>";
-  var sc=res.sancai;
-  html+='<p class="nm-sancai">三才配置：天格'+wxSpan(sc.t,sc.t)+" → 人格"+wxSpan(sc.r,sc.r)+" → 地格"+wxSpan(sc.d,sc.d)
-    +' <span class="luck '+(sc.score===2?"luck-ji":(sc.score===1?"luck-ban":"luck-xiong"))+'">'+esc(sc.label)+"</span></p>";
-  var sancaiNote="";
-  if(sc.r1==="相生"&&sc.r2==="相生")
-    sancaiNote="三才環環相生：天生人、人再生地，一路相生，根基與發展互相扶持，遇事有人幫、自己也站得穩。";
-  else if(sc.r1==="相剋"&&sc.r2==="被剋")
-    sancaiNote="人格被天格、地格夾剋（夾剋）：上面被家族環境壓、下面被家庭晚輩磨，容易覺得被夾住、使不上力；給自己留空間、找支持系統，比硬撐有用。";
-  else if(sc.score===2)sancaiNote="三才相生或比和，根基與發展較順。";
-  else if(sc.score===1)sancaiNote="三才有一組相剋，某一方面要多花心思調和，另一組相生是支撐，整體不差。";
-  else sancaiNote="三才兩組相剋，容易覺得使不上力或與環境摩擦，宜主動經營支持系統；後天環境與選擇影響更大，不是定論。";
-  html+='<p class="note">三才簡評：'+esc(sancaiNote)+"</p></div>";
-  return html;
+function mpPersonHeadHTML(res,roleLabel){
+var full=res.entry.surname+res.entry.given;
+var html='<h3>'+esc(roleLabel)+"："+esc(full)
++(res.entry.zodiac?"（屬"+esc(res.entry.zodiac)+"）":"")+"</h3>";
+if(res.entry.zodiac)
+html+='<div class="flexbtns"><a class="btn2 mp-fortune-btn" href="https://soso20261213.github.io/rou-wan-ze-ri/" target="_blank" rel="noopener">看屬'
++esc(res.entry.zodiac)+'今年運勢</a><span class="note">開肉丸擇日天書，到「生肖運勢」選屬'
++esc(res.entry.zodiac)+"</span></div>";
+return html;
+}
+/* 姓名分析細節（筆畫、五格、三才）：收合在「分析解釋」裡，筆畫沒填好時才直接顯示 */
+function mpPersonDetailHTML(res,personKey){
+var html='<div class="mp-strokes"><span class="note">康熙筆畫（可修正）：</span>'
++res.infos.map(function(info){
+return '<span class="mp-stroke-item"><span class="c">'+esc(info.ch)+"</span>"
++'<input type="number" min="1" max="40" class="mp-stroke" data-person="'+personKey+'" data-idx="'+info.idx
++'" value="'+(info.strokes||"")+'" placeholder="填" aria-label="'+esc(info.ch)+'的康熙筆畫，可修正"></span>';
+}).join("")+"</div>";
+var notes=[];
+res.infos.forEach(function(info){
+if(info.dbStrokes==null)notes.push("「"+info.ch+"」資料庫查不到筆畫，請自己填（不亂猜）");
+else if(info.strokes!==info.dbStrokes)notes.push("「"+info.ch+"」筆畫已修正為 "+info.strokes+" 畫（資料庫 "+info.dbStrokes+" 畫）");
+});
+if(notes.length)html+='<p class="note"><span class="red">'+esc(notes.join("；"))+"。</span></p>";
+if(!res.grids){
+html+='<p class="note">筆畫填好後，這裡會顯示五格、三才與關係分析。</p>';
+return html;
+}
+html+='<div class="mp-grids">'+res.grids.map(function(g){
+return '<div class="mp-grid'+(g.main?" main":"")+'"><div class="gn">'+g.name+(g.main?"★":"")+'</div>'
++'<div class="gv">'+g.value+'</div><div>【<span class="gw" style="color:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>】</div>"
++'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></div>";
+}).join("")+"</div>";
+var sc=res.sancai;
+html+='<p class="nm-sancai">三才配置：天格'+wxSpan(sc.t,sc.t)+" → 人格"+wxSpan(sc.r,sc.r)+" → 地格"+wxSpan(sc.d,sc.d)
++' <span class="luck '+(sc.score===2?"luck-ji":(sc.score===1?"luck-ban":"luck-xiong"))+'">'+esc(sc.label)+"</span></p>";
+var sancaiNote="";
+if(sc.r1==="相生"&&sc.r2==="相生")
+sancaiNote="三才環環相生：天生人、人再生地，一路相生，根基與發展互相扶持，遇事有人幫、自己也站得穩。";
+else if(sc.r1==="相剋"&&sc.r2==="被剋")
+sancaiNote="人格被天格、地格夾剋（夾剋）：上面被家族環境壓、下面被家庭晚輩磨，容易覺得被夾住、使不上力；給自己留空間、找支持系統，比硬撐有用。";
+else if(sc.score===2)sancaiNote="三才相生或比和，根基與發展較順。";
+else if(sc.score===1)sancaiNote="三才有一組相剋，某一方面要多花心思調和，另一組相生是支撐，整體不差。";
+else sancaiNote="三才兩組相剋，容易覺得使不上力或與環境摩擦，宜主動經營支持系統；後天環境與選擇影響更大，不是定論。";
+html+='<p class="note">三才簡評：'+esc(sancaiNote)+"</p>";
+return html;
 }
 function mpVsBox(label,res){
   function cell(g){return g.name+" "+g.value+"【"+mpWx(g.wx)+"】（"+g.luck.label+"）";}
@@ -3259,73 +3342,61 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes){
     var warns=[];
     if(dating){
       if(mpIsXiong(manWai)&&mpIsXiong(womanWai))
-        warns.push("外格提醒：兩邊外格都是凶數（男方 "+manWai.value+" 數、女方 "+womanWai.value
-          +" 數），人緣親友助力弱，感情要多經營；見家長親友前先互相打點、給面子，不要讓任何一方獨自面對。");
+        warns.push("先提醒你：你們兩邊跟親友相處這一面都比較弱、助力少，感情要多經營；見家長親友前先互相打點、給面子，不要讓任何一方獨自面對。");
       else if(mpIsXiong(manWai))
-        warns.push("外格提醒：男方外格是凶數（"+manWai.value+" 數），人緣親友助力弱，感情要多經營，親友面前多給女方面子。");
+        warns.push("先提醒你：男方跟親友相處這一面比較弱、助力少，感情要多經營，親友面前多給女方面子。");
       else if(mpIsXiong(womanWai))
-        warns.push("外格提醒：女方外格是凶數（"+womanWai.value+" 數），人緣親友助力弱，感情要多經營，不要讓女方獨自面對男方親友。");
+        warns.push("先提醒你：女方跟親友相處這一面比較弱、助力少，感情要多經營，不要讓女方獨自面對男方親友。");
       else if(mpIsJi(manWai)&&mpIsJi(womanWai))
-        warns.push("外格吉數：兩邊外格都是吉數，人緣助力好，親友多半看好你們，感情對外這一面加分。");
+        warns.push("好消息：你們兩邊人緣都好，親友多半看好你們，感情對外這一面是加分的。");
       if(mpIsXiong(manDi)||mpIsXiong(womanDi)||renRel==="woke"||renRel==="kewo")
-        warns.push("地格提醒：地格看相處基礎與家庭觀，"
-          +((mpIsXiong(manDi)||mpIsXiong(womanDi))?"有地格凶數":"雙方地格相剋")
-          +"，日常習慣與家庭觀容易不同調；重要觀念先聊開，小事多體諒，不要累積成大吵。");
+        warns.push("再提醒你：你們日常習慣與家庭觀容易不同調，相處基礎要多經營；重要觀念（錢、家庭、未來）先聊開，小事多體諒，不要累積成大吵。");
     }else if(mpIsXiong(manWai)&&mpIsXiong(womanWai))
-      warns.push("外格提醒（最要留意）：兩邊外格都是凶數（男方 "+manWai.value+" 數、女方 "+womanWai.value
-        +" 數）。外格是夫妻宮，外格兇婚後人緣親友助力弱、婆媳親友容易有事，婚姻要特別留意：親友界線婚前先講好，誰的家人誰先溝通，不要讓任何一方獨自面對。");
+      warns.push("最要留意：你們兩邊跟親友相處這一面都比較弱，婚後人緣助力少、婆媳親友容易有事，婚姻要特別留意：親友界線婚前先講好，誰的家人誰先溝通，不要讓任何一方獨自面對。");
     else if(mpIsXiong(manWai))
-      warns.push("外格提醒：男方外格是凶數（"+manWai.value+" 數）。外格是夫妻宮，外格兇婚後人緣親友助力弱，婚姻要特別留意：親友的事男方要出面協調，不要躲在女方後面。");
+      warns.push("先提醒你：男方跟親友相處這一面比較弱，婚後人緣助力少，婚姻要特別留意：親友的事男方要出面協調，不要躲在女方後面。");
     else if(mpIsXiong(womanWai))
-      warns.push("外格提醒：女方外格是凶數（"+womanWai.value+" 數）。外格是夫妻宮，外格兇婚後人緣親友助力弱，婚姻要特別留意：不要讓女方獨自面對婆媳親友，男方要站在她這邊協調。");
+      warns.push("先提醒你：女方跟親友相處這一面比較弱，婚後人緣助力少，婚姻要特別留意：不要讓女方獨自面對婆媳親友，男方要站在她這邊協調。");
     else if(mpIsJi(manWai)&&mpIsJi(womanWai))
-      warns.push("外格吉數：兩邊外格都是吉數，人緣助力好，親友多半是助力，婚姻對外這一面加分。");
+      warns.push("好消息：你們兩邊人緣都好，親友多半是助力，婚姻對外這一面是加分的。");
     if(!dating&&(mpIsXiong(manDi)||mpIsXiong(womanDi)||renRel==="woke"||renRel==="kewo"))
-      warns.push("地格提醒：地格是子女宮、家庭基礎，"
-        +((mpIsXiong(manDi)||mpIsXiong(womanDi))?"有地格凶數":"雙方地格相剋")
-        +"，家庭跟子女容易不合、基礎不穩；家裡的事先講好分工，管教子女口徑一致，不要把夫妻的氣出在孩子身上。");
+      warns.push("再提醒你：家庭跟子女這一面基礎比較不穩、容易不合，要多花心思經營；家裡的事先講好分工，管教子女口徑一致，不要把夫妻的氣出在孩子身上。");
     var cd=dating?{
-      shengwo:{impact:"外格女方生男方，感情裡女方多半照顧、支持男方，男方比較安心；女方是這段感情的助力。",
-        watch:"不要把女方的付出當理所當然，也不要生太多反成害——女方給太多會累、男方被照顧太多會悶；見家長親友時男方要出面協調，不要讓女方獨自面對。",
+      shengwo:{impact:"感情裡女方多半照顧、支持男方，男方比較安心；女方是這段感情的助力。",
+        watch:"不要把女方的付出當理所當然，也不要給太多——女方給太多會累、男方被照顧太多會悶；見家長親友時男方要出面協調，不要讓女方獨自面對。",
         use:"相處安排適合女方主導規劃、男方配合並公開肯定；重要決定一起商量，錢的安排講清楚。"},
-      wosheng:{impact:"外格男方生女方，感情裡男方付出照顧女方比較多，女方受惠、被疼愛；男方是這段感情的支柱。",
-        watch:"男方不要用付出換控制，也要留意子多母弱——一直付出會被掏空，要留時間給自己；給女方空間，不要什麼都替她決定。",
+      wosheng:{impact:"感情裡男方付出照顧女方比較多，女方受惠、被疼愛；男方是這段感情的支柱。",
+        watch:"男方不要用付出換控制，一直付出會被掏空，要留時間給自己；給女方空間，不要什麼都替她決定。",
         use:"相處安排適合男方多擔對外與花費、女方主導她擅長的部分；女方也要回報肯定，付出與受惠平衡才長久。"},
-      woke:{impact:"外格男方剋女方，男方較強勢、女方配合但壓力大；事情推得動，但女方有話不敢講，悶久了傷感情。",
-        watch:"少命令、多商量，親友面前給女方面子；剋得恰好是制化、成就對方，壓過頭就變相乘傷人，力道要收。",
+      woke:{impact:"男方較強勢、女方配合但壓力大；事情推得動，但女方有話不敢講，悶久了傷感情。",
+        watch:"少命令、多商量，親友面前給女方面子；管得恰好是成就對方，壓過頭就傷人，力道要收。",
         use:"相處安排大事一起決定、小事分工負責；女方主導的領域男方不要插手，給她安全感她才敢講真心話。"},
-      kewo:{impact:"外格女方剋男方，女方有主見、較強勢，男方容易被壓、兩人容易摩擦頂嘴；不是誰不好，是氣場先打架。",
+      kewo:{impact:"女方有主見、較強勢，男方容易被壓、兩人容易摩擦頂嘴；不是誰不好，是氣場先打架。",
         watch:"不要硬碰硬、不要在親友面前互不給面子；男方不要用面子硬撐，女方話留餘地，吵架先冷靜再講。",
         use:"相處安排讓女方主導她擅長的，男方守住底線先講清；用約定代替命令，摩擦會小很多。"},
-      tong:{impact:"外格同五行，脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
+      tong:{impact:"脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
         watch:"吵架先退一步，誰先讓誰不吃虧；見家長親友時誰的家人誰先溝通，不要讓對方當夾心餅乾。",
         use:"相處安排先講清楚誰負責什麼、誰做最後決定；默契就是戰力。"}}[totalRel]:{
-      shengwo:{impact:"夫妻宮女方生男方，婚後女方多半照顧、支持男方，男方有靠山感、比較安心；女方是婚姻的助力。",
-        watch:"不要把女方的付出當理所當然，也不要生太多反成害——女方給太多會累、男方被照顧太多會悶；婆媳親友之間男方要出面協調，不要讓女方獨自面對。",
+      shengwo:{impact:"婚後女方多半照顧、支持男方，男方有靠山感、比較安心；女方是婚姻的助力。",
+        watch:"不要把女方的付出當理所當然，也不要給太多——女方給太多會累、男方被照顧太多會悶；婆媳親友之間男方要出面協調，不要讓女方獨自面對。",
         use:"婚後分工適合女方主導安排家裡大小事、男方配合並公開肯定；大事一起決定，錢的安排講清楚。"},
-      wosheng:{impact:"夫妻宮男方生女方，婚後男方付出照顧女方比較多，女方受惠、跟著成長；男方是婚姻的支柱。",
-        watch:"男方不要用付出換控制，也要留意子多母弱——一直付出會被掏空，要留時間給自己；給女方空間和舞台，不要什麼都替她決定。",
+      wosheng:{impact:"婚後男方付出照顧女方比較多，女方受惠、跟著成長；男方是婚姻的支柱。",
+        watch:"男方不要用付出換控制，也要一直付出會被掏空，要留時間給自己；給女方空間和舞台，不要什麼都替她決定。",
         use:"婚後分工適合男方多擔對外與經濟、女方主導她擅長的部分；女方也要回報肯定，付出與受惠平衡才長久。"},
-      woke:{impact:"夫妻宮男方剋女方，男方較強勢、女方配合但壓力大；規矩推得動，但女方有話不敢講，悶久了傷感情。",
-        watch:"少命令、多商量，親友婆媳面前給女方面子；剋得恰好是制化、成就對方，壓過頭就變相乘傷人，力道要收。",
+      woke:{impact:"男方較強勢、女方配合但壓力大；規矩推得動，但女方有話不敢講，悶久了傷感情。",
+        watch:"少命令、多商量，親友婆媳面前給女方面子；管得恰好是成就對方，壓過頭就傷人，力道要收。",
         use:"婚後分工大事一起決定、小事分工負責；女方主導的領域男方不要插手，給她安全感她才敢講真心話。"},
-      kewo:{impact:"夫妻宮女方剋男方，女方有主見、較強勢，男方容易被壓、兩人容易摩擦頂嘴；不是誰不好，是氣場先打架。",
+      kewo:{impact:"女方有主見、較強勢，男方容易被壓、兩人容易摩擦頂嘴；不是誰不好，是氣場先打架。",
         watch:"不要硬碰硬、不要在親友面前互不給面子；男方不要用面子硬撐，女方話留餘地，吵架先冷靜再講，婆媳事誰的家人誰先溝通。",
         use:"婚後分工讓女方主導她擅長的，男方守住底線先講清；用目標和約定代替命令，摩擦會小很多。"},
-      tong:{impact:"夫妻宮同五行，脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
+      tong:{impact:"脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
         watch:"吵架先退一步，誰先讓誰不吃虧；婆媳親友事誰的家人誰先溝通，不要讓對方當夾心餅乾。",
         use:"婚後分工先講清楚誰負責什麼、誰做最後決定；權責不要完全重疊，默契就是戰力。"}}[totalRel];
-    var cExtra=[];
-    if(totalRel==="woke"||totalRel==="kewo"){
-      var tg2=MP_TONGGUAN[(totalRel==="woke"?manWai.wx:womanWai.wx)+(totalRel==="woke"?womanWai.wx:manWai.wx)];
-      cExtra.push("通關化解："+(dating?"外格":"夫妻宮")+"相剋，中間加"+tg2+"就一路相生。"+MP_TONGGUAN_LIFE[tg2]+"。");
-    }
     return '<div class="mp-impact"><h4>影響與注意事項（'+(dating?"感情":"婚姻家庭子女")+'）</h4><ul>'
       +warns.map(function(w){return '<li class="mp-warn-li"><b>⚠ </b>'+esc(w)+"</li>";}).join("")
       +"<li><b>"+(dating?"對感情的影響":"對婚姻的影響")+"：</b>"+esc(cd.impact)+"</li>"
       +"<li><b>相處要注意：</b>"+esc(cd.watch)+"</li>"
-      +"<li><b>"+(dating?"相處安排建議":"婚後分工建議")+"：</b>"+esc(cd.use)+"</li>"
-      +cExtra.map(function(x){return "<li><b>化解建議：</b>"+esc(x)+"</li>";}).join("")
+      +"<li><b>"+(dating?"怎麼相處最好":"婚後怎麼分工最好")+"：</b>"+esc(cd.use)+"</li>"
       +"</ul></div>";
   }
   var d;
@@ -3349,13 +3420,13 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes){
   }else if(mpMode==="family"){
     d={
       shengwo:{impact:"這位家人會照顧、支持你，家裡有事他會幫忙分擔，你比較安心；他是家庭的助力。",
-        watch:"不要把他的付出當理所當然，也不要生太多反成害——他給太多會累，你也要學會回報；長輩晚輩之間有事，站出來協調，不要讓他獨自面對。",
+        watch:"不要把他的付出當理所當然，也不要給太多——他給太多會累，你也要學會回報；長輩晚輩之間有事，站出來協調，不要讓他獨自面對。",
         use:"家庭分工適合他主導安排家裡大小事、你配合並肯定；照顧長輩、家用安排一起商量講清楚。"},
       wosheng:{impact:"多半是你在照顧這位家人、替他想、幫他收尾，他受惠，你比較耗心力，久了容易覺得累。",
-        watch:"付出要有界線，留意子多母弱——一直付出會被掏空，要留時間給自己；也讓其他家人一起分擔，不要什麼都自己扛。",
+        watch:"付出要有界線，一直付出會被掏空，要留時間給自己；也讓其他家人一起分擔，不要什麼都自己扛。",
         use:"適合你多擔對外與安排、他負責他能做的部分；期待先講清，付出與受惠平衡，家庭才和氣。"},
       woke:{impact:"家裡相處時多半你說了算，他會配合你；但他心裡可能有壓力或委屈，不敢講，悶久了傷感情。",
-        watch:"少命令、多商量，長輩晚輩面前給他面子；剋得恰好是制化、成就對方，壓過頭就傷人，力道要收。",
+        watch:"少命令、多商量，長輩晚輩面前給他面子；管得恰好是成就對方，壓過頭就傷人，力道要收。",
         use:"家庭分工大事一起決定、小事分工負責；他主導的領域不要插手，給他安全感他才敢講真心話。"},
       kewo:{impact:"這位家人有主見、較強勢，你容易被壓、兩人容易摩擦頂嘴；家人之間吵起來最傷，不是誰不好，是氣場先打架。",
         watch:"不要硬碰硬、不要在長輩晚輩面前互不給面子；話留餘地，吵架先冷靜再講，家裡的事講道理不講輸贏。",
@@ -3400,27 +3471,21 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes){
   }
   var extra=[];
   if(mpMode!=="family"&&renRel==="kewo"&&totalRel!=="kewo")
-    extra.push("個性面（人格）他偶爾會頂你，講話留餘地、不要把話說死，能少很多摩擦。");
+    extra.push("個性上他偶爾會頂你，講話留餘地、不要把話說死，能少很多摩擦。");
   if(mpMode!=="family"&&renRel==="shengwo"&&(totalRel==="kewo"||totalRel==="woke"))
-    extra.push("私下（人格）他其實願意挺你，關係沒有表面看起來那麼硬，私下溝通比公開要求有用。");
+    extra.push("私下他其實願意挺你，關係沒有表面看起來那麼硬，私下溝通比公開要求有用。");
   if(mpMode==="family"&&renRel==="kewo")
-    extra.push("家族長輩面（天格）他也容易頂你，跟長輩有關的事講話留餘地，能少很多摩擦。");
+    extra.push("跟長輩有關的事他也容易頂你，跟長輩有關的事講話留餘地，能少很多摩擦。");
   var zong=res.grids[4];
   if(zong.luck.label==="凶"||zong.luck.label==="大凶")
-    extra.push("他自己的總格是 "+zong.value+" 數（"+zong.luck.label+"），傳統上他自己也比較起伏辛苦，"
+    extra.push("他自己的人生起伏比較多、比較辛苦，"
       +(mpMode==="staff"?"帶他多一點耐心，不要只看他對你的影響。":"跟他相處多一點耐心，不要只看他對你的影響。"));
   if(res.sancai&&res.sancai.score===0)
-    extra.push("他三才兩組相剋，容易覺得使不上力；給他明確方向與支持，比給壓力有用。");
-  if((totalRel==="woke"||totalRel==="kewo")&&ownerRes){
-    var pIdx=mpMode==="staff"?4:((mpMode==="friend"||mpMode==="classmate")?3:2);
-    var tg3=MP_TONGGUAN[(totalRel==="woke"?ownerRes.grids[pIdx].wx:res.grids[pIdx].wx)
-      +(totalRel==="woke"?res.grids[pIdx].wx:ownerRes.grids[pIdx].wx)];
-    extra.unshift("通關化解："+res.grids[pIdx].name+"相剋，中間加"+tg3+"就一路相生。"+MP_TONGGUAN_LIFE[tg3]+"。");
-  }
+    extra.push("他容易覺得使不上力、被環境磨；給他明確方向與支持，比給壓力有用。");
   extra=extra.slice(0,3);
-  var useLabel=mpMode==="staff"?"工作分配建議":(mpMode==="family"?"家庭分工建議":"適合怎麼相處");
+  var useLabel=mpMode==="staff"?"工作怎麼安排最好":(mpMode==="family"?"家庭怎麼分工最好":"怎麼相處最好");
   return '<div class="mp-impact"><h4>影響與注意事項（'+esc(L.modeLabel)+'）</h4><ul>'
-    +"<li><b>對"+esc(L.self)+"的影響：</b>"+esc(d.impact)+"</li>"
+    +"<li><b>"+(mpMode==="family"?"這位家人對你的影響":"他對你的影響")+"：</b>"+esc(d.impact)+"</li>"
     +"<li><b>相處要注意：</b>"+esc(d.watch)+"</li>"
     +"<li><b>"+useLabel+"：</b>"+esc(d.use)+"</li>"
     +extra.map(function(x){return "<li><b>另外留意：</b>"+esc(x)+"</li>";}).join("")
@@ -3563,47 +3628,66 @@ var mpAlreadySaved=!!mpSig&&mpLoadRecords().some(function(r){return mpRecordSig(
 var addMoreBtn='<div class="flexbtns"><button type="button" class="btn2 mp-add-more">'+esc(L.addMoreLabel)+"</button>"
 +'<button type="button" class="btn2 mp-save-btn">'+(mpAlreadySaved?"已存檔 ✓":"存檔這次分析")+"</button>"
 +'<span class="mp-save-msg" role="status"></span></div>';
-  var html="<h3>嫻嫻派分析結果（"+L.modeLabel+"）</h3>"+addMoreBtn;
-  html+=mpPersonHTML(ownerRes,L.self,true,"owner");
-  var ranked=[];
-  otherRes.forEach(function(res,i){
-    html+=mpPersonHTML(res,L.rowLabel+" "+mpLetter(i),false,String(i));
-    if(!ownerRes.grids||!res.grids){
-      html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看關係分析。</p>";
-      return;
-    }
-    var prim=mpPrimary(ownerRes,res);
-    var totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t,score=prim.score;
-    html+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
-      +'<span class="mp-vs-arrow">對</span>'+mpVsBox(L.other+" "+mpLetter(i),res)+"</div>";
-    html+='<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+esc(t.verdict)+"</p>";
-    html+=mpLayersHTML(ownerRes,res);
-    html+=mpImpactHTML(totalRel,renRel,res,ownerRes);
-    var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,totalRel,renRel);
-    if(zod)html+=zod.html;
-    ranked.push({label:L.rowLabel+" "+mpLetter(i),name:res.entry.surname+res.entry.given,badge:t.badge,cls:t.cls,verdict:t.verdict,
-      zodNote:zod?zod.zodNote:"",
-      score:score+(zod?zod.adjust:0)});
-  });
-  if(otherRes.length>1&&ranked.length){
-    ranked.sort(function(a,b){return b.score-a.score;});
-    html+='<div class="mp-person"><h3>'+esc(L.rankTitle)+"</h3><ol class=\"mp-rank\">"
-      +ranked.map(function(r){
-        return "<li><b>"+esc(r.label)+"："+esc(r.name)+'</b> <span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+esc(r.verdict)
-          +(r.zodNote?' <span class="note">（'+esc(r.zodNote)+"）</span>":"")+"</li>";
-      }).join("")+"</ol>";
-    if(ranked.length<otherRes.length)
-      html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
-    html+='<p class="note">'+({couple:"排序以夫妻宮（外格）與家庭基礎（地格）生剋為主、人格對外格為輔；",
-      dating:"排序以外格（感情與人緣）與地格（相處基礎）生剋為主、人格對外格為輔；",
-      friend:"排序以外格（人緣）生剋為主、人格為輔；",classmate:"排序以外格（人緣）生剋為主、人格為輔；",
-      family:"排序以地格（家庭基礎）生剋為主、天格為輔；",
-      staff:"排序以總格五行生剋為主、人格五行為輔；"}[mpMode])
-      +"有填生肖的，再把生肖關係與名字部首宜忌一起算進去（沒填生肖的只算五格，比較時請留意）。</p></div>";
-  }
-  html+=addMoreBtn;
+  /* 先全部算好，總覽排序放結果上方一眼可見；每位先判定一句話＋影響與注意事項，姓名分析收合在下方 */
+var computed=otherRes.map(function(res,i){
+if(!ownerRes.grids||!res.grids)return {res:res,i:i,prim:null,zod:null};
+var prim=mpPrimary(ownerRes,res);
+var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,prim.totalRel,prim.renRel);
+return {res:res,i:i,prim:prim,zod:zod,
+score:prim.score+(zod?zod.adjust:0)};
+});
+var ranked=computed.filter(function(c){return c.prim;}).map(function(c){
+return {label:L.rowLabel+" "+mpLetter(c.i),name:c.res.entry.surname+c.res.entry.given,
+badge:c.prim.t.badge,cls:c.prim.t.cls,verdict:c.prim.t.verdict,
+zodNote:c.zod?c.zod.zodNote:"",score:c.score};
+});
+var html="<h3>嫻嫻派分析結果（"+L.modeLabel+"）</h3>"+addMoreBtn;
+if(otherRes.length>1&&ranked.length){
+ranked.sort(function(a,b){return b.score-a.score;});
+html+='<div class="mp-person mp-rank-box"><h3>'+esc(L.rankTitle)+"</h3><ol class=\"mp-rank\">"
++ranked.map(function(r){
+return "<li><b>"+esc(r.label)+"："+esc(r.name)+'</b> <span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+esc(r.verdict)
++(r.zodNote?' <span class="note">（'+esc(r.zodNote)+"）</span>":"")+"</li>";
+}).join("")+"</ol>";
+if(ranked.length<otherRes.length)
+html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
+html+='<details><summary>排序說明（點開）</summary><p class="note">排序照合不合的程度排'
++"，有填生肖的再把生肖合不合一起算進去（沒填生肖的只算名字，比較時請留意）。細節在每位下方的「分析解釋」。</p>"
++'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details></div>';
+}
+html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
+if(ownerRes.grids)
+html+='<details class="mp-detail"><summary>分析解釋：'+esc(L.self)+'的姓名怎麼算的（點開）</summary>'
++mpPersonDetailHTML(ownerRes,"owner")
++'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
+else
+html+=mpPersonDetailHTML(ownerRes,"owner");
+html+="</div>";
+computed.forEach(function(c){
+var res=c.res,i=c.i;
+html+='<div class="mp-person" id="mp-person-'+i+'">'+mpPersonHeadHTML(res,L.rowLabel+" "+mpLetter(i));
+if(!c.prim){
+html+=mpPersonDetailHTML(res,String(i));
+html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看關係分析。</p></div>";
+return;
+}
+var prim=c.prim,totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t;
+html+='<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+esc(t.verdict)+"</p>";
+html+=mpImpactHTML(totalRel,renRel,res,ownerRes);
+html+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
+html+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
+html+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
++'<span class="mp-vs-arrow">對</span>'+mpVsBox(L.other+" "+mpLetter(i),res)+"</div>";
+html+="<h4>分層看（逐層比）</h4>"+mpLayersHTML(ownerRes,res);
+html+=mpTongguanHTML(totalRel,res,ownerRes);
+if(c.zod)html+=c.zod.html;
+html+="<h4>"+esc(L.other)+"的五格與三才</h4>"+mpPersonDetailHTML(res,String(i));
+html+='<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合分析解釋</button></details>';
+html+="</div>";
+});
+html+=addMoreBtn;
   var anyZodiac=mpState.owner.zodiac||mpState.others.some(function(o){return o.zodiac;});
-  html+='<p class="basis">依據：嫻嫻派以熊崎三才五格為主，不看八字、紫微；'
+  html+='<details class="mp-detail"><summary>分析依據與來源（點開）</summary><p class="basis">依據：嫻嫻派以熊崎三才五格為主，不看八字、紫微；'
     +({couple:"夫妻方向看地格（子女宮、家庭基礎）與外格（夫妻宮）為主，再看人格對外格、人格對地格。地格外格派別說法參考福山堂姓名學課程與公開姓名學講稿，白話重寫。",
       dating:"男女朋友方向看地格（相處基礎）與外格（感情與人緣）為主，再看人格對外格、人格對地格。地格外格派別說法參考福山堂姓名學課程與公開姓名學講稿，白話重寫。",
       friend:"朋友方向看外格（人緣）與人格（性格）為主，分外格、人格、總格、地格四層用我生我剋直白形容。",
@@ -3613,7 +3697,8 @@ var addMoreBtn='<div class="flexbtns"><button type="button" class="btn2 mp-add-m
     +"五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫。"
     +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌，並與五格一起給總評。"
       :"生肖沒填，這次只看五格；填了生肖會多看生肖關係與名字部首宜忌。")
-    +"僅供參考，人合不合還是看實際相處。</p>";
+    +"僅供參考，人合不合還是看實際相處。</p>"
+ +'<button class="btn2" type="button" onclick="this.closest(\'details\').removeAttribute(\'open\')">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
 btn.addEventListener("click",mpShowQuickAdd);
 });
@@ -3953,7 +4038,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone11</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone12</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
