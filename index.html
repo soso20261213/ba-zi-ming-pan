@@ -5206,7 +5206,7 @@ t.badge=mpPlainBadge(rel);t.verdict=mpPlainVerdict(rel);
 return t;
 }
 /* 通關化解：放在收合的「分析解釋」裡，不佔影響與注意事項 */
-function mpTongguanHTML(totalRel,res,ownerRes){
+function mpTongguanHTML(totalRel,res,ownerRes,calibrated){
 if(totalRel!=="woke"&&totalRel!=="kewo")return "";
 var aGrid,bGrid,label;
 if(mpMode==="couple"||mpMode==="dating"){
@@ -5218,11 +5218,12 @@ aGrid=ownerRes.grids[pIdx];bGrid=res.grids[pIdx];label=res.grids[pIdx].name;
 }
 var tg=MP_TONGGUAN[(totalRel==="woke"?aGrid.wx:bGrid.wx)+(totalRel==="woke"?bGrid.wx:aGrid.wx)];
 return '<div class="mp-zodiac-box"><h4>通關化解（相剋時怎麼緩和）</h4><p>'
-+esc(label+"相剋，中間加"+tg+"就一路相生。"+MP_TONGGUAN_LIFE[tg]+"。")+"</p>"
++esc((calibrated?"整體是順的，這是"+label+"那一層小摩擦的緩和法：":"")
++label+"相剋，中間加"+tg+"就一路相生。"+MP_TONGGUAN_LIFE[tg]+"。")+"</p>"
 +"<p>"+esc(mpKindnessText(tg,true))+"</p></div>";
 }
 /* 各方向主格：回傳 {totalRel:主格關係,renRel:輔格關係,t:判定,score,primaryIdx} */
-function mpPrimary(ownerRes,res){
+function mpPrimaryRaw(ownerRes,res){
   if(mpMode==="couple"||mpMode==="dating"){
     var t=mpCoupleText(ownerRes,res);
     var cs=function(a,b){var k=mpPairWord(a,b).kind;return k==="sheng"?2:(k==="tong"?1:0);};
@@ -5261,6 +5262,67 @@ function mpPrimary(ownerRes,res){
   return {totalRel:zongRel,renRel:renRel2,primaryIdx:4,
     t:mpPlainify(mpRelText(zongRel,ownerRes.grids[4].wx,res.grids[4].wx),zongRel),
     score:MP_SCORE[zongRel]*2+MP_SCORE[renRel2]};
+}
+/* 判定校準（2026-12-17 朱旆誼案例）：主格為主、人格為輔，但不能只看單一格定論。
+   例：簡愷嫻對朱旆誼（子女）地格水／土相剋，若只看地格會判「容易頂你」；
+   但人格木剋土（管得住、聽得進話）、天格金生水（滋養我）、總格金剋木（管得住），
+   四層裡三層順，加上孩子自己人格、地格同屬土比和（性情穩、守規矩），
+   實際是最服從、信任經驗、最聽話。改為多層加權：主格與人格權重2、其他層權重1，
+   整體為順時，單一格相剋只作小摩擦提醒，不翻盤成「頂你」；反之亦然。
+   生肖只作次要加減分（見 mpZodiacAnalysis 封頂），同樣不能翻盤。 */
+var MP_REL_VAL={shengwo:2,tong:1,wosheng:0,woke:1,kewo:-2};
+function mpLayerIdxs(){
+  if(mpMode==="couple"||mpMode==="dating")return [3,2,1,4];
+  if(mpMode==="friend"||mpMode==="classmate"||mpMode==="colleague"||mpMode==="peer"||mpMode==="sibling")return [3,1,4,2];
+  if(mpMode==="elder")return [0,1,2,4];
+  if(mpMode==="junior"||mpMode==="child")return [2,1,0,4];
+  if(mpMode==="family")return [2,0,1,4];
+  return [4,1,3,2]; /* 雇傭 */
+}
+function mpPrimary(ownerRes,res){
+  var prim=mpPrimaryRaw(ownerRes,res);
+  var idxs=mpLayerIdxs(),composite=0,relByIdx={};
+  idxs.forEach(function(idx){
+    var rel=mpRel(ownerRes.grids[idx].wx,res.grids[idx].wx);
+    relByIdx[idx]=rel;
+    composite+=MP_REL_VAL[rel]*((idx===prim.primaryIdx||idx===1)?2:1);
+  });
+  /* 對方自己人格、地格同五行比和：性情穩、守規矩，子女／晚輩更聽得進話，穩定加分 */
+  var bihe=(mpMode==="child"||mpMode==="junior")&&res.grids[1].wx===res.grids[2].wx;
+  if(bihe)composite+=1;
+  prim.composite=composite;prim.bihe=bihe;prim.relByIdx=relByIdx;
+  var pName=res.grids[prim.primaryIdx].name;
+  if(prim.totalRel==="kewo"&&composite>=1&&prim.renRel!=="kewo"){
+    prim.calibrated=true;prim.displayRel=prim.renRel==="woke"?"woke":"tong";
+    prim.t.cls=prim.displayRel;
+    if(mpMode==="child"){
+      prim.t.badge="合得來・聽你的";
+      prim.t.verdict="這個孩子聽得進你的話、信任你的經驗，服從配合；只有"+pName+"這一面偶爾有自己想法，講理由、給台階就順，不會硬頂你。";
+    }else if(mpMode==="junior"){
+      prim.t.badge="合得來・聽你的";
+      prim.t.verdict="這位晚輩聽得進你的話、信任你的經驗，服從配合；只有"+pName+"這一面偶爾有自己想法，講理由、給台階就順，不會硬頂你。";
+    }else if(mpMode==="staff"){
+      prim.t.badge="管得住・配合度高";
+      prim.t.verdict="這個人配合度高、聽得進你的經驗，服從好帶；只有"+pName+"這一面偶爾有自己想法，講理由、給台階就順，不會硬頂你。";
+    }else{
+      prim.t.badge="合得來・整體順";
+      prim.t.verdict="整體看他配合度高、聽得進話，相處是順的；只有"+pName+"這一面偶爾有小摩擦，講理由、給台階就順，不會硬頂。";
+    }
+    prim.t.techVerdict=(prim.t.techVerdict||prim.t.verdict)
+      +"（校準："+pName+"單看是相剋，但人格與其他層整體加權為順"
+      +(bihe?"，加上他自己人格、地格同屬"+res.grids[1].wx+"比和、性情穩守規矩":"")
+      +"，判定以整體為準，"+pName+"相剋只作小摩擦提醒，不以單一格定論。）";
+    prim.score=Math.max(prim.score,6+composite);
+  }else if(prim.totalRel==="woke"&&composite<=-3&&prim.renRel==="kewo"){
+    prim.calibrated=true;prim.displayRel="kewo";
+    prim.t.cls="kewo";
+    prim.t.badge=mpPlainBadge("kewo");
+    prim.t.verdict=mpPlainVerdict("kewo");
+    prim.t.techVerdict=(prim.t.techVerdict||prim.t.verdict)
+      +"（校準："+pName+"單看是你管得住，但人格與其他層整體加權為摩擦，判定以整體為準，不以單一格定論。）";
+    prim.score=Math.min(prim.score,6+composite);
+  }
+  return prim;
 }
 
 function mpRelText(rel,selfWx,otherWx){
@@ -5647,7 +5709,7 @@ function mpVsBox(label,res){
     +cell(res.grids[order[2]])+"・"+cell(res.grids[order[3]])+"</div>";
 }
 /* 每位想問的名字的「影響與注意事項」：影響／相處要注意／適合怎麼用他（朋友：怎麼相處） */
-function mpImpactHTML(totalRel,renRel,res,ownerRes){
+function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated){
   var L=mpLabels(),friend=mpMode==="friend";
   if((mpMode==="couple"||mpMode==="dating")&&ownerRes){
     var dating=mpMode==="dating";
@@ -5884,6 +5946,21 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes){
         watch:"分工先講清楚：誰負責什麼、誰做最後決定；有爭執看規矩和結果，不要比面子。",
         use:"適合搭檔型、需要默契的工作；避免兩人權責完全重疊，分工清楚默契就是戰力。"}}[totalRel];
   }
+  if(calibrated&&totalRel!=="kewo"){
+    /* 校準後整體為順：影響說明跟著整體走，不再用單一格相剋的「頂你」講法 */
+    if(mpMode==="child")d={
+      impact:"這個孩子服從、信任你的經驗，你講的話他聽得進去、配合度高，是貼心好帶的孩子；只有地格那一面偶爾有自己想法，講理由就順。",
+      watch:"不要因為他聽話就一直用命令的；偶爾意見不同先聽他講完、給台階，他會自己順回來。生肖那邊若有小摩擦只是次要提醒，不用放大。",
+      use:"適合把經驗直接傳給他、讓他跟著做；重要事講清理由，他信任你就會照做，多肯定他會更貼心。"};
+    else if(mpMode==="junior")d={
+      impact:"這位晚輩服從、信任你的經驗，你講的話他聽得進去、配合度高；只有地格那一面偶爾有自己想法，講理由就順。",
+      watch:"不要因為他聽話就一直用命令的；偶爾意見不同先聽他講完、給台階，他會自己順回來。生肖那邊若有小摩擦只是次要提醒，不用放大。",
+      use:"適合把經驗直接傳給他、讓他跟著做；重要事講清理由，他信任你就會照做，多肯定關係更親。"};
+    else d={
+      impact:"整體配合度高、聽得進話，相處是順的；只有主格那一面偶爾有小摩擦，講理由、給台階就順。",
+      watch:"不要硬壓；偶爾意見不同先聽他講完、給台階。生肖那邊若有小摩擦只是次要提醒，不用放大。",
+      use:"適合直接溝通、把經驗與理由講清，他多半會配合；多肯定，關係更順。"};
+  }
   var extra=[];
   if(mpMode!=="family"&&renRel==="kewo"&&totalRel!=="kewo")
     extra.push("個性上他偶爾會頂你，講話留餘地、不要把話說死，能少很多摩擦。");
@@ -5950,7 +6027,7 @@ function mpRadicalCheck(res,zodiac){
   return {yi:yi,ji:ji,neutral:neutral,ordered:ordered,pts:pts,verdict:verdict,why:rule.why};
 }
 /* 生肖分析＋與五格一起的總評；回傳 {html,adjust}，兩邊都沒填生肖回傳 null */
-function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
+function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim){
   if(!owner.zodiac&&!otherEntry.zodiac)return null;
   var L=mpLabels(),friend=(mpMode==="friend"||mpMode==="classmate"||mpMode==="colleague"||mpMode==="peer"),colleague=mpMode==="colleague",couple=mpMode==="couple",dating=mpMode==="dating",family=mpMode==="family",elder=mpMode==="elder",peer=mpMode==="peer",junior=mpMode==="junior",child=mpMode==="child",sibling=mpMode==="sibling",famLike=(family||elder||peer||junior||child||sibling),parts=[],rel=null,rad=null;
   if(owner.zodiac&&otherEntry.zodiac){
@@ -5970,9 +6047,10 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
       +esc(rad.ordered.join("、"))+"。"+esc(rad.verdict)
       +"（"+esc(rad.why)+"；以字典部首檢查，偏旁未全查。）</p>");
   }
-  /* 總評：五格生剋與生肖一起看，衝突時講清哪邊強哪邊弱 */
+  /* 總評：五格生剋與生肖一起看；名字整體（多層加權校準後）為主，生肖只作次要加減分、不翻盤 */
   var gridS={shengwo:2,tong:1,wosheng:0,woke:-1,kewo:-2}[totalRel]
     +(renRel==="shengwo"?0.5:(renRel==="kewo"?-0.5:0));
+  if(prim&&prim.calibrated)gridS=prim.displayRel==="kewo"?-1.5:1.5;
   var gridName=couple?"夫妻宮（外格）":(dating?"外格（感情與人緣）"
     :(elder?"長輩權威（天格）":(junior?"晚輩互動（地格）":(child?"子女宮（地格）":(sibling?"手足緣（外格）"
     :(family?"家庭基礎（地格）":(friend?"人緣（外格）":"總格")))))));
@@ -5981,6 +6059,10 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
     wosheng:L.selfShort+"生"+L.otherShort+"、"+L.selfShort+"付出照顧"+L.otherShort,
     woke:L.selfShort+"剋"+L.otherShort+"、"+L.selfShort+"較強勢",
     kewo:L.otherShort+"剋"+L.selfShort+"、"+L.otherShort+"較強勢易摩擦"}[totalRel];
+  if(prim&&prim.calibrated&&prim.displayRel!=="kewo")
+    gridWord="名字整體多層加權為順、"+L.otherShort+"配合聽得進話（只有"+res.grids[prim.primaryIdx].name+"一層小摩擦）";
+  else if(prim&&prim.calibrated)
+    gridWord="名字整體多層加權為摩擦（"+res.grids[prim.primaryIdx].name+"單看雖管得住）";
   var dailyWord=couple?"夫妻相處":(dating?"感情相處":(elder?"跟長輩相處":(peer?"跟平輩相處":(junior?"跟晚輩相處":(child?"跟子女相處":(sibling?"跟兄弟姐妹相處":(family?"家庭相處":(friend?"相處":"做事"))))))));
   var total;
   if(!rel){
@@ -5988,7 +6070,7 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
       +(rad?(rad.pts>0?"名字部首對他的生肖是小加分，方向一致。":(rad.pts<0?"名字部首對他的生肖是小扣分，屬於次要提醒，不影響大方向。":"名字部首中性，不影響大方向。")):"")
       +"補上兩邊生肖，就能再看天生合不合。";
   }else{
-    var zodS=Math.max(-2,Math.min(2,rel.score))+(rad?rad.pts*0.5:0);
+    var zodS=Math.max(-1,Math.min(1,rel.score))+(rad?rad.pts*0.25:0); /* 生肖封頂：只小幅加減，不能翻盤名字判定 */
     var zodWord=rel.label+(rad&&rad.pts!==0?"、名字部首"+(rad.pts>0?"小加分":"小扣分"):"");
     if(gridS>0&&zodS>0)
       total="兩邊都合："+gridWord+"，"+zodWord+"。"
@@ -6003,14 +6085,12 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
           :(famLike?"家人之間多磨合、多留餘地，講道理不講輸贏，家和最重要。"
           :(colleague?"工作上分工與界線先講清、公事公辦，不要硬碰硬。":(friend?"保持適當距離、少綁太緊，感情反而長久。":"工作分配想好位置與界線，不要勉強硬撐。")))));
     else if(gridS>0&&zodS<0)
-      total="兩邊衝突：名字這邊強（"+gridWord+"），生肖這邊弱（"+zodWord+"）。"
-        +(Math.abs(gridS)>=Math.abs(zodS)?"整體名字五行比較強，日常"+dailyWord+"靠這邊撐著，生肖的摩擦是次要提醒，"
-          :"生肖的摩擦力道不輸名字，日常要特別留意，")
-        +"相處時避開生肖那一面：少硬碰硬、誤會有疙瘩就講明，不要因小事吵大。";
+      total="名字這邊順、生肖這邊有小摩擦（"+gridWord+"；"+zodWord+"）。"
+        +"判定以名字整體為準，生肖扣分只是次要提醒、不能翻盤；日常"+dailyWord+"靠名字這邊撐著，"
+        +"相處時避開生肖那一面就好：少硬碰硬、誤會有疙瘩就講明，不要因小事吵大。";
     else if(gridS<0&&zodS>0)
-      total="兩邊衝突：生肖這邊強（"+zodWord+"，天生看得順眼、有緣），名字這邊弱（"+gridWord+"）。"
-        +(Math.abs(zodS)>=Math.abs(gridS)?"生肖合讓你們不至於撕破臉，但日常"+dailyWord+"耗不耗力還是看名字五行，"
-          :"名字五行的力道比較強，生肖合只是緩和，")
+      total="生肖這邊合（"+zodWord+"，天生看得順眼、有緣），名字這邊弱（"+gridWord+"）。"
+        +"判定以名字整體為準，生肖加分只是緩和、不能翻盤；生肖合讓你們不至於撕破臉，但日常"+dailyWord+"耗不耗力還是看名字五行，"
         +(couple?"有緣歸有緣，親友界線與分工還是先講好。"
           :(dating?"有緣歸有緣，重要觀念與界線還是先聊開。"
           :(famLike?"家人有緣歸有緣，家庭分工與界線還是先講好。"
@@ -6031,7 +6111,7 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel){
   }
   parts.push('<p class="mp-total"><b>總評（五格＋生肖一起看）：</b>'+esc(total)+"</p>");
   return {html:'<div class="mp-zodiac-box"><h4>生肖分析（選填加看）</h4>'+parts.join("")+"</div>",
-    adjust:(rel?rel.score:0)+(rad?rad.pts:0),
+    adjust:Math.max(-1.5,Math.min(1.5,(rel?rel.score:0)+(rad?rad.pts:0))), /* 排序也封頂，生肖不能翻盤 */
     zodNote:(rel||rad)?(((rel?rel.score:0)+(rad?rad.pts:0))>0?"生肖加分":(((rel?rel.score:0)+(rad?rad.pts:0))<0?"生肖扣分":"生肖平平")):""};
 }
 function renderMpResults(){
@@ -6050,7 +6130,7 @@ var eff=mpEffMode(mpState.mode,res.entry);
 if(!ownerRes.grids||!res.grids)return {res:res,i:i,eff:eff,prim:null,zod:null};
 var out=mpWithMode(eff,function(){
 var prim=mpPrimary(ownerRes,res);
-var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,prim.totalRel,prim.renRel);
+var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,prim.totalRel,prim.renRel,prim);
 return {prim:prim,zod:zod};});
 return {res:res,i:i,eff:eff,prim:out.prim,zod:out.zod,
 score:out.prim.score+(out.zod?out.zod.adjust:0)};
@@ -6071,7 +6151,7 @@ return "<li><b>"+esc(r.label)+"："+esc(r.name)+'</b> <span class="mp-badge '+r.
 if(ranked.length<otherRes.length)
 html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
 html+='<details><summary>排序說明（點開）</summary><p class="note">排序照合不合的程度排'
-+"，有填生肖的再把生肖合不合一起算進去（沒填生肖的只算名字，比較時請留意）。細節在每位下方的「分析解釋」。</p>"
++"，有填生肖的再把生肖合不合小幅加減進去（生肖只作次要加減分、不能翻盤；沒填生肖的只算名字，比較時請留意）。細節在每位下方的「分析解釋」。</p>"
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
@@ -6095,13 +6175,13 @@ var vsLabel=L.other+" "+mpLetter(i)+(res.entry.gen?"（"+mpGenLabel(res.entry.ge
 var detailWho=mpState.mode==="family"?vsLabel:L.other;
 html+=mpWithMode(c.eff,function(){
 var h='<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+esc(t.verdict)+"</p>";
-h+=mpImpactHTML(totalRel,renRel,res,ownerRes);
+h+=mpImpactHTML(prim.displayRel||totalRel,renRel,res,ownerRes,prim.calibrated);
 h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
 h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
 h+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
 +'<span class="mp-vs-arrow">對</span>'+mpVsBox(vsLabel,res)+"</div>";
 h+="<h4>分層看（逐層比）</h4>"+mpLayersHTML(ownerRes,res);
-h+=mpTongguanHTML(totalRel,res,ownerRes);
+h+=mpTongguanHTML(totalRel,res,ownerRes,prim.calibrated);
 if(c.zod)h+=c.zod.html;
 h+="<h4>"+esc(detailWho)+"的五格與三才</h4>"+mpPersonDetailHTML(res,String(i));
 h+='<button class="btn2" type="button" data-close="details">收合分析解釋</button></details>';
@@ -6124,8 +6204,9 @@ html+=addMoreBtn;
       sibling:"兄弟姐妹看外格（手足緣）與人格（性格）為主，分外格、人格、總格、地格四層用我生我剋直白形容。",
       staff:"雇傭方向以命主（我）為準，看總格與人格為主，分總格、人格、外格、地格四層用我生我剋直白形容。"}[mpMode])
     +"五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫。"
-    +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌，並與五格一起給總評。"
-      :"生肖沒填，這次只看五格；填了生肖會多看生肖關係與名字部首宜忌。")
+    +"判定以主格為主、人格為輔，再把四層一起加權校準：單一格相剋不直接定論，整體為順時只作小摩擦提醒；子女、晚輩自己人格與地格同五行比和（性情穩、守規矩）另加穩定分。"
+    +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合、相沖、相害、相刑、自刑）與名字部首宜忌，並與五格一起給總評；生肖只作次要加減分，不能翻盤名字判定。"
+      :"生肖沒填，這次只看五格；填了生肖會多看生肖關係與名字部首宜忌（生肖只作次要加減分，不能翻盤）。")
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
@@ -6300,7 +6381,7 @@ di:res.grids?res.grids[2]:null,wai:res.grids?res.grids[3]:null,tian:res.grids?re
 if(ownerRes.grids&&res.grids){
 var out=mpWithMode(eff,function(){
 var prim=mpPrimary(ownerRes,res);
-var zod=mpZodiacAnalysis(owner,entry,res,prim.totalRel,prim.renRel);
+var zod=mpZodiacAnalysis(owner,entry,res,prim.totalRel,prim.renRel,prim);
 return {prim:prim,zod:zod};});
 var prim=out.prim;
 var totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t,score=prim.score;
@@ -6586,7 +6667,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone30</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone31</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
