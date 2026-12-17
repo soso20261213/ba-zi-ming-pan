@@ -43,23 +43,9 @@ select{width:auto;max-width:100%}
 .btn{background:var(--gold);color:#fff7ea;border:0;border-radius:999px;padding:10px 28px;font-size:1.05em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(194,81,31,.35)}
 .btn2{background:#fffdf7;color:var(--gold2);border:1.5px solid #d9a05b;border-radius:999px;padding:8px 17px;font-size:.98em;font-weight:700;cursor:pointer}
 .btn:active,.btn2:active,.tabs button:active{transform:translateY(1px)}
-.btn-copy{flex:1 1 100%;background:var(--gold);color:#fff7ea;border:0;border-radius:14px;padding:16px 18px;font-size:1.18em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(194,81,31,.35);min-height:3.6rem;line-height:1.35}
-.btn-copy.done{background:var(--green);box-shadow:0 2px 6px rgba(53,112,58,.35)}
-.btn-share{flex:1 1 100%;background:#fffdf7;color:var(--gold2);border:2px solid #d9a05b;border-radius:14px;padding:13px 18px;font-size:1.08em;font-weight:800;cursor:pointer;min-height:3.3rem;line-height:1.35}
 .copy-msg{display:none;font-size:1.12em;font-weight:800;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.45}
 .copy-msg.ok{display:block;background:#e3f0e0;color:#245c2a;border:1.5px solid #7fae7a}
 .copy-msg.bad{display:block;background:#fbe3c2;color:#7a3f10;border:1.5px solid #d9a05b}
-.copy-fallback{width:100%;background:var(--input);color:var(--txt);border:2px solid #d9a05b;border-radius:12px;padding:10px;font-size:1em;line-height:1.5}
-.copy-fallback-wrap{margin:8px 0}
-.btn-ai{flex:1 1 42%;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:14px;padding:14px 10px;font-size:1.12em;font-weight:800;min-height:3.4rem;line-height:1.35;color:#fff}
-.btn-ai.chatgpt{background:#0f766e}
-.btn-ai.gemini{background:#2f6f9f}
-.ai-hint{flex:1 1 100%;font-weight:800;color:#a63d17;margin:2px 0 0}
-.ask-lab{flex:1 1 100%;font-weight:800;color:#a63d17;font-size:1.05em}
-.ask-input{flex:1 1 100%;padding:13px 14px!important;font-size:1.1em!important;border-radius:12px!important}
-.ai-row{display:none;flex:1 1 100%;flex-wrap:wrap;gap:8px}
-.ai-row.on{display:flex}
-.privacy-warn{flex:1 1 100%;background:#fde8e0;border:2.5px solid var(--red);border-radius:14px;color:#8f2413;font-weight:800;font-size:1.08em;line-height:1.55;padding:13px 15px;margin:10px 0}
 .err{color:var(--red);font-weight:700;min-height:1.2em}
 details{border:1px solid var(--line);border-radius:12px;padding:4px 13px;margin:9px 0;background:var(--cream)}
 summary{cursor:pointer;color:#a63d17;font-weight:700;padding:7px 0}
@@ -110,6 +96,16 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .zwlegend .lg-sha{color:#b83a26;font-weight:700}.zwlegend .lg-misc{color:#7a5a33}.zwlegend .lg-ring{color:#8a7a63}
 .zwcell.ming{border:2px solid var(--gold);background:#fdeeda}
 .zwcell.sel{background:#fbe3c2}
+.zwcell .pn-btn{display:block;width:100%;background:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
+.zwstar{font:inherit;color:inherit;background:rgba(255,255,255,.65);border:1px solid #ecd9ba;border-radius:6px;padding:1px 4px;margin:1px 2px 1px 0;cursor:pointer;line-height:1.45}
+.zwstar:active,.zwstar.sel{background:#fbe3c2;border-color:var(--gold)}
+#zw-star-box:empty{display:none}
+.zw-star-box{background:#fff3df;border:2px solid #e8b877;border-radius:14px;padding:10px 14px;margin:10px 0;}
+#zw-star-box,#zw-detail{scroll-margin-top:168px}
+@media(min-width:900px){#zw-star-box,#zw-detail{scroll-margin-top:96px}}
+.zw-star-box h3{margin:.1em 0 .3em;color:#a63d17}
+.zw-star-box ol.num li{margin:.3em 0;line-height:1.6}
+.zw-pal-title{font-weight:900;color:#8f3410}
 .zwcenter{grid-column:2/4;grid-row:2/4;background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:3px}
 @media(max-width:560px){.zwgrid{gap:4px}.zwcell{min-height:0;padding:5px 4px}.zwcell .stars{font-size:.88em}.zwcell .pn{font-size:.86em}.zwcell .gz2{font-size:.7em}.zwcell .aux,.zwcell .sha{font-size:.73em}.zwcell .misc{font-size:.69em}.zwcell .rings{font-size:.65em}}
 .saved-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:7px 0;background:#fffdf7}
@@ -491,7 +487,6 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 <button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
 <details><summary>名詞白話解釋（點開）</summary>
-<p class="privacy-warn" role="note">⚠ 隱私提醒：問完 AI 後，請把那段對話刪掉，隱私才不會外露。</p>
 <ol class="num" id="glossary"></ol>
 <button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
@@ -1367,22 +1362,9 @@ function siziDeepHTML(c,s){
   html+='<p class="note">以上是本站依詞意＋日主、月令、時辰五行生成的白話解讀，僅供參考，不要只看四個字決定人生。</p>';
   return html;
 }
-/* 追問詞統一要求：專業角度、照實講、簡短直白、不要術語、講影響與注意事項 */
-var AI_ASK_STYLE="請以專業命理師角度講，不要講好聽話、不要安慰我，好壞照實講。簡短直白，不要專業術語；非用不可的詞，先用一句白話講清楚。每項先講對我生活的影響，再講注意事項：要防什麼、怎麼做。看不出來就說看不出來，不要硬編。";
 function impactBoxHTML(title,items){
   return '<div class="mp-impact"><h4>'+esc(title)+'</h4><ul>'
     +items.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul></div>";
-}
-function siziCopyText(c){
-  var s=siziLunming(c),b=c.birth,lines=[];
-  lines.push(AI_ASK_STYLE+"解讀這句四字斷終生「"+s.words+"」，照三段講完就好，不要長篇：一、字面與典故；二、方位五行對照我的八字喜用；三、對應八字講性格、事業、財運、感情、健康的影響與注意事項，再加生活對照（方位、環境）。最後回答我的問題：");
-  lines.push("四字："+s.words+"（"+s.keyText+"查表）");
-  lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+" "+pad(b.hh)+":"+pad(b.mm)+(b.gender?"，"+b.gender:""));
-  lines.push("八字四柱："+c.pillars.map(function(it){return it.key+" "+pillarText(it.p);}).join("、"));
-  lines.push("日主："+GAN[c.dayP.g]+c.dayWx+"，"+c.strength+"，格局 "+c.geju
-    +"；喜用參考："+(c.xiWx.join("、")||"未定")+"；忌神參考："+(c.jiWx.join("、")||"未定"));
-  lines.push("我的問題是：");
-  return lines.join("\n");
 }
 function siziCardHTML(c){
   var html='<div class="card"><h2>四字斷終生</h2>';
@@ -1398,16 +1380,7 @@ function siziCardHTML(c){
           +(!xh.length&&!jh.length?"，與喜忌不直接重疊、當畫面參考":"");})()
       +'；影響與注意事項在下方第四段。</p>'
       +siziDeepHTML(c,s)
-      +'<div class="flexbtns"><label class="ask-lab" for="sizi-ask">想問什麼？（選填）</label>'
-      +'<input class="ask-input" type="text" id="sizi-ask" placeholder="例：這四個字對我事業有什麼影響？">'
-      +'<button class="btn-copy" type="button" id="sizi-copy">一按複製四字追問詞（貼給 AI 深入解）</button>'
-      +'<button class="btn-share" type="button" id="sizi-share">↗ 分享出去（選 LINE／AI 等）</button>'
-      +'<div class="ai-row" id="sizi-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
-      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
-      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'+'</div>'
-      +'<p class="copy-msg" id="sizi-action-msg" role="status"></p>'
-      +'<p class="privacy-warn" role="note">⚠ 隱私提醒：問完 AI 後，請把那段對話刪掉（在 ChatGPT／Gemini 裡刪除該對話），出生資料與命盤才不會留在 AI 那邊外露。</p>'
-      +'<p class="note">複製內容含出生資料與八字，貼給 AI 或傳給別人前請先想清楚隱私。本站解讀已講完結論、影響與注意事項；複製給 AI 只是追問補充。追問詞已要求 AI 以專業角度照實講、簡短直白不要術語，貼上就能問。</p>';
+      +'';
   }
   html+='<details><summary>四字斷終生說明與來源（點開）</summary>'
     +'<p>邵康節「四字斷終生」：用日干（10）×月支（12）×時支（12）共 1440 組查表，每一組對一句四字，同一組合永遠同一句。本站四字採傳易居原始1440四季條文（春、夏、秋、冬四篇）全表查表，不自編組句；原文缺詞3組以另一傳本（人人文库全本）補齊並註明（甲亥卯古鏡重磨、乙亥丑靜聽曉鐘、己申酉跨鶴乘風；丙申辰草堂鷗鶩兩版一致）；缺字2組、亂碼1組照原文標示，不自編。下方白話解說為本站依詞意原創說明。僅供參考，不要只看四個字決定人生。</p>'
@@ -1510,6 +1483,116 @@ var ZW_RING_PLAIN={
 "弔客":"家裡長輩與喪事話題多留意，多關心長輩身體","華蓋":"喜歡獨處想事情，對藝術宗教有興趣",
 "劫煞":"突發阻礙，出門小心，重要東西看好","災煞":"意外波折，開車騎車小心，不要逞強",
 "咸池":"桃花魅力強，防感情糾纏與玩樂花錢"};
+/* 每顆星基本星力：[主什麼, 好處, 壞處]，直白短句；主星輔星煞星雜曜十二神全有 */
+var ZW_STAR_INFO={
+"紫微":["領導、面子、當家作主","有主見、能扛責任、別人願意跟","愛面子、孤高、聽不進勸，沒人幫時更累"],
+"天機":["智慧、謀劃、變動","腦筋快、善分析、點子多","想太多、善變、定不下來"],
+"太陽":["光明、名聲、付出，也看父親與男人緣","熱心大方、照顧人、容易有名聲","太操勞、愛面子，付出多回報少時最累"],
+"武曲":["財星、執行、果斷","務實肯拚、會賺錢、守紀律","太硬太急、不講情面、脾氣衝"],
+"天同":["福星、享受、溫和","知足好相處、有福氣、人緣好","太安逸、怕吃苦、進取心弱"],
+"廉貞":["桃花、原則、感情與規矩","有魅力、重原則、感情濃烈有才華","情緒化、鑽牛角尖，感情糾纏與口舌要防"],
+"天府":["庫星、守成、安全感","穩重、會存錢守得住、有包容","太保守怕變動、佔有慾強、行動慢"],
+"太陰":["月亮、感情、存錢，也看母親與女人緣","細膩體貼、會存錢、理財穩、女人緣好","想太多、情緒悶、太保守，煩心時容易睡不好"],
+"貪狼":["慾望、桃花、才藝、社交","多才多藝、社交強、機會多敢爭取","貪心好玩、感情複雜、花錢沒節制"],
+"巨門":["口才、是非、研究分析","會講話、善分析、靠嘴吃飯","口舌是非多、疑心重、講話容易傷人"],
+"天相":["印星、規矩、輔佐、面子","重規矩、樂於助人、做事有條理","太在意面子、耳根軟、容易被牽著走"],
+"天梁":["蔭星、原則、長輩、化解","老成穩重、遇事有人幫、逢凶化吉","愛管閒事、嘮叨太固執、容易招忌妒"],
+"七殺":["將星、果斷、衝勁、權威","敢拚敢擔當、行動快、不服輸","脾氣衝、孤獨、人生起伏大、不喜歡被管"],
+"破軍":["變動、破舊立新、開創","敢衝敢改、開創力強、不怕重來","起伏大耗損多，感情錢財容易破了再來"],
+"左輔":["平輩貴人、有人出力幫忙","有人分擔、團隊運好、不用自己全扛","太靠別人，自己主見容易被分走"],
+"右弼":["暗中貴人、人緣幫忙","關鍵時刻有人默默拉一把","欠人情債，感情桃花要防糾纏"],
+"文昌":["讀書、考試、文件、名聲","聰明有條理，考試文件運好","太重面子規矩，化忌時文件容易出錯"],
+"文曲":["口才、才藝、感情表達","講話有感染力、才藝好、桃花緣佳","情緒化、感情糾纏，化忌時口舌文件出錯"],
+"天魁":["明著來的貴人、長輩上司","有份量的人出面幫，機會明著來","太靠貴人，自己不拚機會就溜走"],
+"天鉞":["暗中來的貴人、私下幫忙","關鍵時刻有人幫，不顯眼的機會多","機會要自己開口，不講沒人知道"],
+"祿存":["財祿、固定收入、守財","存得住錢、生活安定、有固定收入","太保守不敢花不敢衝，被羊陀夾時更悶"],
+"天馬":["奔波、變動、外出機會","動起來有機會，外出發展比較好","坐不住、奔波勞碌、安定不下來"],
+"擎羊":["衝突、脾氣硬、刀傷提醒","衝勁強、敢爭取、做事快","脾氣衝、容易起衝突受傷破財"],
+"陀羅":["拖延、糾纏、悶住","有耐力肯磨、做事執著","拖延糾纏，錢與感情容易被拖住耗掉"],
+"火星":["爆發、突發、脾氣急","爆發力強、機會來得快、敢衝","脾氣爆發、突發狀況多，衝動容易壞事"],
+"鈴星":["悶燒、糾結、暗火","能忍耐、後勁爆發力強","悶著想太多、睡不好，爆發時更傷"],
+"地空":["落空、夢想、想法跳躍","想法獨特不落俗套，適合創意","計畫容易落空，錢不要押在夢想上，主星打折"],
+"地劫":["耗損、生變、破財","看得開不執著，適合放下轉行","計畫生變、錢財耗損，主星打折，要留備案"],
+"紅鸞":["感情、喜事緣分","容易遇到對象，家裡有喜事氣氛","感情來得快，要看清人再投入"],
+"天喜":["喜事、好人緣、好消息","開心熱鬧，別人喜歡找你","太愛熱鬧，玩樂花錢要節制"],
+"咸池":["桃花、魅力","異性緣好、有吸引力","感情糾纏，玩樂花錢沒節制"],
+"華蓋":["獨處、才華、宗教藝術","有才華想得深，適合研究創作","孤獨不合群，感情偏冷清"],
+"孤辰":["孤單、距離感","獨立，能自己過日子","容易覺得孤單，跟人疏遠"],
+"寡宿":["冷清、獨來獨往","清靜獨立、不黏人","感情人際冷清，容易各過各的"],
+"龍池":["才藝、品味、面子","有品味才藝，別人看得起","太重面子，花錢裝門面"],
+"鳳閣":["氣質、才華、美感","有氣質好相處，才華容易被看見","太重外表，花錢打扮沒節制"],
+"天哭":["心情低落、想哭","感性重感情、心軟","容易低落悶著哭、想不開，要找人說"],
+"天虛":["空虛、想太多、計畫變卦","想像力豐富、看得開","空虛不踏實，計畫容易落空"],
+"蜚廉":["是非、口舌、小人","反應快、講話靈活","是非小人多，傳話容易惹事"],
+"破碎":["破耗、東西容易壞","看得開，不執著小東西","事情破耗不順，東西常壞、小錢一直漏"],
+"劫煞":["突發阻礙、被搶機會","警覺性高、反應快","突發阻礙，出門小心、東西看好"],
+"災煞":["意外波折、小災小難","警覺性高，能提前避險","意外小傷，開車騎車要小心"],
+"大耗":["大筆破耗、花錢","花錢大方，捨得投資自己","錢大進大出，衝動大支出最傷"],
+"天德":["福氣、化解、厚道","大事化小、有人幫，待人厚道福更顯","太心軟，容易被人占便宜"],
+"月德":["柔軟、人緣、化解","家裡和氣，有人幫忙化解","太心軟，不敢拒絕別人"],
+"天空":["想太多、計畫落空","想法自由，不被規矩綁住","話講太滿做不到，錢與承諾容易落空"],
+"年解":["困難轉圜、化解","卡住的事情會慢慢解開","解得慢急不得，最急時不要亂做決定"],
+"天官":["地位、肯定、責任","被長輩上司看重，容易有地位","壓力大，太重面子"],
+"天福":["福氣、善良、轉機","心地善良，遇難容易有人幫","太安逸，只靠福氣不肯拚"],
+"天廚":["口福、飲食、手藝","有口福懂吃，靠手藝照顧人有緣","太愛吃，花錢在吃喝、體重要注意"],
+"截路":["事情被截斷、卡住","凶事也被截斷，壞的跟著減輕","走到一半卡住，主星打折，計畫要留備案"],
+"空亡":["落空、打折","凶的也打折減輕，比較看得開","努力容易落空，好處打折，承諾不算數"],
+"旬空":["虛、使不上力","凶的減輕，穩穩做反而沒事","好處打折、使不上力，不要講滿"],
+"天刑":["規矩、原則、法律紀律","講原則，適合專業紀律型工作","太硬，容易跟規定法律打交道，感情偏冷"],
+"天姚":["魅力、桃花、社交打扮","異性緣好、會打扮、社交強","感情太隨意，桃花容易糾纏"],
+"解神":["化解、有人幫忙解困","卡住找對人講，事情會鬆開","解得慢，要主動開口求助"],
+"天巫":["直覺、機緣、升遷機會","直覺準，機會突然來，把握住就好","機會來得突然，沒準備容易接不住"],
+"天月":["身體小毛病提醒","早發現早調養就沒事","小毛病拖著變大，作息飲食要顧"],
+"陰煞":["暗中阻礙、誤會、小人","直覺準，能察覺不對勁","說不清的麻煩，被誤會、小人暗害，事情要留證據"],
+"三台":["地位、面子、被看見","做事容易被肯定，適合站出來負責","太重面子，壓力大"],
+"八座":["地位、靠山、尊重","穩重有靠山，別人願意給位置","太靠別人給位置，自己也要站穩"],
+"恩光":["賞識、恩惠、提拔","長輩上司願意提拔你","欠人情，要懂得感謝回報"],
+"天貴":["貴氣、名聲、被看重","有人給面子幫忙，名聲好","太重面子，怕丟臉不敢開口"],
+"台輔":["幫手、團隊合作","有人輔助，做事不孤單","太靠幫手，自己主見變弱"],
+"封誥":["肯定、表揚、正式名分","照規矩走會有好結果，容易被表揚","太重名分形式，壓力大"],
+"天才":["聰明、天分、學得快","想法靈活，學東西比別人快","聰明不用在正事，反被聰明誤"],
+"天壽":["穩定、耐力、規律","有耐力，生活規律最幫你","太慢太保守錯過機會，熬夜最傷"],
+"天傷":["人際受傷、被朋友拖累","重感情、講義氣","借錢合夥容易被拖累，不好意思拒絕最傷"],
+"天使":["身體、作息提醒","累了知道休息，能慢慢調養","硬撐身體出狀況，不舒服要看醫生"],
+"長生":["氣勢正在生長、開始","有活力，適合開始新計畫","太急，根基還沒穩就衝"],
+"沐浴":["桃花、變動、心情起伏","有魅力、愛打扮","感情玩樂沒節制，心情起伏大"],
+"冠帶":["慢慢成熟、面子形象","有面子，適合學習打扮建立形象","太重外表，花錢裝門面"],
+"臨官":["事業往上、魄力","做事有魄力，適合爭取位置","太衝，脾氣大"],
+"帝旺":["氣勢最旺","做事強勢有成","脾氣大，不留餘地給人"],
+"衰":["氣勢轉弱、守成","知道休息守成，不硬衝","越硬衝越累，先守住就好"],
+"病":["身體心情容易累","知道調養休息","硬撐，小病拖成大病"],
+"死":["事情停滯、結束舊事","適合結束舊事、換個方法","鑽牛角尖，走不出來"],
+"墓":["收藏、存錢、心事藏起來","適合存錢守成","心事悶著不講，錢藏著不用"],
+"絕":["走投無路感、轉機前","觸底反彈，是新開始前","冷靜不要亂做決定"],
+"胎":["新計畫醞釀","適合準備學習","還沒成熟就急著出手"],
+"養":["慢慢養成、有人照顧","有人照顧，適合培養實力","太依賴，行動慢"],
+"博士":["聰明學問、講道理","適合讀書考試，講話有道理","太愛講道理、固執"],
+"力士":["力氣、執行力、肯拚","做事肯拚有力氣","脾氣硬、太衝"],
+"青龍":["喜事、財氣、順利","好消息多，財氣順","太得意忘形"],
+"小耗":["小錢一直花出去","小錢花在生活品質上","日常開銷漏錢，自己不自覺"],
+"將軍":["魄力、負責、帶人","敢負責，適合帶人做事","脾氣衝、太強勢"],
+"奏書":["文件、考試、講話報告","寫東西、報告、考試有幫助","文件容易出錯，講話要小心"],
+"飛廉":["是非口舌、小人","反應快","傳話惹是非，小人騷擾"],
+"喜神":["喜事、開心、人緣","家裡好氣氛，人緣好","太愛玩，花錢沒節制"],
+"病符":["身體小毛病提醒","早調養早好","小毛病拖大，作息要顧"],
+"伏兵":["暗中阻礙、小人","警覺性高，會留備案","被暗中拖累，突發狀況多"],
+"官府":["規定、合約、文件、罰單","照規矩走就沒事，做事正式","合約文件罰單要看清楚"],
+"將星":["領導力、帶頭","別人願意聽你的，適合負責","太強勢，不聽勸"],
+"攀鞍":["升遷、進步、靠山","容易升遷有靠山，機會來要把握","太靠靠山，自己也要站穩"],
+"歲驛":["奔波、變動、往外跑","動起來有機會，外出比較好","奔波勞碌，安定不下來"],
+"息神":["心情低落、想休息","知道休息調整","一個人悶著，想不開"],
+"天煞":["阻礙、不順","低調小心能避開","逞強惹麻煩，做事要低調"],
+"指背":["背後被講話","做事光明正大，不怕人講","閒話多，不要理，越理越煩"],
+"月煞":["心情身體不舒服","早休息早調養","情緒悶著，作息亂"],
+"亡神":["破財、耗神、錢與文件","警覺性高，會看緊錢與文件","貪快破財，文件容易出錯"],
+"歲建":["人生重點、認真經營","這方面認真經營會有成","壓力大，太認真放不下"],
+"晦氣":["倒楣不順、心情悶","低調一點，過了就好","做事卡、心情悶，不要硬衝"],
+"喪門":["長輩健康、喪事話題","多陪長輩、關心身體","長輩健康要留意，喪事話題敏感"],
+"貫索":["被事情綁住、糾纏","有耐力，能處理纏人的事","拖著不講清，越纏越緊"],
+"官符":["規定、合約、罰單、文件","照規矩走就沒事","文件看清楚，不要貪小便宜"],
+"龍德":["福氣化解、大事化小","困難有人幫，大事化小","太心軟，容易被人占便宜"],
+"白虎":["血光小傷、衝突提醒","有魄力敢拚","開車騎車小心，脾氣收一點，防小傷"],
+"弔客":["長輩健康、喪事話題","多關心長輩身體","長輩健康要留意"]};
 var ZW_PALACE_LIFE={
 "命宮":"這是你本人性格與做事方式，別人怎麼看你、你怎麼過日子，先看這裡。",
 "兄弟宮":"這影響你跟兄弟姊妹、平輩朋友相處，借錢合夥先講清楚。",
@@ -2153,13 +2236,7 @@ document.addEventListener("click",function(e){
   box.setAttribute("data-for",name);box.setAttribute("data-anchor",t.getAttribute("data-anchor-id"));
   var uid="term"+Math.random().toString(36).slice(2,9);
   box.innerHTML="<b>"+esc(name)+"：</b>"+esc(GLOSSARY[name]||"")
-    +'<div class="flexbtns"><button type="button" class="btn-copy" data-term-copy="'+esc(name)+'" data-msg="'+uid+'-msg" data-ai="'+uid+'-ai">複製，請 AI 詳細解說「'+esc(name)+'」</button>'
-    +'<button type="button" class="btn2" data-term-close="1">收合</button>'
-    +'<div class="ai-row" id="'+uid+'-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
-    +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
-    +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div></div>'
-    +'<p class="copy-msg" id="'+uid+'-msg" role="status"></p>'
-    +'<p class="privacy-warn" role="note">⚠ 隱私提醒：問完 AI 後，請把那段對話刪掉，隱私才不會外露。</p>';
+    +'<div class="flexbtns"><button type="button" class="btn2" data-term-close="1">收合</button></div>';
   var host=t.closest("h2,h3,h4,p,li,.chips,.ss-title,summary")||t.parentNode;
   if(host.tagName==="SUMMARY")host=host.parentNode;
   host.parentNode.insertBefore(box,host.nextSibling);
@@ -2190,14 +2267,6 @@ document.addEventListener("click",function(e){
     bt.textContent=w.classList.contains("show-basis")?"收合依據":"依據（點開）";}return;}
   var tc=t.closest("[data-term-close]");
   if(tc){var pop=tc.closest(".term-pop");if(pop)pop.remove();return;}
-  var tcp=t.closest("[data-term-copy]");
-  if(tcp){
-    var termName=tcp.getAttribute("data-term-copy");
-    var termText="請以專業命理師角度詳細解說名詞「"+termName+"」，不要講好聽話、不要安慰，照實講。白話直白，不要專業術語堆砌；非用不可的詞先用一句白話講清楚。依序講：1. 這是什麼 2. 怎麼看（出現在命盤哪裡代表什麼） 3. 對生活的影響 4. 注意事項（要防什麼、怎麼做） 5. 常見誤解。舉一個生活例子，講完就好，不要長篇。"
-      +(GLOSSARY[termName]?"\n本站簡短白話是：「"+GLOSSARY[termName]+"」請在這個基礎上詳細解說，不要推翻重講。":"");
-    doCopy(termText,tcp,tcp.getAttribute("data-msg"),"已複製名詞追問詞，可貼給 AI 詳細解說。",tcp.getAttribute("data-ai"));
-    return;
-  }
   var my=t.closest("[data-mp-year]");
   if(my){mpFortuneSetYear(my,Number(my.getAttribute("data-mp-year")));return;}
 });
@@ -2813,16 +2882,7 @@ function renderBazi(c,inp,keepXi){
   /* 操作 */
   html+='<div class="card"><div class="flexbtns">'
     +'<button class="btn2" type="button" id="bz-save">儲存這張命盤</button>'
-    +'<label class="ask-lab" for="bz-ask">想問什麼？（選填）</label>'
-    +'<input class="ask-input" type="text" id="bz-ask" placeholder="例：何時會賺錢？今年感情如何？">'
-    +'<button class="btn-copy" type="button" id="bz-copy">一按複製八字命盤（貼給 AI 追問）</button>'
-    +'<button class="btn-share" type="button" id="bz-share">↗ 分享出去（選 LINE／AI 等）</button>'
-    +'<div class="ai-row" id="bz-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
-      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
-      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'
-    +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p>'
-    +'<p class="privacy-warn" role="note">⚠ 隱私提醒：問完 AI 後，請把那段對話刪掉（在 ChatGPT／Gemini 裡刪除該對話），出生資料與命盤才不會留在 AI 那邊外露。</p>'
-    +'<p class="note">複製內容含出生資料，貼給 AI 或傳給別人前請先想清楚隱私。本站解讀已講完結論、影響與注意事項；複製給 AI 只是追問補充，追問詞已要求 AI 以專業角度照實講、簡短直白不要術語。</p></div>';
+    +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p></div>';
   $("out-bz").innerHTML=html;
   if(c.dayun){
     var showLn=function(){
@@ -2849,10 +2909,6 @@ function renderBazi(c,inp,keepXi){
     refreshSavedSelects();renderSaved();
     copyMsg("bz-action-msg","✓ 已儲存到這台裝置，可在「已存命盤」載入。",true);
   });
-  wireCopyShare("bz-copy","bz-share","bz-action-msg",
-    function(){return baziCopyText(c);},"八字命盤","已複製八字命盤，可貼給 AI 追問。","bz-ask","bz-ai");
-  wireCopyShare("sizi-copy","sizi-share","sizi-action-msg",
-    function(){return siziCopyText(c);},"四字斷終生","已複製四字追問詞，可貼給 AI 深入解。","sizi-ask","sizi-ai");
   wireXiEditor("bz",function(wx){
     var y=window.scrollY;
     if(wx===null)bzXiManual=null;
@@ -2865,139 +2921,9 @@ function renderBazi(c,inp,keepXi){
   });
   if(!keepXi)$("out-bz").scrollIntoView({block:"start"});
 }
-/* 複製三重備援：1 同步 execCommand（在點擊當下做，最穩）
-   2 navigator.clipboard 3 文字框自動全選＋分享按鈕 */
 function copyMsg(msgId,text,ok){
 var m=$(msgId);if(!m)return;
 m.textContent=text;m.className="copy-msg "+(ok?"ok":"bad");
-}
-function execCopy(text){
-var el=document.createElement("textarea");
-el.value=text;el.setAttribute("readonly","");
-el.style.position="fixed";el.style.top="0";el.style.left="0";
-el.style.width="2px";el.style.height="2px";el.style.opacity="0.01";
-document.body.appendChild(el);
-var ok=false;
-try{
-  el.focus();el.select();el.setSelectionRange(0,text.length);
-  ok=document.execCommand("copy");
-}catch(e){ok=false;}
-document.body.removeChild(el);
-return ok;
-}
-function removeCopyFallback(){
-document.querySelectorAll(".copy-fallback-wrap,.copy-fallback").forEach(function(n){n.remove();});
-}
-function showCopyFallback(text,msgId){
-/* 全站永遠只留一個文字框：先清掉舊的，平常不顯示 */
-removeCopyFallback();
-var wrap=document.createElement("div");
-wrap.className="copy-fallback-wrap";
-var el=document.createElement("textarea");
-el.className="copy-fallback";el.value=text;el.rows=8;
-el.setAttribute("readonly","");
-el.setAttribute("aria-label","命盤文字，已全選，長按選複製");
-function selAll(){try{el.focus();el.select();el.setSelectionRange(0,text.length);}catch(e){}}
-el.addEventListener("click",selAll);
-el.addEventListener("focus",selAll);
-var closeBtn=document.createElement("button");
-closeBtn.type="button";closeBtn.className="btn2";closeBtn.textContent="收合文字框";
-closeBtn.addEventListener("click",removeCopyFallback);
-wrap.appendChild(el);wrap.appendChild(closeBtn);
-$(msgId).after(wrap);
-selAll();
-wrap.scrollIntoView({block:"center"});
-}
-function copyDone(btn,msgId,okText,aiId,text){
-var carried=revealAI(aiId,text);
-copyMsg(msgId,"✓ "+okText+(carried
-  ?" 點下面「開 ChatGPT」問題會自動帶入，送出就好；Gemini 到對話框長按選「貼上」送出。"
-  :" 點下面 AI 按鈕開 ChatGPT 或 Gemini，到對話框長按選「貼上」送出就好。")+" ⚠ 問完記得刪掉 AI 那段對話，隱私才不會外露。",true);
-if(btn){
-  if(!btn.dataset.origLabel)btn.dataset.origLabel=btn.textContent;
-  btn.classList.add("done");btn.textContent="✓ 已複製成功！";
-  clearTimeout(btn._copyTimer);
-  btn._copyTimer=setTimeout(function(){
-    btn.classList.remove("done");btn.textContent=btn.dataset.origLabel;
-  },2600);
-}
-removeCopyFallback();
-}
-function revealAI(aiId,text){
-var row=aiId?$(aiId):null;if(!row)return false;
-var cg=row.querySelector('.chatgpt'),carried=false;
-if(cg&&text){
-  var enc=encodeURIComponent(text);
-  if(enc.length<=7000){cg.href='https://chatgpt.com/?q='+enc;cg.textContent='開 ChatGPT（問題已帶入）↗';carried=true;}
-  else{cg.href='https://chatgpt.com/';cg.textContent='開 ChatGPT 貼上 ↗';}
-}
-row.classList.add('on');
-row.scrollIntoView({block:'center'});
-return carried;
-}
-function doCopy(text,btn,msgId,okText,aiId){
-/* 先同步試 execCommand，點擊手勢還在，成功率最高 */
-if(execCopy(text)){copyDone(btn,msgId,okText,aiId,text);return;}
-if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(
-    function(){copyDone(btn,msgId,okText,aiId,text);},
-    function(){copyFail(text,msgId,aiId);});
-}else copyFail(text,msgId,aiId);
-}
-function copyFail(text,msgId,aiId){
-copyMsg(msgId,"這台裝置擋住自動複製。下方文字已經全選好了，長按文字選「複製」；也可以按上面「分享出去」。⚠ 問完記得刪掉 AI 那段對話，隱私才不會外露。",false);
-showCopyFallback(text,msgId);
-revealAI(aiId,text);
-}
-function doShare(text,title,msgId,aiId){
-if(navigator.share){
-  navigator.share({title:title,text:text}).then(
-    function(){copyMsg(msgId,"✓ 已分享出去。⚠ 問完記得刪掉 AI 那段對話，隱私才不會外露。",true);revealAI(aiId,text);},
-    function(e){
-      if(e&&e.name==="AbortError")return;
-      copyFail(text,msgId,aiId);
-    });
-}else{
-  copyMsg(msgId,"這台裝置沒有分享功能，改用複製：",false);
-  doCopy(text,null,msgId,"已複製，可貼給 AI 追問。",aiId);
-}
-}
-function wireCopyShare(copyId,shareId,msgId,getText,title,okText,askId,aiId){
-var c=$(copyId),sh=$(shareId);
-function fullText(){
-  var t=getText(),ask=askId&&$(askId)?$(askId).value.trim():"";
-  if(ask)t=t.replace(/我的問題是：\s*$/,"我的問題是："+ask);
-  return t;
-}
-if(c)c.addEventListener("click",function(){doCopy(fullText(),c,msgId,okText,aiId);});
-if(sh){
-  if(!navigator.share)sh.style.display="none";
-  else sh.addEventListener("click",function(){doShare(fullText(),title,msgId,aiId);});
-}
-}
-function baziCopyText(c){
-  var b=c.birth,lines=[];
-  lines.push(AI_ASK_STYLE+"解讀這張八字命盤，依序講性格、事業、財運、感情、健康、目前大運與今年，每項講影響與注意事項。空亡要講清：落哪柱影響哪方面、流年地支落空亡要注意的年份與項目、注意事項直白。最後回答我的問題：");
-  lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+(b.unknownTime?"（時辰未知）":" "+pad(b.hh)+":"+pad(b.mm))+(b.gender?"，"+b.gender:"")+"，出生地時區 "+b.tzName+(b.corrNote?"，"+b.corrNote:""));
-  lines.push("四柱："+c.pillars.map(function(it){return it.key+" "+pillarText(it.p);}).join("、")+(c.hourP?"":"、時柱未知"));
-  lines.push("日主："+GAN[c.dayP.g]+c.dayWx+"，"+c.strength+"，格局 "+c.geju);
-  lines.push("十神："+c.pillars.map(function(it){
-    var ss=it.key==="日柱"?"日主":shiShen(c.dayP.g,it.p.g);
-    var hid=CANG_MAP[it.p.z].map(function(h){return GAN[h[0]]+shiShen(c.dayP.g,h[0]);}).join("、");
-    return it.key+"天干"+GAN[it.p.g]+"（"+ss+"），"+ZHI[it.p.z]+"藏"+hid;
-  }).join("；")+(c.hourP?"":"；時柱未知"));
-  lines.push("五行分佈："+WX.map(function(w){return w+" "+c.score[w].toFixed(1)+"分";}).join("、"));
-  if(c.xiWx.length)lines.push("喜用參考："+c.xiWx.map(function(w){return w+(w===c.xiFirst?"（首選）":"");}).join("、")
-    +"；忌神參考："+c.jiWx.join("、")+"（"+(c.xiManual?"手動設定喜用":"本站自動判定：調候優先、扶抑與病藥並看"
-    +(c.xiDetail&&c.xiDetail.lowConfidence?"，喜用需人工確認":""))+"）");
-  (function(){var ki=kongwangInfo(c);
-    lines.push("空亡："+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]
-      +(ki.hits.length?"，落"+ki.hits.map(function(it){return it.key+"（"+pillarText(it.p)+"，影響"+KONG_PILLAR_PLAIN[it.key].area+"）";}).join("、"):"，四柱未落空亡")
-      +"；流年落空亡要注意年份（未來24年）："+ki.years.map(function(x){return x.y+"年"+pillarText(x.ln);}).join("、")
-      +(ki.dayunHits.length?"；大運落空亡："+ki.dayunHits.map(function(s2){return pillarText(s2)+"（"+dayunYearText(s2)+"）";}).join("、"):""));})();
-  if(c.dayun)lines.push("大運："+(c.dayun.forward?"順行":"逆行")+"，約"+c.dayun.startText+"起運；"+c.dayun.steps.map(function(s){return pillarText(s)+"（"+dayunYearText(s)+"・"+dayunAgeText(s)+(s.cur?"，目前":"")+"）";}).join("、"));
-  lines.push("我的問題是：");
-  return lines.join("\n");
 }
 function computeFromForm(p,needGender,label,errId){
   label=label||"";
@@ -3149,7 +3075,7 @@ if(voidFrom.length)notes.push(voidFrom.join("；")+"在三方四正裡，"+p.nam
 if(!notes.length)notes.push("三方四正沒有明顯吉煞四化會照，"+p.name+"主要看本宮自己，變化比較少");
 var oppMain=zwNames(rel.opp,"main");
 notes.push("對宮是"+rel.opp.name+"（主星"+(oppMain.join("、")||"無，借本宮看")+"），兩宮互相沖照："+p.name+"的事常被"+rel.opp.name+"牽動，反過來也一樣，不能分開看");
-return {delta:delta,notes:notes,rel:rel,jiFrom:jiFrom,luFrom:luFrom};
+return {delta:delta,notes:notes,rel:rel,jiFrom:jiFrom,luFrom:luFrom,auxFrom:auxFrom,shaFrom:shaFrom,voidFrom:voidFrom};
 }
 /* 夾宮：左右鄰宮一起夾本宮，吉夾托起來、煞夾忌夾壓住 */
 function zwJia(z,p){
@@ -3161,13 +3087,13 @@ var sha=pal.stars.filter(function(s){return (s.kind==="sha"&&!ZW_VOID_DISCOUNT[s
 var vd=pal.stars.map(function(s){return s.name;}).filter(function(n){return ZW_VOID_DISCOUNT[n];});
 return {pal:pal,ji:ji,sha:sha,vd:vd};
 }
-var sides=nb.map(side);
+var sides=nb.map(side),pairShort=[];
 var pairs=[["左輔","右弼","輔弼夾，有人左右幫忙"],["文昌","文曲","昌曲夾，名聲才藝被托起來"],
 ["天魁","天鉞","魁鉞夾，貴人左右到"],["擎羊","陀羅","羊陀夾，左右都是壓力與拖延，脾氣與錢都要防被夾住耗掉"],
 ["火星","鈴星","火鈴夾，脾氣左右悶燒又爆發，衝動時不要做決定"],["地空","地劫","空劫夾，左右都落空耗損，主星力量被夾著打折，計畫錢財更要落實"]];
 pairs.forEach(function(pr){
 if((has(nb[0],[pr[0]])&&has(nb[1],[pr[1]]))||(has(nb[0],[pr[1]])&&has(nb[1],[pr[0]]))){
-notes.push(pr[2]+"（"+nb[0].name+"與"+nb[1].name+"夾"+p.name+"）");
+notes.push(pr[2]+"（"+nb[0].name+"與"+nb[1].name+"夾"+p.name+"）");pairShort.push(pr[2].split("，")[0]);
 delta+=/輔弼|昌曲|魁鉞/.test(pr[2])?1.5:-1.8;
 }
 });
@@ -3182,7 +3108,7 @@ else notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"沒有明顯吉夾�
 }
 if(voidSides===2){delta-=1.2;notes.push("左右鄰宮都有空亡類星，夾著"+p.name+"打折，好處更要落實才算數");}
 else if(voidSides===1)notes.push("鄰宮有空亡類星，"+p.name+"的好處被旁邊打一點折，計畫留備案");
-return {delta:delta,notes:notes,neighbors:nb};
+return {delta:delta,notes:notes,neighbors:nb,jiSides:jiSides,shaSides:shaSides,voidSides:voidSides,pairShort:pairShort};
 }
 function zwLevel(score){
 if(score>=17)return "強";
@@ -3224,18 +3150,164 @@ notes.push(p.name+"自化"+f.type.slice(1)+"（"+f.star+"），這方面的"+(f.
 });
 return notes;
 }
-function zwPalaceWholeText(z,p){
-var n=zwNet(z,p),rel=n.hui.rel;
-var t="\u3010"+p.name+"\u3011"+ZW_PALACE_PLAIN[p.name]+"。全盤互看後力量"+n.level+"："+n.base.parts.join("；")+"。"
-+"三方四正（"+p.name+"、"+rel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+rel.opp.name+"）互做影響："+n.hui.notes.join("；")+"。"
-+"夾宮："+n.jia.notes.join("；")+"。";
-var fei=zwFeiText(z,p);
-if(fei.length)t+=fei.join("；")+"。";
-t+="影響與注意事項："+ZW_PALACE_LIFE[p.name]
-+(n.total>=13?"這宮全盤看是強的，是你的本錢，順著用、主動爭取，不要浪費在小事上。"
-:n.total>=9.5?"這宮全盤看中等平穩，靠經營累積，不要跟別人比快。"
-:"這宮全盤看偏弱或打折，這方面不要硬衝、不要押全部，先把基礎與備案做好，借三方四正裡強的那一宮來幫。");
-return t;
+/* 星名按鈕：點了看基本星力（主什麼／好處／壞處／落此宮影響） */
+function zwStarChip(z,p,name,kind,ringLabel){
+var h=z.sihuaMap[name];
+return '<button type="button" class="zwstar" data-zhi="'+p.zhi+'" data-star="'+esc(name)
++'" data-kind="'+kind+'"'+(ringLabel?' data-ring="'+esc(ringLabel)+'"':"")+">"
++(ringLabel?"<b>"+esc(ringLabel.replace("十二神",""))+"</b>":"")+esc(name)
++(h?'<b class="sihua">'+h+"</b>":"")+"</button>";
+}
+function zwChips(z,p,names,kind){
+return names.map(function(n){return zwStarChip(z,p,n,kind);}).join("");
+}
+function zwKindOf(p,name){
+var s=p.stars.filter(function(x){return x.name===name;})[0];
+return s?s.kind:"misc";
+}
+/* 一宮條列短句：重點先行，每點一行，星名可點 */
+function zwPalaceLines(z,p){
+var n=zwNet(z,p),base=n.base,rel=n.hui.rel,opp=rel.opp;
+var lines=[];
+lines.push({label:"重點",html:'<span class="zw-pal-title">【'+p.name+"】力量"+n.level+"</span>・"+esc(ZW_PALACE_PLAIN[p.name])
++(p.isShen?"・身宮在這":"")});
+if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看好壞"});
+else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+zwChips(z,opp,zwNames(opp,"main"),"main")+"力量打折、較受環境與對方影響"});
+lines.push({label:"吉星",html:base.aux.length?zwChips(z,p,base.aux,"aux")+"加分，有人幫、托起主星":"無，沒有貴人加分"});
+var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
+lines.push({label:"煞星",html:shaPlain.length?zwChips(z,p,shaPlain,"sha")+"扣分，脾氣衝突波折，做事先停三秒":"無，相對平順"});
+lines.push({label:"空亡打折",html:base.voids.length?base.voids.map(function(x){return zwStarChip(z,p,x,zwKindOf(p,x));}).join("")
++"主星力量打折，好事落實才算、壞事也減輕":"無，主星力量不打折"});
+lines.push({label:"加分小星",html:base.plus.length?zwChips(z,p,base.plus,"misc")+"把主星好處再推一把":"無"});
+lines.push({label:"扣分小星",html:base.minus.length?zwChips(z,p,base.minus,"misc")+"小耗損小是非，慢慢磨掉力量":"無"});
+if(base.neutral.length)lines.push({label:"性情小星",html:zwChips(z,p,base.neutral,"misc")+"不加減力量，推個性方向"});
+var huiTags=[];
+if(n.hui.luFrom.length)huiTags.push("化祿權科會照，有助力");
+if(n.hui.auxFrom.length)huiTags.push("吉星會照，貴人從那邊來");
+if(n.hui.jiFrom.length)huiTags.push("化忌照入，卡點要一起處理");
+if(n.hui.shaFrom.length)huiTags.push("煞星會照，波折會波及這宮");
+if(n.hui.voidFrom.length)huiTags.push("空亡會照，好處打一點折");
+lines.push({label:"三方四正",html:esc(rel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+opp.name)
++"・"+(huiTags.length?huiTags.join("；"):"沒有明顯會照，主要看本宮")});
+lines.push({label:"對宮",html:opp.name+"主星"+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"無")
++"兩宮互相牽動，不能分開看"});
+var jiaText;
+if(n.jia.pairShort.length)jiaText=n.jia.pairShort.join("、")+(n.jia.delta>0?"，被左右托起，困難時有人幫":"，被左右壓住，容易左右為難");
+else if(n.jia.jiSides===2)jiaText="吉夾，被左右托起，困難時有人幫";
+else if(n.jia.shaSides===2)jiaText="煞夾忌夾，被左右壓住，容易左右為難";
+else if(n.jia.jiSides===1&&n.jia.shaSides===1)jiaText="一邊吉一邊煞，助力與壓力一起來";
+else jiaText="無明顯吉夾煞夾，不受鄰宮牽制";
+if(n.jia.voidSides>=1)jiaText+="；鄰宮有空亡，好處打一點折";
+lines.push({label:"夾宮",html:esc(rel.neighbors.map(function(x){return x.name;}).join("、")+"夾這宮")+"・"+jiaText});
+var fei=zwFeihua(z);
+var into=fei.filter(function(f){return f.to.name===p.name&&!f.self;});
+var self=fei.filter(function(f){return f.from.name===p.name&&f.self;});
+var feiParts=[];
+var jiIn=into.filter(function(f){return f.type==="化忌";});
+var luIn=into.filter(function(f){return f.type==="化祿";});
+var qkIn=into.filter(function(f){return f.type==="化權"||f.type==="化科";});
+if(jiIn.length)feiParts.push("飛忌入←"+jiIn.map(function(f){return f.from.name;}).join("、")+"（牽掛落這裡）");
+if(luIn.length)feiParts.push("飛祿入←"+luIn.map(function(f){return f.from.name;}).join("、")+"（好處流進來）");
+if(qkIn.length)feiParts.push("飛權科入←"+qkIn.map(function(f){return f.from.name;}).join("、")+"（力量名聲加強）");
+self.forEach(function(f){
+feiParts.push("自化"+f.type.slice(1)+"（"+f.star+"）"+(f.type==="化忌"?"牽掛多半自己放不下"
+:f.type==="化祿"?"好處自己會生出來":"力量自己加強"));
+});
+lines.push({label:"四化飛入",html:feiParts.length?esc(feiParts.join("；")):"無飛祿飛忌入，牽掛好處不特別集中這裡"});
+if(p.isShen)lines.push({label:"身宮",html:"中年後重心偏這主題，跟命宮一起看：命宮是底子，身宮是後天投入方向"});
+lines.push({label:"注意",html:esc(ZW_PALACE_LIFE[p.name])
++(n.total>=13?"這宮是本錢，順著用、主動爭取。"
+:n.total>=9.5?"這宮中等，靠經營累積，不要跟別人比快。"
+:"這宮偏弱，不要硬衝押全部，借強宮來幫、先留備案。")});
+var tianma=p.stars.some(function(s){return s.name==="天馬";});
+if(tianma&&zwTianmaNote(p.name))lines.push({label:"注意（天馬）",html:esc(zwTianmaNote(p.name))});
+lines.push({label:"大限",html:ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲，這十年主題放大，連三方一起看"});
+lines.push({label:"十二神",html:[["長生十二神","changsheng"],["博士十二神","boshi"],
+["將前十二神","jiangqian"],["歲前十二神","suiqian"]].map(function(r){
+return zwStarChip(z,p,p.rings[r[1]],"ring",r[0]);}).join("")+"份量最輕，點看就好"});
+return lines;
+}
+function zwPalaceLinesHTML(z,p){
+return zwPalaceLines(z,p).map(function(l,i){
+return (i===0?"":"<br>・")+"<b>"+l.label+"：</b>"+l.html;
+}).join("");
+}
+/* 長段落改短句分行：每句一行 */
+function zwItemLinesHTML(t){
+var parts=String(t).match(/[^。；]+[。；]?/g)||[t];
+return parts.map(function(x){return x.trim();}).filter(Boolean).map(function(x,i){
+var h=esc(x).replace(/【([^】]+)】/g,'<span class="zw-pal-title">【$1】</span>');
+return (i===0?"":"<br>・")+h;
+}).join("");
+}
+/* 點星說明：主什麼／好處／壞處／落此宮影響，條列短句 */
+function zwStarInfoHTML(z,p,name,kind,ringLabel){
+var info=ZW_STAR_INFO[name]||[ZW_MINOR_PLAIN[name]||ZW_RING_PLAIN[name]||"","份量輕，當參考","不要只看一顆下結論"];
+var kindLabel=kind==="main"?"主星":kind==="aux"?"吉星（輔星）":kind==="sha"?"煞星"
+:kind==="ring"?(ringLabel||"十二神"):"雜曜小星";
+var effect;
+if(kind==="main")effect="這宮大方向由它定調，好處在這方面最明顯，壞處也先在這方面防";
+else if(kind==="aux")effect="加分，托起本宮主星，這方面有人幫、比較順";
+else if(kind==="sha"&&ZW_VOID_DISCOUNT[name])effect="空亡類打折，本宮主星力量被打折，好事落實才算、壞事也減輕";
+else if(kind==="sha")effect="扣分，削弱本宮主星，這方面脾氣衝突波折多，先停三秒";
+else if(kind==="ring")effect="份量最輕，當氣氛參考，不要只看它下結論";
+else{
+var d=zwMiscDir(name,p.name);
+effect=d===1?"加分小星，把本宮主星好處再推一把"
+:d===-1?"扣分小星，小耗損小是非慢慢磨掉主星力量"
+:d===-2?"空亡類打折，本宮主星力量被打折，好事落實才算、壞事也減輕"
+:"性情小星，不直接加減力量，把主星個性往這方向推";
+}
+var sihua=z.sihuaMap[name];
+var sihuaText={"化祿":"生年化祿，好處緣分集中在這宮，主動爭取",
+"化權":"生年化權，這方面想主導、扛得起責任，脾氣也硬",
+"化科":"生年化科，這方面容易被看見、有名聲貴人，凶也有化解",
+"化忌":"生年化忌，這方面最牽掛最容易卡，要多經營，不要硬衝也不要逃避"}[sihua];
+var base=zwPalaceBase(z,p);
+var same=[];
+var otherAux=base.aux.filter(function(x){return x!==name;});
+var otherSha=base.sha.filter(function(x){return x!==name&&!ZW_VOID_DISCOUNT[x];});
+var otherVoid=base.voids.filter(function(x){return x!==name;});
+if(otherAux.length)same.push("吉星"+otherAux.join("、")+"加分");
+if(otherSha.length)same.push("煞星"+otherSha.join("、")+"扣分");
+if(otherVoid.length)same.push(otherVoid.join("、")+"打折");
+if(base.plus.length&&kind==="main")same.push("加分小星"+base.plus.join("、"));
+if(base.minus.length&&kind==="main")same.push("扣分小星"+base.minus.join("、"));
+var items=[
+"<b>主什麼：</b>"+esc(info[0]),
+"<b>好處：</b>"+esc(info[1]),
+"<b>壞處：</b>"+esc(info[2]),
+"<b>落"+p.name+"影響：</b>"+esc(ZW_PALACE_PLAIN[p.name])+"・"+effect,
+"<b>同宮增減：</b>"+(same.length?esc(same.join("；")):"同宮沒有明顯增減，力量照這顆星本身看")];
+if(sihuaText)items.push("<b>四化：</b>"+sihuaText);
+if(name==="天馬"&&zwTianmaNote(p.name))items.push("<b>注意：</b>"+esc(zwTianmaNote(p.name)));
+items.push("<b>提醒：</b>單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，看整宮條列為準");
+return '<div class="zw-star-box"><h3>'+esc(name)+"（"+kindLabel+"）落"+p.name
++(sihua?"・生年"+sihua:"")+'</h3><ol class="num">'
++items.map(function(t){return "<li>"+t+"</li>";}).join("")
++'</ol><button class="btn2" type="button" data-zw-star-close="1">收合星力說明</button></div>';
+}
+function zwShowPalace(z,zhi){
+var p=zwByZhi(z)[zhi];if(!p)return;
+document.querySelectorAll(".zwcell").forEach(function(el){
+el.classList.toggle("sel",Number(el.getAttribute("data-zhi"))===zhi);});
+var items=zwPalaceLines(z,p).map(function(l,i){
+var it={h:"<b>"+l.label+"：</b>"+l.html};
+if(i===0)it.b=p.name+"全盤互看：本宮＋三方四正＋對宮沖照＋夾宮＋四化飛入＋小星增減＋空亡打折";
+return it;
+});
+$("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"宮）條列</h3>"+numbered(items,true);
+}
+function zwShowStar(z,zhi,name,kind,ringLabel){
+var p=zwByZhi(z)[zhi];if(!p)return;
+zwShowPalace(z,zhi);
+var box=$("zw-star-box");if(!box)return;
+box.innerHTML=zwStarInfoHTML(z,p,name,kind,ringLabel);
+document.querySelectorAll(".zwstar").forEach(function(el){
+el.classList.toggle("sel",Number(el.getAttribute("data-zhi"))===zhi
+&&el.getAttribute("data-star")===name&&el.getAttribute("data-kind")===kind
+&&(el.getAttribute("data-ring")||"")===(ringLabel||""));});
+box.scrollIntoView({block:"start",behavior:"instant"});
 }
 function ziweiLunshu(z){
 var byName=zwByName(z),byZhi=zwByZhi(z);
@@ -3351,9 +3423,10 @@ b:"五行局由命宮干支納音決定；大限宮位三方四正"});
 }
 /* 逐宮互相影響 */
 z.palaces.forEach(function(p){
-items.push({t:zwPalaceWholeText(z,p)+"大限走到這裡是"+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲，那十年這個主題會被放大，連三方四正一起看。",
+items.push({h:zwPalaceLinesHTML(z,p),
 b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮，三方四正＋夾宮＋四化飛入＋小星增減＋空亡打折"});
 });
+items=items.map(function(it){return it.h?it:{h:zwItemLinesHTML(it.t),b:it.b};});
 return {conclusion:conclusion,items:items};
 }
 function ziweiImpactItems(z){
@@ -3406,7 +3479,7 @@ function renderZiwei(z){
   if(z.leapNote)html+='<p class="note">'+esc(z.leapNote)+"</p>";
   /* 第一眼先結論與影響，十二宮大表收合在後 */
   var zwL=ziweiLunshu(z);
-  html+='<p class="lunshu-conclusion">'+zwL.conclusion+"</p>";
+  html+='<p class="lunshu-conclusion">'+zwL.conclusion.replace(/。/g,"。<br>").replace(/<br>$/,"")+"</p>";
   html+=impactBoxHTML("全盤影響與注意事項（先看這個）",ziweiImpactItems(z));
   html+=lunshuDetailsHTML("紫微全盤論述（全盤結論・命遷財官連動・四化飛入・空亡打折・逐宮互相影響）",zwL.items,true);
   html+='<div class="chips">'
@@ -3418,8 +3491,8 @@ function renderZiwei(z){
     +'<span class="chip">'+termBtn("四化")+' <b>'+z.sihua.map(function(s,i){return s+["祿","權","科","忌"][i];}).join("、")+"</b></span>"
     +"</div>";
   html+='<p class="note">'+termBtn("大限")+"是每十年一個人生階段，以虛歲計算，"+(z.forward?"順行":"逆行")+"；每宮都標了年份與歲數。</p>";
-  html+='<details class="lunshu" open><summary>紫微命盤十二宮（點宮位看全盤互相影響解讀） <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
-  html+='<p class="note">這張盤在看：人生十二個主題（自己、感情、財運、事業、健康等）各坐什麼星，主星、輔星、小星雜曜、四組十二神全都排出來了。看不懂盤沒關係，上方論述已用白話講重點；點任一宮位，下面先全盤互看（三方四正、對宮、夾宮、四化飛入、小星增減、空亡打折），再講每顆星細節。</p>';
+  html+='<details class="lunshu" open><summary>紫微命盤十二宮（點宮名看整宮條列，點星名看星力） <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
+  html+='<p class="note">看法：點宮名，下面條列整宮重點（主星、吉煞、小星、空亡、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），看這顆星主什麼、好處、壞處、落此宮影響。</p>';
 html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫）</span>　<span class="lg-misc">小字＝雜曜小星</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
 html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-misc">雜曜小星：顯示中（點一下隱藏）</button>'
 +'<button class="btn2" type="button" id="zw-toggle-rings">十二神：顯示中（點一下隱藏）</button></div>';
@@ -3433,7 +3506,7 @@ html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-mi
         +"<div>農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時</div>"
 +"<div>"+z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu+"</div>"
 +"<div>生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]+"｜四化 "+z.sihua.map(function(s,i){return s+["化祿","化權","化科","化忌"][i];}).join("、")+"</div>"
-+'<div class="note">點宮位看白話解讀</div></div>';
++'<div class="note">點宮名看整宮條列<br>點星名看星力好壞</div></div>';
       return;
     }
 var p=byZhi[zhi];
@@ -3441,33 +3514,18 @@ var main=p.stars.filter(function(s){return s.kind==="main";});
 var aux=p.stars.filter(function(s){return s.kind==="aux";});
 var sha=p.stars.filter(function(s){return s.kind==="sha";});
 var misc=p.stars.filter(function(s){return s.kind==="misc";});
-function starText(s){
-var h=z.sihuaMap[s.name];
-return esc(s.name)+(h?'<b class="sihua">'+h+"</b>":"");
-}
-html+='<button type="button" class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
-+'<div class="pn">'+p.name+(p.isShen?"・身宮":"")+'</div>'
-+'<div class="gz2">'+GAN[p.gan]+ZHI[p.zhi]+"宮｜大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲<br>"+ziweiPalaceYears(z,p)+"</div>"
-+'<div class="stars">'+(main.length?main.map(starText).join(" "):'<span class="mut">無主星</span>')+"</div>"
-+(aux.length?'<div class="aux">'+aux.map(starText).join(" ")+"</div>":"")
-+(sha.length?'<div class="sha">'+sha.map(starText).join(" ")+"</div>":"")
-+(misc.length?'<div class="misc">'+misc.map(starText).join(" ")+"</div>":"")
-+'<div class="rings"><b>長生</b>'+p.rings.changsheng+' <b>博士</b>'+p.rings.boshi
-+' <b>將前</b>'+p.rings.jiangqian+' <b>歲前</b>'+p.rings.suiqian+"</div></button>";
+html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
++'<button type="button" class="pn-btn" data-zw-palace="'+zhi+'"><span class="pn">'+p.name+(p.isShen?"・身宮":"")+'</span>'
++'<span class="gz2" style="display:block">'+GAN[p.gan]+ZHI[p.zhi]+"宮｜大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲<br>"+ziweiPalaceYears(z,p)+"</span></button>"
++'<div class="stars">'+(main.length?zwChips(z,p,main.map(function(x){return x.name;}),"main"):'<span class="mut">無主星</span>')+"</div>"
++(aux.length?'<div class="aux">'+zwChips(z,p,aux.map(function(x){return x.name;}),"aux")+"</div>":"")
++(sha.length?'<div class="sha">'+zwChips(z,p,sha.map(function(x){return x.name;}),"sha")+"</div>":"")
++(misc.length?'<div class="misc">'+zwChips(z,p,misc.map(function(x){return x.name;}),"misc")+"</div>":"")
++'<div class="rings">'+[["長生十二神","changsheng"],["博士十二神","boshi"],["將前十二神","jiangqian"],["歲前十二神","suiqian"]].map(function(r){return zwStarChip(z,p,p.rings[r[1]],"ring",r[0]);}).join("")+"</div></div>";
   });
   html+="</div>";
-  html+='<div id="zw-detail"></div>';
+  html+='<div id="zw-star-box"></div><div id="zw-detail"></div>';
   html+='<button class="btn2" type="button" data-close="details">收合十二宮盤</button></details>';
-html+='<div class="flexbtns"><label class="ask-lab" for="zw-ask">想問什麼？（選填）</label>'
-+'<input class="ask-input" type="text" id="zw-ask" placeholder="例：何時會賺錢？家裡能養動物嗎？">'
-+'<button class="btn-copy" type="button" id="zw-copy">一按複製紫微命盤（貼給 AI 追問）</button>'
-+'<button class="btn-share" type="button" id="zw-share">↗ 分享出去（選 LINE／AI 等）</button>'
-+'<div class="ai-row" id="zw-ai"><p class="ai-hint">點這裡開 AI 問：</p>'
-      +'<a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
-      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></div>'+'</div>'
-+'<p class="copy-msg" id="zw-action-msg" role="status"></p>'
-+'<p class="privacy-warn" role="note">⚠ 隱私提醒：問完 AI 後，請把那段對話刪掉（在 ChatGPT／Gemini 裡刪除該對話），出生資料與命盤才不會留在 AI 那邊外露。</p>'
-+'<p class="note">複製內容含出生資料與完整星盤（含小星雜曜、十二神），貼給 AI 或傳給別人前請先想清楚隱私。本站解讀已全盤互看講完結論、影響與注意事項；複製給 AI 只是追問補充。追問詞已要求 AI 全盤通透互做影響、專業照實講、簡短直白不要術語，貼上就能問。</p>';
   html+='<details><summary>紫微排盤規則（點開）</summary><ol class="num">'
     +"<li>命宮由農曆出生月與時辰決定：寅宮起正月順數到出生月，再逆數時辰。</li>"
     +"<li>閏月規則：閏月十五日前作本月、十六日起作下一個月。</li>"
@@ -3478,54 +3536,30 @@ html+='<div class="flexbtns"><label class="ask-lab" for="zw-ask">想問什麼？
 +"<li>四組十二神：長生十二神依五行局起長生、博士十二神依祿存起博士，陽男陰女順行、陰男陽女逆行；將前十二神依生年支三合起將星順行；歲前十二神依生年支起歲建順行。</li>"
 +"<li>天馬在命宮、子女宮、田宅宮時的養動物提醒，標明是江沅璟老師說法，僅供參考，不是定論。</li>"
 +"<li>解讀全盤互看，不單看一顆星：每宮力量＝本宮主星＋同宮吉星煞星增減＋小星雜曜增減＋生年四化＋空亡類（截路、空亡、旬空、地空、地劫）打折，再加三方四正會照、對宮沖照、左右夾宮、宮干四化飛入飛出與自化，才評級強弱。權重是本站整理參考，不是定論；命、身、遷移、財帛、官祿連動講，排盤結果直接展開，點標題可收合。</li>"
++"<li>每宮條列短句、重點先行；每顆星（主星、吉星、煞星、雜曜、十二神）點下去看基本星力：主什麼、好處、壞處、落此宮影響。單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，以整宮條列為準。</li>"
 +"<li>解讀一律直白講對生活的影響；小星單顆份量輕，但同宮疊多顆、又在三方四正會照時會真的增減主星力量，所以全盤一起算。重要決定請結合實際情況與專業意見。</li></ol>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
   $("out-zw").innerHTML=html;
-  function showPalace(zhi){
-    var p=byZhi[zhi];
-    document.querySelectorAll(".zwcell").forEach(function(el){
-      el.classList.toggle("sel",Number(el.getAttribute("data-zhi"))===zhi);});
-var items=[{t:"\u3010先全盤互看，不單看這宮\u3011"+zwPalaceWholeText(z,p),b:p.name+"三方四正＋對宮沖照＋夾宮＋四化飛入＋小星增減＋空亡打折"}];
-items.push({t:ZW_PALACE_PLAIN[p.name]+"。"+ZW_PALACE_LIFE[p.name]+"大限 "+ziweiPalaceYears(z,p)+"・虛歲"+p.ageFrom+"–"+p.ageTo+"歲走這個宮位，那十年這個主題特別明顯，連三方四正一起看。",b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮"});
-var main=p.stars.filter(function(s){return s.kind==="main";});
-if(main.length)main.forEach(function(s){
-items.push({t:s.name+"（主星細節，力量已被上面全盤增減過，不要單看字面）："+ZW_STAR_PLAIN[s.name]+(z.sihuaMap[s.name]?"，生年"+z.sihuaMap[s.name]+"，這顆星的力量被加強，相關主題更明顯。":"。"),b:s.name+"坐"+p.name});
+zwShowPalace(z,z.mingZhi);
+var zwOut=$("out-zw");
+if(zwOut&&!zwOut.dataset.zwWired){
+zwOut.dataset.zwWired="1";
+zwOut.addEventListener("click",function(e){
+if(!lastZiwei||!e.target.closest)return;
+var close=e.target.closest("[data-zw-star-close]");
+if(close){var bx=$("zw-star-box");if(bx)bx.innerHTML="";
+document.querySelectorAll(".zwstar.sel").forEach(function(el){el.classList.remove("sel");});return;}
+var star=e.target.closest(".zwstar");
+if(star){zwShowStar(lastZiwei,Number(star.getAttribute("data-zhi")),
+star.getAttribute("data-star"),star.getAttribute("data-kind"),star.getAttribute("data-ring")||"");return;}
+var pal=e.target.closest("[data-zw-palace]")||e.target.closest(".zwcell");
+if(pal){var zhi2=Number(pal.getAttribute("data-zw-palace")||pal.getAttribute("data-zhi"));
+var bx2=$("zw-star-box");if(bx2)bx2.innerHTML="";
+zwShowPalace(lastZiwei,zhi2);
+var det=$("zw-detail");if(det)det.scrollIntoView({block:"start",behavior:"instant"});}
 });
-else items.push({t:"這個宮位沒有主星（空宮），借對宮"+zwRelated(z,p).opp.name+"的主星來看，力量先打折、較受環境與對方影響；三方四正有吉星四化會照時，空宮反而能借力。",b:p.name+"無十四主星"});
-p.stars.filter(function(s){return s.kind==="aux";}).forEach(function(s){
-items.push({t:s.name+"（吉星，加分）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]
-+(z.sihuaMap[s.name]?"，生年"+z.sihuaMap[s.name]+"，這顆星力量被加強，這方面更明顯":"")+"。它會托起本宮主星，也會會照三方四正幫其他宮。"
-+(s.name==="天馬"?zwTianmaNote(p.name):""),b:s.name+"坐"+p.name});
-});
-p.stars.filter(function(s){return s.kind==="sha";}).forEach(function(s){
-items.push({t:s.name+"（煞星，扣分"+(ZW_VOID_DISCOUNT[s.name]?"，空亡類打折":"")+"）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]
-+(ZW_VOID_DISCOUNT[s.name]?"。它讓本宮主星力量打折："+ZW_VOID_PLAIN[s.name]+"。":"。它會削弱本宮主星好處，也會會照三方四正波及其他宮；煞星不是壞事，是提醒這方面多留意、不要硬衝。"),b:s.name+"坐"+p.name});
-});
-p.stars.filter(function(s){return s.kind==="misc";}).forEach(function(s){
-var d=zwMiscDir(s.name,p.name);
-items.push({t:s.name+"（小星雜曜，"+(d===1?"加分":d===-1?"扣分":d===-2?"空亡打折":"性情增減看落宮")+"）在"+p.name+"："+ZW_MINOR_PLAIN[s.name]+"。"
-+(d===1?"它把本宮主星好處再推一把。":d===-1?"它慢慢磨掉本宮主星力量，不要小看累積。":d===-2?"它讓本宮主星力量打折："+ZW_VOID_PLAIN[s.name]+"。":"它不直接加減力量，是把主星個性往這個方向推。"),b:s.name+"坐"+p.name});
-});
-[["長生十二神","changsheng","看人生氣勢旺衰"],["博士十二神","boshi","看做事與財氣細節"],
-["將前十二神","jiangqian","看外在際遇與人際"],["歲前十二神","suiqian","看家運與長輩緣分"]].forEach(function(r){
-var nm=p.rings[r[1]];
-if(nm)items.push({t:r[0]+"走到「"+nm+"」："+(ZW_RING_PLAIN[nm]||"")+"（"+r[2]+"，份量最輕，當參考就好）。",b:r[0]+"・"+nm});
-});
-if(p.isShen)items.push({t:"身宮在這裡，代表後天努力與中年後的人生重心偏向這個宮位的主題，要跟命宮一起看：命宮是底子，身宮是後天越走越投入的方向。",b:"身宮與"+p.name+"同宮"});
-    var pSha=p.stars.filter(function(s){return s.kind==="sha";});
-    var pJi=p.stars.filter(function(s){return z.sihuaMap[s.name]==="化忌";});
-    items.push({t:"影響與注意事項："+ZW_PALACE_LIFE[p.name]
-      +(pJi.length?"這宮有化忌（"+pJi.map(function(s){return s.name;}).join("、")+"），這方面最容易卡住，要多經營、不要硬衝。":"")
-      +(pSha.length?"這宮有煞星"+pSha.map(function(s){return s.name;}).join("、")+"，相關事情先停三秒、留備案，不要衝動決定。":"")
-      +(!pJi.length&&!pSha.length?"這宮沒有化忌與煞星，相對平順，照常經營就好，不要因此大意。":""),
-      b:p.name+"影響與注意事項"});
-    $("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"）</h3>"+numbered(items,true);
-  }
-  document.querySelectorAll(".zwcell").forEach(function(el){
-    el.addEventListener("click",function(){showPalace(Number(el.getAttribute("data-zhi")));});
-  });
-showPalace(z.mingZhi);
+}
 function wireToggle(btnId,cls,label){
 var btn=$(btnId);if(!btn)return;
 btn.addEventListener("click",function(){
@@ -3535,52 +3569,9 @@ btn.textContent=label+"："+(off?"已隱藏（點一下顯示）":"顯示中（�
 }
 wireToggle("zw-toggle-misc","hide-misc","雜曜小星");
 wireToggle("zw-toggle-rings","hide-rings","十二神");
-wireCopyShare("zw-copy","zw-share","zw-action-msg",
-function(){return ziweiCopyText(z);},"紫微命盤","已複製紫微命盤，可貼給 AI 追問。","zw-ask","zw-ai");
 $("out-zw").scrollIntoView({block:"start"});
 }
 
-function ziweiCopyText(z){
-var b=z.birth,lines=[];
-lines.push(AI_ASK_STYLE+"解讀這張紫微命盤，要像專業紫微老師全盤通透後互做影響，不要看到一顆星就制式講：先給全盤結論（哪幾宮強、哪幾宮弱卡、主線是什麼），再逐宮講互相影響。每宮都要一起看：本宮主星、吉星煞星同宮增減、小星雜曜增減主星力量、三方四正會照、對宮沖照、左右夾宮、生年四化落宮與沖照、宮干四化飛入飛出與自化、截路空亡旬空地空地劫落宮打折（講清哪宮主星力量被打幾折、好事壞事怎麼打折）。命宮、身宮、遷移、財帛、官祿要連動講（性格際遇錢事業互相影響）。依序講性格、事業、財運、感情、健康、目前大限（大限連三方四正一起看），每項講影響與注意事項；小星只講真的有增減影響的，不要逐顆念。最後回答我的問題：");
-lines.push("出生：國曆 "+b.solar.y+"-"+b.solar.m+"-"+b.solar.d+" "+pad(b.hh)+":"+pad(b.mm)
-+"，農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時，"+b.gender
-+"，生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]);
-lines.push("五行局："+z.bureauWx+z.bureau+"局；命宮在"+ZHI[z.mingZhi]+"宮，身宮在"+ZHI[z.shenZhi]+"宮"
-+"；命主"+z.mingzhu+"，身主"+z.shenzhu
-+"；生年四化："+z.sihua.map(function(s,i){return s+["化祿","化權","化科","化忌"][i]+"在"+(zwStarPalace(z,s)?zwStarPalace(z,s).name:"？");}).join("、")
-+"；大限"+(z.forward?"順行":"逆行"));
-var nets=z.palaces.map(function(p){return zwNet(z,p);});
-var sorted=nets.slice().sort(function(a,b2){return b2.total-a.total;});
-lines.push("本站全盤評級參考（本宮＋三方四正＋夾宮＋四化＋小星增減＋空亡打折）：最強"+sorted.slice(0,3).map(function(n){return n.p.name+n.level;}).join("、")
-+"；最弱"+sorted.slice(-3).map(function(n){return n.p.name+n.level;}).join("、")
-+"；逐宮："+nets.map(function(n){return n.p.name+n.level;}).join("、"));
-var voidLine=z.palaces.map(function(p){
-var v=p.stars.map(function(s){return s.name;}).filter(function(n){return ZW_VOID_DISCOUNT[n];});
-return v.length?p.name+"有"+v.join("、")+"（主星打折）":null;
-}).filter(Boolean);
-lines.push("空亡打折落宮："+(voidLine.length?voidLine.join("；"):"無"));
-z.palaces.forEach(function(p){
-function names(kind){return p.stars.filter(function(s){return s.kind===kind;})
-.map(function(s){return s.name+(z.sihuaMap[s.name]?"（"+z.sihuaMap[s.name]+"）":"");}).join("、")||"無";}
-var rel=zwRelated(z,p);
-lines.push(p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"宮"+(p.isShen?"，身宮":"")
-+"，大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲・"+ziweiPalaceYears(z,p)+"）"
-+"主星："+names("main")+"；吉星："+names("aux")+"；煞星："+names("sha")
-+"；雜曜小星："+names("misc")
-+"；三方四正："+p.name+"、"+rel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+rel.opp.name
-+"；夾宮鄰宮："+rel.neighbors.map(function(x){return x.name;}).join("、")
-+"；長生十二神："+p.rings.changsheng+"；博士十二神："+p.rings.boshi
-+"；將前十二神："+p.rings.jiangqian+"；歲前十二神："+p.rings.suiqian);
-});
-lines.push("宮干四化飛化（每宮天干飛祿權科忌入哪宮）：");
-z.palaces.forEach(function(p){
-var flights=zwFeihua(z).filter(function(f){return f.from.name===p.name;});
-lines.push(p.name+"（"+GAN[p.gan]+"干）飛："+flights.map(function(f){return f.star+f.type+"入"+f.to.name+(f.self?"（自化）":"");}).join("、"));
-});
-lines.push("我的問題是：");
-return lines.join("\n");
-}
 /* 秤骨不設分頁：排八字時依同一組生辰順道算出，放在命盤下方 */
 function chengguCardHTML(b){
   var r=calcChenggu(b);
@@ -5907,12 +5898,8 @@ function init(){
   });
   document.addEventListener("visibilitychange",function(){if(document.hidden)draftSave();});
   window.addEventListener("beforeunload",function(){draftSave();});
-  $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k,i){
-    return "<li>"+termBtn(k)+"："+esc(GLOSSARY[k])
-      +' <button type="button" class="btn2" data-term-copy="'+esc(k)+'" data-msg="gl-msg-'+i+'" data-ai="gl-ai-'+i+'">複製請 AI 詳細解說</button>'
-      +'<span class="copy-msg" id="gl-msg-'+i+'" role="status"></span>'
-      +'<span class="ai-row" id="gl-ai-'+i+'"><a class="btn-ai chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT 貼上 ↗</a>'
-      +'<a class="btn-ai gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">開 Gemini 貼上 ↗</a></span></li>';}).join("");
+  $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k){
+    return "<li>"+termBtn(k)+"："+esc(GLOSSARY[k])+"</li>";}).join("");
   document.querySelectorAll("#tabs button").forEach(function(b){
     b.addEventListener("click",function(){switchTab(b.getAttribute("data-tab"));});
   });
@@ -5938,7 +5925,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone24</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone25</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
