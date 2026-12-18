@@ -621,6 +621,10 @@ body.export-printing .wrap,body:has(#export-back:not([hidden])) .wrap{display:no
 .export-page-start{break-before:page}
 h2,h3,h4{break-after:avoid}
 tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
+/* 紫微十二宮方格整張不跨頁切斷 */
+.zwgrid{break-inside:avoid;page-break-inside:avoid}
+/* 列印／PDF 不印：版本標記、網頁操作提示、命盤下方單宮重複條列（全盤論述已列十二宮） */
+.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail{display:none!important}
 .card{box-shadow:none}
 a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
@@ -4039,7 +4043,7 @@ return notes;
 /* 星名按鈕：點了看基本星力（主什麼／好處／壞處／落此宮影響） */
 function zwStarChip(z,p,name,kind,ringLabel){
 var h=z.sihuaMap[name];
-return '<button type="button" class="zwstar" data-zhi="'+p.zhi+'" data-star="'+esc(name)
+return '<button type="button" class="zwstar'+(ringLabel?" zwring":"")+'" data-zhi="'+p.zhi+'" data-star="'+esc(name)
 +'" data-kind="'+kind+'"'+(ringLabel?' data-ring="'+esc(ringLabel)+'"':"")+">"
 +(ringLabel?"<b>"+esc(ringLabel.replace("十二神",""))+"</b>":"")+esc(name)
 +(h?'<b class="sihua">'+h+"</b>":"")+"</button>";
@@ -4292,7 +4296,8 @@ var coreText="\u3010命・遷移・財帛・官祿連動\u3011這四宮是命宮
 +(n.base.sihua.length?"，"+n.base.sihua.map(function(s){return s.star+s.type;}).join("、"):"")
 +(n.base.voids.length?"，"+n.base.voids.join("、")+"打折":"")+"）";}).join("；")+"。";
 var mingN=core[0],qianN=core[1],caiN=core[2],guanN=core[3];
-if(guanN.total>=caiN.total+3)coreText+="官祿明顯比財帛強：你靠事業、專業、地位賺錢比靠投機機會穩，先把位置與本事做起來，錢跟著來；守錢要另外用紀律，不要賺到就花掉。";
+if(caiN.total<9.5&&guanN.total<9.5)coreText+="財帛與官祿兩宮皆偏弱且互相牽動：事業與錢都還在打底，宜穩健保守、先求穩再求快，先守住固定收入與本事，不要借錢衝、不要把全部押在一次機會；等其中一邊站穩，再慢慢拉另一邊。";
+else if(guanN.total>=caiN.total+3)coreText+="官祿明顯比財帛強：你靠事業、專業、地位賺錢比靠投機機會穩，先把位置與本事做起來，錢跟著來；守錢要另外用紀律，不要賺到就花掉。";
 else if(caiN.total>=guanN.total+3)coreText+="財帛明顯比官祿強：你賺錢的本事與機會比頭銜強，適合靠生意、業務、專業變現，不必死守一個職位；但名聲與制度面要自己補，合約文件看清楚。";
 else coreText+="財帛與官祿力量接近：事業與錢互相拉抬，工作穩了錢就穩，錢穩了事業也敢衝，兩邊不要只顧一邊。";
 if(qianN.total>=mingN.total+3)coreText+="遷移比命宮強：出外、換環境、接觸外人反而幫你，悶在原地容易卡；機會多半在外面，敢走出去比守著強。";
@@ -4436,8 +4441,8 @@ function renderZiwei(z){
     +'<span class="chip">'+termBtn("四化")+' <b>'+z.sihua.map(function(s,i){return s+["祿","權","科","忌"][i];}).join("、")+"</b></span>"
     +"</div>";
   html+='<p class="note">'+termBtn("大限")+"是每十年一個人生階段，以虛歲計算，"+(z.forward?"順行":"逆行")+"；每宮都標了年份與歲數。</p>";
-  html+='<details class="lunshu" open><summary>紫微命盤十二宮（點宮名看整宮條列，點星名看星力） <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
-  html+='<p class="note">看法：點宮名，下面條列整宮重點（主星、吉煞、小星、空亡、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），會跳出對話框看這顆星主什麼、好處、壞處、落此宮影響，關閉就回原位，不用收合。</p>';
+  html+='<details class="lunshu" open><summary>紫微命盤十二宮<span class="zw-op-hint">（點宮名看整宮條列，點星名看星力）</span> <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
+  html+='<p class="note zw-howto">看法：點宮名，下面條列整宮重點（主星、吉煞、小星、空亡、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），會跳出對話框看這顆星主什麼、好處、壞處、落此宮影響，關閉就回原位，不用收合。</p>';
 html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫）</span>　<span class="lg-misc">小字＝雜曜小星</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
 html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-misc">雜曜小星：顯示中（點一下隱藏）</button>'
 +'<button class="btn2" type="button" id="zw-toggle-rings">十二神：顯示中（點一下隱藏）</button></div>';
@@ -4451,7 +4456,7 @@ html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-mi
         +"<div>農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時</div>"
 +"<div>"+z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu+"</div>"
 +"<div>生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]+"｜四化 "+z.sihua.map(function(s,i){return s+["化祿","化權","化科","化忌"][i];}).join("、")+"</div>"
-+'<div class="note">點宮名看整宮條列<br>點星名跳出星力說明，關閉回原位</div></div>';
++'<div class="note zw-center-hint">點宮名看整宮條列<br>點星名跳出星力說明，關閉回原位</div></div>';
       return;
     }
 var p=byZhi[zhi];
@@ -4469,7 +4474,7 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
 +'<div class="rings">'+[["長生十二神","changsheng"],["博士十二神","boshi"],["將前十二神","jiangqian"],["歲前十二神","suiqian"]].map(function(r){return zwStarChip(z,p,p.rings[r[1]],"ring",r[0]);}).join("")+"</div></div>";
   });
   html+="</div>";
-  html+='<div id="zw-detail"></div>';
+  html+='<div id="zw-detail" class="zw-detail"></div>';
   html+='<button class="btn2" type="button" data-close="details">收合十二宮盤</button></details>';
   html+='<details><summary>紫微排盤規則（點開）</summary><ol class="num">'
     +"<li>命宮由農曆出生月與時辰決定：寅宮起正月順數到出生月，再逆數時辰。</li>"
@@ -9261,6 +9266,45 @@ function exportSlimMp(clone){
     tailDetails.forEach(function(d){d.remove();});
   }else clone.appendChild(basis);
 }
+function exportSlimZw(clone){
+  /* 紫微匯出整理（只動匯出複本，網頁畫面照舊可點可看）：
+     拿掉操作提示與命盤下方單宮重複條列（上方全盤論述已列十二宮）；
+     十二神改「長生：長生｜博士：博士」寫法，不會黏成「長生長生博士博士」。 */
+  clone.querySelectorAll(".zw-detail,.zw-howto,.zw-center-hint,.zw-op-hint").forEach(function(el){el.remove();});
+  var rings=Array.prototype.slice.call(clone.querySelectorAll(".zwring"));
+  rings.forEach(function(chip){
+    var labelEl=chip.querySelector("b:not(.sihua)"),sihuaEl=chip.querySelector("b.sihua");
+    var label=labelEl?labelEl.textContent:"",sihua=sihuaEl?sihuaEl.textContent:"";
+    var name=(chip.textContent||"").replace(label,"").replace(sihua,"").trim();
+    chip.textContent="";
+    if(label){var b=document.createElement("b");b.textContent=label+"：";chip.appendChild(b);}
+    chip.appendChild(document.createTextNode(name+sihua));
+    var next=chip.nextSibling;
+    if(next&&next.nodeType===1&&next.classList&&next.classList.contains("zwring")){
+      chip.parentNode.insertBefore(document.createTextNode("｜"),next);
+    }
+  });
+  /* 排盤規則裡講操作方式的句子，匯出改成單純說明（術語按鈕會切碎文字節點，整條 li 一起處理） */
+  clone.querySelectorAll("li").forEach(function(li){
+    var t=li.textContent||"";
+    if(t.indexOf("點下去跳對話框")>=0||t.indexOf("點標題可收合")>=0){
+      li.textContent=t
+        .replace(/每顆星（[^）]*）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。/g,
+          "每顆星的基本星力分主什麼、好處、壞處、落此宮影響。")
+        .replace(/，排盤結果直接展開，點標題可收合/g,"");
+    }
+  });
+  /* 條列裡的操作提示字拿掉，內容照留 */
+  var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),node;
+  while((node=walker.nextNode())){
+    node.nodeValue=node.nodeValue
+      .replace(/，點星名看好壞/g,"")
+      .replace(/份量最輕，點看就好/g,"｜份量最輕")
+      .replace(/，排盤結果直接展開，點標題可收合/g,"")
+      .replace(/每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。/g,
+        "每顆星的基本星力分主什麼、好處、壞處、落此宮影響。");
+  }
+}
 function exportFilteredCombo(){
   /* 匯出用的吉祥筆畫組合：一律照畫面上那組喜用重新套「八字喜用過濾」再印，
      不直接複製畫面清單——畫面沒勾過濾、或清單是舊的，未過濾的忌神組合（如金、土）
@@ -9303,6 +9347,8 @@ function exportApplyComboFilter(clone){
 function exportCleanClone(src,secId){
   var clone=src.cloneNode(true);
   clone.querySelectorAll("script,style,iframe").forEach(function(el){el.remove();});
+  /* 操作提示（點一下收合、點開看…）匯出不印，網頁畫面照舊 */
+  clone.querySelectorAll(".lunshu-hint,.fold-hint").forEach(function(el){el.remove();});
   /* 吉祥筆畫組合先換成套過八字喜用過濾的清單，預覽看到的就是印出來的 */
   if(secId==="out-nm")exportApplyComboFilter(clone);
   /* 表單只留內容：輸入框換成填好的值，下拉換成選好的字 */
@@ -9328,7 +9374,7 @@ function exportCleanClone(src,secId){
       btn.parentNode.replaceChild(div,btn);return;
     }
     if(/term|zwstar|pn-btn/.test(cls)){
-      var sp=document.createElement("span");sp.innerHTML=btn.innerHTML;
+      var sp=document.createElement("span");sp.className=/zwring/.test(cls)?"zwring":"";sp.innerHTML=btn.innerHTML;
       btn.parentNode.replaceChild(sp,btn);return;
     }
     if(!txt||actionRe.test(txt)){btn.remove();return;}
@@ -9343,7 +9389,7 @@ function exportCleanClone(src,secId){
   clone.querySelectorAll("details").forEach(function(d){
     d.setAttribute("open","");
     var sum=d.querySelector(":scope > summary");
-    if(sum)sum.textContent=sum.textContent.replace(/（點開[^）]*）/g,"").replace(/點開看\s*▾?/g,"").trim();
+    if(sum)sum.textContent=sum.textContent.replace(/（點[^）]*）/g,"").replace(/點開看\s*▾?/g,"").replace(/\s+/g," ").trim();
   });
   clone.querySelectorAll(".basis-off").forEach(function(el){el.classList.remove("basis-off");});
   clone.querySelectorAll("[hidden]").forEach(function(el){
@@ -9366,6 +9412,7 @@ function exportCleanClone(src,secId){
   });
   /* 精簡版面只套匯出複本，網頁原畫面不動 */
   if(secId==="out-mp")exportSlimMp(clone);
+  if(secId==="out-zw")exportSlimZw(clone);
   return clone;
 }
 function exportFoundSections(){
@@ -9756,7 +9803,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone71</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone72</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
