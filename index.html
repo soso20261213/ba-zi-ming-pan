@@ -425,6 +425,13 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .nm-simple li::before{content:"○";position:absolute;left:0;color:#b83a26;font-weight:900}
 .nm-simple li b{color:#8f3410}
 .nm-simple .nm-warn{color:#b83a26;font-weight:900}
+/* 實務派綜合報告：四段條列，預設收合，標題先露三才判定 */
+details.nm-report{border:2px solid #b83a26;background:#fff8ec;border-radius:12px;padding:4px 14px 10px;margin:10px 0}
+details.nm-report>summary{cursor:pointer;font-weight:900;color:#8f3410;font-size:1.12em;padding:9px 2px;line-height:1.55}
+details.nm-report h4{background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;color:#8f3410;font-size:1.08rem;padding:7px 12px;margin:.9em 0 .45em;line-height:1.45}
+details.nm-report p{margin:.4em 0;line-height:1.75}
+details.nm-report li{line-height:1.75;margin:.4em 0}
+details.nm-report .nm-warn{color:#b83a26;font-weight:900}
 /* 剖析結果 */
 .nm-verdict{background:#fff3df;border:2px solid #dfb877;border-radius:12px;padding:11px 15px;font-size:1.2em;font-weight:700}
 .nm-verdict b{color:#8f3410}
@@ -505,6 +512,19 @@ details.mp-self-detail>summary{cursor:pointer;font-weight:900;color:#245c2a;padd
 details.mp-layer-detail{margin:2px 0 8px}
 details.mp-layer-detail>summary{cursor:pointer;font-weight:800;color:#a63d17;padding:6px 2px}
 h4.mp-step2-h{background:#b83a26;color:#fff;border:1.5px solid #b83a26;font-size:1.22rem;margin:14px 0 .55em}
+/* 雙人四塊卡片（analyzeCompatibility）：總評／生肖關係／互補與雷點／實務建議，桌面兩欄、手機單欄堆疊 */
+.mp-compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.mp-compat-card{border:1.5px solid #eccfa0;border-radius:12px;background:#fff8ec;padding:0 13px 10px;min-width:0}
+.mp-compat-card h5{margin:0 -13px 8px;padding:7px 13px;border-radius:11px 11px 0 0;color:#fff;font-size:1.08rem;font-weight:900;line-height:1.4}
+.mp-compat-card.c1 h5{background:#b83a26}
+.mp-compat-card.c2 h5{background:#a66a1f}
+.mp-compat-card.c3 h5{background:#35703a}
+.mp-compat-card.c4 h5{background:#8f3410}
+.mp-compat-card p{margin:.35em 0;line-height:1.7}
+.mp-compat-headline{font-size:1.18em;font-weight:900;color:#8f3410;line-height:1.55}
+.mp-compat-good{color:#2c662e}
+.mp-compat-warn{color:#b83a26}
+@media(max-width:720px){.mp-compat-grid{grid-template-columns:1fr}}
 /* 說明段收合成小按鈕，不佔手機版面 */
 details.note-fold{border:none;background:transparent;padding:0;margin:2px 0 8px}
 details.note-fold>summary{list-style:none;display:inline-block;cursor:pointer;border:1.5px solid #dfb877;background:#fffdf7;color:#8a5a2b;border-radius:999px;padding:3px 14px;font-size:.88em;font-weight:700;min-height:0}
@@ -553,7 +573,7 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel" id="panel-name">
 <div class="card"><h2>姓名分析（四派一起看）</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：81靈數格局、性格與運勢底色、拆字亮點與提醒，三條看完就懂；下面是五格剖象圖與八字姓名學逐字字典表（字典直接顯示、不用點開），生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：81靈數格局、性格與運勢底色、拆字亮點與提醒，三條看完就懂；接著是實務派綜合報告（重點摘要、81靈數與三才解析、生肖拆字與位置對應、實務綜合建議，點開看四段）；下面是五格剖象圖與八字姓名學逐字字典表（字典直接顯示、不用點開），生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
@@ -595,7 +615,7 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，名字本身若很差，總評會先被拉低；第二步再看跟命主合不合（五格生剋＋生肖關係）。沒填生肖的那一項先算中間分，不加不扣。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，看判定一句話、「影響與注意事項」，「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，名字本身若很差，總評會先被拉低；第二步再看跟命主合不合（五格生剋＋生肖關係）。沒填生肖的那一項先算中間分，不加不扣。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方人格五行與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -606,8 +626,8 @@ details.note-fold>p.note{margin:4px 2px}
 <li><b>以命主（我）為準，用我生我剋分層看關係，生剋依身份解讀不同。</b>同樣是我剋對方：我剋子女、員工是合理管教、管得住；我剋父母、公婆、岳父母是以下犯上、壓到他們、傷面子；我剋弟弟妹妹是長兄長姊管得住，我剋哥哥姐姐是弟妹頂撞；我剋親戚、夫妻、朋友、同事、合夥人沒有誰管誰的道理，是強勢壓人、對方心裡不服。同樣是對方剋我：父母、公婆、岳父母剋我是長輩管教、權威；子女、員工剋我是不服管、容易頂撞；親戚等剋我是摩擦互不相讓。生也一樣：父母、公婆、岳父母生我是疼愛護佑，子女生我是貼心回報，我生子女是陪教，我生父母、公婆、岳父母是反哺照顧，我生親戚、夫妻、朋友、合夥人是照顧收尾易不平衡。判定、影響、分層、總評與排序分數都照身份算，不套同一句。對照口訣：先看誰生誰、誰剋誰（能量流向），再對照兩人的現實角色（上對下、平對平、下對上）。上對下（我對子女、員工）：我生是自然提攜、他生是子女體貼、我剋是合理管教、他剋是不服管、比和是亦師亦友。平對平：我生是主動付出、他生是受對方照顧、我剋是強勢主導、他剋是配合受壓、比和是默契十足。下對上（我對父母、公婆、岳父母）：我生是孝順反哺、他生是自然受惠、我剋是易有頂撞（以下犯上）、他剋是服從受教、比和是平起平坐。實際吉凶仍受雙方吉凶數強弱與生肖合沖影響；一格不好不代表全盤不好，例如外格我剋他有壓力、人格地格相生有滋養，表面有強弱摩擦，私底下其實能互相照顧，所以判定用多層一起看。依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數助力較強、凶數助力較弱（凶數不是影響小，而是比較不順、更要經營））。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。天格只列出不參與，三才也不算。</li>
 <li><b>八個方向可選（預設朋友），重點格與講法不同：</b>「家庭」我與家庭成員，每位再選身分——自己父母（人格為主，看父母性格、管教與講話份量，總格為輔看長遠相處與晚年福氣，講敬重與照顧）、公婆（夫家父母，外格為主看婆媳緣與夫家親友助力、人格為輔看性格份量，講婆媳相處與界線，外格凶數會明顯提醒）、岳父母（妻家父母，人格為主看靠山份量、外格為輔看妻家親友助力，講敬重與娘家支援）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、哥哥姐姐／弟弟妹妹（分長幼，外格手足緣、人格為輔，逐層對照外格、人格、總格、地格：我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞；講手足相處與照顧父母分工，生肖照實講）、夫妻（我與另一半，地格子女宮、配偶子女家庭基礎與外格夫妻宮為主，再看人格對外格的婚姻相處與人格對地格的子女家庭互動，任一方外格是凶數會明顯提醒婚後人緣親友助力弱、婚姻要特別留意，地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫：相處、婆媳親友、婚後分工），每位可各自選、講法跟著身分走，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；「親戚」自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬，外格為主看親友緣、地格為輔看親戚往來基礎，照實講不修飾，講往來人情與界線）；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」男方、女方，地格外格為主，講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「合夥人」我與合夥人，總格（整體後運、長遠合夥與分錢）人格（性格、決策誰說了算）為主，講分工、錢與決定權，平等沒有誰管誰的道理，哪邊剋都是強勢壓人；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。總評兩步一起看：先看名字本身（尾數格局＋生肖姓名學字根）、再看跟命主合（五格生剋＋生肖關係（六合、三合半合、沖害刑破自刑、同生肖）），存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；家庭裡夫妻與男女朋友地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
-<li><b>結果分兩步、先講人話，細節預設收合、版面乾淨。</b>每位想問的名字先顯示「名字本身」（尾數格局加生肖姓名學字根），主旨直接給百分比加判定一句話，嫻嫻派主要是看與命主的合比，第一步詳細資料（四格各一句主旨、三格同五行優缺點主旨（有才列）、字根主旨、拆字生肖姓名學逐字判讀、五格卡、81數理、尾數核算、尾數深度解析）預設收合、需要再點開，外格格局為凶仍直接特別註明會影響婚姻；再顯示「與命主關係」（五格生剋加生肖關係）的判定一句話與「影響與注意事項」，「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點開看、收合回原文。總覽排序放在結果上方，一眼可見。</li>
-<li><b>每位都有「影響與注意事項」</b>：依方向講影響、相處要注意什麼與建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
+<li><b>結果分兩步、先講人話，細節預設收合、版面乾淨。</b>每位想問的名字先顯示「名字本身」（尾數格局加生肖姓名學字根），主旨直接給百分比加判定一句話，嫻嫻派主要是看與命主的合比，第一步詳細資料（四格各一句主旨、三格同五行優缺點主旨（有才列）、字根主旨、拆字生肖姓名學逐字判讀、五格卡、81數理、尾數核算、尾數深度解析）預設收合、需要再點開，外格格局為凶仍直接特別註明會影響婚姻；再顯示「與命主關係」（五格生剋加生肖關係）的判定一句話與四塊卡片（總評、生肖關係、互補與雷點、實務建議），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點開看、收合回原文。總覽排序放在結果上方，一眼可見。</li>
+<li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方人格五行與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
 <li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；同一命主同一方向只留一筆，加人再存會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
@@ -1310,7 +1330,7 @@ function purposeXi(c,eff,purpose){
   }else if(purpose==="人緣"){
     boost[tong]+=4.5;boost[yin]+=3;boost["木"]+=2;boost["火"]+=2;boost[shi]+=1.5;
     reasons.push("人緣方向優先和合親和：同類"+tong+"是比肩劫財（同輩、朋友、夥伴的助力，跟人站在一起），印星"+yin+"主包容與長輩貴人緣（被照顧、也照顧人），木主仁厚親和、火主溫暖熱情（讓人想靠近），食傷"+shi+"主福氣與好相處。姓名取向喜用就照這個方向制定。若木、火正好是同類或印星，兩項會疊加，代表人緣方向更集中。");
-    reasons.push("五格也要配合：人格落在吉數（大吉／吉），傳統上主與人相處順、貴人緣佳，下方剖析會列出你這組名字的人格吉凶（天格只列出不參與、三才不算）。");
+    reasons.push("五格也要配合：人格落在吉數（大吉／吉），傳統上主與人相處順、貴人緣佳，下方剖析會列出你這組名字的人格吉凶（判讀看四格，天格只列出，三才配置在綜合報告解說）。");
     if(coreJi.indexOf(tong)>=0||coreJi.indexOf(yin)>=0)
       warn="取捨提醒一小段：人緣取向照你的選擇制定，就算與八字喜用神有衝突也照樣呈現、不阻擋；只是同類、印星補多了容易變成太重感情、替人操心，交朋友之餘也要留一點給自己。";
     else
@@ -2482,9 +2502,13 @@ var GLOSSARY={
 "歲破":"跟太歲正好相對的位置，變動與破耗提醒，低調保守。",
 "安太歲":"去廟裡點燈祈福，求一年平安的習俗。",
 "光明燈":"廟裡點的燈，祈求平安、光明、順利。",
-"三才":"天、人、地三個格的五行組合；本站天格只列出不參與，所以三才也不算。",
-"五格":"天格、人格、地格、外格、總格，用姓名筆畫算出來；天格只列出不參與，判讀看人格、地格、外格、總格四格，三才不算。",
-"天格":"姓名五格之一，是祖上、由姓氏筆畫決定，不能改；只列出數字、不參與分析與算分，數字只供算外格，三才也不算。",
+"三才":"天格、人格、地格尾數五行的組合；姓名分析綜合報告會解說天對人、人對地是助力還是內耗，名字算分照舊看人格、地格、外格、總格四格、不另外加扣。",
+"三才配置":"天格、人格、地格尾數五行的組合，如水-木-水；看相生是助力、相剋是內耗，算分照舊看四格、不另外加扣。",
+"陰陽邊":"拆字橫向看：陽邊是外顯面（右、上、外），陰邊是內在面（左、下、內）；陽邊好、陰邊破是外面光鮮、私底下累、存錢與體質要留意。",
+"財庫":"存不存得到錢、守不守得住財；拆字位置裡名二常被拿來對照財庫結果。",
+"內耗":"力氣花在自己裡面磨：想太多、理念不合或互相牽制，做事事倍功半。",
+"五格":"天格、人格、地格、外格、總格，用姓名筆畫算出來；判讀與算分看人格、地格、外格、總格四格，天格只列出，三才配置在綜合報告解說、不另外加扣。",
+"天格":"姓名五格之一，是祖上、由姓氏筆畫決定，不能改；只列出數字、不另外算分，數字供算外格，也供綜合報告解說三才配置。",
 "人格":"姓名五格之一，看本人性格與中年運，是五格的中心。",
 "地格":"姓名五格之一，看前半生、家庭與子女。",
 "外格":"姓名五格之一，看人際、親友助力，也是夫妻宮；外格格局為凶會影響婚姻，要特別留意經營。",
@@ -2505,7 +2529,7 @@ var GLOSSARY={
 "凶數":"數理上比較不順的數字，不是影響小，而是要多經營。",
 "剖象圖":"把姓名五格畫成圖，一眼看天、人、地、外、總格與吉凶。",
 "熊崎":"日本姓名學家熊崎健翁，五格剖象是他整理的方法。",
-"熊崎五格":"日本熊崎健翁的姓名學：用筆畫算天、人、地、外、總五格看吉凶；本站天格只列不參與、三才不算。",
+"熊崎五格":"日本熊崎健翁的姓名學：用筆畫算天、人、地、外、總五格看吉凶；本站判讀看四格，三才配置在綜合報告解說助力或內耗、不另外加扣。",
 "生肖姓名學":"台灣實務派拆字看名字：高敏感字根、十二生肖喜忌字根、名字位置（名一、名二）三大維度一起看，底層是動物天性加地支三合六合六沖六害；只看名字不看姓氏計分。",
 "拆字":"把名字每個字拆成字根偏旁來看，如愷拆忄、嫻拆女與門；同一個忌字根放名一、名二，影響層面不同。",
 "高敏感字根":"實務派最常點名的字根：人、亻、彳、口、囗、門、日、光、明、陽、刀、戈、斤、力、艸、禾、米、豆、麥、王、大、心，命中要特別看。",
@@ -2515,7 +2539,7 @@ var GLOSSARY={
 "陰邊":"拆字橫向看的內在面：左右結構看左邊、上下結構看下邊、包圍結構看裡邊；看私底下的內心、抗壓性、真實財庫與先天體質。",
 "宜用字根":"這個生肖喜用的名字字根，名字裡有它傳統上算加分。",
 "避忌字根":"這個生肖忌諱的名字字根，名字裡有它傳統上建議多留意，不是名字不能用。",
-"尾數格局":"嫻嫻派第一步名字本身裡的尾數格局：看人格、地格、外格、總格四格數字的尾數（陰陽五行、核心性格、事業財運、感情人際、代表數差異），再加十位數能量層級、四格尾數生剋、同尾數重複、三格同五行優缺點一起核算；天格只列不參與，所以不算三才。",
+"尾數格局":"嫻嫻派第一步名字本身裡的尾數格局：看人格、地格、外格、總格四格數字的尾數（陰陽五行、核心性格、事業財運、感情人際、代表數差異），再加十位數能量層級、四格尾數生剋、同尾數重複、三格同五行優缺點一起核算；天格不另外算分，三才配置在姓名分析綜合報告解說。",
 "尾數":"格數的個位數：1陽木、2陰木、3陽火、4陰火、5陽土、6陰土、7陽金、8陰金、9陽水、0陰水，尾數決定這一格的五行與性子。點「尾數」看尾數1～0完整深度解析（核心性格、事業財運、感情人際、代表數差異）。",
 "能量層級":"十位數決定尾數能量的大小：13是才華的火、23是開疆的火、33是極致燃燒的火；十位越大，好壞都放大。",
 "同尾數重複":"人格、地格、外格、總格出現兩個以上相同尾數，那個尾數的優缺點會加倍放大，如雙尾數7更固執帶孤、雙尾數5更保守穩重。",
@@ -2836,7 +2860,7 @@ function tailModalBodyHTML(name){
   if(keys.length>1){
     html+='<h4>實務派看尾數的進階重點</h4>'
       +'<p><b>1. 十位數決定「能量層級」：</b>同樣是陽火（尾數3），13是才華洋溢的火，23是開疆闢土的事業火，33則是極致燃燒的帝王火（熱情與慾望都拉到最滿）。</p>'
-      +'<p><b>2. 三才配置（天、人、地格尾數的生剋）：</b>姓名學核心用法是把天格、人格、地格的尾數轉成五行，看相生還是相剋——相生（如木生火、火生土）代表內在想法與長輩／大環境、晚輩／基礎順暢，做事事半功倍；相剋（如金剋木、水剋火）代表容易內耗、與長輩或伴侶理念不合，即使單一數字是吉數也會打折扣。本站照定調天格只列出不參與、三才不算，改看人格跟地格、外格、總格的尾數生剋，道理相同。</p>'
+      +'<p><b>2. 三才配置（天、人、地格尾數的生剋）：</b>姓名學核心用法是把天格、人格、地格的尾數轉成五行，看相生還是相剋——相生（如木生火、火生土）代表內在想法與長輩／大環境、晚輩／基礎順暢，做事事半功倍；相剋（如金剋木、水剋火）代表容易內耗、與長輩或伴侶理念不合，即使單一數字是吉數也會打折扣。姓名分析綜合報告會把三才配置解說清楚是助力還是內耗；名字本身算分照舊看人格、地格、外格、總格四格尾數生剋，天格不另外加扣分。</p>'
       +'<p><b>3. 同尾數重複出現（特質加倍）：</b>人格、地格、總格出現兩個以上相同尾數（例如兩個7，或三個3），那個尾數的優缺點會被極度放大——雙重尾數7會變得極度固執帶孤；雙重尾數5則會極度保守穩重。</p>'
       +'<p><b>4. 三格同五行（優缺點都加倍）：</b>人格、地格、外格、總格四格裡有三格尾數同屬一個五行（例如尾數3、4、3同屬火，不必同尾數），那個五行的優缺點都加倍放大，四格全同更明顯；天格只列不參與、不算在內。名字本身核算時：這幾格都吉，優點加倍小加分；有凶數，缺點加倍扣分；吉凶參半小扣。</p>'
       +(typeof MP_SAME_WX!=="undefined"?["木","火","土","金","水"].map(function(w){
@@ -4584,8 +4608,76 @@ var NM_NUM_TEXT=[
 "骨肉分離、勞而無功，離散感重，宜珍惜身邊的人","家庭有喜、吉凶各半，前後變化大，宜彈性應對","中年發達、晚景困苦，轉機在望要把握，也要預留晚年","困迫難伸、挽回不易，宜及早處理問題、不要拖","辛苦不絕、沉潛到底，退隱修身可安，宜重新整理再出發", 
 "還本歸元、吉祥重疊，富貴尊榮，周而復始新生再起"
 ];
+/* ===== 五格與三才核心運算（2026-12-18 朱朱小米給的 calculateFiveGrids，照用不改公式）=====
+   surnameStrokes 姓氏筆畫陣列（單姓 [18]、複姓 [10,8]），givenNameStrokes 名字筆畫陣列（單名 [14]、雙名 [14,15]）。
+   每格回 rawStrokes 原始筆畫、numerologyNum 81靈數（超過81減80循環）、tail 尾數、element 五行、polarity 陰陽；
+   sanCai 回 combo（如「水-木-水」）與天對人、人對地的生剋解說。
+   驗證：calculateFiveGrids([18],[14,15])（簡愷嫻）＝天格19水、人格32木、地格29水、外格16土、總格47金、三才「水-木-水」。
+   三才在姓名分析綜合報告解說助力或內耗；名字本身算分照舊看人格、地格、外格、總格四格，天格不另外加扣分。 */
+function normalizeTo81(num){
+  var result=num;
+  while(result>81)result-=80;
+  return result;
+}
+function buildGridResult(rawStrokes){
+  var numerologyNum=normalizeTo81(rawStrokes);
+  var tail=numerologyNum%10;
+  var element;
+  if(tail===1||tail===2)element="木";
+  else if(tail===3||tail===4)element="火";
+  else if(tail===5||tail===6)element="土";
+  else if(tail===7||tail===8)element="金";
+  else element="水"; /* 9、0 */
+  var polarity=tail%2===1?"陽":"陰";
+  return {rawStrokes:rawStrokes,numerologyNum:numerologyNum,tail:tail,element:element,polarity:polarity};
+}
+function getElementRelation(a,b,labelA,labelB){
+  if(a===b)return "比和（"+labelA+"與"+labelB+"同屬"+a+"，平穩互助）";
+  var generates={"木":"火","火":"土","土":"金","金":"水","水":"木"};
+  var overcomes={"木":"土","土":"水","水":"火","火":"金","金":"木"};
+  if(generates[a]===b)return "相生（"+a+"生"+b+"，"+labelA+"滋養"+labelB+"，助力強）";
+  if(generates[b]===a)return "相生（"+b+"生"+a+"，"+labelB+"付出給"+labelA+"，溫和順暢）";
+  if(overcomes[a]===b)return "相剋（"+a+"剋"+b+"，"+labelA+"壓制"+labelB+"，易有阻力）";
+  if(overcomes[b]===a)return "相剋（"+b+"剋"+a+"，"+labelB+"耗力對抗"+labelA+"，易內耗）";
+  return "平";
+}
+function calculateFiveGrids(surnameStrokes,givenNameStrokes){
+  if(surnameStrokes.length<1||surnameStrokes.length>2)throw new Error("姓氏目前僅支援 1~2 字");
+  if(givenNameStrokes.length<1||givenNameStrokes.length>2)throw new Error("名字目前僅支援 1~2 字");
+  var isCompoundSurname=surnameStrokes.length===2;
+  var isSingleGivenName=givenNameStrokes.length===1;
+  var s1=surnameStrokes[0];
+  var s2=isCompoundSurname?surnameStrokes[1]:0;
+  var g1=givenNameStrokes[0];
+  var g2=isSingleGivenName?0:givenNameStrokes[1];
+  var tianRaw=isCompoundSurname?s1+s2:s1+1;
+  var renRaw=(isCompoundSurname?s2:s1)+g1;
+  var diRaw=isSingleGivenName?g1+1:g1+g2;
+  var waiRaw;
+  if(!isCompoundSurname&&isSingleGivenName)waiRaw=2; /* 單姓單名，外格固定為 2 */
+  else if(!isCompoundSurname&&!isSingleGivenName)waiRaw=g2+1; /* 單姓雙名 */
+  else if(isCompoundSurname&&isSingleGivenName)waiRaw=s1+1; /* 複姓單名 */
+  else waiRaw=s1+g2; /* 複姓雙名 */
+  var zongRaw=s1+s2+g1+g2;
+  var tian=buildGridResult(tianRaw);
+  var ren=buildGridResult(renRaw);
+  var di=buildGridResult(diRaw);
+  var wai=buildGridResult(waiRaw);
+  var zong=buildGridResult(zongRaw);
+  return {
+    tian:tian,ren:ren,di:di,wai:wai,zong:zong,
+    sanCai:{
+      combo:tian.element+"-"+ren.element+"-"+di.element,
+      tianToRen:getElementRelation(tian.element,ren.element,"天格","人格"),
+      renToDi:getElementRelation(ren.element,di.element,"人格","地格")
+    }
+  };
+}
 function nmGrids(sur,giv){
-  /* sur/giv 為筆畫陣列 */
+  /* sur/giv 為筆畫陣列；1~2字姓＋1~2字名直接用 calculateFiveGrids，
+     更長的名字（少見）沿用原本公式延伸，sanCai 照同一套生剋解說補上，不讓畫面壞掉。 */
+  var core=(sur.length>=1&&sur.length<=2&&giv.length>=1&&giv.length<=2)
+    ?calculateFiveGrids(sur,giv):null;
   var surSum=sur.reduce(function(a,b){return a+b;},0);
   var givSum=giv.reduce(function(a,b){return a+b;},0);
   var tian, tianF, ren, renF, di, diF;
@@ -4596,18 +4688,28 @@ function nmGrids(sur,giv){
   else{di=givSum;diF=giv.join("＋");}
   var zong=surSum+givSum;
   var wai=tian+di-ren;
-  function g(name,formula,value,role,main){
+  function g(name,formula,value,role,main,coreGrid){
     var luck=nmLuck(value);
-    return {name:name,formula:formula,value:value,wx:nmTailWx(value),luck:luck,
+    var tail=coreGrid?coreGrid.tail:((luck.n%10)+10)%10;
+    return {name:name,formula:formula,value:value,wx:coreGrid?coreGrid.element:nmTailWx(value),luck:luck,
+      rawStrokes:value,numerologyNum:luck.n,tail:tail,
+      element:coreGrid?coreGrid.element:nmTailWx(value),
+      polarity:coreGrid?coreGrid.polarity:(tail%2===1?"陽":"陰"),
       numName:NM_NUM_NAME[luck.n-1],text:NM_NUM_TEXT[luck.n-1],role:role,main:!!main};
   }
-  return [
-    g("天格",tianF,tian,"祖上與家族（由姓氏決定、不能改，只列出不參與）",false),
-    g("人格",renF,ren,"主運：個性與人生核心，最重要",true),
-    g("地格",diF,di,"前運：早年、家庭與晚輩緣",false),
-    g("外格",tian+"＋"+di+"－"+ren,wai,"副運：人際與外在助力",false),
-    g("總格",(sur.concat(giv)).join("＋"),zong,"後運：整體與中晚年，很重要",true)
+  var grids=[
+    g("天格",tianF,tian,"祖上與家族（由姓氏決定、不能改，只列出、不另外算分）",false,core&&core.tian),
+    g("人格",renF,ren,"主運：個性與人生核心，最重要",true,core&&core.ren),
+    g("地格",diF,di,"前運：早年、家庭與晚輩緣",false,core&&core.di),
+    g("外格",tian+"＋"+di+"－"+ren,wai,"副運：人際與外在助力",false,core&&core.wai),
+    g("總格",(sur.concat(giv)).join("＋"),zong,"後運：整體與中晚年，很重要",true,core&&core.zong)
   ];
+  grids.sanCai=core?core.sanCai:{
+    combo:grids[0].wx+"-"+grids[1].wx+"-"+grids[2].wx,
+    tianToRen:getElementRelation(grids[0].wx,grids[1].wx,"天格","人格"),
+    renToDi:getElementRelation(grids[1].wx,grids[2].wx,"人格","地格")
+  };
+  return grids;
 }
 /* 格數標籤：32數「寶馬金鞍」；超過81減80查，寫明查哪個數 */
 function nmNumLabel(g){
@@ -4677,7 +4779,7 @@ var NM_ROOT_DETECT={
 "光":["光","","光輝耀"],
 "王":["王（玉）","玉","王全旺呈皇聖望閏玉玊王玎玒玓玔玕玖玗玝玟玠玡玢玤玥玦玨玩玫玬玭玲玳玴玵玶玷玸玹玻玼玾玿珀珂珃珅珆珇珈珊珋珌珍珒珓珔珖珗珘珙珚珛珜珝珞珠珣珥珧珨珩珪珫班珮珴珵珶珸珺珼珽現珿琀琁球琄琅理琇琈琉琊琋琌琍琖琚琛琝琠琡琢琣琤琥琦琨琩琪琫琬琭琮琯琰琱琲琳琴琵琶琺琿瑀瑁瑂瑄瑆瑊瑋瑍瑎瑏瑐瑑瑒瑔瑕瑗瑙瑚瑛瑜瑞瑟瑢瑣瑤瑧瑩瑪瑭瑮瑯瑰瑱瑲瑳瑵瑹瑼瑽瑾瑿璀璁璃璅璆璇璈璉璊璋璐璒璔璕璗璘璚璜璞璟璠璡璣璥璦璧璨璩璪璫璭璯環璱璲璵璶璷璸璺璻璽璾璿瓀瓁瓂瓃瓅瓊瓋瓏瓔瓕瓖瓗瓘瓙瓚瓛"],
 "大":["大","大","大美吳莫獎央天太夫奇奈奉奎奏契奔套奢奧奮夾夷夸奄奠奪夭央失夷夸夾奇奈奉奎奏契奔套奢奧奮"],
-"心肉":["心、肉","心肉","心慕愛慶憲應懷戀慧慈恩惠愚意感想愁愈愉愷怡悅情惜惟育肖胃背胡胤能腦臉臟必忌忍志忘忙忠快念忽忿怒怕怖思怠怡急性怨怪怯恆恐恕恢恣恤恨恩恭息恰悅悉悌悍悔悟悠患您悰悲悴悵悶悸悼惇情惆惇惈惉惊惋惌惍惎惏惑惓惔惕惘惙惚惛惜惝惟惠惡惢惤惦惰惱惲想惴惵惶惷惸惹惺惻惼惾惿愀愁愃愄愅愆愈愉愊愋愍愎意愐愒愓愔愕愖愘愚愛愜愝感愣愧愨愩愫愬愮愯愲愴愶愷愻愾愿慀慁慄慅慆慇慈慉慊態慌慍慎慏慒慓慔慕慖慘慚慛慝慞慟慡慢慣慥慦慧慨慪慫慬慮慰慱慲慳慴慵慶慷慹慺慼慾憀憂憃憉憊憋憌憍憎憐憑憒憓憔憖憚憛憝憟憡憢憤憧憨憩憪憫憬憭憮憯憰憱憲憳憴憵憶憸憺憼憾憿懁懂懃懅懆懇懈應懊懋懌懍懖懘懞懟懠懣懤懥懦懧懨懩懪懫懭懮懰懱懲懵懶懷懸懹懺懻懼懽懾懿戀"],
+"心肉":["心、肉","心肉","心慕愛慶憲應懷戀慧慈恩惠愚意感想愁愈愉愷怡悅情惜惟育肖胃背胡胤能腦臉臟必忌忍志忘忙忠快念忽忿怒怕怖思怠怡急性怨怪怯恆恐恕恢恣恤恨恩恭息恰悅悉悌悍悔悟悠患您悰悲悴悵悶悸悼惇情惆惇惈惉惊惋惌惍惎惏惑惓惔惕惘惙惚惛惜惝惟惠惡惢惤惦惰惱惲想惴惵惶惷惸惹惺惻惼惾惿愀愁愃愄愅愆愈愉愊愋愍愎意愐愒愓愔愕愖愘愚愛愜愝感愣愧愨愩愫愬愮愯愲愴愶愷愻愾愿慀慁慄慅慆慇慈慉慊態慌慍慎慏慒慓慔慕慖慘慚慛慝慞慟慡慢慣慥慦慧慨慪慫慬慮慰慱慲慳慴慵慶慷慹慺慼慾憀憂憃憉憊憋憌憍憎憐憑憒憓憔憖憚憛憝憟憡憢憤憧憨憩憪憫憬憭憮憯憰憱憲憳憴憵憶憸憺憼憾憿懁懂懃懅懆懇懈應懊懋懌懍懖懘懞懟懠懣懤懥懦懧懨懩懪懫懭懮懰懱懲懵懶懷懸懹懺懻懼懽懾懿戀蕙芯蔥寧"],
 "月":["月","月","月明朗朝期望有朋服朔朕朗望朝期朠朡朢朣朦朧"],
 "刀":["刀、戈、斤","刀戈斤","刀剛利成武威銘勤凱戒截戰戲戴新斯斷初分切刑列別到制刷刺刻則前創劃劇劍劑劉刁刃分切刈刉刊刌刎刐刑划刓刖列刜初刞刡判別刨利刪刮到刱刲刳刵制刷券刺刻剁剃剄剆則剉削剋剌前剎剒剔剕剖剚剛剜剝剞剟剡剢剩剪剫剬剭剮副割剴創剷剸剺剻剼剽剿劀劁劂劃劇劈劉劊劋劌劍劑劓劖劗劘劙戈戉戊戌戍戎成我戒戔戕或戙戚戛戟戠戡戢戣戤戥戧戩截戫戭戮戰戲戳戴斤斥斧斨斪斫斬斮斯新斲斳斶斷斸"],
 "力":["力","力","力功加助努劫勁勃勇勉勒動勝勞募勢勤勳勵勸功加劣助努劫劬劭劮劻劼劾勀勁勃勇勉勍勒勓動勖勗勘務勛勝勞募勢勣勤勦勩勫勯勰勱勳勴勵勷勸"],
@@ -4686,7 +4788,7 @@ var NM_ROOT_DETECT={
 "米":["米","米","米迷類粉粒粗粘粟粥粱粹精糊糕糖糙糜糟糠糧糯籵籸籹籺籽籿粀粁粄粅粈粉粊粌粍粑粒粔粕粖粗粘粞粟粡粢粣粥粨粯粱粲粳粴粵粹粺粻粼粽精粿糅糈糊糋糌糎糐糑糒糔糕糖糗糙糜糝糞糟糠糢糧糨糪糬糮糯糰糱糲糴糶糷"],
 "豆":["豆","豆","豆登豐艷豈豎豇豉豊豋豌豍豏豐豔愷凱短"],
 "麥":["麥","麥","麥麩麵麧麩麭麮麰麴麵麶麷"],
-"宀":["宀","宀","宀寧寶寬寵家安字守宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實審寫寮宇宋完宅宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實寧寨審寫寬寮寶"],
+"宀":["宀","宀","宀寧寶寬寵家安字守宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實審寫寮宇宋完宅宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實寧寨審寫寬寮寶憲"],
 "木":["木","木","木相林森本杰東樂榮樑樹權李杏材村杜杞束松板析枕林枚果枝枯架柯柱柳柴校核根格栽桂桃桐桑桔梁梅梓梔梗條梟梢梧梨梯械梳棄棉棋棍棒棕棗棘棚棟棠棣森棵椅植椎椒椿楊楓楚楠業極楷概榆榕榜榮榴槁構槍槐槓槽樁樂樑樓標樞樟模樣樹樺樽橄橋機橡橫檀檔檢檸櫃櫻欄權未末本札朮朱朳朴朵朸朹机朻朼朽朾朿杅杆杇杈杉杋杌杍李杏材村杓杕杖杗杙杚杜杝杞束杠杪杬杭杯杰東杲杳杴杵杶杷杸杹杺杻杼杽松板极枃构枅枆枇枉枋枌枍枎析枑枒枓枔枕林枘枙枚果枝枟枮枯枰枲枳枴枵架枷枸枹枺枻柀柁柂柃柄柅柆柈柉柊柋柌柍柎柏某柑柒染柔柘柙柚柛柜柝柞柟柢柣柤查柦柧柩柪柫柬柭柮柯柰柱柲柳柴柵柶柷柸柺柼柿栒栓栔栖栗栘栚栜栝栟栠校栥栦栨栩株栫栭栮栯栱栲栳栴栵核根栺栻格栽桀桁桂桃桄桅框案桉桋桌桍桎桏桐桑桓桔桫桭桮桯桱桲桴桵桶桷桸桹桻桼桽桾桿梀梁梂梃梅梆梇梉梊梋梌梏梐梑梒梓梔梖梗梛梜條梟梠梡梢梣梤梧梨梩梪梫梬梭梮梯械梱梲梳梴梵棄棆棇棈棉棋棌棍棎棐棑棒棓棔棕棖棗棘棚棜棝棞棟棠棡棣棤棦棧棨棩棪棫棬森棯棰棱棲棳棴棵棶棷棸棹棺棻棼棽椄椅椆椇椈椊椋椌植椎椏椐椑椒椓椔椕椗椥椪椯椰椲椳椴椵椷椸椹椻椼椽椿楀楁楂楄楅楈楉楊楋楌楎楏楑楒楓楔楖楗楘楙楚楛楜楝楞楟楠楢楣楥楦楨楩楪楫楬業楮楯楰楱楴極楶楷楸楹楺楻概榃榆榍榎榐榑榓榔榕榖榗榙榚榛榜榞榠榡榣榤榥榦榧榨榩榪榫榬榭榮榯榰榱榳榴榵榶榷榹榻榼榽榾榿槁槂槃槄槆槉槊構槌槍槎槏槐槓槔槙槢槤槥槦槧槨槫槬槭槮槱槲槳槴槶槷槸槻槼槽槾槿樀樁樂樄樅樆樇樈樉樊樍樏樑樓樔樕樖樗樘標樛樝樞樟樠模樣樥樦樧樨樲樴樵樸樹樺樻樼樽樾樿橀橁橄橆橇橈橉橋橍橎橏橐橑橔橕橖橘橙橚橛橝橞機橠橡橢橤橦橧橨橩橪橫橭橯橶橾橿檀檁檃檄檅檇檉檌檍檎檐檑檒檓檔檕檖檗檚檛檜檞檟檠檡檢檣檤檥檦檨檬檭檮檯檳檴檶檷檸檹檺檻檽櫂櫃櫅櫆櫇櫋櫌櫍櫏櫐櫑櫓櫙櫚櫛櫜櫝櫞櫟櫠櫡櫥櫧櫨櫪櫫櫬櫮櫯櫰櫱櫳櫸櫹櫺櫻櫼欀欂欃欄欈欉權欋欏欐欑欒欓欖欗欘欙欚欞"],
 "山":["山","山","山岳島峰崇崎嵐嶺巖巍仙凱岐岑岩岱岸峙峨峪峭峰峻崙崛崩嵇嵋嵐嵩嵬嶙嶺嶼嶽巒巔巖屳屴屹屺屻屼屾岆岈岉岊岋岌岍岏岐岑岒岓岔岕岝岟岠岡岢岣岤岥岦岧岨岩岪岫岬岭岮岯岰岱岳岵岶岷岸峆峇峈峉峊峋峌峎峏峐峒峓峔峖峗峘峙峚峛峞峟峨峪峬峭峮峰峱峴島峷峸峹峻峽峿崀崁崆崇崋崌崍崎崏崑崒崔崖崗崙崚崛崝崞崟崠崢崣崤崥崦崧崨崩崮崰崱崲崳崴崵崶崷崸崹崺崼崽崿嵀嵁嵂嵃嵅嵇嵉嵊嵋嵌嵎嵐嵑嵒嵕嵙嵞嵢嵣嵥嵧嵨嵩嵫嵬嵯嵱嵲嵷嵹嵺嵼嵽嵾嵿嶀嶁嶂嶄嶆嶇嶈嶉嶊嶍嶒嶓嶔嶕嶗嶙嶚嶜嶝嶞嶟嶠嶡嶢嶧嶨嶩嶪嶬嶭嶮嶯嶰嶱嶲嶴嶵嶷嶸嶺嶼嶽巀巂巃巆巇巉巋巍巏巑巒巔巕巖巘"],
 "田":["田","田","田思福富留畢略畫異當番疆疊男甲申由界畏畔畜畝當畸疆毗田由甲申男甸甹町甽甾甿畀畇畈畋界畎畏畔留畚畛畜畝畟畢畣畤略畦番畫畬畯異當畷畸畹畽畾畿疀疄疆疇疊"],
@@ -4919,7 +5021,7 @@ function nmPouxingHTML(res,nameIdx){
 function nmGridsShortHTML(res){
   if(!res.grids)return '<p class="note">筆畫填好後，這裡會顯示五格短解。</p>';
   var items=res.grids.map(function(g){
-      if(g.name==="天格")return {t:"天格 "+g.value+"：只列出不參與（祖上、由姓氏筆畫決定，不能改；數字只供算外格，三才也不算）。",b:"算式 "+g.formula};
+      if(g.name==="天格")return {t:"天格 "+g.value+"：只列出、不另外算分（祖上、由姓氏筆畫決定，不能改；數字供算外格，三才配置在綜合報告解說）。",b:"算式 "+g.formula};
       return {t:g.name+" "+nmNumLabel(g)+"（"+g.wx+"，"+g.luck.label+"）："+g.text+"（"+g.role+"）",b:"算式 "+g.formula};
     });
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
@@ -5069,8 +5171,8 @@ function nmVerdict(res,ctx){
   var ren=res.grids[1],zong=res.grids[4];
   var pts=ren.luck.pts+zong.luck.pts;
   var head;
-  if(pts>=4)head="重點格配置不錯：人格"+ren.luck.label+"、總格"+zong.luck.label+"（這裡只看人格、總格兩項重點；天格只列出不參與、三才不算，地格、外格看下面分項），傳統上是值得保留的名字。";
-  else if(pts>=2)head="重點格中上（只看人格、總格；天格只列出不參與、三才不算）：有支撐，個別格的半吉或凶數不用太在意，看下面分項。";
+  if(pts>=4)head="重點格配置不錯：人格"+ren.luck.label+"、總格"+zong.luck.label+"（這裡只看人格、總格兩項重點；天格只列出，三才配置在綜合報告解說，地格、外格看下面分項），傳統上是值得保留的名字。";
+  else if(pts>=2)head="重點格中上（只看人格、總格；天格只列出，三才配置在綜合報告解說）：有支撐，個別格的半吉或凶數不用太在意，看下面分項。";
   else if(pts>=1)head="整體普通：有支撐也有要留意的地方，名字用了多年、自己喜歡，比數字重要。";
   else head="傳統數理上較需留意：人格、總格落在凶數；這是民俗參考，不是定論，若考慮改名可參考下方吉祥筆畫組合。";
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
@@ -5180,6 +5282,232 @@ function nmSimpleSummaryHTML(res,ctx){
       +(it.warn?' <span class="nm-warn">'+esc(it.warn)+"</span>":"")+"</li>";
   }).join("")+"</ul></div>";
 }
+/* ===== 實務派綜合報告（2026-12-18 朱朱小米定結構）=====
+   嚴格用系統已算好的五格數值、尾數五行與三才配置解讀，不自行重算筆畫：
+   1 重點摘要（3點）2 81靈數與三才解析（人格核心／地格基礎感情／外格人際／總格中晚年串聯、
+   重複尾數放大、女性21/23/29/33/39事業強感情重主導權、三才助力或內耗）
+   3 生肖拆字與位置對應（姓氏1-20歲長輩緣／名一21-40歲情緒感情／名二41歲+財庫事業下肢婦科，
+   字根對生肖天性與三合六沖判加分扣分，陽邊好陰邊破、葷素同字點反差）4 實務綜合建議2~3句。
+   白話、具體、不浮誇；三才只解說，算分照舊看四格、天格不另外加扣分。 */
+function nmTailInfoOf(g){
+  var tail=(g.tail!=null?g.tail:((g.luck.n%10)+10)%10);
+  var d=(typeof MP_TAIL!=="undefined")?MP_TAIL[tail]:null;
+  return {tail:tail,title:d?d.title:(g.polarity+g.wx),img:d?d.img:"",short:d?d.short:"",amp:d?d.amp:""};
+}
+function nmSanCaiInfo(res){
+  var sc=res.grids.sanCai||null;
+  if(!sc)return null;
+  var rels=[sc.tianToRen,sc.renToDi];
+  var ke=rels.filter(function(r){return r.indexOf("相剋")===0;}).length;
+  var verdict=ke===0?"助力型":(ke===2?"內耗型":"一助力、一內耗");
+  var plain=ke===0?"長輩與大環境、自己、基礎與晚輩三邊相生或比和、互相扶持，做事比較事半功倍，單格吉數的力量也比較發揮得出來"
+    :(ke===2?"三邊互相牽制，容易跟長輩或伴侶理念不合、自己想太多，單格是吉數也會打折，要靠分工與溝通化解"
+    :"一邊順、一邊磨：順的那邊是助力，磨的那邊容易內耗，重點是把磨的那一邊先講清楚、不要悶著");
+  return {combo:sc.combo,tianToRen:sc.tianToRen,renToDi:sc.renToDi,ke:ke,verdict:verdict,plain:plain};
+}
+var NM_TOKEN_SHORT={
+ "人":"遇人、奉獻、受制","彳":"人際複雜、奔波勞碌","口":"開口、吃食、藏身","雙口":"多口、口舌是非",
+ "門":"有門守庫、藏得住","日":"見日曝光、被檢視放大","光":"發光曝光、燃燒自己",
+ "刀":"果斷、割捨、留意血光擦傷","力":"魄力、決斷、不要太硬",
+ "艸":"草木食祿","禾":"五穀食祿","米":"五穀食祿","豆":"五穀食祿","麥":"五穀食祿",
+ "王":"稱王得勢（忌王的生肖是祭品象）","大":"長大稱王（忌大的生肖是祭品象）",
+ "心肉":"心、肉，肉食得食或內耗（看生肖）","月":"月、肉，溫和有食",
+ "宀":"屋簷洞穴、有安全感","木":"山林草木","山":"山林靠山","田":"田地平陽","水":"水、流動智慧",
+ "火":"火氣熱情","金":"金刀決斷","女":"女字旁、柔和","示":"祭祀、神明緣","衣":"彩衣、體面",
+ "彡":"彩衣、好看有表現","巾":"巾、體面","足":"足、走動","車":"車、奔波移動","犬":"犬、忠誠",
+ "小":"小、降格變小","走":"走動奔波","辶":"走動奔波","林":"山林","星":"星、發光","雲":"雲、飄動","龍":"龍、威勢"};
+/* 陰陽邊只判有把握的：心、女、彳在左／下是陰邊，艸、宀在上、門在外、彡在右是陽邊；判不準不硬說。 */
+var NM_TOKEN_SIDE={"心肉":"陰邊","女":"陰邊","彳":"陰邊","艸":"陽邊","宀":"陽邊","門":"陽邊","彡":"陽邊"};
+function nmCharRootJudge(x,zodiac){
+  var tokens=nmRootTokensOf(x.ch,x.radical);
+  var rule=zodiac?NM_ZODIAC[zodiac]:null;
+  var yiT=rule?tokens.filter(function(t){return rule.yi.indexOf(t)>=0;}):[];
+  var jiT=rule?tokens.filter(function(t){return rule.ji.indexOf(t)>=0;}):[];
+  var judge=!rule?"還沒選生肖，先拆字根、加扣分等選了生肖再判"
+    :(yiT.length>jiT.length?"對屬"+zodiac+"是加分面向"
+    :(jiT.length>yiT.length?"對屬"+zodiac+"是扣分面向，多留意就好、不是名字不能用"
+    :(yiT.length?"一宜一忌互相抵銷":"中性，沒有命中屬"+zodiac+"的喜忌字根")));
+  return {tokens:tokens,yiT:yiT,jiT:jiT,judge:judge};
+}
+function nmReportHTML(res,ctx){
+  if(!res.grids)return "";
+  var tian=res.grids[0],ren=res.grids[1],di=res.grids[2],wai=res.grids[3],zong=res.grids[4];
+  var four=[ren,di,wai,zong];
+  var ji=four.filter(function(g){return g.luck.pts===2;}).length;
+  var ban=four.filter(function(g){return g.luck.pts===1;}).length;
+  var xiong=four.filter(function(g){return g.luck.pts===0;}).length;
+  var lead1=ji===4?"81靈數格局極佳":ji===3?"81靈數格局很好"
+    :(ji===2&&!xiong)?"81靈數格局中上":ji===2?"81靈數格局吉凶參半"
+    :ji===1?"81靈數格局普通":"81靈數格局要多留意";
+  var count=ji===4?"四格全為吉數"
+    :[ji?ji+"格吉數":"",ban?ban+"格半吉":"",xiong?xiong+"格凶數":""].filter(Boolean).join("、");
+  var sc=nmSanCaiInfo(res);
+  var tails=four.map(function(g){return nmTailInfoOf(g).tail;});
+  var seen={},repeats=[];
+  tails.forEach(function(t,idx){(seen[t]=seen[t]||[]).push(idx);});
+  Object.keys(seen).forEach(function(t){
+    if(seen[t].length<2)return;
+    var info=nmTailInfoOf(four[seen[t][0]]);
+    repeats.push({tail:Number(t),info:info,names:seen[t].map(function(i){return four[i].name;}).join("、"),
+      allJi:seen[t].every(function(i){return four[i].luck.pts===2;}),
+      anyXiong:seen[t].some(function(i){return four[i].luck.pts===0;})});
+  });
+  var strongNums=[21,23,29,33,39];
+  var strongHits=four.filter(function(g){return strongNums.indexOf(g.luck.n)>=0;});
+  var sur=res.infos.filter(function(x){return x.isSurname;});
+  var giv=res.infos.filter(function(x){return !x.isSurname;});
+  var zodiac=ctx.zodiac||"";
+  var zc=(zodiac&&NM_ZODIAC[zodiac])?nmZodiacCheck(res,zodiac,ctx.gender||""):null;
+  /* 拆字逐字資料：姓氏、名一、名二依序 */
+  var charRows=[];
+  sur.forEach(function(x,i){
+    charRows.push({x:x,pos:sur.length>1?("姓氏"+(i+1)):"姓氏",
+      age:"1～20歲、長輩與父母緣、天生思維模式；身體對應頭部、眼睛、頸部以上",
+      good:"早年與長輩緣較得力",bad:"早年與長輩相處較磨，姓氏不能改、知道就好、不另外扣分",
+      judge:nmCharRootJudge(x,zodiac)});
+  });
+  giv.forEach(function(x,i){
+    var single=giv.length===1;
+    charRows.push({x:x,pos:single?"名一（單名）":(i===0?"名一":(i===1?"名二":"名"+(i+1)+"（尾字，比照名二）")),
+      age:single?"21～40歲情緒感情為主，41歲後財庫事業也看這個字；身體對應心肺腸胃與腰部以下"
+        :(i===0?"21～40歲、內在情緒、平輩人際、感情與婚姻態度；身體對應胸腔、心肺、肝膽與腸胃"
+        :"41歲以後、事業執行力、財庫結果、晚年與子女緣；身體對應腰部以下、腎臟、婦科、泌尿與雙腿"),
+      good:i===0?"情緒、感情、平輩人際較得力":"事業執行、財庫與晚年子女緣較得力",
+      bad:i===0?"多影響情緒、感情與心肺腸胃，情緒壓力容易先卡在這裡"
+        :"常被論及財庫破耗，以及腰部以下、婦科與泌尿系統的耗弱",
+      judge:nmCharRootJudge(x,zodiac)});
+  });
+  function rootLabel(t){
+    return {"心肉":"心（忄）","豆":"豆（五穀）","禾":"禾（五穀）","米":"米（五穀）",
+      "麥":"麥（五穀）","艸":"艸（草）","王":"王（玉）","刀":"刀（刂）","人":"人（亻）",
+      "彳":"彳（雙人旁）","口":"口","雙口":"雙口","門":"門","日":"日","光":"光","力":"力",
+      "大":"大","宀":"宀","女":"女","水":"水（氵）","木":"木","金":"金","火":"火"}[t]||nmRootLabel(t);
+  }
+  var contrastParts=[];
+  charRows.forEach(function(r){
+    var tokens=r.judge.tokens;
+    var grain=tokens.filter(function(t){return ["豆","禾","米","艸","麥"].indexOf(t)>=0;});
+    if(tokens.indexOf("心肉")>=0&&grain.length)
+      contrastParts.push(r.pos+"「"+r.x.ch+"」同時有心（葷）與"+grain.map(rootLabel).join("、")+"（素），是葷素同字：外在看起來開朗好相處，內心容易操心、想太多而內耗，情緒不要悶著");
+    var yiYang=r.judge.yiT.some(function(t){return NM_TOKEN_SIDE[t]==="陽邊";});
+    var jiYin=r.judge.jiT.some(function(t){return NM_TOKEN_SIDE[t]==="陰邊";});
+    var yiYin=r.judge.yiT.some(function(t){return NM_TOKEN_SIDE[t]==="陰邊";});
+    var jiYang=r.judge.jiT.some(function(t){return NM_TOKEN_SIDE[t]==="陽邊";});
+    if(yiYang&&jiYin)
+      contrastParts.push(r.pos+"「"+r.x.ch+"」陽邊好、陰邊破：外面看起來光鮮、能力強，私底下比較累，存錢與體質要多留意");
+    else if(yiYin&&jiYang)
+      contrastParts.push(r.pos+"「"+r.x.ch+"」陽邊破、陰邊好：初期人際慢熱或不被看好，越走越穩、裡子厚實");
+    else if(r.judge.yiT.length&&r.judge.jiT.length&&!(tokens.indexOf("心肉")>=0&&grain.length))
+      contrastParts.push(r.pos+"「"+r.x.ch+"」一宜一忌：外在表現與內在壓力有反差，順的那邊用力、磨的那邊多留意");
+  });
+  /* 最需要注意的一點：依序挑最要緊的 */
+  var jiName2=charRows.filter(function(r){return r.pos.indexOf("名二")===0&&r.judge.jiT.length;})[0];
+  var jiName1=charRows.filter(function(r){return r.pos.indexOf("名一")===0&&r.judge.jiT.length;})[0];
+  var warn;
+  if(wai.luck.pts===0)warn="外格"+wai.value+"是"+wai.luck.label+"，外格也是夫妻宮，會影響婚姻與人際，要特別留意經營、留台階給對方";
+  else if(ctx.gender==="女"&&strongHits.length)warn="帶"+strongHits.map(function(g){return g.name+g.luck.n;}).join("、")+"這類強數，事業心與主導權強，感情裡要先講好誰主導什麼，不要硬碰硬";
+  else if(repeats.some(function(r){return r.anyXiong;})){
+    var rr=repeats.filter(function(r){return r.anyXiong;})[0];
+    warn="尾數"+rr.tail+"（"+rr.info.title+"）重複出現在"+rr.names+"，"+rr.info.amp+"被放大，是最要留意調整的地方";
+  }
+  else if(jiName2)warn=jiName2.pos+"「"+jiName2.x.ch+"」有避忌字根"+jiName2.judge.jiT.map(rootLabel).join("、")+"，41歲後財庫與腰部以下、婦科泌尿保養要多留意";
+  else if(sc&&sc.ke===2)warn="三才配置「"+sc.combo+"」是內耗型，跟長輩或伴侶理念容易磨，重要決定先溝通分工，不要自己悶著扛";
+  else if(jiName1)warn=jiName1.pos+"「"+jiName1.x.ch+"」有避忌字根"+jiName1.judge.jiT.map(rootLabel).join("、")+"，21～40歲情緒、感情與心肺腸胃不要悶著累積";
+  else if(xiong)warn="四格裡有"+xiong+"格凶數（"+four.filter(function(g){return g.luck.pts===0;}).map(function(g){return g.name+g.value;}).join("、")+"），那幾面多經營就好，不必因此否定這個名字";
+  else warn="格局本身順，最需要注意的是順的時候不要擴張太快，守成累積比衝刺更重要";
+  /* 1. 重點摘要（3點） */
+  var sum1=lead1+"："+four.map(function(g){return g.name+g.value+"「"+g.numName+"」"+g.luck.label;}).join("、")
+    +"，"+count+(sc?"；三才配置「"+sc.combo+"」是"+sc.verdict:"")+"。";
+  var sum2=zc?("生肖拆字亮點：屬"+zodiac+"，"+zc.ordered.join("、")+"。"+zc.verdict)
+    :("生肖拆字亮點："+charRows.map(function(r){
+        return r.pos+"「"+r.x.ch+"」"+(r.judge.tokens.length?"有"+r.judge.tokens.slice(0,3).map(rootLabel).join("、")+"字根":"沒有明顯高敏感字根");
+      }).join("；")+"。選了生肖或填生日，會再逐字判加分扣分。");
+  if(contrastParts.length)sum2+=" "+contrastParts[0]+"。";
+  var summaryItems=[sum1,sum2,"最需要注意："+warn+"。"];
+  /* 2. 81靈數與三才解析 */
+  function gridLine(g,roleText){
+    var info=nmTailInfoOf(g);
+    return g.name+g.value+"「"+g.numName+"」"+g.luck.label+"（尾數"+info.tail+"・"+info.title+(info.img?"・"+info.img:"")+"，"+roleText+"）："
+      +nmGridPhrase(g)+(info.short?"；尾數看是"+info.short:"")+"。";
+  }
+  var sec2=[gridLine(ren,"核心性格"),gridLine(di,"基礎與感情"),gridLine(wai,"人際與外在助力"),gridLine(zong,"中晚年與整體結果")];
+  var outerGood=wai.luck.pts===2,innerGood=ren.luck.pts===2,lateGood=zong.luck.pts===2;
+  sec2.push("串起來看：外在人際"+(outerGood?"有人緣、有貴人助力":"要多經營、留台階")
+    +"，核心性格"+(innerGood?"有主見、站得住":"容易受環境影響、要先定方向")
+    +"，基礎與感情"+(di.luck.pts===2?"底子穩、家庭晚輩緣有支撐":(di.luck.pts===1?"吉凶參半、靠自己調整":"較磨、要靠自己打拼調整"))
+    +"，中晚年"+(lateGood?"有收成、越走越穩":"要守成累積、不要投機擴張")
+    +"，整體是"+(ji>=3?"外圓內剛、能靠自己打拼出局面的實力派":(ji===2?"有支撐也有要留意的地方，把強項用在對的地方就順":"傳統數理上較需留意，名字用了多年、自己與家裡人喜歡，比數字重要"))+"。");
+  if(repeats.length)repeats.forEach(function(r){
+    sec2.push("重複尾數：尾數"+r.tail+"（"+r.info.title+"）出現在"+r.names+"，"+r.info.amp+"加倍放大"
+      +(r.anyXiong?"，其中有凶數，缺點也跟著放大，是要優先調整的特質"
+        :(r.allJi?"，這幾格都吉，力量加倍，但特質過頭也要留意":"，吉凶參半，特質加倍但要靠自己調整"))+"。");
+  });
+  else sec2.push("四格尾數沒有重複（尾數"+tails.join("／")+"），特質不加倍，性格面向比較分散、好調整。");
+  var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(four):null;
+  if(sw)sec2.push((sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"）：優點是"+sw.good+"；缺點是"+sw.bad+"。"+sw.fix+"。");
+  if(strongHits.length&&(ctx.gender==="女"||ctx.gender!=="男")){
+    sec2.push((ctx.gender==="女"?"女性強數提醒":"若是女性，強數提醒")+"："
+      +strongHits.map(function(g){return g.name+g.luck.n+"「"+g.numName+"」";}).join("、")
+      +"落在21、23、29、33、39這類事業強數，客觀來說事業心、企圖心與主導權都強，能獨當一面；感情裡也重主導權，容易給伴侶壓力，先講好分工、留台階，關係就穩。");
+  }
+  if(sc)sec2.push("三才配置「"+sc.combo+"」（天格"+tian.value+tian.wx+"、人格"+ren.value+ren.wx+"、地格"+di.value+di.wx+"）：天對人是"
+    +sc.tianToRen+"；人對地是"+sc.renToDi+"。整體是"+sc.verdict+"——"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）");
+  /* 3. 生肖拆字與位置對應 */
+  var sec3=charRows.map(function(r){
+    var tokens=r.judge.tokens;
+    var line=r.pos+"「"+r.x.ch+"」（"+r.age+"）："
+      +(r.x.radical?"部首「"+r.x.radical+"」":"部首查不到")
+      +(tokens.length?"，拆出字根"+tokens.map(rootLabel).join("、"):"，沒有拆出明顯高敏感字根")
+      +"。";
+    if(zodiac&&NM_ZODIAC[zodiac]){
+      line+=(r.judge.yiT.length?"宜用字根"+r.judge.yiT.map(rootLabel).join("、")+"；":"")
+        +(r.judge.jiT.length?"避忌字根"+r.judge.jiT.map(rootLabel).join("、")+"；":"")
+        +r.judge.judge+"（屬"+zodiac+"："+NM_ZODIAC[zodiac].why+"）。";
+      if(r.judge.jiT.length)line+="忌字根落在"+r.pos+"，"+r.bad+"。";
+      if(r.judge.yiT.length)line+="宜字根落在"+r.pos+"，"+r.good+"。";
+    }else line+=r.judge.judge+"。";
+    var shorts=tokens.map(function(t){return NM_TOKEN_SHORT[t];}).filter(Boolean).slice(0,2);
+    if(shorts.length)line+="字根意思："+shorts.join("；")+"。";
+    NM_FEMALE_IMG.forEach(function(g){
+      if(g.chars.indexOf(r.x.ch)>=0&&(ctx.gender==="女"||ctx.gender!=="男"))
+        line+=(ctx.gender==="女"?"女名意象":"若是女名")+"「"+g.name+"」："+g.text+"。";
+    });
+    return line;
+  });
+  if(contrastParts.length)sec3.push("陰陽邊與反差："+contrastParts.join("；")+"。");
+  else sec3.push("陰陽邊與反差：沒有明顯的陽邊好陰邊破或葷素同字，外在表現與內在壓力大致一致，不用特別擔心反差。");
+  /* 4. 實務綜合建議（2~3句，具體可執行） */
+  var advice=[];
+  if(wai.luck.pts===0||(ctx.gender==="女"&&strongHits.length))
+    advice.push("感情與人際先講好分工與主導權，意見不同先聽完再講、留台階給對方，不要用原則硬碰硬");
+  if(sc&&sc.ke>0)
+    advice.push("跟長輩或伴侶理念不同時，把決定拆小、先做共識高的部分，重要事先溝通再執行，減少內耗");
+  if(jiName2)
+    advice.push("41歲後財庫守成、定期盤點存錢進度，腰部以下與婦科泌尿留意保養、定期檢查，不要等不舒服才處理");
+  if(jiName1||contrastParts.length)
+    advice.push("情緒不要悶著：規律睡眠運動、找人講出來，心肺腸胃跟著情緒走，先把作息穩住");
+  if(repeats.length)
+    advice.push("重複尾數放大的特質先自我提醒：做決定前停一晚、找一個信任的人聽一句逆耳話再定");
+  if(xiong)
+    advice.push("凶數那幾面守成累積、不要投機擴張，把計畫拆小執行、留備案");
+  if(!advice.length)
+    advice.push("格局順就穩紮穩打累積，事業與財都忌一時擴張太快，守住成果比衝刺重要");
+  if(advice.length<2)
+    advice.push("名字是參考、不是定論，叫得順口、自己與家裡人喜歡，同樣重要");
+  advice=advice.slice(0,3);
+  var html='<details class="nm-report"><summary>實務派綜合報告'
+    +(sc?"・三才「"+esc(sc.combo)+"」"+esc(sc.verdict):"")
+    +'（點開看四段）</summary>'
+    +"<h4>1. 重點摘要</h4><ul class=\"num\">"
+    +summaryItems.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>"
+    +"<h4>2. 81靈數與三才解析</h4><ol class=\"num\">"
+    +sec2.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol>"
+    +"<h4>3. 生肖拆字與位置對應</h4><ol class=\"num\">"
+    +sec3.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol>"
+    +"<h4>4. 實務綜合建議</h4><p>"+esc(advice.join("。")+"。")+"</p>"
+    +'<button class="btn2" type="button" data-close="details">收合報告</button></details>';
+  return html;
+}
 function nmSectionsHTML(res,ctx,nameIdx){
   var items=[];
   if(!res.grids){
@@ -5255,7 +5583,7 @@ function nmComboHTML(surStrokes,surname){
     return '<button type="button" class="btn2 nm-combo" data-giv="'+combo.giv.join(",")+'"><b>'+label+"</b><br><span class=\"note\">"+detail+(combo.allJi?" ★四格皆吉":"")+"</span></button>";
   }
   return '<div class="card"><details class="sec-details"><summary><b>吉祥筆畫組合</b>（姓「<span class="pname">'+esc(surname)+'</span>」'+surStrokes.join("＋")+' 畫，點開）</summary>'
-    +'<p class="note">依姓氏筆畫算出讓人格、地格、外格、總格四格盡量皆吉的名字筆畫組合（天格只列出不參與、三才不算），給取名／改名參考。點一組看試算。這裡只給筆畫，不推薦具體名字。</p>'
+    +'<p class="note">依姓氏筆畫算出讓人格、地格、外格、總格四格盡量皆吉的名字筆畫組合（判讀看四格，天格只列出，三才配置在綜合報告解說），給取名／改名參考。點一組看試算。這裡只給筆畫，不推薦具體名字。</p>'
     +"<h3>雙名組合</h3><div class=\"flexbtns\">"+combos.dbl.map(btn).join("")+"</div>"
     +"<h3>單名組合</h3><div class=\"flexbtns\">"+combos.single.map(btn).join("")+"</div>"
     +'<div id="nm-trial"></div>'
@@ -5320,9 +5648,11 @@ function renderNameResults(){
     html+='<div class="card"><h2><span class="pname">'+esc(full)+'</span>'+(results.length>1?' <span class="note">（第 '+(i+1)+" 組）</span>":"")+"</h2>";
     /* 簡單重點先行：81靈數格局、性格底色、拆字提醒條列，細節在下方 */
     html+=nmSimpleSummaryHTML(res,ctx);
+    /* 實務派綜合報告四段（重點摘要／81靈數與三才／生肖拆字位置／實務建議），標題先露三才判定、點開看全文 */
+    html+=nmReportHTML(res,ctx);
     /* 熊崎剖象圖展開 */
     html+="<h3>熊崎式姓名學（五格剖象法）</h3>"
-      +'<p class="note">判讀看人格、地格、外格、總格四格；天格只列出不參與、三才不算。筆畫可點改，改了即時重算。</p>'
+      +'<p class="note">判讀與算分看人格、地格、外格、總格四格；天格只列出、不另外算分，三才配置在上方綜合報告解說助力或內耗。筆畫可點改，改了即時重算。</p>'
       +nmPouxingHTML(res,i);
     html+='<details class="sec-details"><summary>五格短解（天格只列不參與，點開）</summary>'+nmGridsShortHTML(res)+collapseBtn+"</details>";
     /* 八字姓名學展開：逐字字典表＋喜用修正＋剖析結果 */
@@ -5366,8 +5696,8 @@ function renderNameResults(){
       html+="<tr><td><b>"+row[0]+"</b></td>"+results.map(function(r){return "<td>"+esc(row[1](r))+"</td>";}).join("")+"</tr>";
     });
     html+="</table>"
-      +'<p class="lunshu-conclusion">先比人格、總格，再看地格、外格；天格只列不參與、三才不算。叫得順口、自己喜歡同樣重要。</p>'
-      +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，再看地格、外格；天格只列出不參與、三才不算。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
+      +'<p class="lunshu-conclusion">先比人格、總格，再看地格、外格；天格只列出，三才配置看各組綜合報告。叫得順口、自己喜歡同樣重要。</p>'
+      +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，再看地格、外格；天格只列出，三才配置在綜合報告解說、不另外加扣。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
   }
   var first=results[0];
   if(first&&!first.missing.length){
@@ -5509,11 +5839,11 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：喜用字根 "+r.yiText+"；忌用字根 "+r.jiText+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；天格只列出不參與、三才不算）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：先看成員名字本身吉兇（尾數格局＋生肖姓名學字根，字根看自己名字合不合自己生肖、含在名字本身裡，不再兩邊交叉另算）、再看跟命主合（五格生剋＋生肖關係）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
-    +"<li>結果先給簡單重點，條列三條：81靈數格局（以康熙筆畫算人格、地格、外格、總格四格的數理與吉凶，再講四格五行與地格、人格的生剋）、性格與運勢底色（外在看人格、外格，內在與後運看地格、總格）、拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在簡單重點裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。天格只列出不參與，所以不講三才配置，只講四格五行；細節在下方剖象圖、逐字字典表與收合分項裡。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；判讀與算分看人格、地格、外格、總格四格，天格只列出，三才配置在綜合報告解說助力或內耗、不另外加扣）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位四塊卡片（總評、生肖關係、互補與雷點、實務建議）；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：先看成員名字本身吉兇（尾數格局＋生肖姓名學字根，字根看自己名字合不合自己生肖、含在名字本身裡，不再兩邊交叉另算）、再看跟命主合（五格生剋＋生肖關係）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
+    +"<li>結果先給簡單重點，條列三條：81靈數格局（以康熙筆畫算人格、地格、外格、總格四格的數理與吉凶，再講四格五行與地格、人格的生剋）、性格與運勢底色（外在看人格、外格，內在與後運看地格、總格）、拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在簡單重點裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。簡單重點下方是實務派綜合報告，照四段寫：重點摘要3點、81靈數與三才解析（人格核心、地格基礎感情、外格人際、總格中晚年串聯，重複尾數放大，女性帶21、23、29、33、39事業強但感情重主導權，三才配置解說助力或內耗）、生肖拆字與位置對應（姓氏1～20歲長輩緣、名一21～40歲情緒感情、名二41歲後財庫事業與下肢婦科，逐字字根對生肖判加分扣分，陽邊好陰邊破與葷素同字點反差）、實務綜合建議2～3句。報告嚴格用系統已算好的五格數值、尾數五行與三才配置解讀，不重算筆畫；細節在下方剖象圖、逐字字典表與收合分項裡。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
-    +"<li>三才不算：天格是祖上、由姓氏決定，只列出數字不參與分析與算分，所以天、人、地三才組合也不列入判讀；判讀只看人格、地格、外格、總格四格，五行由格數尾數定（1,2木 3,4火 5,6土 7,8金 9,0水）。</li>"
+    +"<li>三才配置在綜合報告解說、不另外算分：天格是祖上、由姓氏決定，只列出數字；報告看天格、人格、地格尾數五行的生剋是助力還是內耗，判讀與算分照舊看人格、地格、外格、總格四格，五行由格數尾數定（1,2木 3,4火 5,6土 7,8金 9,0水，奇數陽、偶數陰）。五格與三才核心運算用 calculateFiveGrids：超過81減80循環查81靈數，外格單姓單名固定2、單姓雙名名二加1、複姓單名姓一加1、複姓雙名姓一加名二。</li>"
     +"<li>字五行判定：以部首為主（如氵水、艹木、日火、玉金），部首不明時用字義五行表，查不到時以筆畫尾數輔助；部首與字義不同時以部首為準，來源標在表上，這是本站取捨、不是唯一判定。例：小屬金、米屬水，依字義五行表判定。</li>"
     +"<li>逐字字典直接顯示在名字旁邊、不用點開：注音、拼音、部首、康熙筆劃、現代筆劃與主要義項。資料取自教育部《國語辭典簡編本》《重編國語辭典修訂本》開放資料（萌典整理，創用CC姓名標示-禁止改作臺灣3.0版授權）；簡編本沒有的字（如愷）以重編本補齊，再查不到的讀音與現代筆劃以 Unicode Unihan 資料庫補齊（拼音轉注音），涵蓋本站筆畫資料庫全部 13,062 字。極少數字仍查不到時欄位顯示「—」，並附萌典連結備援；姓氏列直接顯示來源簡述（傳統說法），查不到才只給維基百科連結。</li>"
     +"<li>八字喜用判定三法並陳：調候看出生季節冷暖燥濕、最優先（十天干×十二月調候表，寒冬先暖局、炎夏先潤局）、扶抑看身強身弱（強者宜洩宜剋、弱者宜生宜扶）、病藥與格局找命盤最大的毛病、能治的就是藥（過旺為病，剋病洩病為藥，含通關與格局調整），透明計分，判定依據點開跳對話框可看、結論先行。各派判定可能不同，喜用可點選修正（多選＋首選★），改了剖析結果即時重算並標示「手動設定喜用」；強弱接近中和或格局特殊時標示「喜用需人工確認」。剖析總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權。</li>"
@@ -7371,353 +7701,281 @@ function mpVsBox(label,res){
     +(res.entry.zodiac?"（屬"+esc(res.entry.zodiac)+"）":"")+"</b><br>"
     +idxs.map(function(i){return cell(res.grids[i]);}).join("<br>")+"</div>";
 }
-/* 每位想問的名字的「影響與注意事項」：影響／相處要注意／適合怎麼用他（朋友：怎麼相處） */
-function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated,zod,prim){
-  var L=mpLabels(),friend=mpMode==="friend";
-  if((mpMode==="couple"||mpMode==="dating")&&ownerRes){
-    var dating=mpMode==="dating";
-    var manWai=ownerRes.grids[3],womanWai=res.grids[3],manDi=ownerRes.grids[2],womanDi=res.grids[2];
-    var warns=[];
-    if(dating){
-      if(mpIsXiong(manWai)&&mpIsXiong(womanWai))
-        warns.push("先提醒你：你們兩邊跟親友相處這一面都比較弱、助力少，感情要多經營；見家長親友前先互相打點、給面子，不要讓任何一方獨自面對。");
-      else if(mpIsXiong(manWai))
-        warns.push("先提醒你：男方跟親友相處這一面比較弱、助力少，感情要多經營，親友面前多給女方面子。");
-      else if(mpIsXiong(womanWai))
-        warns.push("先提醒你：女方跟親友相處這一面比較弱、助力少，感情要多經營，不要讓女方獨自面對男方親友。");
-      else if(mpIsJi(manWai)&&mpIsJi(womanWai))
-        warns.push("好消息：你們兩邊人緣都好，親友多半看好你們，感情對外這一面是加分的。");
-      if(mpIsXiong(manDi)||mpIsXiong(womanDi)||renRel==="woke"||renRel==="kewo")
-        warns.push("再提醒你：你們日常習慣與家庭觀容易不同調，相處基礎要多經營；重要觀念（錢、家庭、未來）先聊開，小事多體諒，不要累積成大吵。");
-    }else if(mpIsXiong(manWai)&&mpIsXiong(womanWai))
-      warns.push("最要留意：你們兩邊跟親友相處這一面都比較弱，婚後人緣助力少、婆媳親友容易有事，婚姻要特別留意：親友界線婚前先講好，誰家的人誰先溝通，不要讓任何一方獨自面對。");
-    else if(mpIsXiong(manWai))
-      warns.push("先提醒你：你跟親友相處這一面比較弱，婚後人緣助力少，婚姻要特別留意：親友的事你要出面協調，不要躲在另一半後面。");
-    else if(mpIsXiong(womanWai))
-      warns.push("先提醒你：另一半跟親友相處這一面比較弱，婚後人緣助力少，婚姻要特別留意：不要讓另一半獨自面對婆媳親友，你要站在他這邊協調。");
-    else if(mpIsJi(manWai)&&mpIsJi(womanWai))
-      warns.push("好消息：你們兩邊人緣都好，親友多半是助力，婚姻對外這一面是加分的。");
-    if(!dating&&(mpIsXiong(manDi)||mpIsXiong(womanDi)||renRel==="woke"||renRel==="kewo"))
-      warns.push("再提醒你：家庭跟子女這一面基礎比較不穩、容易不合，要多花心思經營；家裡的事先講好分工，管教子女口徑一致，不要把夫妻的氣出在孩子身上。");
-    var cd=dating?{
-      shengwo:{impact:"感情裡女方多半照顧、支持男方，男方比較安心；女方是這段感情的助力。",
-        watch:"不要把女方的付出當理所當然，也不要給太多——女方給太多會累、男方被照顧太多會悶；見家長親友時男方要出面協調，不要讓女方獨自面對。",
-        use:"相處安排適合女方主導規劃、男方配合並公開肯定；重要決定一起商量，錢的安排講清楚。"},
-      wosheng:{impact:"感情裡男方付出照顧女方比較多，女方受惠、被疼愛；男方是這段感情的支柱。",
-        watch:"男方不要用付出換控制，一直付出會被掏空，要留時間給自己；給女方空間，不要什麼都替她決定。",
-        use:"相處安排適合男方多擔對外與花費、女方主導她擅長的部分；女方也要回報肯定，付出與受惠平衡才長久。"},
-      woke:{impact:"男方較強勢、女方配合但壓力大；感情平等沒有誰管誰的道理，這不是管教是壓人，女方有話不敢講，悶久了傷感情。",
-        watch:"少命令、多商量，親友面前給女方面子；感情平等沒有管教道理，強勢壓人壓過頭就傷感情，力道要收。",
-        use:"相處安排大事一起決定、小事分工負責；女方主導的領域男方不要插手，給她安全感她才敢講真心話。"},
-      kewo:{impact:"女方有主見、較強勢，男方容易被壓；感情平等沒有誰管誰的道理，兩人容易摩擦頂嘴、互不相讓。",
-        watch:"不要硬碰硬、不要在親友面前互不給面子；男方不要用面子硬撐，女方話留餘地，吵架先冷靜再講。",
-        use:"相處安排讓女方主導她擅長的，男方守住底線先講清；用約定代替命令，摩擦會小很多。"},
-      tong:{impact:"脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
-        watch:"吵架先退一步，誰先讓誰不吃虧；見家長親友時誰家的人誰先溝通，不要讓對方當夾心餅乾。",
-        use:"相處安排先講清楚誰負責什麼、誰做最後決定；默契就是戰力。"}}[totalRel]:{
-      shengwo:{impact:"婚後另一半多半照顧、支持你，你有靠山感、比較安心；另一半是婚姻的助力。",
-        watch:"不要把另一半的付出當理所當然，也不要給太多——另一半給太多會累、你被照顧太多會悶；婆媳親友之間你要出面協調，不要讓另一半獨自面對。",
-        use:"婚後分工適合另一半主導安排家裡大小事、你配合並公開肯定；大事一起決定，錢的安排講清楚。"},
-      wosheng:{impact:"婚後你付出照顧另一半比較多，另一半受惠、跟著成長；你是婚姻的支柱。",
-        watch:"你不要用付出換控制，也要一直付出會被掏空，要留時間給自己；給另一半空間和舞台，不要什麼都替他決定。",
-        use:"婚後分工適合你多擔對外與經濟、另一半主導他擅長的部分；另一半也要回報肯定，付出與受惠平衡才長久。"},
-      woke:{impact:"你較強勢、另一半配合但壓力大；夫妻平等沒有誰管誰的道理，這不是管教是壓人，另一半有話不敢講，悶久了傷感情。",
-        watch:"少命令、多商量，親友婆媳面前給另一半面子；夫妻平等沒有管教道理，強勢壓人壓過頭就傷感情，力道要收。",
-        use:"婚後分工大事一起決定、小事分工負責；另一半主導的領域你不要插手，給他安全感他才敢講真心話。"},
-      kewo:{impact:"另一半有主見、較強勢，你容易被壓；夫妻平等沒有誰管誰的道理，兩人容易摩擦頂嘴、互不相讓。",
-        watch:"不要硬碰硬、不要在親友面前互不給面子；你不要用面子硬撐，另一半話留餘地，吵架先冷靜再講，婆媳事誰家的人誰先溝通。",
-        use:"婚後分工讓另一半主導他擅長的，你守住底線先講清；用目標和約定代替命令，摩擦會小很多。"},
-      tong:{impact:"脾氣想法相近、好懂對方，在一起輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
-        watch:"吵架先退一步，誰先讓誰不吃虧；婆媳親友事誰家的人誰先溝通，不要讓對方當夾心餅乾。",
-        use:"婚後分工先講清楚誰負責什麼、誰做最後決定；權責不要完全重疊，默契就是戰力。"}}[totalRel];
-    if(calibrated)cd=dating?{impact:"整體感情相處是順的、互相聽得進話；只有主格那一面偶爾強勢摩擦，感情平等沒有管教道理，那一面不要硬壓。",
-        watch:"不要硬壓；偶爾意見不同先聽對方講完、講理由給台階，親友面前給面子。",
-        use:"適合直接溝通、把理由與分工講清；多肯定、少命令，感情更順。"}
-      :{impact:"整體夫妻相處是順的、互相聽得進話；只有主格那一面偶爾強勢摩擦，夫妻平等沒有管教道理，那一面不要硬壓。",
-        watch:"不要硬壓；偶爾意見不同先聽對方講完、講理由給台階，婆媳親友面前給面子。",
-        use:"婚後分工把理由與責任講清、大事一起決定；多肯定、少命令，婚姻更順。"};
-    return '<div class="mp-impact"><h4>影響與注意事項（'+(dating?"感情":"婚姻家庭子女")+'）</h4><ul>'       +warns.map(function(w){return '<li class="mp-warn-li"><b>⚠ </b>'+esc(w)+"</li>";}).join("")
-      +"<li><b>"+(dating?"對感情的影響":"對婚姻的影響")+"：</b>"+esc(cd.impact)+"</li>"
-      +"<li><b>相處要注意：</b>"+esc(cd.watch)+"</li>"
-      +"<li><b>"+(dating?"怎麼相處最好":"婚後怎麼分工最好")+"：</b>"+esc(cd.use)+"</li>"
-      +(zod&&zod.impact?"<li><b>生肖的影響：</b>"+esc(zod.impact)+"</li>":"")
-      +"</ul></div>";
-  }
-  var d;
-  if(prim&&prim.synthImpact){
-    d=prim.synthImpact;
-  }else if(mpMode==="classmate"){
-    d={
-      shengwo:{impact:"他會挺你、幫你，分組合作、借筆記、考試前互相打氣，他是你的助力，跟他在一起比較有力氣。",
-        watch:"不要只接受不回報，也不要把作業都丟給他；他幫你時記在心裡，適時請他、謝他。",
-        use:"適合一起分組做報告、一起讀書；重要的事聽聽他的意見，他多半是為你好。"},
-      wosheng:{impact:"多半是你在照顧他、教他、幫他收尾，他受惠，你比較耗心力，久了容易覺得不平衡。",
-        watch:"付出要有界線，幫忙量力而為；不要什麼都自己扛，也讓他有機會回報你。",
-        use:"適合輕鬆來往、一起玩；長期幫他寫作業、擔責任這類重擔，先想清楚再答應。"},
-      woke:{impact:"相處時多半你說了算，他會配合你；但同學平等沒有誰管誰的道理，這是強勢壓人，他心裡不服，久了會悶著疏遠。",
-        watch:"少一點強勢，多聽他講完；分組決定事情前問他的意見，給他面子和台階。",
-        use:"適合你主導安排的活動；需要他出主意時，先讓他知道講錯也沒關係，他才敢開口。"},
-      kewo:{impact:"你們容易意見不合、講話擦槍走火，他不太服你；同學平等沒有誰管誰的道理，他強勢壓你不是管教、是摩擦，你的情緒也容易被他牽動。",
-        watch:"不要硬碰硬，吵架先冷靜再講；把界線講清楚，分組合作時工作先分好，錢和責任先講明。",
-        use:"保持適當距離反而長久；適合偶爾一起玩，不適合綁太緊、天天黏在一起。"},
-      tong:{impact:"興趣脾氣都像，聊得來、默契好，在一起輕鬆；但也容易比成績、爭誰對誰錯，僵起來誰也不先低頭。",
-        watch:"有爭執先退一步，誰先讓誰不吃虧；分組分工的事先講清楚，不要讓面子傷感情。",
-        use:"適合一起玩、一起學新東西、當搭檔；權責重疊的事先分工，默契就能變戰力。"}}[totalRel];
-  }else if(mpMode==="family"){
-    d={
-      shengwo:{impact:"不論輩份照實看：這位家庭成員會照顧、支持你，家裡有事他會幫忙分擔，你比較安心；他是家庭的助力，這是他願意幫，不是輩份要他讓。",
-        watch:"不要把他的付出當理所當然，也不要給太多——他給太多會累，你也要學會回報；家裡有事站出來協調，不要讓他獨自面對。",
-        use:"家庭分工適合他主導安排家裡大小事、你配合並肯定；照顧長輩、家用安排一起商量講清楚。"},
-      wosheng:{impact:"不論輩份照實看：多半是你在照顧這位家庭成員、替他想、幫他收尾，他受惠，你比較耗心力，久了容易覺得累；沒有輩份會自動補回來。",
-        watch:"付出要有界線，一直付出會被掏空，要留時間給自己；也讓家裡其他人一起分擔，不要什麼都自己扛。",
-        use:"適合你多擔對外與安排、他負責他能做的部分；期待先講清，付出與受惠平衡，家庭才和氣。"},
-      woke:{impact:"不論輩份照實看：家裡相處時多半你說了算，他表面配合、心裡不服會直接講出來；他不是子女，沒有輩份會讓他忍讓，壓久了會疏遠或一次爆。",
-        watch:"少一點強勢，多聽他講完；決定事情前問他的意見，錢與責任先講明，不要在家人面前壓他。",
-        use:"家庭分工大事一起決定、小事分工負責；他主導的領域不要插手，用約定代替命令，他才願意配合。"},
-      kewo:{impact:"不論輩份照實看：這位家庭成員有主見、較強勢，你容易被壓；沒有輩份緩和，兩人容易摩擦頂嘴、互不相讓，家裡吵起來最傷。",
-        watch:"不要硬碰硬、不要在家人面前互不給面子；話留餘地，吵架先冷靜再講，家裡的事講道理不講輸贏。",
-        use:"家庭分工讓他主導他擅長的，你守住底線先講清；用約定代替命令，摩擦會小很多。"},
-      tong:{impact:"不論輩份照實看：脾氣想法相近、好懂對方，在家裡相處輕鬆；但沒有輩份緩和，同類容易互不相讓，僵起來誰也不先低頭。",
-        watch:"吵架先退一步，誰先讓誰不吃虧；家裡分工、家用安排先講清楚，不要讓小事傷感情。",
-        use:"家庭分工先講清楚誰負責什麼、誰做最後決定；默契就是家庭的戰力。"}}[totalRel];
-  }else if(mpMode==="parents"||mpMode==="inlawsH"||mpMode==="inlawsW"){
-    var oLab=L.otherShort,homeWord=mpMode==="inlawsH"?"婆家":(mpMode==="inlawsW"?"岳家":"家裡");
-    d={
-      shengwo:{impact:"這位"+oLab+"會疼你、護你，"+homeWord+"有事他會替你說話，你有靠山感、比較安心；他是家庭的助力。"+(mpMode==="inlawsH"?"婆媳緣這一面是加分的。":(mpMode==="inlawsW"?"娘家支援這一面是加分的。":"")),
-        watch:"不要把他的疼愛當理所當然，也不要只接受不回報；常陪伴、多關心他的身體與心情，他護你時記在心裡。",
-        use:homeWord+"的事適合聽聽他的意見、讓他出面壓場；照顧安排一起商量，敬重與回報並重，關係最長久。"},
-      wosheng:{impact:"多半是你在反哺照顧這位"+oLab+"、替他想、幫他處理大小事，他受惠，你比較耗心力，久了容易覺得累。",
-        watch:"照顧要有界線，一直付出會被掏空，要留時間給自己；也讓家裡其他人一起分擔，不要什麼都自己扛。"+(mpMode==="inlawsH"?"婆家的事更要讓另一半一起擔，不要一人全扛。":""),
-        use:"適合你多擔安排與跑腿、他負責他能做的部分；期待與分工先講清，付出與受惠平衡，家庭才和氣。"},
-      woke:{impact:"家裡相處時多半你說了算，他會配合你；但壓到"+oLab+"是以下犯上，不是合理管教，他心裡有委屈不敢講，悶久了傷感情、也傷面子。"+(mpMode==="inlawsH"?"另一半夾在中間最為難。":""),
-        watch:"少命令、多商量，親友面前給"+oLab+"面子；壓過頭最傷面子，要收強勢、給台階，不要拿道理壓輩份。",
-        use:"家裡大事一起決定、小事分工負責；他主導的領域不要插手，給他台階他才敢講真心話。"},
-      kewo:{impact:"這位"+oLab+"講話有份量、比較強勢，壓得住你；這是長輩管教的輩份權威，不是一般摩擦，你壓力大，硬頂最傷感情。",
-        watch:"不要硬碰硬、不要在眾人面前頂他；話留餘地，重要事私下慢慢講、給理由，家裡的事講道理不講輸贏。"+(mpMode==="inlawsH"?"婆媳的事讓另一半出面協調，不要自己正面衝突。":""),
-        use:"讓他主導他擅長的，你守住底線先講清；用約定代替正面衝突，摩擦會小很多。"},
-      tong:{impact:"脾氣想法相近、好懂對方，相處輕鬆；但同類容易互不相讓，僵起來誰也不先低頭，對"+oLab+"更要留面子。",
-        watch:"吵架先退一步、給"+oLab+"台階；照顧分工、家用安排先講清楚，不要讓小事傷感情。",
-        use:"分工先講清楚誰負責什麼、誰做最後決定；默契就是家庭的戰力。"}}[totalRel];
-  }else if(mpMode==="relative"){
-    d={
-      shengwo:{impact:"他會挺你、幫你，親戚之間他是你的助力，跟他在一起你比較有力氣，心情也穩。",
-        watch:"不要只接受不回報，也不要把所有煩惱都丟給他；他幫你時記在心裡，適時回報、謝他。",
-        use:"有事可以找他商量、一起分擔家族事務；重要的決定聽聽他的意見，他多半是為你好。"},
-      wosheng:{impact:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力，久了容易覺得不平衡。",
-        watch:"付出要有界線，幫忙量力而為；不要什麼都自己扛，也讓他有機會回報你。",
-        use:"適合輕鬆來往、家族聚會一起分工；借錢、擔保、長期照顧這類重擔，先想清楚再答應。"},
-      woke:{impact:"親戚相處多半你說了算，他表面配合、心裡不服悶著記在心裡；沒有輩份會讓他忍讓，壓久了會疏遠或一次爆。",
-        watch:"少一點強勢，多聽他講完；決定事情前問他的意見，錢與責任先講明，不要在親友面前壓他。",
-        use:"適合你主導安排的家族事務；需要他出主意時，先讓他知道講錯也沒關係，他才敢開口。"},
-      kewo:{impact:"摩擦大：你們容易意見不合、講話擦槍走火，他不太服你；親戚沒有輩份緩和，吵起來互不相讓，情緒也容易被他牽動。",
-        watch:"不要硬碰硬，吵架先冷靜再講；把界線講清楚，錢和責任先講明，合不來的事少一起做。",
-        use:"保持適當距離反而長久；家族事務分工清楚、公事公辦，少綁太緊。"},
-      tong:{impact:"脾氣想法都像，聊得來、默契好，在一起輕鬆；但也容易比高下、爭誰對誰錯，僵起來誰也不先低頭。",
-        watch:"有爭執先冷下來，不要翻舊帳；出錢分工、往來人情的事先講清楚、白紙黑字。",
-        use:"適合一起分擔家族事務、當搭檔；權責重疊的事先分工，默契就能變戰力。"}}[totalRel];
-  }else if(mpMode==="child"){
-    d={
-      shengwo:{impact:"這個孩子貼心、跟你親，會幫你分擔，長大回報照顧的緣分好；跟他在一起你比較安心。",
-        watch:"不要把他的貼心當理所當然，也不要把所有期待都壓在他身上；他幫你時謝謝他，多肯定少挑剔。",
-        use:"適合多親近、多陪伴，家裡的事聽聽他的想法；肯定他的付出，親子關係會更親。"},
-      wosheng:{impact:"多半是你在陪、教、操心這個孩子，大小事替他想，他受惠成長，你比較耗心力。",
-        watch:"付出要有界線：一直代勞會被掏空，也讓孩子學不會自己來；留時間給自己，家裡其他人也要分擔。",
-        use:"適合你引導、他負責他能做的部分；方法講清再慢慢放手，期待先講明，不要事事代勞。"},
-      woke:{impact:"你比較強勢、管得住孩子，這是父母對子女的合理管教，規矩推得動，他會配合；但他心裡可能有壓力或委屈，不敢講，悶久了親子會疏遠。",
-        watch:"少命令、多商量，給孩子表達的機會；合理管教管得恰好是成就他，壓過頭傷親子感情，力道要收。",
-        use:"規矩大事講清、小事讓他自己決定；他能主導的領域不要插手，給他安全感他才敢講真心話。"},
-      kewo:{impact:"這個孩子有主見、不服管，這是子女頂父母，容易頂嘴摩擦，你越壓他越反彈，管他最花力氣；親子吵起來最傷。",
-        watch:"不要硬碰硬、不要在外人面前罵他；講道理給理由，規矩先講明，話留餘地，不要翻舊帳。",
-        use:"給他能發揮又不越界的空間，用約定代替命令；底線守住、其他放手，摩擦會小很多。"},
-      tong:{impact:"脾氣想法相近、好懂對方，親子相處輕鬆；但同類容易互不相讓，僵起來誰也不先低頭。",
-        watch:"吵架先退一步，誰先讓誰不吃虧；規矩與分工先講清楚，不要讓面子傷親子感情。",
-        use:"分工先講清楚誰負責什麼、誰做最後決定；默契就是家庭的戰力。"}}[totalRel];
-  }else if(mpMode==="sibling"){
-    d={
-      shengwo:{impact:"這位兄弟姐妹會挺你、幫你，手足親的時候最親，家裡有事有人一起扛，你比較有力氣。",
-        watch:"不要只接受不回報，也不要把家裡的擔子都丟給他；手足愛恨深，好意當理所當然，翻臉時舊帳算得比外人清。",
-        use:"照顧父母、家族事務適合一起分擔商量，錢與分工先講明；重要的決定聽聽他的意見，他多半是為你好。"},
-      wosheng:{impact:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力；手足付出最容易累積不平衡、記成舊帳。",
-        watch:"付出要有界線，照顧父母更要分工、白紙黑字；不要什麼都自己扛，也讓他有機會回報，免得愛變成恨。",
-        use:"適合輕鬆來往、家族聚會一起分工；借錢、擔保、長期照顧這類重擔，先講清楚再答應，不要事後翻帳。"},
-      woke:{impact:"手足相處多半你說了算，他表面配合、心裡不服悶著記仇；他不是子女，沒有輩份會讓他忍讓，壓久了翻臉比仇人更仇。",
-        watch:"少一點強勢，多聽他講完；不要在父母面前壓他，決定事情前問他的意見，錢與照顧父母先講明。",
-        use:"家族事務不要全由你拍板，分工與決定權先分好；給他能做主的範圍，舊帳才不會一次爆。"},
-      kewo:{impact:"摩擦大：他不太服你、愛唱反調，手足吵起來愛恨深、舊帳一起算、比仇人更仇，父母夾在中間最為難。",
-        watch:"不要硬碰硬，也不要指望他顧輩份忍讓；錢、財產、照顧父母的責任先講明、白紙黑字，不要讓父母當傳話筒、不要拉父母站邊。",
-        use:"保持適當距離反而保情；家族事務分工清楚、公事公辦，少綁太緊、少一起投資，合不來的事分開做。"},
-      tong:{impact:"脾氣想法都像，親的時候最親、默契好；但也最容易比高下、記舊帳，僵起來誰也不先低頭，愛恨都比一般親戚深。",
-        watch:"有爭執先冷下來，不要翻舊帳；出錢分工、照顧父母的事先講清楚，不要讓面子與舊帳傷手足感情。",
-        use:"適合一起分擔家族事務、當搭檔；權責重疊的事先分工，距離適當，默契就能變戰力。"}}[totalRel];
-  }else if(mpMode==="colleague"){
-    d={
-      shengwo:{impact:"工作上他會挺你、幫你補位，你比較省力、心情也穩；忙的時候他能扛事，是讓你加分的同事。",
-        watch:"不要只接受不回報，也不要把所有重擔都丟給他一個人；記得肯定、回報，好同事才留得住。",
-        use:"適合一起負責需要信任的案子、對外協調，或你忙不過來時的第一備援；重要的事聽聽他的意見，他多半是為你好。"},
-      wosheng:{impact:"多半是你在教他、幫他收尾，他受惠，你比較耗心力，久了容易覺得不平衡。",
-        watch:"付出要有界線，幫忙量力而為；方法教清楚、標準講明白，不要什麼都自己扛，也讓他有機會回報你。",
-        use:"適合你帶他上手新工作、先手把手教再慢慢放手；長期替他擔責任這類重擔，先想清楚再答應。"},
-      woke:{impact:"工作上多半你說了算，他會配合你；但同事平等沒有誰管誰的道理，這是強勢壓人，他心裡不服，久了會悶著疏遠，你也會少聽到真話。",
-        watch:"少一點強勢，多聽他講完；決定事情前問他的意見，開會時給他面子和台階。",
-        use:"適合你主導安排的工作；需要他出主意時，先讓他知道講錯也沒關係，他才敢開口。"},
-      kewo:{impact:"你們工作上容易意見不合、講話擦槍走火，他不太服你；同事平等沒有誰管誰的道理，他強勢壓你不是管教、是摩擦，配合起來最花力氣。",
-        watch:"不要硬碰硬、不要在眾人面前對嗆；把分工與界線講清楚，功過分明，講道理給理由，不用權威壓人。",
-        use:"適合分工清楚、靠專業或業績說話的合作，少直接管、改用目標管理；保持適當距離，公事公辦反而長久。"},
-      tong:{impact:"做事想法節奏都像，溝通快、默契好，配合起來順；但同類容易比高下，意見不同時兩邊都容易堅持，顧著彼此面子私下慢慢講、給台階，就不會僵住。",
-        watch:"分工先講清楚：誰負責什麼、誰做最後決定；有爭執看規矩和結果，不要比面子。",
-        use:"適合搭檔型、需要默契的工作；避免兩人權責完全重疊，分工清楚默契就是戰力。"}}[totalRel];
-  }else if(mpMode==="partner"){
-    d={
-      shengwo:{impact:"合夥做事他會挺你、幫你補位，長遠看是你的助力，你比較省力、心情也穩；忙的時候他能扛事。",
-        watch:"不要只接受不回報，也不要把所有重擔都丟給他；分錢與功勞照約定走，好合夥人才留得住。",
-        use:"適合一起負責需要信任的生意、對外協調，或你忙不過來時的第一備援；出資、分工、分錢先白紙黑字，重要的事聽聽他的意見。"},
-      wosheng:{impact:"多半是你在出錢出力、教他、替他收尾，他受惠，你比較耗心力；合夥平等，付出跟分錢不平衡，久了最容易計較。",
-        watch:"付出要有界線，出資、分工、分錢比例先講明；不要什麼都自己扛，也讓他承擔他那一份，免得累了心裡不平衡。",
-        use:"適合你主導、他負責他能做的部分；先手把手帶再慢慢放手，長期替他擔責任、替他出錢這類重擔，先想清楚再答應。"},
-      woke:{impact:"合夥多半你說了算，他會配合你；但合夥平等沒有誰管誰的道理，這是強勢壓人，他心裡不服悶著，久了會疏遠，你也會少聽到真話，錢的事最容易一次爆。",
-        watch:"少一點強勢，多聽他講完；決定事情前問他的意見，開會給他面子和台階，錢的進出留紀錄。",
-        use:"適合你主導安排的合夥；他主導的領域不要插手，決定權先分好，他才敢開口講真心話。"},
-      kewo:{impact:"你們決策容易意見不合、講話擦槍走火，他不太服你；合夥平等沒有誰管誰的道理，他強勢壓你不是管教、是摩擦，配合起來最花力氣。",
-        watch:"不要硬碰硬、不要在員工客戶面前對嗆；誰負責什麼、誰拍板、分錢怎麼分，白紙黑字先講明，講道理給理由，不用面子硬撐。",
-        use:"適合分工清楚、靠專業或業績說話的合夥，少直接管、改用目標與約定管理；退場方式也先講明，公事公辦反而長久。"},
-      tong:{impact:"做事想法節奏都像，溝通快、默契好，合夥起來順；但同類容易比高下、爭誰說了算，意見不同時兩邊都容易堅持。",
-        watch:"分工先講清楚：誰負責什麼、誰做最後決定、出錢分錢怎麼算；有爭執看約定和結果，不要比面子。",
-        use:"適合搭檔型、需要默契的合夥；避免兩人權責完全重疊，分工清楚默契就是戰力。"}}[totalRel];
-  }else if(friend){
-    d={
-      shengwo:{impact:"他會挺你、幫你，你跟他在一起比較有力氣，心情也穩；他是你的助力，不是負擔。",
-        watch:"不要只接受不回報，也不要把所有煩惱都丟給他；他幫你時記在心裡，適時請他、謝他。",
-        use:"有事可以找他商量、一起做需要信任的事；重要的決定聽聽他的意見，他多半是為你好。"},
-      wosheng:{impact:"多半是你在照顧他、替他想、幫他收尾，他受惠，你比較耗心力，久了容易覺得不平衡。",
-        watch:"付出要有界線，幫忙量力而為；不要什麼都自己扛，也讓他有機會回報你。",
-        use:"適合輕鬆來往、一起吃喝玩樂；借錢、擔保、長期照顧這類重擔，先想清楚再答應。"},
-      woke:{impact:"相處時多半你說了算，他會配合你；但朋友平等沒有誰管誰的道理，這是強勢壓人，他心裡不服，久了會悶著疏遠。",
-        watch:"少一點強勢，多聽他講完；決定事情前問他的意見，給他面子和台階。",
-        use:"適合你主導安排的活動；需要他出主意時，先讓他知道講錯也沒關係，他才敢開口。"},
-      kewo:{impact:"你們容易意見不合、講話擦槍走火，他不太服你；朋友平等沒有誰管誰的道理，他強勢壓你不是管教、是摩擦，親近時開心、吵起來傷。",
-        watch:"不要硬碰硬，吵架先冷靜再講；把界線講清楚，合不來的事少一起做，錢和責任先講明。",
-        use:"保持適當距離反而長久；適合偶爾聚聚，不適合綁太緊、一起投資或天天黏在一起。"},
-      tong:{impact:"興趣脾氣都像，聊得來、默契好，在一起輕鬆；但也容易比高下、爭誰對誰錯，僵起來誰也不先低頭。",
-        watch:"有爭執先退一步，誰先讓誰不吃虧；出錢分工的事先講清楚，不要讓面子傷感情。",
-        use:"適合一起玩、一起學新東西、當搭檔；兩人權責重疊的事先分工，默契就能變戰力。"}}[totalRel];
-  }else{
-    d={
-      shengwo:{impact:"他會幫你分擔、替你補位，你比較省力、心情也穩；忙的時候他能扛事，是讓你加分的人。",
-        watch:"好用不要當理所當然，也不要把所有重擔都丟給他一個人；記得肯定、回報，人才留得住。",
-        use:"適合放在需要信任與扛事的位置、對外協調，或你忙不過來時的第一備援；給他明確授權，讓他放手做。"},
-      wosheng:{impact:"你要花時間心力教他、帶他、替他收尾，短期比較耗力；他跟著你成長、受惠，教好了以後能回報你。",
-        watch:"付出要有界線：方法教清楚、標準講明白、設期限檢查，不要事事代勞；期待先講清，免得你付出很多他卻覺得理所當然。",
-        use:"適合培養型位置、助理或學徒、需要傳承的工作；先手把手帶，再慢慢放手，急不得。"},
-      woke:{impact:"你管得住、規矩推得動，這是管人一方的合理管教，帶起來省事；但他壓力大、怕你，有話不敢講，悶久了可能想離開，你也會少聽到真話。",
-        watch:"規矩清楚就好，少用罵的；多給肯定、留台階，重要的話私下講，讓他敢講真話。",
-        use:"適合流程明確、照規矩做事的位置；需要他主動提意見或創意時，先給他安全感，不然他只會照做不思考。"},
-      kewo:{impact:"他容易不服管、頂撞，這是員工頂管人一方，你管他最花力氣，情緒也容易被牽動；你越壓他越反彈，長期下來兩邊都累。",
-        watch:"不要硬碰硬、不要在眾人面前對嗆；規矩白紙黑字先講明，功過分明，講道理給理由，不用權威壓人。",
-        use:"適合有自主空間、靠專業或業績說話的位置，少直接管、改用目標管理；若長期磨擦又改不了，換位置或放手都比硬撐好。"},
-      tong:{impact:"想法節奏都像，溝通快、默契好，帶起來順；但同類容易比高下，意見不同時兩邊都容易堅持；他顧著身分禮數不會當面頂你，給他私下講、換個方式讓你同意的台階就好。",
-        watch:"分工先講清楚：誰負責什麼、誰做最後決定；有爭執看規矩和結果，不要比面子。",
-        use:"適合搭檔型、需要默契的工作；避免兩人權責完全重疊，分工清楚默契就是戰力。"}}[totalRel];
-  }
-  if(mpMode==="sibling"&&mpSibKind==="siblingYounger"&&!(prim&&prim.synthImpact))d={
-    shengwo:{impact:"弟妹貼心、會挺你幫你，家裡有事有人一起扛，你比較有力氣。",watch:"不要把他的貼心當理所當然，照顧父母分工先講明。",use:"適合一起分擔家族事務，重要的決定聽聽他的想法。"},
-    wosheng:{impact:"多半是你在照顧提攜弟妹、替他想，他受惠，你比較耗心力。",watch:"照顧要有界線，不要事事代勞，也讓他有機會回報。",use:"適合你引導、他負責他能做的部分，方法講清再慢慢放手。"},
-    woke:{impact:"你年長管得住弟妹，是長兄長姊的威嚴，重大事他聽你的；但管太緊他心裡有壓力。",watch:"少命令、多商量，給他表達的機會，不要在父母面前壓他。",use:"規矩大事講清、小事讓他自己決定，給台階他更願意配合。"},
-    kewo:{impact:"弟妹有主見、不是完全聽話的類型，偶爾會頂嘴或逆著你；這是弟妹頂兄姊，不是一般親戚摩擦。",watch:"不要硬碰硬，講道理給理由，規矩先講明，話留餘地。",use:"給他能發揮又不越界的空間，重大事你拍板、小事讓他做主。"},
-    tong:{impact:"比和默契像朋友：脾氣想法像、對外能互相照應，親的時候最親。",watch:"硬碰硬誰也不讓，錢與照顧父母分工先講清楚，不要翻舊帳。",use:"適合一起分擔家族事務、當搭檔，權責重疊的事先分工。"}}[totalRel];
-  else if(mpMode==="sibling"&&mpSibKind==="siblingElder"&&!(prim&&prim.synthImpact))d={
-    shengwo:{impact:"兄姊照顧護你，你容易得到他的資源與引導，比較安心。",watch:"不要把他的照顧當理所當然，常回報、多關心。",use:"家裡的事適合聽聽他的意見，照顧安排一起商量。"},
-    wosheng:{impact:"你貼心回報兄姊、替他想，他受惠，你比較耗心力。",watch:"付出要有界線，也讓家人分擔，不要什麼都自己扛。",use:"適合你多擔安排、他負責他能做的部分，分工先講清。"},
-    woke:{impact:"你容易壓到兄姊、頂撞他，傷他面子；這是弟妹頂兄姊。",watch:"少命令、多商量，親友面前給兄姊面子，私下慢慢講。",use:"大事一起決定、小事分工負責，給他台階他才聽得進去。"},
-    kewo:{impact:"兄姊講話有份量、管得住你，是兄姊威嚴；你壓力大，硬頂最傷感情。",watch:"不要硬碰硬，重要事私下講理由、給面子，不要在眾人面前頂他。",use:"讓他主導他擅長的，你守住底線先講清，用約定代替正面衝突。"},
-    tong:{impact:"比和默契像朋友：脾氣想法像、對外能互相照應，親的時候最親。",watch:"硬碰硬誰也不讓，對兄姊要留面子，錢與分工先講清楚。",use:"適合一起分擔家族事務、當搭檔，權責重疊的事先分工。"}}[totalRel];
-  if(calibrated&&totalRel!=="kewo"&&!(prim&&prim.synthImpact)){
-    /* 校準後整體為順：影響說明跟著整體走，不再用單一格相剋的「頂你」講法 */
-    if(mpMode==="child")d={
-      impact:"這個孩子服從、信任你的經驗，你講的話他聽得進去、配合度高，是貼心好帶的孩子；只有地格那一面偶爾有自己想法，講理由就順。",
-      watch:"不要因為他聽話就一直用命令的；偶爾意見不同先聽他講完、給台階，他會自己順回來。",
-      use:"適合把經驗直接傳給他、讓他跟著做；重要事講清理由，他信任你就會照做，多肯定他會更貼心。"};
-    else if(mpMode==="sibling")d={
-      impact:"整體手足相處是順的、聽得進話，親的時候很親；只有主格那一面偶爾有摩擦，手足愛恨深，那一面翻起舊帳比外人傷。",
-      watch:"不要硬壓，也不要翻舊帳；偶爾意見不同先冷下來，錢與照顧父母先講明。",
-      use:"適合直接溝通、把分工與理由講清；多肯定、少計較，關係更順，距離適當反而保情。"};
-    else if(mpMode==="relative")d={
-      impact:"整體配合度高、聽得進話，相處是順的；只有主格那一面偶爾有摩擦，那一面互不相讓。",
-      watch:"不要硬壓，也不要翻舊帳；錢與責任先講明。",
-      use:"適合直接溝通、把經驗與理由講清，他多半會配合；多肯定，關係更順。"};
-    else if(mpMode==="parents"||mpMode==="inlawsH"||mpMode==="inlawsW")d={
-      impact:"整體"+L.otherShort+"護你、你也聽得進他的話，相處是順的；只有主格那一面你比較強勢、容易壓到他，那一面以下犯上要收。",
-      watch:"不要硬壓"+L.otherShort+"；偶爾意見不同私下慢慢講、給面子給台階，不要在眾人面前頂他。",
-      use:"適合敬重商量、把理由講清；多陪伴回報，關係更順。"};
-    else if(mpMode==="staff")d={
-      impact:"這個人配合度高、聽得進你的經驗，服從好帶；只有主格那一面偶爾有自己想法，講理由就順。",
-      watch:"不要因為他聽話就一直用命令的；偶爾意見不同先聽他講完、給台階。",
-      use:"適合把經驗直接傳給他、讓他跟著做；重要事講清理由，多肯定他會更得力。"};
-    else if(mpMode==="colleague")d={
-      impact:"整體同事配合是順的、互相聽得進話；只有主格那一面偶爾有摩擦，同事平等沒有誰管誰的道理。",
-      watch:"不要硬壓；分工與功過先講明，偶爾意見不同先聽他講完。",
-      use:"適合直接溝通、把理由與分工講清；多肯定，配合更順。"};
-    else if(mpMode==="friend")d={
-      impact:"整體朋友相處是順的、互相聽得進話；只有主格那一面偶爾有摩擦，朋友平等沒有誰管誰的道理。",
-      watch:"不要硬壓；偶爾意見不同先聽他講完、講理由給台階。",
-      use:"適合直接溝通、把理由講清；多肯定，關係更順。"};
-    else if(mpMode==="partner")d={
-      impact:"整體合夥配合是順的、互相聽得進話；只有主格那一面偶爾有摩擦，合夥平等沒有誰管誰的道理。",
-      watch:"不要硬壓；分工、錢與決定權先講明，偶爾意見不同先聽他講完。",
-      use:"適合直接溝通、把理由與分工講清；多肯定，合夥更順。"};
-    else if(mpMode==="classmate")d={
-      impact:"整體同學相處是順的、互相聽得進話；只有主格那一面偶爾有摩擦，同學平等沒有誰管誰的道理。",
-      watch:"不要硬壓；分組分工先講明，偶爾意見不同先聽他講完。",
-      use:"適合一起分組、把理由與分工講清；多肯定，相處更順。"};
-    else if(mpMode==="family")d={ /* 不論輩份：跟子女的服從講法分開，照實講沒有輩份忍讓 */
-      impact:"不論輩份照實看：整體相處是順的、他願意配合；只有主格那一面偶爾意見不同，沒有輩份緩和，他不會因為輩份忍讓，會直接講出來。",
-      watch:"不要硬壓——硬壓他會頂回來；偶爾意見不同先聽他講完、講理由給台階，不要拿輩份壓人。",
-      use:"適合直接溝通、把理由與分工講清，他多半會配合；多肯定、少命令，關係更順。"};
-    else d={
-      impact:"整體相處是順的、互相聽得進話；只有主格那一面偶爾有小摩擦，講理由、給台階就順。",
-      watch:"不要硬壓；偶爾意見不同先聽他講完、給台階。",
-      use:"適合直接溝通、把理由講清；多肯定，關係更順。"};
-  }
-  var extra=[];
-  if(!(prim&&prim.synthImpact)&&mpMode==="partner"&&renRel==="kewo"&&totalRel!=="kewo")
-    extra.push("個性上他有主見、決策容易跟你唱反調，合夥平等沒有誰管誰，決定權與分工先講明、白紙黑字，不要用面子硬撐。");
-  else if(!(prim&&prim.synthImpact)&&mpMode!=="family"&&renRel==="kewo"&&totalRel!=="kewo")
-    extra.push(mpMode==="child"?"個性上他偶爾有自己想法，但他是你的子女，會顧著輩份與你的面子，不會當面頂你；多半換個方式慢慢講、讓你點頭同意，你給他私下說明的台階就好。"
-      :((mpMode==="parents"||mpMode==="inlawsH"||mpMode==="inlawsW")?"輔格那一面"+L.otherShort+"比較堅持、管得住你，這是輩份權威；你顧著他的面子，重要事私下慢慢講、換個說法讓他點頭同意，不要當面頂他，能少很多摩擦。"
-      :(mpMode==="staff"?"個性上他偶爾有自己想法，但身分禮數在，他會顧著你的面子，不會當面頂你；多半用提案或私下溝通換個方式讓你同意，給他用成果說明的機會就好。"
-      :(mpMode==="sibling"?(mpSibKind==="siblingYounger"?"個性上他有主見、偶爾會頂嘴，但你是年長的兄姊，重大事他還是聽你的；講理由給台階，不要硬壓。":(mpSibKind==="siblingElder"?"個性上兄姊比較堅持、管得住你，這是兄姊威嚴；私下慢慢講、給面子，不要當面頂他。":"個性上他容易頂你、記舊帳，手足未分長幼照一般手足看，吵起來愛恨深；錢與照顧父母先講明，不要拉父母站邊，距離拉開反而保情。"))
-      :(mpMode==="relative"?"往來基礎那一面他容易頂你、記在心裡，親戚沒有輩份緩和，吵起來互不相讓；錢與往來人情先講明，距離拉開反而保情。"
-      :"個性上他偶爾有自己想法，講話留面子、留餘地、不要把話說死，私下慢慢講，能少很多摩擦。")))));
-  if(!(prim&&prim.synthImpact)&&mpMode==="partner"&&renRel==="shengwo"&&(totalRel==="kewo"||totalRel==="woke"))
-    extra.push("私下他其實願意挺你、幫你補位，關係沒有表面看起來那麼硬，私下溝通、錢與分工講明比公開要求有用。");
-  else if(!(prim&&prim.synthImpact)&&mpMode!=="family"&&renRel==="shengwo"&&(totalRel==="kewo"||totalRel==="woke"))
-    extra.push((mpMode==="parents"||mpMode==="inlawsH"||mpMode==="inlawsW")?"輔格那一面"+L.otherShort+"其實疼你、願意護你，關係沒有表面看起來那麼硬，私下商量、給面子比公開頂他有用。"
-      :(mpMode==="child"?"私下這個孩子其實貼心、願意親近你，關係沒有表面看起來那麼硬，私下講理由比公開命令有用。"
-      :(mpMode==="staff"?"私下他其實得力、願意幫你補位，關係沒有表面看起來那麼硬，私下溝通比公開要求有用。"
-      :"私下他其實願意挺你，關係沒有表面看起來那麼硬，私下溝通比公開要求有用。")));
-  if(!(prim&&prim.synthImpact)&&mpMode==="family"&&renRel==="kewo")
-    extra.push("個性上他偶爾有自己想法；不論輩份就照實看，意見不同容易頂嘴，私下慢慢講、講話留餘地、不要把話說死，能少很多摩擦。");
-  /* 總格等其他格第一步已看名字本身與81數理，第二步不重複拿來比 */
-  extra=extra.slice(0,3);
-  var useLabel=mpMode==="partner"?"合夥怎麼分工最好":mpMode==="staff"?"工作怎麼安排最好":mpMode==="colleague"?"工作怎麼配合最好":mpMode==="family"?"家庭怎麼分工最好":mpMode==="child"?"跟子女怎麼相處最好":mpMode==="sibling"?(mpSibKind==="siblingYounger"?"跟弟弟妹妹怎麼相處最好":mpSibKind==="siblingElder"?"跟哥哥姐姐怎麼相處最好":"跟兄弟姐妹怎麼相處最好"):"跟"+L.otherShort+"怎麼相處最好";
-  var sibLab2=mpMode==="sibling"?(mpSibKind==="siblingYounger"?"弟弟妹妹":(mpSibKind==="siblingElder"?"哥哥姐姐":"兄弟姐妹")):"";
-  return '<div class="mp-impact"><h4>影響與注意事項（'+esc(mpMode==="family"?"家庭・不論輩份":(sibLab2||L.modeLabel))+'）</h4><ul>'
-    +"<li><b>"+(mpMode==="family"?"這位家庭成員（不論輩份）對你的影響":(mpMode==="partner"?"這位合夥人對你的影響":(mpMode==="child"?"這個孩子對你的影響":(mpMode==="sibling"?"這位"+sibLab2+"對你的影響":("這位"+L.otherShort+"對你的影響")))))+"：</b>"+esc(d.impact)+"</li>"
-    +"<li><b>相處要注意：</b>"+esc(d.watch)+"</li>"
-    +"<li><b>"+useLabel+"：</b>"+esc(d.use)+"</li>"
-    +(zod&&zod.impact?"<li><b>生肖的影響：</b>"+esc(zod.impact)+"</li>":"")
-    +extra.map(function(x){return "<li><b>另外留意：</b>"+esc(x)+"</li>";}).join("")
-    +"</ul></div>";
+/* ===== analyzeCompatibility（2026-12-18 朱朱小米給的 analyzeCompatibility.ts，照結構放進來）=====
+原稿貼到「同事」模板中間就斷了（B_GEN_A 只剩 headline），其餘七種關係與缺的模板照同一結構補齊，
+同事 A_GEN_B 與 B_GEN_A headline 照原稿一字不改。
+RelationType 八種：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係；
+InteractionKey 五種：A_GEN_B 我生他、B_GEN_A 他生我、A_OVER_B 我剋他、B_OVER_A 他剋我、SAME 比和。
+PersonProfile：name 姓名、renElement 人格五行（ren.element）、zodiac 生肖（選填）、renNum 人格數（顯示用）。
+回傳 headline／elementRelation／zodiacRelation／strength／friction／advice，畫面渲染成四塊卡片。
+生肖除原稿的六合、三合、六沖、六害外，補上本站一直在算的相刑、相破、自刑（例：狗牛相刑），
+不然會跟判定與拆格比較講的不一樣；多個關係同時成立就一起講（如寅亥六合又相破）。 */
+function getInteractionKey(a,b){
+if(a===b)return "SAME";
+var generates={"木":"火","火":"土","土":"金","金":"水","水":"木"};
+var overcomes={"木":"土","土":"水","水":"火","火":"金","金":"木"};
+if(generates[a]===b)return "A_GEN_B";
+if(generates[b]===a)return "B_GEN_A";
+if(overcomes[a]===b)return "A_OVER_B";
+return "B_OVER_A";
 }
-/* 生肖關係：用本站地支合沖刑害資料（六合／三合半合／相沖／相害／相刑／相破／自刑／同生肖）
-   全體規則（2026-12-17 定）：沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題、
-   更不是誰不孝或不服管；有輩份身分時一律婉轉講，不說互相妨礙、互相折磨、誰也不服誰。
-   輩份／身分先行：子女對父母、你對父母公婆岳父母、雇傭關係，都有尊嚴與面子要顧，
-   就算心裡不完全認同，也不會當面頂撞，多半先順著，再換個方式慢慢講、讓對方點頭同意；
-   這種實際表現比生肖字面緩和，扣分從輕；總評先看名字本身、再看跟命主合（五格生剋、生肖關係）。
-   親戚不修飾；兄弟姐妹分長幼只影響五格誰管誰，生肖刑沖害照實講準、扣分照算
-   （例：屬狗對屬牛，狗牛相刑就是準，不修飾成沒事）。
-   兄弟姐妹愛恨又比一般親戚更深：親時最親、翻臉比仇人更仇。
-   沒選輩分或清除輩份（none）就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係，不硬湊。 */
+function getZodiacInteraction(zA,zB){
+if(!zA||!zB)return "未填寫雙方生肖，本次僅以姓名五格五行進行互動分析。補上生肖（按上方「更改」）就能再看生肖合不合。";
+var zodiacMap={"鼠":"子","牛":"丑","虎":"寅","兔":"卯","龍":"辰","蛇":"巳","馬":"午","羊":"未","猴":"申","雞":"酉","狗":"戌","豬":"亥"};
+var bA=zodiacMap[zA],bB=zodiacMap[zB];
+if(!bA||!bB)return "生肖沒填對，本次僅以姓名五格五行進行互動分析。";
+if(zA===zB){
+if("辰午酉亥".indexOf(bA)>=0)
+return "雙方同屬「"+zA+"」又逢自刑：價值觀與行事節奏相近，但脾氣也一樣，遇到原則問題容易互相僵持、都鑽牛角尖，需要有人先給台階。";
+return "雙方同屬「"+zA+"」，價值觀與行事節奏相近，但遇到原則問題也容易互相僵持。";
+}
+var bPair=[bA,bB].sort().join("");
+function inList(list){return list.some(function(p){return p.split("").sort().join("")===bPair;});}
+var liuHe=["子丑","寅亥","卯戌","辰酉","巳申","午未"];
+var sanHeGroups=[["申","子","辰"],["寅","午","戌"],["巳","酉","丑"],["亥","卯","未"]];
+var liuChong=["子午","丑未","寅申","卯酉","辰戌","巳亥"];
+var liuHai=["子未","丑午","寅巳","卯辰","申亥","酉戌"];
+var xiangXing=["寅巳","巳申","寅申","丑未","未戌","丑戌","子卯"];
+var xiangPo=["子酉","卯午","丑辰","未戌","寅亥","巳申"];
+var parts=[],good=false,bad=false;
+if(inList(liuHe)){good=true;parts.push("生肖「"+zA+"與"+zB+"」為「六合」（大吉）：天生磁場契合，容易互相體諒與暗中相助。");}
+if(sanHeGroups.some(function(g){return g.indexOf(bA)>=0&&g.indexOf(bB)>=0;})){good=true;parts.push("生肖「"+zA+"與"+zB+"」為「三合」（吉）：合作默契佳，目標一致時能發揮一加一大於二的威力。");}
+if(inList(liuChong)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「六沖」（需磨合）：兩人看事情的角度與節奏容易相反，溝通需多留緩衝空間。");}
+if(inList(liuHai)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「六害」（防誤會）：容易因為小事產生心結或覺得付出不被理解，話要講開別悶在心裡。");}
+if(inList(xiangXing)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「相刑」（互相磨）：講話方式與做事節奏容易互相磨、互不服氣，意見不同時換個說法慢慢講。");}
+if(inList(xiangPo)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「相破」（小地方沒接好）：計畫容易被打折、細節容易漏，先確認再做就好。");}
+if(!parts.length)return "生肖「"+zA+"與"+zB+"」無明顯沖剋，相處品質主要看雙方的姓名五行與溝通方式。";
+if(good&&bad)parts.push("生肖一合一磨：合的那面是助力，磨的那面先講明、留緩衝，就不會把好默契磨掉。");
+return parts.join("");
+}
+/* 八種關係的情境翻譯模板（{A}=我方, {B}=對方） */
+var CONTEXT_TEMPLATES={
+"家庭":{
+A_GEN_B:{headline:"家裡你較常照顧收尾型",
+strength:"{A}常先替{B}想、家裡有事也多半是{A}出面處理，{B}跟你在一起比較安心。",
+friction:"{A}扛久了會累，也容易覺得{B}把照顧當理所當然，委屈悶著不講。",
+advice:"家裡分工與花費先講明，{A}要開口讓{B}分擔，不要什麼都自己收尾。"},
+B_GEN_A:{headline:"家裡對方較常護著你型",
+strength:"{B}願意護著{A}、替{A}分擔家裡的事，{A}有靠山感、比較省力。",
+friction:"{A}容易習慣被照顧，久了{B}會覺得付出沒被看見、自己很累。",
+advice:"{A}要主動回報與分擔，家裡的事不要只等{B}開口安排。"},
+A_OVER_B:{headline:"家裡你較能作主型",
+strength:"{A}講話有份量，家裡重要決定由{A}拍板，事情比較不會拖。",
+friction:"{B}多半配合但心裡不一定服氣，被壓久了容易悶著記在心裡。",
+advice:"重要事私下商量、講理由給台階，不要用命令代替溝通。"},
+B_OVER_A:{headline:"家裡對方較能作主型",
+strength:"{B}能拿主意、管得住場面，家裡有事{A}不用一個人扛決定。",
+friction:"{A}容易覺得被管、意見不被聽，久了會想頂回去或乾脆不講。",
+advice:"{A}私下慢慢講、先肯定再提想法，給足面子比當面頂撞有用。"},
+SAME:{headline:"家裡脾氣節奏很像型",
+strength:"兩人想法與生活節奏接近，家裡的事容易有共識、不用多解釋。",
+friction:"毛病也一樣，意見不同時兩邊都僵著，誰也不先低頭。",
+advice:"家裡分工先切清楚，吵架先冷靜，有一人先給台階就好。"}
+},
+"親戚":{
+A_GEN_B:{headline:"你較常幫親戚收尾型",
+strength:"{A}對{B}大方、願意幫忙，親戚之間你的人情做得足。",
+friction:"幫久了{B}容易習慣開口，錢與人情不講明，{A}會覺得被佔便宜。",
+advice:"借錢、幫忙先講明金額與期限，幫到哪裡自己先定界線。"},
+B_GEN_A:{headline:"親戚裡對方較挺你型",
+strength:"{B}願意挺{A}，家裡有事或親戚聚會時常替{A}說話分擔。",
+friction:"{A}若只受惠不回報，{B}久了會心寒，其他親戚也容易有話講。",
+advice:"人情要回，聚會與花費主動分擔，不要只等{B}出面。"},
+A_OVER_B:{headline:"親戚之間你較強勢型",
+strength:"{A}在親戚面前講話有份量，聚會與家事比較能由你定調。",
+friction:"{B}表面配合、心裡不服，親戚沒有輩份緩和，悶久了容易翻舊帳。",
+advice:"錢與責任先講明、白紙黑字，合不來的事少綁在一起。"},
+B_OVER_A:{headline:"親戚之間對方較強勢型",
+strength:"{B}能鎮住場面，親戚有事時{A}不用一個人出頭。",
+friction:"{A}容易被{B}壓著走，意見不同也不好當眾頂回去，心裡留疙瘩。",
+advice:"重要事私下講清，界線先定好，保持適當距離反而長久。"},
+SAME:{headline:"親戚脾氣很像型",
+strength:"兩人節奏接近，聚會聊天容易有話聊、互相懂對方。",
+friction:"同樣的毛病一起犯，僵起來誰也不先低頭，舊帳記得一樣久。",
+advice:"錢與人情先講明，合不來的事少一起做，距離拉開保情分。"}
+},
+"朋友":{
+A_GEN_B:{headline:"你較常照顧朋友型",
+strength:"{A}願意陪{B}、幫{B}想辦法，{B}有事第一個想到你。",
+friction:"{A}付出多、回報少，久了會累，也容易覺得{B}只在需要時找你。",
+advice:"幫忙要有界線，借錢先講明，也要看{B}平時有沒有回報。"},
+B_GEN_A:{headline:"朋友是你的貴人型",
+strength:"{B}願意挺{A}、心情不好接得住，有事也會實際幫忙。",
+friction:"{A}容易依賴{B}，什麼都先找他，久了{B}也會累。",
+advice:"主動回報與陪伴，不要只在有事時才出現。"},
+A_OVER_B:{headline:"朋友之間你較主導型",
+strength:"一起出去或做決定時多半{A}拿主意，{B}跟著走比較省事。",
+friction:"{B}久了會覺得沒被尊重，表面配合、心裡慢慢疏遠。",
+advice:"多問{B}意見，行程與花費輪流決定，不要什麼都你說了算。"},
+B_OVER_A:{headline:"朋友之間對方較主導型",
+strength:"{B}有主見、能帶著{A}做決定，{A}跟他在一起比較不用操心。",
+friction:"{A}容易被牽著走，不同意也不好意思講，久了心裡不平衡。",
+advice:"不想去、不想花要直接講，朋友之間講明比悶著好。"},
+SAME:{headline:"朋友脾氣節奏很像型",
+strength:"兩人喜好與節奏接近，在一起輕鬆、不用多解釋。",
+friction:"毛病也一樣，一起衝動或一起拖，吵起來誰也不先低頭。",
+advice:"花錢與約定先講明，吵架先冷靜，有一人先給台階。"}
+},
+"同學":{
+A_GEN_B:{headline:"你較常幫同學型",
+strength:"分組或功課上{A}常幫{B}補位、借筆記，{B}跟你同組比較安心。",
+friction:"{A}容易變成免費家教與收尾的人，久了會覺得不公平。",
+advice:"分工先切清楚，幫忙可以、代做不行，功勞要讓老師看見。"},
+B_GEN_A:{headline:"同學是你的神隊友型",
+strength:"{B}會幫{A}補位、分享筆記，分組合作時{A}比較省力。",
+friction:"{A}容易依賴{B}，自己該做的部分也想丟給他。",
+advice:"主動分擔與回報，分組工作不要只等{B}安排。"},
+A_OVER_B:{headline:"同學之間你較主導型",
+strength:"分組時{A}能定方向、催進度，事情比較不會拖。",
+friction:"{B}表面配合、心裡不服，久了容易擺爛或私下抱怨。",
+advice:"分工與期限一起定，多聽{B}想法，不要用命令口氣。"},
+B_OVER_A:{headline:"同學之間對方較主導型",
+strength:"{B}有主見、能帶分組往前走，{A}跟他同組比較有方向。",
+friction:"{A}意見容易被蓋掉，不同意也不敢講，久了會想換組。",
+advice:"私下把想法講清，負責的部分自己守住，不要全聽他的。"},
+SAME:{headline:"同學節奏很像型",
+strength:"兩人讀書與做事節奏接近，討論起來容易有共識。",
+friction:"一起拖或一起鑽牛角尖，意見不同時兩邊都僵著。",
+advice:"進度與分工先寫下來，吵架先冷靜再討論。"}
+},
+"男女朋友":{
+A_GEN_B:{headline:"你較常付出照顧型",
+strength:"{A}願意替{B}想、照顧{B}情緒，{B}跟你在一起有安全感。",
+friction:"{A}付出多容易委屈，覺得{B}把好當理所當然，悶久了爆發。",
+advice:"需要什麼直接講，不要用付出換期待；約會花費與時間先講明。"},
+B_GEN_A:{headline:"對方較常照顧你型",
+strength:"{B}願意陪{A}、接住{A}情緒，有事也會實際幫忙。",
+friction:"{A}容易習慣被照顧，忽略{B}也會累、也需要被疼。",
+advice:"主動回報與陪伴，對方的好要說出口、也要做回來。"},
+A_OVER_B:{headline:"感情裡你較主導型",
+strength:"兩人之間多半{A}拿主意，行程與決定比較明確、不拖泥帶水。",
+friction:"{B}久了會覺得被管、沒被尊重，表面配合、心裡慢慢冷掉。",
+advice:"多聽{B}意見，重要事一起決定，不要用強勢代替溝通。"},
+B_OVER_A:{headline:"感情裡對方較主導型",
+strength:"{B}有主見、能帶著關係往前走，{A}比較不用操心大小事。",
+friction:"{A}容易被牽著走，不同意也悶著，久了委屈累積成大吵。",
+advice:"不舒服要當下講清，界線先定好，不要等爆發才算總帳。"},
+SAME:{headline:"感情節奏很像型",
+strength:"兩人喜好與節奏接近，在一起輕鬆、容易懂對方。",
+friction:"脾氣也一樣，吵起來誰也不先低頭，小事容易放大。",
+advice:"吵架先冷靜，有一人先給台階；錢與未來規劃先聊開。"}
+},
+"同事":{
+A_GEN_B:{headline:"順生助力型搭檔（你較常支援對方）",
+strength:"{A}的點子與執行力能直接幫到{B}，讓專案推進更順暢。",
+friction:"{A}容易默默扛下太多細節，久了會覺得{B}把你的幫忙當理所當然。",
+advice:"分工與權責要事先切清楚，支援對方時也要讓主管或團隊看見你的貢獻。"},
+B_GEN_A:{headline:"貴人互補型搭檔（對方是你的神隊友）",
+strength:"{B}的經驗與資源能補上{A}的短板，遇到難題時常替你擋下或指路。",
+friction:"{A}容易依賴{B}，久了自己該扛的責任也想丟給他。",
+advice:"主動分擔與回報，學到的東西自己也要能獨立做，不要只靠{B}。"},
+A_OVER_B:{headline:"工作上你較能主導對方型",
+strength:"{A}能定方向、催進度，{B}跟著你的節奏做事比較不會亂。",
+friction:"{B}表面配合、心裡不服，久了容易擺爛或私下抱怨你強勢。",
+advice:"分工與期限一起定，講理由不要用命令，功勞要分給{B}。"},
+B_OVER_A:{headline:"工作上對方較能主導你型",
+strength:"{B}有主見、能拿主意，{A}跟他配合比較有方向、不用事事操心。",
+friction:"{A}意見容易被蓋掉，不同意也不好當眾頂回去，久了心裡不平衡。",
+advice:"私下把想法講清，自己負責的範圍守住，不要全聽他的。"},
+SAME:{headline:"同事節奏很像型",
+strength:"兩人做事節奏與想法接近，配合起來不用多解釋、默契好。",
+friction:"毛病也一樣，一起拖或一起鑽牛角尖，意見不同時兩邊都僵著。",
+advice:"分工與期限先寫下來，吵架先冷靜，功過先講明。"}
+},
+"合夥人":{
+A_GEN_B:{headline:"你較常替合夥人收尾型",
+strength:"{A}的點子與執行力能帶動{B}，生意推進比較順。",
+friction:"{A}扛太多細節與責任，久了覺得{B}坐享其成，分錢時最容易翻臉。",
+advice:"分工、出資、分錢與退出方式先白紙黑字，支援也要算進貢獻。"},
+B_GEN_A:{headline:"合夥人是你的貴人型",
+strength:"{B}的資源與經驗能補{A}短板，關鍵時刻替你擋下難題。",
+friction:"{A}容易依賴{B}決定，久了話語權與分錢比例會失衡。",
+advice:"決定權與分錢先講明，自己負責的範圍要能獨立扛。"},
+A_OVER_B:{headline:"合夥裡你較能作主型",
+strength:"{A}能拍板定方向，生意決策快、不拖泥帶水。",
+friction:"{B}表面配合、心裡不服，合夥平等沒有誰管誰，悶久了容易拆夥。",
+advice:"大事一起決定、白紙黑字，不要用強勢代替合夥共識。"},
+B_OVER_A:{headline:"合夥裡對方較能作主型",
+strength:"{B}有主見、能拿主意，{A}不用一個人扛所有決定。",
+friction:"{A}意見容易被蓋掉，出錢出力卻沒話語權，久了心裡不平衡。",
+advice:"出資、決定權、分錢先講明，不同意要當場講清不要悶著。"},
+SAME:{headline:"合夥人想法很像型",
+strength:"兩人理念與節奏接近，討論生意容易有共識、默契好。",
+friction:"毛病也一樣，一起衝動投資或一起拖，僵起來誰也不先低頭。",
+advice:"分工、錢與退出先白紙黑字，吵架先冷靜再談生意。"}
+},
+"雇傭關係":{
+A_GEN_B:{headline:"你較常栽培對方型",
+strength:"{A}願意教{B}、給機會，{B}跟著你能學到東西、比較安心。",
+friction:"教到事事代勞{B}就長不大，{A}也會累、覺得他不長進。",
+advice:"教完要設期限放手，責任切清楚，不要什麼都替他收尾。"},
+B_GEN_A:{headline:"對方是得力幫手型",
+strength:"{B}能幫{A}補位、分擔，工作交給他{A}比較省力放心。",
+friction:"好用的人容易被丟更多事，{B}久了會累、覺得付出沒回報。",
+advice:"功勞與回報要給足，不要把重擔都丟給他一個人。"},
+A_OVER_B:{headline:"你管得住對方型",
+strength:"{A}講話有份量，{B}多半聽話配合，工作安排比較順。",
+friction:"壓太緊{B}表面服從、心裡不服，久了容易擺爛或離職。",
+advice:"管教講理由、給台階，私下講不要當眾壓他。"},
+B_OVER_A:{headline:"對方較有主見、不服管型",
+strength:"{B}有想法、能自己拿主意，不用事事等{A}交代。",
+friction:"{A}容易覺得被頂撞、管不動，硬壓反而衝突更大。",
+advice:"給他私下提案、用成果說明的機會，界線與目標先講明。"},
+SAME:{headline:"帶人節奏很像型",
+strength:"兩人想法與做事節奏接近，交代事情不用多解釋、默契好。",
+friction:"脾氣也一樣，意見不同時兩邊都僵著，誰也不先低頭。",
+advice:"分工與期限先寫下來，意見不同私下講、給台階。"}
+}
+};
+function analyzeCompatibility(relation,personA,personB){
+var key=getInteractionKey(personA.renElement,personB.renElement);
+var tpl=(CONTEXT_TEMPLATES[relation]||CONTEXT_TEMPLATES["朋友"])[key];
+function fill(t){return String(t).split("{A}").join(personA.name).split("{B}").join(personB.name);}
+var aEl=personA.renElement,bEl=personB.renElement;
+var aRen=personA.name+"人格"+(personA.renNum!=null?personA.renNum:"")+aEl;
+var bRen=personB.name+"人格"+(personB.renNum!=null?personB.renNum:"")+bEl;
+var elementRelation;
+if(key==="SAME")elementRelation=aRen+"、"+bRen+"，同屬"+aEl+"比和——想法節奏接近、平穩互助，但毛病也容易一樣。";
+else if(key==="A_GEN_B")elementRelation=aRen+"、"+bRen+"，"+aEl+"生"+bEl+"相生——"+personA.name+"的人格五行滋養"+personB.name+"，你較常付出、支援對方。";
+else if(key==="B_GEN_A")elementRelation=aRen+"、"+bRen+"，"+bEl+"生"+aEl+"相生——"+personB.name+"的人格五行滋養"+personA.name+"，對方較常支援你。";
+else if(key==="A_OVER_B")elementRelation=aRen+"、"+bRen+"，"+aEl+"剋"+bEl+"相剋——"+personA.name+"較能主導"+personB.name+"，對方多半配合，心裡不一定服氣。";
+else elementRelation=aRen+"、"+bRen+"，"+bEl+"剋"+aEl+"相剋——"+personB.name+"較能主導"+personA.name+"，你多半配合，心裡不一定服氣。";
+return {
+headline:fill(tpl.headline),
+elementRelation:elementRelation,
+zodiacRelation:getZodiacInteraction(personA.zodiac,personB.zodiac),
+strength:fill(tpl.strength),
+friction:fill(tpl.friction),
+advice:fill(tpl.advice)
+};
+}
+/* 方向（mpMode／家庭身分 eff）對到 analyzeCompatibility 的八種關係：
+家庭裡的自己父母／公婆／岳父母／子女／兄弟姐妹／夫妻／不論輩份都走「家庭」情境，
+身分細節（誰管誰、主格輔格）照舊在判定與拆格比較講，四塊卡片不重複算分。 */
+function mpCompatRelation(effMode){
+return {family:"家庭",parents:"家庭",inlawsH:"家庭",inlawsW:"家庭",child:"家庭",sibling:"家庭",couple:"家庭",
+relative:"親戚",friend:"朋友",classmate:"同學",dating:"男女朋友",colleague:"同事",
+partner:"合夥人",staff:"雇傭關係"}[effMode]||"朋友";
+}
+/* 四塊卡片：1總評（headline＋elementRelation）2生肖關係（zodiacRelation）
+3互補與雷點（strength＋friction）4實務建議（advice）；取代原本「影響與注意事項」空泛文字。
+用雙方算好的人格五行 ren.element（grids[1].element）與生肖呼叫 analyzeCompatibility。 */
+function mpCompatCardsHTML(ownerRes,res,effMode){
+var ownerRen=ownerRes.grids[1],otherRen=res.grids[1];
+var report=analyzeCompatibility(mpCompatRelation(effMode),
+{name:ownerRes.entry.surname+ownerRes.entry.given,renElement:ownerRen.element,renNum:ownerRen.numerologyNum,zodiac:ownerRes.entry.zodiac||""},
+{name:res.entry.surname+res.entry.given,renElement:otherRen.element,renNum:otherRen.numerologyNum,zodiac:res.entry.zodiac||""});
+function card(cls,title,body){
+return '<div class="mp-compat-card '+cls+'"><h5>'+esc(title)+'</h5>'+body+'</div>';
+}
+return '<div class="mp-compat-grid">'
++card("c1","總評",'<p class="mp-compat-headline">'+escXing(report.headline)+'</p><p>'+escXing(report.elementRelation)+'</p>')
++card("c2","生肖關係",'<p>'+escXing(report.zodiacRelation)+'</p>')
++card("c3","互補與雷點",'<p><b class="mp-compat-good">互補與加分點：</b>'+escXing(report.strength)+'</p>'
++'<p><b class="mp-compat-warn">最容易卡關的雷點：</b>'+escXing(report.friction)+'</p>')
++card("c4","實務建議",'<p>'+escXing(report.advice)+'</p>')
++'</div>';
+}
 function mpZodiacDignity(){
   if(mpMode==="child")return {hier:true,note:"生肖想法不同・輩份會緩和",shortNote:"輩份會緩和",
     soften:"加上他是你的子女、你是父母，輩份與尊嚴在，他就算心裡不完全認同，也不會當面頂你或讓你沒面子；多半先順著，事後找時機慢慢講、換個說法讓你點頭同意。",
@@ -7944,7 +8202,7 @@ html+=mpNameSelfHTML(res,vsLabel,"這裡只看名字本身，還沒跟"+L.self+"
 html+=mpWithMode(c.eff,function(){
 var h='<h4 class="mp-step2-h">與命主關係</h4>' /* 標題就寫「與命主關係」（2026-12-18 朱朱小米定） */
 +'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>";
-h+=mpImpactHTML(prim.displayRel||totalRel,renRel,res,ownerRes,prim.calibratedSmooth,c.zod,prim);
+h+=mpCompatCardsHTML(ownerRes,res,c.eff); /* 四塊卡片取代原本影響與注意事項空泛文字 */
 h+=mpLayerTableHTML(ownerRes,res); /* 夫妻／男女朋友也拆地格＋外格比，不用每格全部比 */
 h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
 h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
@@ -8554,7 +8812,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone62</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone63</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
