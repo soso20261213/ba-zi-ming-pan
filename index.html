@@ -141,13 +141,18 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .pk-grid button.sel{background:var(--gold);color:#fff7ea;font-weight:800}
 .pk-grid button:active{background:var(--gold);color:#fff7ea}
 .flexbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-/* 命主資料：各分頁輸入區一列「選命主／存為命主」，選了直接帶入排盤 */
-.people-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:#eef5e4;border:1.5px solid #a9c79b;border-radius:12px;padding:7px 10px;margin:0 0 10px}
-.people-lab{font-weight:900;color:#245c2a;white-space:nowrap}
-.people-bar .people-sel{flex:1 1 170px;min-width:0}
-.people-bar .btn2{padding:6px 14px;white-space:nowrap}
-.people-msg{flex:1 1 100%;font-weight:700;color:#245c2a}
+/* 命主資料：各分頁輸入區最上方一列「選命主／★ 存為命主」，不收合、存鈕大顆深綠一眼看到 */
+.people-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#e6f2da;border:2px solid #7fae7a;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.people-lab{font-weight:900;color:#245c2a;white-space:nowrap;font-size:1.05em}
+.people-bar .people-sel{flex:1 1 120px;min-width:0;min-height:2.9rem;font-weight:700;border-color:#7fae7a}
+.people-save{background:#245c2a;color:#fff;border:2px solid #245c2a;border-radius:999px;padding:10px 22px;min-height:2.9rem;font-size:1.08em;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(36,92,42,.35)}
+.people-save:active{transform:translateY(1px)}
+.people-msg{flex:1 1 100%;font-weight:800;color:#245c2a}
 .people-msg:empty{display:none}
+.people-msg:not(:empty){background:#fffdf7;border:1.5px solid #7fae7a;border-radius:10px;padding:8px 12px}
+.people-msg.bad{color:#8a3b12;border-color:#d9a05b;background:#fbe3c2}
+#people-add{background:#245c2a;color:#fff;border:2px solid #245c2a;padding:10px 22px;min-height:2.9rem;font-size:1.08em;font-weight:900;box-shadow:0 2px 6px rgba(36,92,42,.35)}
+@media(max-width:560px){.people-bar{gap:6px;padding:9px}.people-lab{font-size:.98em}.people-save{padding:10px 14px;font-size:1.02em}.people-bar .people-sel{flex-basis:80px}}
 .nm-summary-bar+.people-bar{margin-top:8px}
 .people-item{align-items:flex-start}
 .people-go{align-items:center}
@@ -174,12 +179,13 @@ input.field-error{border-color:var(--red)!important}
 .nm-stroke{width:3.4em;text-align:center;padding:3px 2px}
 .nm-grids td:last-child{text-align:left}
 tr.nm-main td{background:#fbe3c2}
-.luck{font-weight:800;border-radius:999px;padding:2px 12px;display:inline-block;white-space:nowrap}
-.luck-daji{background:#2e7d32;color:#fff}
-.luck-ji{background:#dcefd2;color:#2c662e}
-.luck-ban{background:#f7e3ae;color:#7a5510}
-.luck-xiong{background:#f9d9c8;color:#9c3d14}
-.luck-daxiong{background:#b83a26;color:#fff}
+/* 吉凶徽章全站一致（五格剖象圖／五格卡／81數／神豬五格共用）：吉紅、凶灰綠深灰，白字 */
+.luck{font-weight:800;border-radius:999px;padding:2px 12px;display:inline-block;white-space:nowrap;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.luck-daji{background:#a31621;color:#fff}
+.luck-ji{background:#c73e1d;color:#fff}
+.luck-ban{background:#96690f;color:#fff}
+.luck-xiong{background:#5f7161;color:#fff}
+.luck-daxiong{background:#33302c;color:#fff}
 .nm-compare{table-layout:fixed}
 .nm-combo{text-align:left;line-height:1.45;border-radius:14px}
 .nm-combo-filter{display:flex;width:100%;align-items:flex-start;line-height:1.5;font-weight:700;color:var(--gold2);margin:10px 0 4px}
@@ -188,6 +194,18 @@ tr.nm-main td{background:#fbe3c2}
 .nm-combo-filter:has(input:disabled){opacity:.65;cursor:default}
 .nm-combo-match{color:#2c662e;font-weight:800}
 .nm-combo.on{background:#f3e3c2;border-color:var(--gold)}
+/* 最推薦12組格局卡片（兩段式：先看格局，點卡片才展開選字；匯出只留這份清單） */
+.nm-top12-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px;margin:10px 0}
+.nm-top12-card{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;padding:12px 14px;background:#fffdf7;cursor:pointer;font:inherit;color:inherit}
+.nm-top12-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm-top12-rank{background:#a31621;color:#fff;font-weight:800;border-radius:999px;padding:1px 10px;font-size:.85em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-strokes{font-size:1.12em;font-weight:800;color:#7a3b12}
+.nm-top12-cells{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.95em}
+.nm-top12-cell{white-space:nowrap}
+.nm-top12-cell .luck{padding:0 8px;font-size:.85em;margin-left:4px}
+.nm-top12-hl{color:#2c662e;font-weight:800;line-height:1.45}
+.nm-top12-cta{color:var(--mut);font-size:.88em;font-weight:700}
+@media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}}
 /* 吉祥筆畫選字試算面板（網頁互動元件，匯出／列印不印，見 export-hide 與 @media print） */
 .nm-pick-panel{border:1.5px solid #d9a05b;border-radius:14px;background:#fffdf7;padding:12px;margin:12px 0}
 .nm-pick-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
@@ -586,8 +604,8 @@ h4.mp-step2-h{background:#b83a26;color:#fff;border:1.5px solid #b83a26;font-size
 .mp-compat-score-label{font-size:1.08em;font-weight:900;color:#8f3410}
 .mp-compat-score-num{font-size:1.9em;font-weight:900;color:#b83a26;line-height:1.1;white-space:nowrap}
 .mp-compat-score-band{font-weight:900;color:#fff;background:#b83a26;border-radius:999px;padding:2px 13px;white-space:nowrap}
-.mp-compat-zbadge{font-weight:800;border-radius:999px;padding:2px 12px;border:1.5px solid #7fae6d;background:#eef6e6;color:#245c2a}
-.mp-compat-zbadge.bad{border-color:#d98a6a;background:#fbe3d8;color:#8f2a18}
+.mp-compat-zbadge{font-weight:800;border-radius:999px;padding:2px 12px;border:1.5px solid #c73e1d;background:#fbe9e2;color:#8f1d10;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mp-compat-zbadge.bad{border-color:#5f7161;background:#e8ece7;color:#3f4d41}
 .mp-compat-zbadge.mixed{border-color:#d9a441;background:#fff8ec;color:#8a5a2b}
 .mp-compat-weights{margin:.45em 0 0;font-size:.92em;font-weight:700;color:#8a5a2b;line-height:1.6}
 .mp-compat-leader{margin:.45em 0 0;font-weight:700;color:#7a3410;line-height:1.65}
@@ -675,7 +693,7 @@ tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
 /* 紫微十二宮方格整張不跨頁切斷 */
 .zwgrid{break-inside:avoid;page-break-inside:avoid}
 /* 列印／PDF 不印：版本標記、網頁操作提示與互動元件（export-hide／op-hint）、八字重複的一句話結論（只留最上方第一份）、命盤下方單宮重複條列（全盤論述已列十二宮） */
-.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup,#nm-pick,.nm-pick-panel{display:none!important}
+.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup,#nm-pick,.nm-pick-panel,#nm-trial{display:none!important}
 .card{box-shadow:none}
 a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
@@ -3706,11 +3724,14 @@ function personTitle(p){
 }
 function peopleBarHTML(target){
   /* 神豬鑑定不放這一列：只填姓名生肖，存檔留已存紀錄 */
+  var who={bz:"八字排盤這位",zw:"紫微斗數這位",nm:"姓名分析這位",
+    hpa:"合盤第一個人",hpb:"合盤第二個人"}[target]||"這位";
   return '<div class="people-bar" data-people-bar="'+target+'">'
     +'<span class="people-lab">★ 命主資料</span>'
     +'<select class="people-sel" data-people-target="'+target+'" aria-label="選命主直接帶入排盤">'
     +'<option value="">選命主…</option></select>'
-    +'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>'
+    +'<button type="button" class="people-save" data-people-save="'+target+'"'
+    +' aria-label="把'+who+'存為命主" title="填好姓名生辰，按這顆存成命主">★ 存為命主</button>'
     +'<span class="people-msg" role="status"></span></div>';
 }
 function refreshPeopleUI(){
@@ -3729,7 +3750,8 @@ function refreshPeopleUI(){
 }
 function peopleMsg(target,text){
   document.querySelectorAll('[data-people-bar="'+target+'"] .people-msg')
-    .forEach(function(el){el.textContent=text;});
+    .forEach(function(el){el.textContent=text;
+      el.classList.toggle("bad",!!text&&text.indexOf("✓")!==0&&text.indexOf("已帶入")!==0);});
 }
 /* ---- 各分頁把填好的資料存為命主 ---- */
 function collectPersonFromForm(p){
@@ -3754,7 +3776,7 @@ function savePersonFromTarget(target){
   var r=target==="nm"?collectPersonFromName():collectPersonFromForm(target);
   if(r.error){
     peopleMsg(target,r.error);
-    var f=$(r.focus);if(f)f.focus();
+    var f=$(r.focus);if(f)flagField(f,r.error,null);
     return;
   }
   var saved=savePerson(r.person);
@@ -4261,7 +4283,7 @@ function renderBazi(c,inp,keepXi){
   html+='<p class="note">參考解讀，不是定論。重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
   html+='<div class="card export-hide"><div class="flexbtns">'
-    +'<button class="btn2" type="button" id="bz-save">存為命主資料</button>'
+    +'<button class="people-save" type="button" id="bz-save">★ 存為命主</button>'
     +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p></div>';
   $("out-bz").innerHTML=html;
   if(c.dayun){
@@ -4359,8 +4381,8 @@ function renderHepan(){
   html+="<h3>下一步建議</h3>"+numbered([{t:r.advice},{t:"把上面摩擦點逐項講開：每人說出自己最在意的一件事，約定一個具體做法，比算分數有用。"}]);
   html+='<div class="bar-row"><span>參考</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100</span></div>";
   html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details>';
-  html+='<div class="flexbtns export-hide"><button class="btn2" type="button" id="hp-save-a">存第一人為命主</button>'
-    +'<button class="btn2" type="button" id="hp-save-b">存第二人為命主</button>'
+  html+='<div class="flexbtns export-hide"><button class="people-save" type="button" id="hp-save-a">★ 存第一人為命主</button>'
+    +'<button class="people-save" type="button" id="hp-save-b">★ 存第二人為命主</button>'
     +'<span class="people-msg" id="hp-save-msg" role="status"></span></div></div>';
   $("out-hp").innerHTML=html;
   [["hp-save-a",A,"hpa","第一個人"],["hp-save-b",B,"hpb","第二個人"]].forEach(function(cfg){
@@ -5005,8 +5027,21 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
 +"<li>每宮條列短句、重點先行；每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，以整宮條列為準。</li>"
 +"<li>解讀一律直白講對生活的影響；小星單顆份量輕，但同宮疊多顆、又在三方四正會照時會真的增減主星力量，所以全盤一起算。重要決定請結合實際情況與專業意見。</li></ol>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
+  html+='<div class="flexbtns export-hide"><button class="people-save" type="button" id="zw-save">★ 存為命主</button></div>'
+    +'<p class="copy-msg" id="zw-action-msg" role="status"></p>';
   html+="</div>";
   $("out-zw").innerHTML=html;
+  $("zw-save").addEventListener("click",function(){
+    var inp=readForm("zw");
+    if(!inp.name){
+      copyMsg("zw-action-msg","先在上方填姓名再存為命主（生辰會一起存）。",false);
+      flagField($("zw-name"),"先填姓名再存為命主。",$("zw-err"));return;
+    }
+    var saved=savePerson(inp);
+    copyMsg("zw-action-msg",saved
+      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析選命主就能直接排。"
+      :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。",!!saved);
+  });
 zwShowPalace(z,z.mingZhi);
 var zwOut=$("out-zw");
 if(zwOut&&!zwOut.dataset.zwWired){
@@ -5735,9 +5770,9 @@ function nmBaziVerdictHTML(res,ctx){
     else if(ji.indexOf(x.wx)>=0)pts-=1;
   });
   var word,color;
-  if(bu.length&&!chong.length&&bu.length===giv.length){word="大吉";color="#2c662e";}
-  else if(pts>0){word="吉大於凶";color="#35703a";}
-  else if(pts<0){word="凶大於吉";color="#b83a26";}
+  if(bu.length&&!chong.length&&bu.length===giv.length){word="大吉";color="#a31621";}
+  else if(pts>0){word="吉大於凶";color="#c73e1d";}
+  else if(pts<0){word="凶大於吉";color="#4c5b4e";}
   else if(bu.length&&chong.length){word="吉凶參半";color="#a86a12";}
   else{word="平平";color="#7d6444";}
   var p="";
@@ -6161,102 +6196,127 @@ function nmSectionsHTML(res,ctx,nameIdx){
   }
   return numbered(items);
 }
-var nmComboXiOnly=false; /* 吉祥筆畫組合勾選狀態：只顯示人格或總格符合姓名取向喜用的組合，重新計算時保留 */
-var nmComboXiInfo=null; /* 畫面上吉祥筆畫組合實際對照的喜用＋姓氏筆畫，匯出時照這組重新套過濾，不抓未過濾清單 */
+var nmComboXiInfo=null; /* 畫面上最推薦12組格局實際對照的喜用＋姓氏筆畫，匯出時照這組重算同一份Top12清單 */
 function nmComboXiOf(ctx){
-  /* 篩選對照上方算出的姓名取向喜用（依方向制定）；沒有就退回八字喜用／點選喜用 */
-  var px=ctx?ctx.purposeXi:null;
-  var xi=px&&px.xi&&px.xi.length?px.xi:(ctx?ctx.xiWx||[]:[]);
-  var first=(px&&px.first)||(ctx?ctx.xiFirst:"")||xi[0]||"";
-  return {xi:xi.slice(),first:first};
+/* 排序對照上方算出的姓名取向喜用（依方向制定）；沒有就退回八字喜用／點選喜用 */
+var px=ctx?ctx.purposeXi:null;
+var xi=px&&px.xi&&px.xi.length?px.xi:(ctx?ctx.xiWx||[]:[]);
+var first=(px&&px.first)||(ctx?ctx.xiFirst:"")||xi[0]||"";
+return {xi:xi.slice(),first:first};
 }
-function nmCombos(surStrokes,xiInfo){
-  var xi=xiInfo?xiInfo.xi:[],first=xiInfo?xiInfo.first:"";
-  function scoreOf(giv){
-    var grids=nmGrids(surStrokes,giv);
-    var pts=grids[1].luck.pts*2+grids[4].luck.pts*2+grids[2].luck.pts+grids[3].luck.pts;
-    var allJi=grids[1].luck.pts===2&&grids[2].luck.pts===2&&grids[3].luck.pts===2&&grids[4].luck.pts===2;
-    var renMatch=xi.indexOf(grids[1].wx)>=0,zongMatch=xi.indexOf(grids[4].wx)>=0;
-    return {giv:giv,grids:grids,pts:pts,allJi:allJi,renMatch:renMatch,zongMatch:zongMatch,
-      matchCount:(renMatch?1:0)+(zongMatch?1:0)};
-  }
-  var single=[],dbl=[];
-  for(var a=1;a<=30;a++)single.push(scoreOf([a]));
-  for(var b=1;b<=30;b++)for(var c=1;c<=30;c++)dbl.push(scoreOf([b,c]));
-  function pick(list,n){
-    list.sort(function(x,y){return y.pts-x.pts||(x.giv[0]+(x.giv[1]||0))-(y.giv[0]+(y.giv[1]||0));});
-    var seen={},out=[];
-    for(var i=0;i<list.length&&out.length<n;i++){
-      var key=list[i].giv.join("-");
-      if(seen[key])continue;seen[key]=1;out.push(list[i]);
-    }
-    return out;
-  }
-  if(!xi.length)return {single:pick(single,6),dbl:pick(dbl,8),filtered:false};
-  /* 喜用篩選：掃全部筆畫，只留四格皆吉且人格或總格尾數五行符合喜用的組合；
-     人格＋總格都符合排前面，其次符合首選★，再照總筆畫少到多 */
-  function pickXi(list,n){
-    var hit=list.filter(function(x){return x.allJi&&x.matchCount>0;});
-    hit.sort(function(x,y){
-      return y.matchCount-x.matchCount
-        ||((y.grids[1].wx===first)-(x.grids[1].wx===first))
-        ||((y.grids[4].wx===first)-(x.grids[4].wx===first))
-        ||(x.giv[0]+(x.giv[1]||0))-(y.giv[0]+(y.giv[1]||0))
-        ||x.giv[0]-y.giv[0];
-    });
-    return {list:hit.slice(0,n),total:hit.length};
-  }
-  var d=pickXi(dbl,12),s=pickXi(single,8);
-  return {single:s.list,dbl:d.list,singleTotal:s.total,dblTotal:d.total,filtered:true};
+/* 最推薦12組格局（兩段式第一段）：雙名只算名一、名二皆5～20畫（1～4畫極難取名直接排除），
+用本站既有五格（nmGrids／calculateFiveGrids）、81數吉凶五級、三才（nmSanCaiInfo）與
+上方姓名取向喜用綜合排序，不另建規則。排序權重照順序比：
+1 四格（人格、地格、外格、總格）皆吉優先，其中大吉格數多者優先於吉；
+2 人格或總格尾數五行命中姓名取向喜用（命中首選★分數最高，兩格都命中再加）；
+3 三才相生／助力型加分（只用在這12組推薦排序，不改名字本身算分）；
+4 名一、名二落在常用好取名區間7～16畫微加分，避免全擠冷門大筆畫。
+姓氏特殊、5～20畫內四格皆吉不足12組時，照吉凶接近程度補滿，卡片亮點照實標明。 */
+function nmTop12(surStrokes,xiInfo){
+var xi=xiInfo?xiInfo.xi:[],first=xiInfo?xiInfo.first:"";
+var list=[];
+for(var a=5;a<=20;a++)for(var b=5;b<=20;b++){
+var grids=nmGrids(surStrokes,[a,b]);
+var four=grids.slice(1,5);
+var daji=0,ji=0,ban=0,xiong=0,pts=0;
+four.forEach(function(g){
+pts+=g.luck.pts;
+if(g.luck.label==="大吉")daji++;
+else if(g.luck.label==="吉")ji++;
+else if(g.luck.label==="半吉")ban++;
+else xiong++;
+});
+var ren=grids[1],zong=grids[4];
+function xiPts(wx){return (first&&wx===first)?18:(xi.indexOf(wx)>=0?10:0);}
+var sc=nmSanCaiInfo({grids:grids});
+var sheng=0;
+if(sc)[sc.tianToRen,sc.renToDi].forEach(function(r){if(r.indexOf("相生")===0)sheng++;});
+var ke=sc?sc.ke:1;
+list.push({giv:[a,b],grids:grids,four:four,daji:daji,ji:ji,ban:ban,xiong:xiong,pts:pts,
+allJi:pts===8,allDaji:daji===4,
+renMatch:xi.indexOf(ren.wx)>=0,zongMatch:xi.indexOf(zong.wx)>=0,
+renFirst:!!first&&ren.wx===first,zongFirst:!!first&&zong.wx===first,
+xiScore:xiPts(ren.wx)+xiPts(zong.wx),
+sanCai:sc,sheng:sheng,ke:ke,
+sancaiScore:sheng*6+(ke===0?4:0)-ke*4,
+rangeCount:(a>=7&&a<=16?1:0)+(b>=7&&b<=16?1:0)});
+}
+list.sort(function(x,y){
+return (y.allJi-x.allJi)
+      ||(y.pts-x.pts)
+      ||(x.xiong-y.xiong)
+      ||(y.daji-x.daji)
+||(y.xiScore-x.xiScore)
+||(y.sancaiScore-x.sancaiScore)
+||(y.rangeCount-x.rangeCount)
+||((x.giv[0]+x.giv[1])-(y.giv[0]+y.giv[1]))
+||(x.giv[0]-y.giv[0]);
+});
+return {list:list.slice(0,12),
+allJiTotal:list.filter(function(c){return c.allJi;}).length};
+}
+function nmTop12Highlight(c){
+var parts=[];
+if(c.allDaji)parts.push("★四格大吉");
+else if(c.allJi)parts.push("四格皆吉"+(c.daji?"（大吉×"+c.daji+"）":""));
+else{
+var weak=c.four.filter(function(g){return g.luck.pts<2;})
+.map(function(g){return g.name+g.luck.label;}).join("、");
+parts.push("接近皆吉，留意"+weak);
+}
+var ren=c.grids[1],zong=c.grids[4];
+if(c.renMatch&&c.zongMatch&&ren.wx===zong.wx)
+parts.push("人格＋總格補喜用"+ren.wx+((c.renFirst||c.zongFirst)?"★":""));
+else{
+if(c.renMatch)parts.push("人格補"+(c.renFirst?"首選★":"喜用")+ren.wx);
+if(c.zongMatch)parts.push("總格補"+(c.zongFirst?"首選★":"喜用")+zong.wx);
+}
+if(c.sanCai&&c.ke===0)parts.push("三才助力型（"+c.sanCai.combo+"）");
+else if(c.sheng===1&&c.ke===0)parts.push("三才有相生助力");
+return parts.join("・");
 }
 function nmComboXiText(xiInfo){
-  return xiInfo.xi.map(function(w){return wxSpan(w,w+(w===xiInfo.first?"★":""));}).join("、");
+return xiInfo.xi.map(function(w){return wxSpan(w,w+(w===xiInfo.first?"★":""));}).join("、");
 }
-function nmComboListsHTML(surStrokes,xiInfo,filtered){
-  var combos=nmCombos(surStrokes,filtered?xiInfo:null);
-  function btn(combo){
-    var label=combo.giv.length===1?("單名 "+combo.giv[0]+" 畫"):("雙名 "+combo.giv[0]+"＋"+combo.giv[1]+" 畫");
-    function cell(g){return g.name+g.value+"【"+wxSpan(g.wx,g.wx)+"】"+g.luck.label;}
-    var detail=cell(combo.grids[1])+"・"+cell(combo.grids[2])+"・"+cell(combo.grids[3])+"・"+cell(combo.grids[4]);
-    var badge="";
-    if(filtered)badge=combo.matchCount===2?" 人格＋總格都合喜用":(combo.renMatch?" 人格合喜用":" 總格合喜用");
-    else if(combo.allJi)badge=" ★四格皆吉";
-    return '<button type="button" class="btn2 nm-combo" data-giv="'+combo.giv.join(",")+'"><b>'+label+"</b><br><span class=\"note\">"+detail
-      +(badge?'<span class="nm-combo-match">'+badge+"</span>":"")+"</span></button>";
-  }
-  function section(title,list,total,emptyText){
-    var h="<h3>"+title+(filtered?"（共 "+total+" 組"+(total>list.length?"，列前 "+list.length+" 組":"")+"）":"")+"</h3>";
-    if(!list.length)return h+'<p class="note">'+emptyText+"</p>";
-    return h+'<div class="flexbtns">'+list.map(btn).join("")+"</div>";
-  }
-  var xiText=nmComboXiText(xiInfo);
-  var head=filtered
-    ?'<p class="note">已篩選：只列四格皆吉，且人格或總格的尾數五行符合姓名取向喜用（'+xiText+'）的組合；人格與總格都符合的排前面，符合首選★的再往前。點一組看試算。</p>'
-    :"";
-  return head
-    +section("雙名組合",combos.dbl,combos.dblTotal,
-      "雙名找不到四格皆吉、又符合喜用（"+xiText+"）的組合；可以取消勾選看全部吉祥組合，或在上方改方向／修正喜用再試。")
-    +section("單名組合",combos.single,combos.singleTotal,
-      "單名找不到四格皆吉、又符合喜用（"+xiText+"）的組合；可以看雙名組合，或取消勾選看全部吉祥組合。");
+function nmComboListsHTML(surStrokes,xiInfo,forExport){
+var r=nmTop12(surStrokes,xiInfo);
+var xiText=xiInfo.xi.length?nmComboXiText(xiInfo):"";
+var head="<h3>最推薦的 12 組格局</h3>"
++'<p class="note">雙名格局，名一、名二各 5～20 畫；照四格大吉／吉、'
++(xiText?("人格或總格補姓名取向喜用（"+xiText+"，首選★優先）"):"人格或總格補喜用（尚未對照喜用，填生辰或在上方點選喜用後會依喜用重排）")
++"、三才助力、常用筆畫區間綜合排序。"
++(forExport?"":"點一組格局，下方展開選字面板挑字試算。")+"</p>"
++(r.allJiTotal<12
+?'<p class="note">這個姓氏在 5～20 畫內四格皆吉只有 '+r.allJiTotal+" 組，其餘照吉凶接近程度補滿 12 組，卡片亮點有照實標明要留意的格。</p>"
+:"");
+var cards=r.list.map(function(c,i){
+var cells=c.four.map(function(g){
+return '<span class="nm-top12-cell">'+g.name+" "+g.value+"\u3010"+wxSpan(g.wx,g.wx)+"\u3011"
++'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></span>";
+}).join("");
+return '<button type="button" class="btn2 nm-combo nm-top12-card" data-giv="'+c.giv.join(",")+'" aria-pressed="false">'
++'<span class="nm-top12-head"><span class="nm-top12-rank">推薦 '+(i+1)+'</span>'
++'<span class="nm-top12-strokes">名一 '+c.giv[0]+" 畫＋名二 "+c.giv[1]+" 畫</span></span>"
++'<span class="nm-top12-cells">'+cells+"</span>"
++'<span class="nm-top12-hl">'+esc(nmTop12Highlight(c))+"</span>"
++(forExport?"":'<span class="nm-top12-cta">點開選字 ▾</span>')
++"</button>";
+}).join("");
+return head+'<div class="nm-top12-grid">'+cards+"</div>";
 }
 function nmComboHTML(surStrokes,surname,ctx){
-  var xiInfo=nmComboXiOf(ctx);
-  nmComboXiInfo={xi:xiInfo.xi.slice(),first:xiInfo.first,surStrokes:surStrokes.slice(),surname:surname};
-  var hasXi=xiInfo.xi.length>0;
-  var filtered=hasXi&&nmComboXiOnly;
-  var filterRow='<label class="chk nm-combo-filter" for="nm-combo-xi"><input type="checkbox" id="nm-combo-xi"'
-    +(hasXi?(nmComboXiOnly?" checked":""):" disabled")
-    +'><span>只顯示人格或總格符合八字喜用五行的組合</span></label>'
-    +(hasXi
-      ?'<p class="note">勾選後對照上方姓名取向喜用（'+nmComboXiText(xiInfo)+'）：只列四格皆吉，且人格或總格尾數五行符合喜用的筆畫組合，方便取名／改名直接挑。姓名取向喜用跟著上方方向與喜用修正即時變。</p>'
-      :'<p class="note">還沒有喜用五行可以對照：填出生年月日會自動判定，或在上方點選喜用五行，就能用這個篩選，只列四格皆吉且人格或總格尾數五行符合喜用的組合。</p>');
-  return '<div class="card"><details class="sec-details"><summary><b>吉祥筆畫組合</b>（姓「<span class="pname">'+esc(surname)+'</span>」'+surStrokes.join("＋")+' 畫，點開）</summary>'
-    +'<p class="note">依姓氏筆畫算出讓人格、地格、外格、總格四格盡量皆吉的名字筆畫組合（判讀看四格，天格只列出，三才配置在綜合報告解說），給取名／改名參考。點一組筆畫，下方先看五格試算，再展開選字面板挑字、帶入重新分析。</p>'
-    +filterRow
-    +'<div id="nm-combo-lists">'+nmComboListsHTML(surStrokes,xiInfo,filtered)+"</div>"
-    +'<div id="nm-trial"></div>'
-    +'<div id="nm-pick" class="export-hide"></div>'
-    +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
+var xiInfo=nmComboXiOf(ctx);
+nmComboXiInfo={xi:xiInfo.xi.slice(),first:xiInfo.first,surStrokes:surStrokes.slice(),surname:surname};
+return '<div class="card"><details class="sec-details"><summary><b>吉祥筆畫組合・最推薦 12 組格局</b>（姓「<span class="pname">'+esc(surname)+'</span>」'+surStrokes.join("＋")+' 畫，點開）</summary>'
++'<p class="note">先給最推薦的 12 組雙名格局，點一組才展開選字面板挑字、帶入重新分析；不用再從 1 畫慢慢找。</p>'
++'<details class="export-hide"><summary>排序說明（點開）</summary><p class="note">雙名只算名一、名二皆 5～20 畫，1～4 畫極難取名的筆畫直接排除。排序照順序比：①人格、地格、外格、總格四格皆吉優先，大吉格數多者優先於吉；②'
++termBtn("人格")+"或"+termBtn("總格")+"尾數五行命中上方姓名取向"+termBtn("喜用")+"（命中首選★最高分，兩格都命中再加）；③"
++termBtn("三才配置")+"相生／助力型加分（只用在這 12 組推薦排序，名字本身算分照舊看四格，天格只列出不參與）；④名一、名二落在常用好取名區間 7～16 畫微加分，避免全擠在冷門大筆畫。點格局卡片後，下方先看五格試算，再展開選字面板：性別篩選、自動避開生肖忌字、喜用五行排前面，選好一鍵套用重新分析。</p>"
++'<button class="btn2" type="button" data-close="details">收合</button></details>'
++'<div id="nm-combo-lists">'+nmComboListsHTML(surStrokes,xiInfo,false)+"</div>"
++'<div id="nm-trial"></div>'
++'<div id="nm-pick" class="export-hide"></div>'
++'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 /* 精選取名吉字庫：常用、寓意好、適合取名的字，依康熙筆畫分組，每組再分性別偏向（女／男／中）。
    共 927 字（1畫2字、2畫13字、3畫起每畫18字以上，另收25～30畫少數字，吉祥組合點到大筆畫也有字可選）。
@@ -6398,7 +6458,7 @@ function nmPickRender(){
     +'<p class="note">'+sortNote+zodiacNote+"點字選入下方預覽。</p>"
     +'<details><summary>選字說明（點開）</summary><p class="note">字庫是精選常用、寓意好的取名吉字，筆畫用本站康熙筆畫資料庫核對，字下色點是本站既有判定的字義五行（木綠、火紅、土黃褐、金深灰、水藍），跟上方逐字表同一套。性別篩選「偏女名」「偏男名」含中性字，「中性」只看中性字。'
     +(zodiac?"屬"+zodiac+"的"+termBtn("宜用字根")+"標「＋」加分；"+termBtn("避忌字根")+"標「避忌」，「自動避開生肖忌字」開著時排到最後，還是可以選，多留意就好、不是不能用。":"填生日或點選生肖後，這裡會對照生肖喜用／避忌字根排序標示。")
-    +"康熙1畫只有一、乙兩字；2畫適合取名的字只有13個（其餘是部首或生僻字），照實列出、不塞生僻字湊數。選好按「套用此名重新分析」，會填回上方姓名欄並立刻重算整份分析（吉祥筆畫組合也會重新產生）。</p>"
+    +"格局筆畫都在5～20畫，字庫每一畫都有足夠候選字。選好按「套用此名重新分析」，會填回上方姓名欄並立刻重算整份分析（最推薦12組格局也會重新產生）。</p>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>'
     +'<div class="nm-pick-controls"><span class="seg seg-wrap" id="nm-pick-gender">'+genderBtns+"</span>"
     +'<label class="chk"><input type="checkbox" id="nm-pick-avoid"'+(st.avoidJi?" checked":"")+(zodiac?"":" disabled")
@@ -6415,8 +6475,8 @@ function nmPickRender(){
   if(avoid)avoid.addEventListener("change",function(){st.avoidJi=avoid.checked;nmPickRender();});
   $("nm-pick-close").addEventListener("click",function(){
     box.innerHTML="";nmPickState=null;
-    document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");});
-  });
+    document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false");});
+});
   box.querySelectorAll(".nm-pick-char").forEach(function(b){
     b.addEventListener("click",function(){
       var zone=Number(b.getAttribute("data-zone")),ch=b.getAttribute("data-ch");
@@ -6476,8 +6536,8 @@ function nmPickOpen(giv,surStrokes){
 function wireNmCombos(surStrokes){
   document.querySelectorAll(".nm-combo").forEach(function(btn){
     btn.addEventListener("click",function(){
-      document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");});
-      btn.classList.add("on");
+      document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false");});
+btn.classList.add("on");btn.setAttribute("aria-pressed","true");
       var giv=btn.getAttribute("data-giv").split(",").map(Number);
       var grids=nmGrids(surStrokes,giv);
       $("nm-trial").innerHTML="<h3>試算：姓 "+surStrokes.join("＋")+" 畫＋名 "+giv.join("＋")+" 畫</h3>"
@@ -6604,7 +6664,7 @@ function renderNameResults(){
     var surStrokes=first.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;});
     html+=nmComboHTML(surStrokes,first.entry.surname,ctx);
   }else if(first){
-    html+='<div class="card"><details><summary>吉祥筆畫組合（點開）</summary><p class="note">姓氏筆畫填好後，這裡會依姓氏算出吉祥筆畫組合。</p>'+collapseBtn+"</details></div>";
+    html+='<div class="card"><details><summary>吉祥筆畫組合・最推薦 12 組格局（點開）</summary><p class="note">姓氏筆畫填好後，這裡會依姓氏算出最推薦的 12 組格局。</p>'+collapseBtn+"</details></div>";
   }
   html+='<div class="card"><details><summary>來源與提醒（點開）</summary>'
     +'<p class="note">姓名學是傳統民俗參考，不同派別的筆畫與吉凶表可能不同；本站筆畫以康熙字典為準、可逐字修正。名字好不好，自己與家裡人喜歡、叫得順口最重要。</p>'
@@ -6641,18 +6701,7 @@ function renderNameResults(){
   if(first&&!first.missing.length){
     var comboSur=first.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;});
     wireNmCombos(comboSur);
-    var comboXiCb=$("nm-combo-xi");
-    if(comboXiCb)comboXiCb.addEventListener("change",function(){
-      nmComboXiOnly=comboXiCb.checked;
-      var xiInfo=nmComboXiOf(nmContext());
-      nmComboXiInfo={xi:xiInfo.xi.slice(),first:xiInfo.first,surStrokes:comboSur.slice(),surname:nmState&&nmState.names[0]?nmState.names[0].surname:""};
-      $("nm-combo-lists").innerHTML=nmComboListsHTML(comboSur,xiInfo,nmComboXiOnly&&xiInfo.xi.length>0);
-      $("nm-trial").innerHTML="";
-      if($("nm-pick"))$("nm-pick").innerHTML="";
-      nmPickState=null;
-      wireNmCombos(comboSur);
-    });
-  }
+   }
 }
 function nameFormHTML(){
   var rows="";
@@ -6765,7 +6814,7 @@ function nmRulesHTML(){
     +"<li><b>名一（中間字）：</b>21～40歲、內在情緒、平輩人際、感情與婚姻態度；身體對應胸腔、心臟、肺部、支氣管、肝膽與腸胃，情緒壓力最容易先卡在這裡。</li>"
     +"<li><b>名二（尾字）：</b>41歲以後、事業執行力、財庫結果、晚年與子女緣；身體對應腰部以下、腎臟、婦科、泌尿系統、生殖系統、筋骨與雙腿。女生名二（或陰邊）帶過剛、受剋或寒涼字根，除了容易漏財操勞，身體上最常提醒留意婦科與下肢循環。</li>"
     +"<li><b>陰陽邊（橫向拆字）：</b>左右結構看右陽左陰、上下結構看上陽下陰、包圍結構看外陽內陰。陽邊是外顯面，看外人眼中的樣子、工作表現、人際互動與表面風光；陰邊是內在面，看私底下的內心世界、抗壓性、真實財庫與先天體質。陽邊好、陰邊破是外面光鮮、私底下累、存不到錢或身體暗疾多；陽邊破、陰邊好是初期慢熱不被看好，越走越穩、裡子厚實。</li></ol>"
-    +"<li>吉祥筆畫選字試算：吉祥筆畫組合下方內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套）。點一組筆畫展開選字面板，可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。選字面板是網頁互動元件，匯出與列印不印候選字清單。康熙1畫只有一、乙兩字、2畫適合取名的字只有13個（本站資料庫2畫共19字，其餘是部首或生僻字），字庫照實收，不塞生僻字、也不捏造筆畫湊數；3畫起每畫都有足夠候選字。</li>"
+    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。匯出與列印只保留最推薦12組格局清單，選字面板與篩選按鈕完全不印。</li>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81靈動數數理名稱與含義已補齊（熊崎81數理台灣通行名目，例：32數「寶馬金鞍」財帛豐裕、33數「旭日升天」鸞鳳相會桃花旺要自制），每一格都顯示數理名稱與含義；吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），含義白話為本站整理；本站計分大吉與吉同為2分、凶與大凶同為0分，差別只在標籤強弱。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
 }
@@ -10083,46 +10132,33 @@ function exportSlimBz(clone){
     if(v!==node.nodeValue)node.nodeValue=v;
   }
 }
-function exportFilteredCombo(){
-  /* 匯出用的吉祥筆畫組合：一律照畫面上那組喜用重新套「八字喜用過濾」再印，
-     不直接複製畫面清單——畫面沒勾過濾、或清單是舊的，未過濾的忌神組合（如金、土）
-     都不會被印出來。沒有喜用可對照時回 null，匯出維持畫面原樣。 */
-  try{
-    var info=nmComboXiInfo;
-    if(!info||!info.xi||!info.xi.length||!info.surStrokes||!info.surStrokes.length){
-      if(!nmState||!nmState.names||!nmState.names.length)return null;
-      var res=nmAnalyzeName(nmState.names[0]);
-      if(res.missing.length)return null;
-      var xiInfo=nmComboXiOf(nmContext());
-      if(!xiInfo.xi.length)return null;
-      info={xi:xiInfo.xi,first:xiInfo.first,
-        surStrokes:res.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;})};
-    }
-    return {html:nmComboListsHTML(info.surStrokes,{xi:info.xi,first:info.first},true),
-      surStrokes:info.surStrokes.slice()};
-  }catch(e){return null;}
+function exportTop12Combo(){
+/* 匯出用的吉祥筆畫組合：一律照畫面上那組喜用＋姓氏筆畫重算同一份「最推薦12組格局」
+清單再印，預覽看到的就是印出來的；選字面板與篩選按鈕完全不印。 */
+try{
+var info=nmComboXiInfo;
+if(!info||!info.surStrokes||!info.surStrokes.length){
+if(!nmState||!nmState.names||!nmState.names.length)return null;
+var res=nmAnalyzeName(nmState.names[0]);
+if(res.missing.length)return null;
+var xiInfo=nmComboXiOf(nmContext());
+info={xi:xiInfo.xi,first:xiInfo.first,
+surStrokes:res.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;})};
+}
+return {html:nmComboListsHTML(info.surStrokes,{xi:info.xi||[],first:info.first||""},true),
+surStrokes:info.surStrokes.slice()};
+}catch(e){return null;}
 }
 function exportApplyComboFilter(clone){
-  var lists=clone.querySelector("#nm-combo-lists");
-  if(!lists)return;
-  var filtered=exportFilteredCombo();
-  var label=clone.querySelector(".nm-combo-filter");
-  if(filtered){
-    lists.innerHTML=filtered.html;
-    /* 過濾勾選列與「勾選後…」說明是操作用文字，匯出不印；清單上方已有「已篩選」說明 */
-    if(label){
-      var note=label.nextElementSibling;
-      if(note&&note.classList.contains("note"))note.remove();
-      label.remove();
-    }
-    /* 試算區可能是點了未過濾組合算出來的，匯出不帶，避免忌神組合混進來 */
-    var trial=clone.querySelector("#nm-trial");
-    if(trial)trial.remove();
-    var pick=clone.querySelector("#nm-pick");
-    if(pick)pick.remove();
-  }else if(label){
-    label.remove(); /* 沒有喜用可過濾：勾選列本身不印，清單維持畫面原樣 */
-  }
+var lists=clone.querySelector("#nm-combo-lists");
+if(!lists)return;
+var top12=exportTop12Combo();
+if(top12)lists.innerHTML=top12.html;
+/* 試算與選字面板是網頁互動元件，匯出只留12組格局清單 */
+var trial=clone.querySelector("#nm-trial");
+if(trial)trial.remove();
+var pick=clone.querySelector("#nm-pick");
+if(pick)pick.remove();
 }
 function exportCleanClone(src,secId){
   var clone=src.cloneNode(true);
@@ -10130,7 +10166,7 @@ function exportCleanClone(src,secId){
   /* 操作提示與互動元件（點一下收合、想看再點開、儲存卡、看這一年、喜用手動切換…）
      匯出不印，網頁畫面照舊可點、照舊顯示 */
   clone.querySelectorAll(".lunshu-hint,.fold-hint,.export-hide,.op-hint").forEach(function(el){el.remove();});
-  /* 吉祥筆畫組合先換成套過八字喜用過濾的清單，預覽看到的就是印出來的 */
+  /* 吉祥筆畫組合先換成重算的最推薦12組格局清單，預覽看到的就是印出來的 */
   if(secId==="out-nm")exportApplyComboFilter(clone);
   /* 表單只留內容：輸入框換成填好的值，下拉換成選好的字 */
   clone.querySelectorAll("input,select,textarea").forEach(function(el){
@@ -10147,10 +10183,14 @@ function exportCleanClone(src,secId){
     form.remove();
   }
   /* 按鈕：術語與星名留文字、組合名字留成標籤，操作按鈕拿掉 */
-  var actionRe=/存檔|儲存|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
+  var actionRe=/存檔|儲存|存為命主|新增命主|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
   clone.querySelectorAll("button").forEach(function(btn){
     var cls=btn.className||"",txt=(btn.textContent||"").trim();
-    if(/zwcell/.test(cls)){
+    if(/nm-combo/.test(cls)){
+var card=document.createElement("div");card.className=cls;card.innerHTML=btn.innerHTML;
+btn.parentNode.replaceChild(card,btn);return;
+}
+if(/zwcell/.test(cls)){
       var div=document.createElement("div");div.className=cls;div.innerHTML=btn.innerHTML;
       btn.parentNode.replaceChild(div,btn);return;
     }
@@ -10448,14 +10488,14 @@ var printKeFix=[];
 var printComboFix=null;
 if(typeof window!=="undefined"){
   window.addEventListener("beforeprint",function(){
-    /* 直接列印原頁面（沒開匯出預覽）時，吉祥筆畫組合也先換成套過八字喜用
-       過濾的清單再印，未過濾的忌神組合不印；印完還原畫面原清單。
-       匯出預覽開著時預覽內容已是過濾版，不動原頁面。 */
+    /* 直接列印原頁面（沒開匯出預覽）時，吉祥筆畫組合先換成重算的「最推薦12組格局」
+清單再印，試算清空、選字面板由列印CSS隱藏；印完還原畫面原清單。
+匯出預覽開著時預覽內容已是同一份清單，不動原頁面。 */
     printComboFix=null;
     var back=$("export-back");
     if(!back||back.hidden){
       var lists=$("nm-combo-lists");
-      var filtered=lists?exportFilteredCombo():null;
+      var filtered=lists?exportTop12Combo():null;
       if(lists&&filtered){
         var trial=$("nm-trial");
         printComboFix={lists:lists,orig:lists.innerHTML,
@@ -10597,7 +10637,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone81</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone82</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
