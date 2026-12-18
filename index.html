@@ -542,7 +542,32 @@ details.note-fold>summary{list-style:none;display:inline-block;cursor:pointer;bo
 details.note-fold>summary::-webkit-details-marker{display:none}
 details.note-fold[open]>summary{margin-bottom:2px}
 details.note-fold>p.note{margin:4px 2px}
-@media print{.tabs,.flexbtns,form,.zw-modal-back{display:none}body{background:#fff;color:#000}}
+/* 全部匯出：預覽後下載 PDF */
+.export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
+.export-bar .btn{background:#b83a26;box-shadow:0 2px 6px rgba(184,58,38,.35)}
+.export-hint{color:var(--mut);font-size:.9em}
+.export-msg{color:var(--red);font-weight:700}
+#export-back{position:fixed;inset:0;z-index:70;background:#faf1e0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#export-back[hidden]{display:none}
+.export-toolbar{position:sticky;top:0;z-index:2;background:rgba(250,241,224,.97);border-bottom:2px solid var(--line);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.export-toolbar-in{max-width:900px;margin:0 auto}
+.export-toolbar h2{margin:0 0 6px;color:#a63d17;font-size:1.25rem}
+.export-checks{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.export-checks label{display:inline-flex;align-items:center;gap:6px;background:#fffdf7;border:1.5px solid #d9a05b;border-radius:999px;padding:6px 14px;font-weight:700;color:#7a4a21;cursor:pointer;min-height:2.4rem}
+.export-checks input{width:20px;height:20px;accent-color:#b83a26}
+.export-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.export-actions .btn{background:#b83a26;box-shadow:0 2px 6px rgba(184,58,38,.35)}
+.export-actions .btn[disabled]{opacity:.55}
+.export-actions[hidden]{display:none}
+#export-doc{max-width:900px;margin:0 auto;padding:14px 14px 48px}
+.export-head{text-align:center;padding:10px 0 4px}
+.export-head .t{font-size:1.6rem;font-weight:900;letter-spacing:.06em}
+.export-head .d{color:var(--mut);font-size:.92em;margin-top:2px}
+.export-sec-h{background:#b83a26;color:#fff;border-radius:11px;padding:11px 16px;margin:20px 0 10px;font-size:1.3rem;font-weight:900;line-height:1.35}
+.export-foot{color:var(--mut);font-size:.9em;text-align:center;margin-top:22px}
+.export-offscreen{position:absolute;left:-10000px;top:0;width:760px;background:#fffaf0;padding:26px 28px;font-size:15px;line-height:1.6;color:var(--txt)}
+.export-offscreen #export-doc,.export-offscreen .export-doc-in{max-width:none;margin:0;padding:0}
+@media print{.tabs,.flexbtns,form,.zw-modal-back{display:none}body{background:#fff;color:#000}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7ead9">
@@ -551,7 +576,7 @@ details.note-fold>p.note{margin:4px 2px}
 <div class="wrap">
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽（收合細節會全部展開、可勾選段落），再下載 PDF 檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
@@ -560,6 +585,11 @@ details.note-fold>p.note{margin:4px 2px}
 <button data-tab="name">姓名分析</button>
 <button data-tab="saved" class="tab-saved">★ 已存命盤 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
 </nav>
+<div class="export-bar">
+<button class="btn" type="button" id="export-all-btn">匯出全部分析（預覽後下載 PDF）</button>
+<span class="export-hint">把目前已算出的分析全部收進一份，收合的細節也會展開；先預覽，確認後再下載 PDF 檔。</span>
+<span class="export-msg" id="export-bar-msg" role="status"></span>
+</div>
 
 <section class="panel" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
@@ -706,6 +736,22 @@ details.note-fold>p.note{margin:4px 2px}
 <ol class="num" id="glossary"></ol>
 <button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
+</div>
+<div id="export-back" hidden role="dialog" aria-modal="true" aria-label="匯出預覽">
+<div class="export-toolbar"><div class="export-toolbar-in">
+<h2>匯出預覽</h2>
+<div class="export-hint" id="export-found"></div>
+<div class="export-checks" id="export-checks"></div>
+<div class="export-actions">
+<button class="btn" type="button" id="export-pdf-btn">下載 PDF 檔</button>
+<button class="btn2" type="button" id="export-close-btn">關閉，回原文</button>
+<span class="export-msg" id="export-msg" role="status"></span>
+</div>
+<div class="export-actions" id="export-fallback" hidden>
+<button class="btn2" type="button" id="export-html-btn">改下載預覽檔（HTML）</button>
+</div>
+</div></div>
+<div id="export-doc" data-no-term="1"></div>
 </div>
 <script>
 "use strict";
@@ -4082,7 +4128,10 @@ back.innerHTML='<div class="zw-modal" role="dialog" aria-modal="true" aria-label
 document.body.appendChild(back);
 back.addEventListener("click",function(e){
 if(e.target===back||(e.target.closest&&e.target.closest("[data-modal-close]")))closeModal();});
-document.addEventListener("keydown",function(e){
+$("export-doc").addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("summary"))e.preventDefault();
+  });
+  document.addEventListener("keydown",function(e){
 if(e.key==="Escape"&&back.classList.contains("on"))closeModal();});
 return back;
 }
@@ -8850,6 +8899,286 @@ function initMp(){
     });
   });
 }
+/* ============ 全部匯出：收集各分頁已算出的分析，預覽後下載 PDF ============ */
+var EXPORT_SECTIONS=[
+  {id:"out-mp",label:"嫻嫻派"},
+  {id:"out-bz",label:"八字排盤"},
+  {id:"out-hp",label:"雙人合盤"},
+  {id:"out-zw",label:"紫微斗數"},
+  {id:"out-nm",label:"姓名分析"}
+];
+var exportLibsPromise=null;
+function exportCleanClone(src){
+  var clone=src.cloneNode(true);
+  clone.querySelectorAll("script,style,iframe").forEach(function(el){el.remove();});
+  /* 表單只留內容：輸入框換成填好的值，下拉換成選好的字 */
+  clone.querySelectorAll("input,select,textarea").forEach(function(el){
+    var v="";
+    if(el.tagName==="SELECT"){var o=el.options&&el.options[el.selectedIndex];v=o?o.textContent:"";}
+    else v=el.value||"";
+    var sp=document.createElement("span");sp.className="chip";sp.textContent=v;
+    if(el.parentNode)el.parentNode.replaceChild(sp,el);
+  });
+  var form;
+  while((form=clone.querySelector("form"))){
+    var parent=form.parentNode;
+    while(form.firstChild)parent.insertBefore(form.firstChild,form);
+    form.remove();
+  }
+  /* 按鈕：術語與星名留文字、組合名字留成標籤，操作按鈕拿掉 */
+  var actionRe=/存檔|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
+  clone.querySelectorAll("button").forEach(function(btn){
+    var cls=btn.className||"",txt=(btn.textContent||"").trim();
+    if(/zwcell/.test(cls)){
+      var div=document.createElement("div");div.className=cls;div.innerHTML=btn.innerHTML;
+      btn.parentNode.replaceChild(div,btn);return;
+    }
+    if(/term|zwstar|pn-btn/.test(cls)){
+      var sp=document.createElement("span");sp.innerHTML=btn.innerHTML;
+      btn.parentNode.replaceChild(sp,btn);return;
+    }
+    if(!txt||actionRe.test(txt)){btn.remove();return;}
+    var chip=document.createElement("span");chip.className="chip";chip.textContent=txt;
+    btn.parentNode.replaceChild(chip,btn);
+  });
+  clone.querySelectorAll("a").forEach(function(a){
+    var sp=document.createElement("span");sp.textContent=a.textContent;
+    if(a.parentNode)a.parentNode.replaceChild(sp,a);
+  });
+  /* 全部展開：收合的細節、依據、隱藏內容都打開 */
+  clone.querySelectorAll("details").forEach(function(d){
+    d.setAttribute("open","");
+    var sum=d.querySelector(":scope > summary");
+    if(sum)sum.textContent=sum.textContent.replace(/（點開[^）]*）/g,"").replace(/點開看\s*▾?/g,"").trim();
+  });
+  clone.querySelectorAll(".basis-off").forEach(function(el){el.classList.remove("basis-off");});
+  clone.querySelectorAll("[hidden]").forEach(function(el){
+    if((el.textContent||"").trim())el.removeAttribute("hidden");else el.remove();
+  });
+  clone.querySelectorAll("*").forEach(function(el){
+    el.removeAttribute("id");
+    if(el.style){
+      if(el.style.display==="none"){
+        if((el.textContent||"").trim())el.style.display="";else el.remove();
+      }
+      el.style.removeProperty("position");
+      el.style.removeProperty("max-height");
+      el.style.removeProperty("overflow");
+      el.style.removeProperty("overflow-y");
+    }
+  });
+  clone.querySelectorAll(".flexbtns").forEach(function(el){
+    if(!(el.textContent||"").trim())el.remove();
+  });
+  return clone;
+}
+function exportFoundSections(){
+  return EXPORT_SECTIONS.filter(function(s){
+    var el=$(s.id);
+    return el&&(el.textContent||"").trim().length>10;
+  });
+}
+function exportOpenPreview(){
+  var found=exportFoundSections();
+  var barMsg=$("export-bar-msg");
+  if(!found.length){
+    barMsg.textContent="還沒有分析結果：先在任一分頁算一次，再按匯出。";
+    return;
+  }
+  barMsg.textContent="";
+  var now=new Date();
+  var dateText=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate()+" "+
+    ("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  var doc=$("export-doc");
+  doc.innerHTML="";
+  var head=document.createElement("div");head.className="export-head";
+  head.innerHTML='<div class="t"><span class="green">嫻嫻</span><span class="red">算算</span> 分析匯出</div>'+
+    '<div class="d">匯出時間：'+esc(dateText)+'｜共 '+found.length+' 段分析：'+
+    esc(found.map(function(s){return s.label;}).join("、"))+'</div>';
+  doc.appendChild(head);
+  found.forEach(function(s){
+    var sec=document.createElement("section");
+    sec.className="export-sec";sec.setAttribute("data-sec",s.id);
+    var h=document.createElement("h2");h.className="export-sec-h";h.textContent=s.label;
+    sec.appendChild(h);
+    sec.appendChild(exportCleanClone($(s.id)));
+    doc.appendChild(sec);
+  });
+  var foot=document.createElement("p");foot.className="export-foot";
+  foot.textContent="以上為傳統命理白話參考，僅供參考；重要決定請聽專業人士意見。";
+  doc.appendChild(foot);
+  /* 勾選要匯出的段落，預設全部 */
+  var checks=$("export-checks");checks.innerHTML="";
+  found.forEach(function(s){
+    var lab=document.createElement("label");
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=true;
+    cb.setAttribute("data-sec",s.id);cb.setAttribute("aria-label","匯出"+s.label);
+    cb.addEventListener("change",function(){
+      var sec=doc.querySelector('[data-sec="'+s.id+'"]');
+      if(sec)sec.style.display=cb.checked?"":"none";
+      exportUpdateCount();
+    });
+    lab.appendChild(cb);lab.appendChild(document.createTextNode(s.label));
+    checks.appendChild(lab);
+  });
+  $("export-found").textContent="找到 "+found.length+" 段已算出的分析，收合的細節已全部展開。確認內容後按「下載 PDF 檔」；不想匯出的段落可以先取消勾選。";
+  $("export-msg").textContent="";
+  $("export-fallback").hidden=true;
+  var pdfBtn=$("export-pdf-btn");pdfBtn.disabled=false;pdfBtn.textContent="下載 PDF 檔";
+  exportUpdateCount();
+  var back=$("export-back");back.hidden=false;back.scrollTop=0;
+  document.body.style.overflow="hidden";
+  $("export-close-btn").focus({preventScroll:true});
+}
+function exportUpdateCount(){
+  var boxes=$("export-checks").querySelectorAll("input[type=checkbox]");
+  var on=0;boxes.forEach(function(b){if(b.checked)on++;});
+  $("export-pdf-btn").disabled=!on;
+  if(!on)$("export-msg").textContent="至少勾選一段分析才能下載。";
+  else if($("export-msg").textContent.indexOf("至少勾選")===0)$("export-msg").textContent="";
+}
+function exportClosePreview(){
+  $("export-back").hidden=true;
+  document.body.style.overflow="";
+  $("export-all-btn").focus({preventScroll:true});
+}
+function exportLoadScript(src){
+  return new Promise(function(resolve,reject){
+    var s=document.createElement("script");s.src=src;
+    s.onload=function(){resolve();};
+    s.onerror=function(){reject(new Error("load fail"));};
+    document.head.appendChild(s);
+  });
+}
+function exportEnsureLibs(){
+  if(window.html2canvas&&window.jspdf&&window.jspdf.jsPDF)return Promise.resolve();
+  if(exportLibsPromise)return exportLibsPromise;
+  exportLibsPromise=exportLoadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js")
+    .then(function(){return exportLoadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");})
+    .catch(function(e){exportLibsPromise=null;throw e;});
+  return exportLibsPromise;
+}
+function exportFileStamp(){
+  var n=new Date();
+  function p(x){return ("0"+x).slice(-2);}
+  return n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+"_"+p(n.getHours())+p(n.getMinutes());
+}
+function exportDownloadPDF(){
+  var btn=$("export-pdf-btn"),msg=$("export-msg");
+  btn.disabled=true;btn.textContent="製作 PDF 中…";msg.textContent="正在把預覽內容排成 PDF，段落多時要等一下，不要關閉。";
+  $("export-fallback").hidden=true;
+  exportEnsureLibs().then(function(){
+    /* 在畫面外用固定寬度重排一份，PDF 版面才穩定 */
+    var off=document.createElement("div");off.className="export-offscreen";
+    var inner=document.createElement("div");inner.className="export-doc-in";
+    inner.innerHTML=$("export-doc").innerHTML;
+    inner.setAttribute("data-no-term","1");
+    inner.querySelectorAll("details").forEach(function(d){d.setAttribute("open","");});
+    inner.querySelectorAll(".export-sec").forEach(function(sec){
+      if(sec.style.display==="none")sec.remove();
+    });
+    off.appendChild(inner);document.body.appendChild(off);
+    /* 切成一塊一塊排進 A4，避免整份一次截圖太大、也少切到字 */
+    var blocks=[];
+    function gather(el){
+      var h=el.offsetHeight;if(!h)return;
+      var kids=Array.prototype.filter.call(el.children,function(c){return c.offsetHeight>0;});
+      if(h<=1040||!kids.length){blocks.push(el);return;}
+      kids.forEach(gather);
+    }
+    Array.prototype.forEach.call(inner.children,gather);
+    var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+    var pageW=210,pageH=297,margin=10,contentW=pageW-margin*2,contentH=pageH-margin*2,gap=3;
+    var y=margin,firstPage=true;
+    function newPage(){pdf.addPage();y=margin;}
+    function placeCanvas(canvas,widthMm,xMm){
+      var hMm=canvas.height/canvas.width*widthMm;
+      if(hMm<=pageH-margin-y){
+        pdf.addImage(canvas.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,hMm);
+        y+=hMm+gap;return;
+      }
+      if(hMm<=contentH){
+        newPage();
+        pdf.addImage(canvas.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,hMm);
+        y+=hMm+gap;return;
+      }
+      /* 比一頁還高的大塊：照頁高切開接續 */
+      var doneMm=0;
+      while(doneMm<hMm-0.5){
+        var room=pageH-margin-y;
+        if(room<35){newPage();room=contentH;}
+        var sliceMm=Math.min(room,hMm-doneMm);
+        var srcY=Math.floor(canvas.height*doneMm/hMm);
+        var srcH=Math.max(1,Math.floor(canvas.height*sliceMm/hMm));
+        var c=document.createElement("canvas");c.width=canvas.width;c.height=srcH;
+        c.getContext("2d").drawImage(canvas,0,srcY,canvas.width,srcH,0,0,canvas.width,srcH);
+        pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,sliceMm);
+        doneMm+=sliceMm;y+=sliceMm+gap;
+        if(doneMm<hMm-0.5)newPage();
+      }
+    }
+    var nodeRect=off.getBoundingClientRect();
+    var chain=Promise.resolve();
+    blocks.forEach(function(block,idx){
+      chain=chain.then(function(){
+        btn.textContent="製作 PDF 中…（"+(idx+1)+"/"+blocks.length+"）";
+        var rect=block.getBoundingClientRect();
+        var widthMm=Math.max(30,contentW*(block.offsetWidth/760));
+        var xMm=margin+contentW*((rect.left-nodeRect.left)/760);
+        if(xMm<margin)xMm=margin;
+        if(xMm+widthMm>pageW-margin)widthMm=pageW-margin-xMm;
+        var isHeading=/^(H2|H3)$/.test(block.tagName)||/export-sec-h/.test(block.className||"");
+        return window.html2canvas(block,{scale:2,backgroundColor:"#fffaf0",logging:false,useCORS:true})
+          .then(function(canvas){
+            var hMm=canvas.height/canvas.width*widthMm;
+            if(isHeading&&y>margin&&pageH-margin-y<hMm+30)newPage();
+            placeCanvas(canvas,widthMm,xMm);
+          });
+      });
+    });
+    return chain.then(function(){
+      var total=pdf.getNumberOfPages();
+      for(var i=1;i<=total;i++){
+        pdf.setPage(i);pdf.setFontSize(9);pdf.setTextColor(125,100,68);
+        pdf.text(i+" / "+total,pageW/2,pageH-5,{align:"center"});
+      }
+      pdf.save("嫻嫻算算分析_"+exportFileStamp()+".pdf");
+      off.remove();
+      btn.disabled=false;btn.textContent="下載 PDF 檔";
+      msg.textContent="PDF 已下載（共 "+total+" 頁）。若手機沒跳出下載，請到瀏覽器的下載紀錄找。";
+    }).catch(function(e){off.remove();throw e;});
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="下載 PDF 檔";
+    msg.textContent="PDF 製作工具載入失敗（可能是沒網路）。可以先改下載預覽檔（HTML），有網路時再回來下載 PDF。";
+    $("export-fallback").hidden=false;
+  });
+}
+function exportDownloadHTML(){
+  var style=document.querySelector("style").textContent;
+  var html="<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\">"+
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+
+    "<title>嫻嫻算算分析匯出</title><style>"+style+"</style></head><body>"+
+    "<div id=\"export-doc\">"+$("export-doc").innerHTML+"</div></body></html>";
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="嫻嫻算算分析_"+exportFileStamp()+".html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  $("export-msg").textContent="預覽檔（HTML）已下載，點開就能看全部分析。";
+}
+if(typeof document!=="undefined"&&$("export-all-btn")){
+  $("export-all-btn").addEventListener("click",exportOpenPreview);
+  $("export-close-btn").addEventListener("click",exportClosePreview);
+  $("export-pdf-btn").addEventListener("click",exportDownloadPDF);
+  $("export-html-btn").addEventListener("click",exportDownloadHTML);
+  $("export-doc").addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("summary"))e.preventDefault();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("export-back").hidden)exportClosePreview();
+  });
+}
 function init(){
   $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤",share:true});
   $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,savedSelect:true,share:true});
@@ -8938,7 +9267,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone65</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone66</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
