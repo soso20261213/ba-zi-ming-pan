@@ -565,17 +565,21 @@ details.note-fold>p.note{margin:4px 2px}
 .export-msg{color:var(--red);font-weight:700}
 #export-back{position:fixed;inset:0;z-index:70;background:#faf1e0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #export-back[hidden]{display:none}
-.export-toolbar{position:sticky;top:0;z-index:2;background:rgba(250,241,224,.97);border-bottom:2px solid var(--line);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.export-toolbar-in{max-width:900px;margin:0 auto}
-.export-toolbar h2{margin:0 0 6px;color:#a63d17;font-size:1.25rem}
-.export-checks{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
-.export-checks label{display:inline-flex;align-items:center;gap:6px;background:#fffdf7;border:1.5px solid #d9a05b;border-radius:999px;padding:6px 14px;font-weight:700;color:#7a4a21;cursor:pointer;min-height:2.4rem}
-.export-checks input{width:20px;height:20px;accent-color:#b83a26}
-.export-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
-.export-actions .btn{background:#b83a26;box-shadow:0 2px 6px rgba(184,58,38,.35)}
+/* 匯出工具欄精簡一小列、不框住鎖定：捲動預覽時跟著捲走，不佔版面（2026-12-18 朱朱小米定） */
+.export-toolbar{background:transparent;border-bottom:1px solid var(--line);padding:8px 14px 6px}
+.export-toolbar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.export-toolbar h2{margin:0;color:#a63d17;font-size:1rem}
+.export-toolbar .export-hint{font-size:.88em}
+.export-checks{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.export-checks label{display:inline-flex;align-items:center;gap:5px;background:#fffdf7;border:1.5px solid #d9a05b;border-radius:999px;padding:3px 10px;font-weight:700;color:#7a4a21;cursor:pointer;min-height:2rem;font-size:.92em}
+.export-checks input{width:16px;height:16px;accent-color:#b83a26}
+.export-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.export-actions .btn{background:#b83a26;box-shadow:0 2px 6px rgba(184,58,38,.35);padding:6px 16px;font-size:.95em;min-height:2.2rem}
+.export-actions .btn2{padding:5px 13px;font-size:.92em;min-height:2.2rem}
+.export-toolbar .export-msg{font-size:.9em}
 .export-actions .btn[disabled]{opacity:.55}
 .export-actions[hidden]{display:none}
-#export-doc{max-width:900px;margin:0 auto;padding:14px 14px 48px}
+#export-doc{max-width:900px;margin:0 auto;padding:8px 14px 48px}
 .export-head{text-align:center;padding:10px 0 4px}
 .export-head .t{font-size:1.6rem;font-weight:900;letter-spacing:.06em}
 .export-head .d{color:var(--mut);font-size:.92em;margin-top:2px}
@@ -623,8 +627,8 @@ h2,h3,h4{break-after:avoid}
 tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
 /* 紫微十二宮方格整張不跨頁切斷 */
 .zwgrid{break-inside:avoid;page-break-inside:avoid}
-/* 列印／PDF 不印：版本標記、網頁操作提示、命盤下方單宮重複條列（全盤論述已列十二宮） */
-.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail{display:none!important}
+/* 列印／PDF 不印：版本標記、網頁操作提示與互動元件（export-hide／op-hint）、八字重複的一句話結論（只留最上方第一份）、命盤下方單宮重複條列（全盤論述已列十二宮） */
+.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup{display:none!important}
 .card{box-shadow:none}
 a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
@@ -820,7 +824,6 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <button class="btn2" type="button" id="export-close-btn">關閉，回原文</button>
 <span class="export-msg" id="export-msg" role="status"></span>
 </div>
-<div class="export-hint">按「列印／存成 PDF」會跳出系統列印畫面，選「另存為 PDF」就是 PDF 檔；罕見字會照網頁畫面原樣印出。若沒跳出列印畫面，改按「下載預覽檔（HTML）」。</div>
 </div></div>
 <div id="export-doc" data-no-term="1"></div>
 </div>
@@ -1281,7 +1284,7 @@ function xiEditorHTML(prefix,eff){
       +'<span style="color:'+(on?"#fff7ea":WX_COLOR[w])+'">'+w+"</span>"
       +(first?'<span class="xi-star">★首選</span>':"")+"</button>";
   }).join("");
-  return '<div id="'+prefix+'-xi-editor"><div class="xi-btns">'+btns
+  return '<div class="export-hide" id="'+prefix+'-xi-editor"><div class="xi-btns">'+btns
     +(eff.manual?'<button type="button" class="btn2 xi-reset" id="'+prefix+'-xi-reset">回復自動判定</button>':"")
     +'</div><p class="note">修正喜用：點一下五行設為喜用，再點一下設為首選★，再點一下取消。手動只定喜用，未選的五行維持自動判定的忌神／中性，不會全部變忌神；取消到沒有喜用會回到自動判定。改了馬上重算，並標示「手動設定喜用」。</p></div>';
 }
@@ -1551,13 +1554,30 @@ var SIZI_IMG=[
 ["登","登高主步步上升"],["升","上升主進步"],["遷","遷移主變動中求進"],["歸","歸來主落葉歸根、晚福"],["渡","渡水主過難關"],["乘","乘風乘舟主借力得勢"],["逢","相逢主貴人與機遇"],["遇","相遇主機緣"],["開","花開門開主轉機"],["發","發達主興旺"],["榮","榮華主名聲地位"],["貴","富貴主地位財富"],["福","福氣主安穩享福"],["祿","福祿主功名財富"],["壽","長壽主晚福"],["喜","喜事主好運"],["圓","圓滿主團圓"],["滿","圓滿豐足"],["成","成功主有成"],["得","得主收穫"],["獲","收穫主得利"],["助","得助主貴人扶持"],["扶","扶持主有人相幫"],["照","光照主名聲顯揚"],["映","輝映主相得益彰"],["鳴","鳴叫主名聲傳出"],["飛","飛翔主高升遠行"],["躍","跳躍主躍升"],["騰","騰飛主發達"],["遊","遊歷主走動得利"],["行","行走主動中求財"],["走","奔走主勞碌得利"],["尋","尋找主求而得之"],["求","追求主努力有成"],["望","遠望主志向與等待"],["觀","觀望主審時度勢"],["守","守成主穩紮穩打"],["藏","收藏主守財沉潛"],["潛","潛藏主待時而發"],["隱","隱居主低調清福"],["靜","安靜主平穩"],["安","平安主安穩"],["穩","安穩主守成"],["順","順遂主少波折"],["清","清淨主清高安穩"],["明","光明主前途明朗"],["朗","明朗主開朗順遂"],["晴","晴天主轉機明朗"],["霽","雨後天晴主困境過去"],["曉","天曉主轉機將至"],["春","春天主生機與開始"],["夏","夏天主熱烈興旺"],["秋","秋天主收穫與成熟"],["冬","冬天主沉潛守成"],["晚","晚年主後福"],["暮","暮色主晚年安頓"],["夜","夜色主沉潛、也帶孤清"],["寒","寒冷主磨練"],["孤","孤獨主自立、緣分較淡"],["獨","獨處主自立清高"],["殘","殘缺主不圓滿、要惜福"],["破","破損主波折、破而後立"],["枯","枯萎主低潮待春"],["落","凋落主低潮、也主歸根"],["愁","憂愁主心事重"],["淚","眼淚主感傷"],["病","疾病主注意健康"],["險","險阻主波折挑戰"],["阻","受阻主進展較慢"],["困","困境主待時突破"],["遲","遲緩主晚成"],["急","性急主宜放慢"],["爭","競爭主拚搏"],["鬥","爭鬥主競爭激烈"],["恨","怨恨主放下執著"],["驚","驚嚇主變動突來"],["散","離散主聚少離多"],["離","離別主變動"],["別","離別主聚散"],["空","空虛主宜充實內在"],["虛","虛空主名實要相符"],["浮","漂浮主不定"],["沉","沉潛主待時"],["深","深處主內斂有底蘊"],["遠","遠方主往外發展"],["高","高處主志向與地位"],["重","深重主份量與責任"],["雙","成雙主感情與合作"],["群","群體主合群得力"],["伴","相伴主有人同行"],["侶","伴侶主感情與同行"],["友","朋友主貴人緣"],["人","人緣主靠人得力"],["客","客人主外緣"],["仙","神仙主清福長壽"],["神","神明主庇佑"],["佛","佛緣主慈悲清福"],["僧","僧人主清修"],["道","道主修行與方向"],["夢","夢境主理想與感悟"],["釣","垂釣主耐心等待時機"],["螢","螢火主微光中努力"],["鼠","老鼠主機靈聚財、也要防損耗"],["火","火焰主熱情與名聲、也防急躁"],["夕陽","夕陽主晚年安頓與餘暉"],["陽","陽光主光明貴氣"],["詩","詩文主才名"],["芝","靈芝主祥瑞長壽"],["漁","漁翁主靠水得利、閒適"],["沙","沙地主磨練中淘金"],["弓","弓箭主蓄勢待發"],["箭","箭主目標明確"],["杏","杏花主人緣與醫緣"],["鐘","鐘聲主警醒與名聲遠播"],["車","車馬主奔波進取"],["輪","車輪主循環運轉"],["英雄","英雄主志氣與擔當"],["粟","穀粟主收成與俸祿"],["笙","笙歌主喜慶享樂"],["錦","錦繡主富貴名聲"],["衣","衣冠主名聲地位"],["紅","紅色主喜慶熱烈"],["白","白色主清淨"],["紫","紫色主貴氣"],["翼","羽翼主助力與高飛"],["狐","狐狸主機敏、要防小人"],["驢","驢主勞碌踏實"],["針","鐵杵磨針主毅力"],["鐵","鐵主堅毅"],["霞","彩霞主美名與晚福"],["壁","牆壁主阻隔中見光"],["天","天空主格局高遠"],["醉","醉意主放鬆、也防沉迷"],["醒","夢醒主覺悟轉機"],["瓜","瓜果主收穫"],["甜","甘甜主好運"],["苦","苦味主先苦後甘"],["荊","荊棘主磨練阻礙"],["倉","倉庫主聚財守成"],["獸","野獸主魄力、也防衝突"],["綬","印綬主官位名聲"],["章","文章主才名"],["炎","炎熱主熱烈、也防過燥"],["戶","門戶主家運"],["粉","粉牆主名聲題名"],["獐","獐主追逐目標"],["漠","沙漠主艱辛遠行"],["懼","不懼主膽識"],["征","出征主進取奔波"],["誨","教誨主長輩指點"],["棠","海棠主富貴"],["棣","棣花主兄弟情誼"],["志","志向主目標"],["情","感情主人緣"],["旱","大旱主困境待雨"],["霖","甘霖主久旱逢貴人"],["帳","帷帳主家宅安穩"],["囊","囊中主才華待露"],["錐","錐子主脫穎而出"],["穎","穎主才華顯露"],["影","身影主名聲、也帶孤清"],["榆","榆樹主晚景"],["朝","朝陽主新開始"],["鼓","鐘鼓主名聲與喜慶"],["曲","曲折主路彎但通"],["巷","小巷主低調進取"],["瓶","瓶主守成聚福"],["竿","竹竿主步步高"],["臼","石臼主踏實加工"],["名","名聲主地位"],["利","利益主財富"],["舊","舊主守成與懷舊"],["新","新主新機"],["宸","宮殿主貴氣"],["涼","清涼主安頓"],["逸","安逸主享福"],["豐","豐年主收穫豐足"],["兇","兇象主防災避險"],["塗","路途主奔波"],["進","進步主上升"],["步","步伐主穩步前進"],["遙","逍遙主自在"],["蓼","蓼花主清苦中自得"],["翰","翰墨主文才"],["墨","筆墨主學問名聲"],["香","香氣主名聲遠播"],["蘿","藤蘿主攀附貴人"],["鑑","明鑑主自省"],["腸","心腸主性情"],["覺","覺悟主轉機"],["電","閃電主突發變化"],["箋","信箋主音訊文才"],["辭","文辭主才名"],["樵","樵夫主勤勞自食其力"],["煙","炊煙主家運、也帶消散"],["騏驥","千里馬主才華待伯樂"],["驥","千里馬主才華"],["騏","千里馬主才華"],["棲","棲息主安頓"],["整","整理主整裝待發"],["遁","遁世主退隱清福"],["悶","無悶主自在"],["猴","猴主機靈"],["綸","釣綸主耐心等待"],["游","優游主自在"],["蓬萊","蓬萊仙境主清福長壽"],["狸","狐狸主機敏"],["剛","剛強主魄力"],["柔","柔順主以柔克剛"],["霸","霸氣主威勢"],["枕","枕頭主安眠享福"],["披","披衣主整裝"],["判","判斷主決斷"],["陰陽","陰陽主平衡"],["欄","欄杆主守護"],["牽","牽連主緣分"],["眠","睡眠主安頓"],["覓","尋覓主求而得"],["齡","高齡主長壽"],["騎","騎乘主進取"],["磨","磨練主功夫"],["裡","內裡主內在修為"],["勻","均勻主平穩"],["蚰","小蟲主平凡"],["途","路途主奔波"],["刺","荊刺主阻礙"],["蒂","瓜蒂主根源"],["光","光芒主名聲顯揚"],["昆","昆山主高遠"],["崗","山崗主高處"],["濁","濁水主困境中分辨"],["負","負擔主責任"],["柯","南柯主夢境感悟"],["然","悠然主自在"],["革","革新主改變"],["鼎","鼎主權位與革新"],["穴","洞穴主沉潛"],["赤","赤色主熱烈"],["足","腳步主踏實"],["追","追逐主進取"],["垣","牆垣主守成"],["答","應答主人緣呼應"],["淒","淒涼主低潮"],["特","特立主獨立"],["立","站立主自立"],["檢","檢點主自律"],["點","點檢主細心"],["張","張弓主蓄勢"],["待","等待主待時"],["細","細流主細水長流"],["流","流水主流動得財"],["漏","漏盡主時機到"],["盡","盡頭主轉機"],["聯","聯結主合作"],["芳","芬芳主名聲"],["萃","薈萃主人才聚集"],["吳","吳越主往外發展"],["蹈","蹈塵主入世歷練"],["塵","塵世主入世"],["切","切磋主精進"],["拋","拋擲主放下"],["毯","毯子主安穩"],["現","出現主顯露"],["疏","疏影主清雅"],["蓋","冠蓋主貴氣"],["時","時機主待時"],["景","景色主境遇"],["色","景色主境遇"],["相","相助主貴人"],["推","推車主努力前進"],["眠水","臨水而眠主安頓"],["岸","水岸主安頓靠岸"],["尺","尺寸主分寸"],["報","報國主志向"],["國","家國主格局"],["笑","笑傲主自在"],["傲","傲骨主清高"],["自如","自如主自在"],["掛","懸掛主心事"],["接","接續主傳承"],["棄","棄舊主革新"],["憐","憐惜主慈悲"],["倒","倒轉主變動"],["轉","轉動主轉機"],["音","聲音主名聲"],["對","相對主呼應"],["耐","忍耐主毅力"],["量","氣量主格局"],["食","食物主口福"],["厫","糧倉主聚財"],["躬","躬身主親力親為"],["踐","踐履主踏實"],["履","步履主踏實前行"],["生機","生機主新希望"],["問","詢問主求教"],["投","投靠主貴人"],["會","相會主機緣"],["解","化解主解困"],["坐","安坐主穩重"],["消","消散主放下"],["物","物外主超脫"],["頻","頻繁主忙碌"],["芮","草木初生主新機"],["棱","稜角主個性"],["知","知覺主覺悟"],["閃","閃電主變化"],["分","分辨主分明"],["衰","衰退主低潮守成"],["濱","水濱主靠水安頓"],["邊","天邊主遠方"],["射","射箭主目標"],["夫","漁夫主靠水得利"],["收","收穫主得利"],["優","優游主自在"],["假","相假主借力"],["有","有主擁有"],["似","相似主呼應"],["斷","判斷主決斷"],["壓","壓欄主阻礙"],["扯","牽扯主糾葛"],["素","素命主平淡是福"],["命","命運主天命"],["作","作成主成就"],["杜宇","杜鵑主思鄉與呼喚"],["吟","吟唱主才名"],["聲","聲音主名聲遠播"]];
 var SIZI_GOOD=["龍","鳳","鸞","鶴","鵬","桂","梅","蘭","菊","玉","金","寶","珠","福","祿","壽","喜","榮","貴","登","升","開","發","圓","滿","成","得","獲","助","扶","照","明","朗","晴","霽","曉","春","順","安","穩","清","高","騰","躍","飛","鳴","歸","渡","逢","遇","結實","結果","豐","盛","昌","旺","興","吉","祥","瑞","華","錦","繡","冠","印","綬","章","爵","王","帝","仙","佛","雙","群","伴"];
 var SIZI_HARD=["孤","獨","殘","破","枯","落","愁","淚","病","險","阻","困","寒","霜","雪","夜","暮","晚","遲","急","爭","鬥","恨","驚","散","離","別","空","虛","浮","沉","衰","敗","失","缺","無","難","苦","辛","勞","倦","疲","憂","悲","哀","泣","啼","嘆","怨","魔","災","禍","凶","危","墜","沉淪","漂","泊","遷徙"];
+/* 意象挑選去重（整套規則，不只某一例）：同一意象只講一次——
+   長詞優先（牡丹／丹、鴛鴦／鴦、夕陽／陽、騏驥／驥、眠水／眠，短詞被長詞包住就不再講）；
+   同主詞只留第一句（楊柳：柳與楊、鴻雁：雁與鴻、蘆葦、梧桐、狐狸、閃電、優游…）；
+   主詞不同但核心意思同一句也只留一次（波浪／水波都主起伏、猿猴／猴都主機靈、漁翁／漁夫都主靠水得利…）。
+   原始1440條文不動，只修解說組句。 */
+function siziImgs(words){
+  var matched=SIZI_IMG.filter(function(it){return words.indexOf(it[0])>=0;});
+  var imgs=[],subjects={},cores={};
+  for(var i=0;i<matched.length&&imgs.length<3;i++){
+    var k=matched[i][0],phrase=matched[i][1];
+    var covered=matched.some(function(it){return it[0]!==k&&it[0].indexOf(k)>=0;});
+    if(covered)continue;
+    var subject=phrase.split("主")[0];
+    var core=phrase.indexOf("主")>=0?phrase.split("主")[1].split(/[、，]/)[0]:"";
+    if(subjects[subject]||imgs.indexOf(phrase)>=0)continue;
+    if(core.length>=2&&cores[core])continue;
+    subjects[subject]=1;if(core.length>=2)cores[core]=1;
+    imgs.push(phrase);
+  }
+  return imgs;
+}
 function siziExplain(words){
   if(SIZI_SPECIAL_NOTE[words])return SIZI_SPECIAL_NOTE[words];
-  var imgs=[],used={};
-  for(var i=0;i<SIZI_IMG.length&&imgs.length<3;i++){
-    var k=SIZI_IMG[i][0];
-    if(words.indexOf(k)>=0&&!used[k]){used[k]=1;imgs.push(SIZI_IMG[i][1]);}
-  }
+  var imgs=siziImgs(words);
   var good=0,hard=0,j;
   for(j=0;j<SIZI_GOOD.length;j++)if(words.indexOf(SIZI_GOOD[j])>=0)good++;
   for(j=0;j<SIZI_HARD.length;j++)if(words.indexOf(SIZI_HARD[j])>=0)hard++;
@@ -1641,13 +1661,11 @@ function siziDeepHTML(c,s){
   var words=s.words,wordsWx=siziWordsWx(words);
   var allusions=[];
   Object.keys(SIZI_ALLUSION).forEach(function(k){
-    if(words.indexOf(k)>=0)allusions.push(SIZI_ALLUSION[k]+"。");
+    /* 典故去重：前一句已解釋過的詞不再重講（如輔弼與股肱互相解釋，兩句只留第一句） */
+    if(words.indexOf(k)>=0&&!allusions.some(function(t){return t.indexOf(k)>=0;}))
+      allusions.push(SIZI_ALLUSION[k]+"。");
   });
-  var imgs=[],used={};
-  for(var i=0;i<SIZI_IMG.length&&imgs.length<3;i++){
-    var k=SIZI_IMG[i][0];
-    if(words.indexOf(k)>=0&&!used[k]){used[k]=1;imgs.push(SIZI_IMG[i][1]);}
-  }
+  var imgs=siziImgs(words);
   var xiHit=wordsWx.filter(function(w){return c.xiWx.indexOf(w)>=0;});
   var jiHit=wordsWx.filter(function(w){return c.jiWx.indexOf(w)>=0;});
   var html="<h3>一、「"+esc(words)+"」的字面與典故</h3><ul class=\"num\">";
@@ -1681,7 +1699,7 @@ function siziDeepHTML(c,s){
   var envWx=c.xiWx.length?c.xiWx:wordsWx;
   html+="<h3>三、生活中的對照參考</h3><ul class=\"num\">";
   html+="<li><b>方位利好：</b>八字喜用方位是"+(xiDirs.length?xiDirs.join("、"):"未定")+"，四字意象方位是"+(wordDirs.length?wordDirs.join("、"):"不明顯")+"，兩者分開看、不硬湊；以出生地為中心往喜用方向旅遊、發展、置產或求學工作，傳統上較有幫助（參考就好，不必為了方位搬家）。</li>";
-  html+="<li><b>環境偏好：</b>依八字喜用，適合親近"+(envWx.length?envWx.map(function(w){return SIZI_WX_ENV[w];}).join("，或"):"讓你心情放鬆")+"的地方"+(xiHit.length?"，這也呼應「"+esc(words)+"」帶喜用的意象":"；這是喜用環境，不一定等於四字本身的意象")+"；住得舒服、心定得下來，運就順一半。</li></ul>";
+  html+="<li><b>環境偏好：</b>依八字喜用，適合親近"+(envWx.length?envWx.map(function(w){return SIZI_WX_ENV[w];}).join("，或"):"讓你心情放鬆的地方")+""+(xiHit.length?"，這也呼應「"+esc(words)+"」帶喜用的意象":"；這是喜用環境，不一定等於四字本身的意象")+"；住得舒服、心定得下來，運就順一半。</li></ul>";
   var siziImpact=[];
   siziImpact.push("影響：這句「"+words+"」點的是你人生的主畫面"
     +(xiHit.length?"，而且帶你喜用的"+xiHit.join("、")+"，往這類環境與方向靠，比較省力":"")
@@ -2179,7 +2197,7 @@ function buildReading(c){
       var curSS=shiShen(c.dayP.g,cur.g);
       sj.push({t:"目前走"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"），天干十神是"+curSS+"：這十年主題偏向"+SS_PLAIN[curSS].split("：")[1]+"。",b:"大運順逆與起運計算"});
     }else sj.push({t:"目前尚未起運或已過第十步大運，以流年為主參考。",b:"起運歲數"+c.dayun.startText});
-    sj.push({t:"起運年齡約"+c.dayun.startText+"（"+c.dayun.startDateText+"前後），之後每十年換一步大運，節奏圖在下方。",b:"出生到"+(c.dayun.forward?"下一個":"上一個")+"節氣"+c.dayun.targetJie.name+"距離換算"});
+    sj.push({t:"起運年齡約"+c.dayun.startText+"（"+c.dayun.startDateText+"前後），之後每十年換一步大運，節奏圖見上方大運區。",b:"出生到"+(c.dayun.forward?"下一個":"上一個")+"節氣"+c.dayun.targetJie.name+"距離換算"});
   }else sj.push({t:"選了性別後可以看大運與時機。",b:"大運順逆需要性別"});
   var nowY=currentGzYear(),ln=liunian(nowY);
   sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_PLAIN[shiShen(c.dayP.g,ln.g)].split("：")[1]+"。",b:"流年干支以立春換年"});
@@ -2262,7 +2280,8 @@ return it.key+"（"+pillarText(it.p)+"）地支"+ZHI[it.p.z]+"落空亡，影響
 }else{
 t+="\u3010落哪柱\u3011你的年、月、日、時四柱地支都沒有落空亡（日支本來就不會落自己那旬的空亡），命盤本身空亡影響輕，主要注意流年落空亡的年份就好。";
 }
-var kongWx=c.kong.map(function(z){return ZHI_WX[z];});
+var kongWx=[]; /* 空亡兩支同屬一個五行（如寅、卯皆木）只列一次，不寫「木、木」 */
+c.kong.forEach(function(z){var w=ZHI_WX[z];if(kongWx.indexOf(w)<0)kongWx.push(w);});
 var xiKong=kongWx.filter(function(w){return c.xiWx.indexOf(w)>=0;});
 var jiKong=kongWx.filter(function(w){return c.jiWx.indexOf(w)>=0;});
 if(xiKong.length)t+="空亡地支五行帶喜用"+xiKong.join("、")+"：喜用的好處會打一點折，順的時候要主動落實、存下來，不要等它自己來。";
@@ -3608,7 +3627,7 @@ function renderBazi(c,inp,keepXi){
   /* 第一眼先給命主看得懂的結論與影響，專業表格收合在後 */
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
   html+=impactBoxHTML("影響與注意事項（先看這個）",baziImpactItems(c));
-  html+='<p class="note">下面是命盤本身：四柱就是出生年、月、日、時各一組天干地支，共八個字，所以叫八字。表格與論述都收合好了，想看再點開。</p>';
+  html+='<p class="note">下面是命盤本身：四柱就是出生年、月、日、時各一組天干地支，共八個字，所以叫八字。<span class="op-hint">表格與論述都收合好了，想看再點開。</span></p>';
   html+=wxLegendHTML();
   html+='<div class="pillars">'+c.pillars.map(function(it){return pillarCard(it,c);}).join("")
     +(c.hourP?"":'<div class="pillar"><div class="pt">時柱</div><div class="ss">未知</div><div class="gz">？？</div><div class="hid">不知道時辰<br>不編造<br>長生／納音未知</div></div>')
@@ -3661,7 +3680,7 @@ function renderBazi(c,inp,keepXi){
     if(hit.length===3)relLines.push("地支三合："+s[3]);
     else if(hit.length===2)relLines.push("地支半合："+hit.map(function(z){return ZHI[z];}).join("")+"（"+s[3]+"缺一）");
   });
-  html+='<p class="note">干支合沖刑害（四柱之間互相牽引或衝突的關係）：'+(relLines.length?"有"+relLines.length+"組，點開看細節。":"沒有明顯的合沖刑害，相對平穩。")+"</p>";
+  html+='<p class="note">干支合沖刑害（四柱之間互相牽引或衝突的關係）：'+(relLines.length?"有"+relLines.length+'組<span class="op-hint">，點開看細節</span>。':"沒有明顯的合沖刑害，相對平穩。")+"</p>";
   if(relLines.length)html+='<details class="lunshu"><summary>干支合沖刑害 <span class="lunshu-hint">點開看 ▾</span></summary>'
     +'<p class="note">合是牽引、沖是變動、刑害是小摩擦；有沖刑不代表不好，代表那方面需要溝通與空間。</p>'
     +numbered(relLines.map(function(t){return {t:t};}))
@@ -3677,8 +3696,8 @@ function renderBazi(c,inp,keepXi){
   html+="</div>";
   /* 命盤論述：先結論，論述收合 */
   html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title" aria-expanded="false" data-hint-closed="點開看完整版 ▾" data-hint-open="點一下收合 ▴">命盤論述 <span class="fold-hint">點開看完整版 ▾</span></button>';
-  html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
-  html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。有金色底線的術語，每一處都能點開看一句白話。</p>';
+  html+='<p class="lunshu-conclusion bz-conclusion-dup">'+baziConclusion(c)+"</p>";
+  html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。<span class="op-hint">有金色底線的術語，每一處都能點開看一句白話。</span></p>';
   html+='<div class="fold-body" hidden>'+numbered(buildLunshu(c),true)
     +'<button class="btn2" type="button" data-fold-close="1">收合命盤論述</button></div>';
   html+='<p class="note">論述是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
@@ -3747,15 +3766,15 @@ function renderBazi(c,inp,keepXi){
     /* 流年 */
     var nowY=currentGzYear();
     html+="<h3>"+termBtn("流年")+"查詢（看某一年）</h3>";
-    html+='<p class="note">流年是每一年的主題，疊在大運上看。填年份（例如 '+nowY+'），看那一年幾歲、主題偏向什麼。</p>';
+    html+='<p class="note">流年是每一年的主題，疊在大運上看。<span class="op-hint">填年份（例如 '+nowY+'），看那一年幾歲、主題偏向什麼。</span></p>';
     html+='<div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">'
       +'<div class="field"><label for="ln-year">年份</label><input type="number" class="yr" id="ln-year" value="'+(bzLnYear||nowY)+'"></div>'
-      +'<button class="btn2" type="button" id="ln-go">看這一年</button></div><div id="ln-out"></div>';
+      +'<button class="btn2 export-hide" type="button" id="ln-go">看這一年</button></div><div id="ln-out"></div>';
     html+="</div>";
   }
   /* 解讀：先結論，分項論述收合 */
   html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title" aria-expanded="false" data-hint-closed="點開看分項逐條 ▾" data-hint-open="點一下收合 ▴">白話解讀（性格・事業・財運・感情・健康・時機） <span class="fold-hint">點開看分項逐條 ▾</span></button>';
-  html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
+  html+='<p class="lunshu-conclusion bz-conclusion-dup">'+baziConclusion(c)+"</p>";
   html+='<div class="fold-body" hidden>';
   var secCaution={"性格":"注意事項：個性沒有好壞，過頭才是問題；最旺的那股力量用在對的地方是本錢，用錯地方就傷人傷己。",
     "事業":"注意事項：選環境比選頭銜重要；跟自己底子不合的工作，拚再久也累，先確認這條路適不適合再投入。",
@@ -3770,7 +3789,7 @@ function renderBazi(c,inp,keepXi){
   html+='<button class="btn2" type="button" data-fold-close="1">收合白話解讀</button></div>';
   html+='<p class="note">參考解讀，不是定論。重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
-  html+='<div class="card"><div class="flexbtns">'
+  html+='<div class="card export-hide"><div class="flexbtns">'
     +'<button class="btn2" type="button" id="bz-save">儲存這張命盤</button>'
     +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p></div>';
   $("out-bz").innerHTML=html;
@@ -9305,6 +9324,32 @@ function exportSlimZw(clone){
         "每顆星的基本星力分主什麼、好處、壞處、落此宮影響。");
   }
 }
+/* 八字匯出裡講操作方式的句子，改成單純指向（術語按鈕會切碎文字節點，分段替換）；
+   匯出複本與直接列印原頁面共用同一份，網頁畫面原文不動 */
+var BZ_EXPORT_TEXT_FIXES=[
+  [/點上方「/g,"見上方命盤區「"],
+  [/」標題條，表和論述一起展開逐個講/g,"」表與論述，逐個講"],
+  [/用上方按鈕手動修正即可/g,"可回網頁版手動修正"]
+];
+function exportSlimBz(clone){
+  /* 八字匯出整理（只動匯出複本，網頁畫面照舊）：
+     一句話結論在命盤、命盤論述、白話解讀重複三次，匯出只留最上方第一份；
+     點擊提示句已由 export-hide／op-hint 拿掉，這裡再把論述裡的操作句改成指向。 */
+  clone.querySelectorAll(".bz-conclusion-dup").forEach(function(el){el.remove();});
+  var seen={};
+  clone.querySelectorAll(".lunshu-conclusion").forEach(function(el){
+    var t=exportTxt(el);
+    if(t.indexOf("一句話結論：你是")===0){
+      if(seen[t])el.remove();else seen[t]=1;
+    }
+  });
+  var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),node;
+  while((node=walker.nextNode())){
+    var v=node.nodeValue;
+    BZ_EXPORT_TEXT_FIXES.forEach(function(f){v=v.replace(f[0],f[1]);});
+    if(v!==node.nodeValue)node.nodeValue=v;
+  }
+}
 function exportFilteredCombo(){
   /* 匯出用的吉祥筆畫組合：一律照畫面上那組喜用重新套「八字喜用過濾」再印，
      不直接複製畫面清單——畫面沒勾過濾、或清單是舊的，未過濾的忌神組合（如金、土）
@@ -9347,8 +9392,9 @@ function exportApplyComboFilter(clone){
 function exportCleanClone(src,secId){
   var clone=src.cloneNode(true);
   clone.querySelectorAll("script,style,iframe").forEach(function(el){el.remove();});
-  /* 操作提示（點一下收合、點開看…）匯出不印，網頁畫面照舊 */
-  clone.querySelectorAll(".lunshu-hint,.fold-hint").forEach(function(el){el.remove();});
+  /* 操作提示與互動元件（點一下收合、想看再點開、儲存卡、看這一年、喜用手動切換…）
+     匯出不印，網頁畫面照舊可點、照舊顯示 */
+  clone.querySelectorAll(".lunshu-hint,.fold-hint,.export-hide,.op-hint").forEach(function(el){el.remove();});
   /* 吉祥筆畫組合先換成套過八字喜用過濾的清單，預覽看到的就是印出來的 */
   if(secId==="out-nm")exportApplyComboFilter(clone);
   /* 表單只留內容：輸入框換成填好的值，下拉換成選好的字 */
@@ -9366,7 +9412,7 @@ function exportCleanClone(src,secId){
     form.remove();
   }
   /* 按鈕：術語與星名留文字、組合名字留成標籤，操作按鈕拿掉 */
-  var actionRe=/存檔|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
+  var actionRe=/存檔|儲存|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
   clone.querySelectorAll("button").forEach(function(btn){
     var cls=btn.className||"",txt=(btn.textContent||"").trim();
     if(/zwcell/.test(cls)){
@@ -9412,6 +9458,7 @@ function exportCleanClone(src,secId){
   });
   /* 精簡版面只套匯出複本，網頁原畫面不動 */
   if(secId==="out-mp")exportSlimMp(clone);
+  if(secId==="out-bz")exportSlimBz(clone);
   if(secId==="out-zw")exportSlimZw(clone);
   return clone;
 }
@@ -9467,7 +9514,7 @@ function exportOpenPreview(){
     lab.appendChild(cb);lab.appendChild(document.createTextNode(s.label));
     checks.appendChild(lab);
   });
-  $("export-found").textContent="找到 "+found.length+" 段已算出的分析，已排成精簡版面（總覽一頁、每位成員約一頁，長篇說明不印）。確認內容後按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」；不想匯出的段落可以先取消勾選。";
+  $("export-found").textContent="找到 "+found.length+" 段（精簡版面），勾選要匯出的段落；列印時選「另存為 PDF」。";
   $("export-msg").textContent="";
   var pdfBtn=$("export-pdf-btn");pdfBtn.disabled=false;pdfBtn.textContent="列印／存成 PDF";
   var htmlBtn=$("export-html-btn");htmlBtn.disabled=false;htmlBtn.textContent="下載預覽檔（HTML）";
@@ -9609,10 +9656,10 @@ function exportPrintPDF(){
     btn.disabled=true;btn.textContent="開啟列印中…";
     msg.textContent="正在開啟系統列印畫面，請選「另存為 PDF」存檔。";
     window.print();
-    msg.textContent="已開啟系統列印畫面：選「另存為 PDF」就能存檔。若沒跳出畫面，改按「下載預覽檔（HTML）」。";
+    msg.textContent="已開啟系統列印畫面，選「另存為 PDF」存檔；沒跳出就改按「下載預覽檔」。";
   }catch(e){
     restore();
-    msg.textContent="這個畫面開不了系統列印。改按「下載預覽檔（HTML）」，點開後再用瀏覽器列印存 PDF。";
+    msg.textContent="開不了系統列印，改按「下載預覽檔（HTML）」。";
   }
   /* 按鈕立刻恢復，不等 afterprint：列印畫面還開著也不會卡住按鈕 */
   btn.disabled=false;btn.textContent="列印／存成 PDF";
@@ -9650,14 +9697,14 @@ function exportDownloadHTML(){
     document.body.appendChild(a);
     a.click();
     a.remove();
-    msg.textContent="預覽檔（HTML）已開始下載，點開就能看全部分析；沒看到下載的話再按一次，或改按「列印／存成 PDF」。";
+    msg.textContent="預覽檔已開始下載，沒看到再按一次。";
   }catch(e){
     /* 備路：新分頁開啟預覽內容（同一份勾選段落），在那邊存檔或列印存 PDF */
     var opened=null;
     try{if(url)opened=window.open(url,"_blank");}catch(e2){}
     msg.textContent=opened
-      ?"直接下載沒成功，已在新分頁開啟預覽內容，在那邊存檔或列印存 PDF 都可以。"
-      :"預覽檔產生失敗。改按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」。";
+      ?"已在新分頁開啟預覽內容，可在那邊存檔或列印。"
+      :"預覽檔產生失敗，改按「列印／存成 PDF」。";
   }
   btn.disabled=false;btn.textContent="下載預覽檔（HTML）";
   if(url)setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},60000);
@@ -9683,6 +9730,18 @@ if(typeof window!=="undefined"){
       }
     }
     printKeFix=[];
+    var bzOut=$("out-bz");
+    if(bzOut){
+      var bzWalker=document.createTreeWalker(bzOut,NodeFilter.SHOW_TEXT),bzNode;
+      while((bzNode=bzWalker.nextNode())){
+        var bzV=bzNode.nodeValue;
+        BZ_EXPORT_TEXT_FIXES.forEach(function(f){bzV=bzV.replace(f[0],f[1]);});
+        if(bzV!==bzNode.nodeValue){
+          printKeFix.push({node:bzNode,orig:bzNode.nodeValue});
+          bzNode.nodeValue=bzV;
+        }
+      }
+    }
     document.querySelectorAll("details.mp-layer-detail p.note").forEach(function(p){
       var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;
       while((n=walker.nextNode())){
@@ -9803,7 +9862,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone72</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone73</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
