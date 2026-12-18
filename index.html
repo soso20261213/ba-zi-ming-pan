@@ -875,6 +875,11 @@ function shiShen(dayGan,otherGan){
 }
 var SS_GROUP={"比肩":"比劫","劫財":"比劫","食神":"食傷","傷官":"食傷","偏財":"財","正財":"財","七殺":"官殺","正官":"官殺","偏印":"印","正印":"印"};
 var SS_PLAIN={"比肩":"和自己同類的力量：自主、朋友、同輩","劫財":"和自己同類但較競爭：合夥、爭取、也要防破財","食神":"自己生出去的：表達、才華、享受、福氣","傷官":"自己生出去但較銳利：聰明、表現、也容易頂撞規則","偏財":"自己能掌握的流動財：機會財、生意、父親緣","正財":"自己能掌握的穩定財：薪水、儲蓄、務實","七殺":"管束自己的壓力：挑戰、權威、危機處理","正官":"管束自己的規則：名聲、職位、自律","偏印":"滋養自己但偏門：直覺、特殊專長、想得多","正印":"滋養自己的正統力量：學習、長輩、保護"};
+/* 十神關鍵字分主題用：事業／時機主題用 SS_WORK，感情相處模式用 SS_LOVE，
+   不把「機會財、生意、父親緣」這類事業財運字眼套進配偶宮感情解讀 */
+var SS_WORK={"比肩":"自主、朋友同輩、靠自己打拚","劫財":"競爭、合夥往來、錢財進出要守","食神":"表達才華、享受生活、靠專長生財","傷官":"表現與名氣、想法銳利、要留意頂撞規則","偏財":"機會與人脈、生意往來、錢來得快也要守得住","正財":"穩定收入、務實累積、守成經營","七殺":"壓力與挑戰、承擔責任、危機處理","正官":"制度與名聲、職位責任、自律經營","偏印":"直覺與特殊專長、研究進修、想得多要落實","正印":"學習證照、長輩貴人、靠專業立足"};
+var SS_LOVE={"比肩":"平等相處、像朋友也像戰友，不喜歡被管，彼此留一點空間反而長久","劫財":"熱情直接、敢愛敢爭取，但容易吃醋或跟對方較勁，錢與界線要先講清楚","食神":"溫和體貼、懂享受生活，相處舒服有口福，感情靠日常照顧慢慢累積","傷官":"聰明有魅力、反應快話也多，但嘴快容易傷人，吵架先停三秒、話留三分","偏財":"浪漫大方、人緣與異性緣都不缺，相處熱鬧有情趣；要留意專一與承諾落實，別讓外緣變成誤會","正財":"務實重承諾、想把日子過穩，相處重安全感與生活安排，浪漫記得主動表示","七殺":"強勢有魄力、保護欲強，相處像被帶著走；要留意別把管束當關心，給對方喘息空間","正官":"重名分與規矩、想光明正大定下來，相處有分寸有責任感；要留意別太在意面子、把話悶著","偏印":"細膩敏感、直覺準，需要獨處與精神交流；想太多時直接講，不要讓對方猜","正印":"溫暖照顧人、像家人一樣包容，相處有安全感；要留意別太依賴，或把對方當長輩靠"};
+function uniqList(a){var out=[];(a||[]).forEach(function(x){if(out.indexOf(x)<0)out.push(x);});return out;}
 /* 干支關係表 */
 var GAN_HE=[[0,5,"甲己合土"],[1,6,"乙庚合金"],[2,7,"丙辛合水"],[3,8,"丁壬合木"],[4,9,"戊癸合火"]];
 var ZHI_LIUHE=[[0,1,"子丑合土"],[2,11,"寅亥合木"],[3,10,"卯戌合火"],[4,9,"辰酉合金"],[5,8,"巳申合水"],[6,7,"午未合土"]];
@@ -1305,7 +1310,7 @@ function xiBasisHTML(c){
       +"</td><td>"+fmtXiScore(s.fuyi)+"</td><td>"+fmtXiScore(s.bingyao)
       +"</td><td><b>"+fmtXiScore(s.total)+"</b></td><td>"+judge+(w===d.xiFirst?"★首選":"")+"</td></tr>";
   }).join("");
-  var conclusion="結論先講：你的喜用神是"+d.xiWx.map(function(w){return w+(w===d.xiFirst?"（首選★）":"");}).join("、")
+  var conclusion="結論先講：你的喜用神是"+(d.xiWx.map(function(w){return w+(w===d.xiFirst?"（首選★）":"");}).join("、")||"未定（判定不明顯，需人工確認）")
     +(d.jiWx.length?"，忌神是"+d.jiWx.join("、"):"，沒有明顯忌神")
     +"。這是三個看法一起算的——先看季節冷暖（調候，最優先），再看你身強身弱（扶抑），最後找命盤最大的毛病、能治的就是藥（病藥與格局）。下面逐條講給你聽。";
   var items=[conclusion,
@@ -1632,13 +1637,13 @@ var SIZI_WX_DIR={"木":"東","火":"南","土":"中","金":"西","水":"北"};
 var SIZI_WX_ENV={
 "木":"綠意盎然、樹木多的地方（木）","火":"陽光溫暖、明亮熱鬧的地方（火）",
 "土":"穩重踏實、靠山或近田園的地方（土）","金":"乾淨俐落、秋高氣爽、近山石的地方（金）",
-"水":"近水邊的地方，海邊、湖泊、河邊、溫泉都算（水）"};
+"水":"水邊的地方，海邊、湖泊、河邊、溫泉都算（水）"};
 var SIZI_WX_HEAVY={
-"木":"木很重，個性固執、認定的事不回頭，也容易鑽牛角尖",
-"火":"火很重，脾氣急、想表現，熱情來得快去得也快，要防衝動",
-"土":"土很重，早年跟原生家庭或傳統環境連結深，但容易有一種被綁住、施展不開的沉重感",
-"金":"金很重，講原則、重面子、做事俐落，但容易太硬、傷到人際",
-"水":"水很重，想法多、漂浮不定，適合流動與變化，守在原地反而悶"};
+"木":"個性固執、認定的事不回頭，也容易鑽牛角尖",
+"火":"脾氣急、想表現，熱情來得快去得也快，要防衝動",
+"土":"早年跟原生家庭或傳統環境連結深，但容易有一種被綁住、施展不開的沉重感",
+"金":"講原則、重面子、做事俐落，但容易太硬、傷到人際",
+"水":"想法多、漂浮不定，適合流動與變化，守在原地反而悶"};
 function siziWordsWx(words){
   var out=[];
   if(/吳越|吳江|瀟湘|洞庭|楚天|楚水/.test(words))return ["木","火","水"];
@@ -2158,9 +2163,10 @@ function buildReading(c){
   else if(tgTop==="財")sy.push({t:"適合與錢和市場打交道：業務、經營、投資理財、實業，務實是你最大的本錢。",b:"十神中財最突出"});
   else if(tgTop==="印")sy.push({t:"適合靠學問與專業立足：研究、教育、顧問、文書、證照型工作，越資深越值錢。",b:"十神中印最突出"});
   else sy.push({t:"適合與人合作、靠團隊與人脈發展：合夥、社群、業務開發，朋友就是你的資源。",b:"十神中比劫最突出"});
-  sy.push({t:"月令格局參考是"+c.geju+"。白話說，你做事的「主場風格」偏向"+SS_PLAIN[c.monthSS].split("：")[1]+"這一路。",b:"月令本氣十神為"+c.monthSS});
-  if(c.xiWx.length)sy.push({t:"喜用五行參考："+c.xiWx.map(function(w){return w+(w===c.xiFirst?"（首選）":"");}).join("、")+"。工作環境、行業屬性若帶這些五行，傳統上認為較順；忌神參考："+c.jiWx.join("、")+"，相關情境宜多留心。",
+  sy.push({t:"月令格局參考是"+c.geju+"。白話說，你做事的「主場風格」偏向"+SS_WORK[c.monthSS]+"這一路。",b:"月令本氣十神為"+c.monthSS});
+  if(c.xiWx.length)sy.push({t:"喜用五行參考："+c.xiWx.map(function(w){return w+(w===c.xiFirst?"（首選）":"");}).join("、")+"。工作環境、行業屬性若帶這些五行，傳統上認為較順；"+(c.jiWx.length?"忌神參考："+c.jiWx.join("、")+"，相關情境宜多留心。":"無明顯忌神，不必特別迴避哪一類情境。"),
     b:c.xiManual?"手動設定喜用":(c.strength+"，調候優先、扶抑與病藥並看推得"+(c.xiDetail&&c.xiDetail.lowConfidence?"（喜用需人工確認）":""))});
+  else sy.push({t:"喜用五行還沒定下來（判定不明顯、需人工確認），工作環境先以喜歡、做得久為準；"+(c.jiWx.length?"忌神參考："+c.jiWx.join("、")+"，相關情境宜多留心。":"無明顯忌神，不必特別迴避哪一類情境。"),b:"喜用未定"});
   secs.push({title:"事業",items:sy});
   /* 財運 */
   var cy=[];
@@ -2175,7 +2181,7 @@ function buildReading(c){
   var spouseSS=c.birth.gender==="男"?"財":(c.birth.gender==="女"?"官殺":"");
   var dayBranchMain=CANG_MAP[c.dayP.z][0][0];
   var dayBranchSS=shiShen(c.dayP.g,dayBranchMain);
-  gq.push({t:"日支（配偶宮）坐"+ZHI[c.dayP.z]+"，本氣十神是"+dayBranchSS+"。白話說，你在親密關係裡的相處模式偏向："+SS_PLAIN[dayBranchSS].split("：")[1]+"。",b:"日支"+ZHI[c.dayP.z]+"藏"+GAN[dayBranchMain]});
+  gq.push({t:"日支（配偶宮）坐"+ZHI[c.dayP.z]+"，本氣十神是"+dayBranchSS+"。白話說，你在親密關係裡的相處模式偏向："+SS_LOVE[dayBranchSS]+"。",b:"日支"+ZHI[c.dayP.z]+"藏"+GAN[dayBranchMain]});
   if(!spouseSS)gq.push({t:"還沒選性別，配偶星先不預設：男命看財星（整組合計"+(g["財"]||0).toFixed(1)+"）、女命看官殺（整組合計"+(g["官殺"]||0).toFixed(1)+"）。選了性別後，會照你的性別判斷感情緣分。",b:"配偶星男看財星、女看官殺"});
   else if((g[spouseSS]||0)>=1.5)gq.push({t:"配偶星整組明顯（正偏意義不同，這裡只看緣分強弱），感情緣分不缺，適合認真經營；對象多半在工作或日常圈子裡出現。",b:"十神"+spouseSS+"合計"+g[spouseSS].toFixed(1)});
   else if((g[spouseSS]||0)>0)gq.push({t:"配偶星整組有但不旺，感情宜慢不宜急，細水長流比一見鍾情更合適你。",b:"十神"+spouseSS+"合計"+g[spouseSS].toFixed(1)});
@@ -2195,12 +2201,12 @@ function buildReading(c){
     var cur=c.dayun.steps.filter(function(s){return s.cur;})[0];
     if(cur){
       var curSS=shiShen(c.dayP.g,cur.g);
-      sj.push({t:"目前走"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"），天干十神是"+curSS+"：這十年主題偏向"+SS_PLAIN[curSS].split("：")[1]+"。",b:"大運順逆與起運計算"});
+      sj.push({t:"目前走"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"），天干十神是"+curSS+"：這十年主題偏向"+SS_WORK[curSS]+"。",b:"大運順逆與起運計算"});
     }else sj.push({t:"目前尚未起運或已過第十步大運，以流年為主參考。",b:"起運歲數"+c.dayun.startText});
     sj.push({t:"起運年齡約"+c.dayun.startText+"（"+c.dayun.startDateText+"前後），之後每十年換一步大運，節奏圖見上方大運區。",b:"出生到"+(c.dayun.forward?"下一個":"上一個")+"節氣"+c.dayun.targetJie.name+"距離換算"});
   }else sj.push({t:"選了性別後可以看大運與時機。",b:"大運順逆需要性別"});
   var nowY=currentGzYear(),ln=liunian(nowY);
-  sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_PLAIN[shiShen(c.dayP.g,ln.g)].split("：")[1]+"。",b:"流年干支以立春換年"});
+  sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln.g)]+"。",b:"流年干支以立春換年"});
   secs.push({title:"時機",items:sj});
   return secs;
 }
@@ -2315,7 +2321,7 @@ function baziConclusion(c){
     +"。整體"+c.strength+"，人生主軸偏向<b>"+topPlain+"</b>"
     +(c.xiWx.length?"，對你有幫助的五行是<b>"+c.xiWx.join("、")+"</b>":"")
     +(cur?"。目前走<b>"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"）</b>":"")
-    +"，目前流年"+nowY+"年主題偏向"+SS_PLAIN[lnSS].split("：")[1]+"。";
+    +"，目前流年"+nowY+"年主題偏向"+SS_WORK[lnSS]+"。";
 }
 function baziImpactItems(c){
   var items=[];
@@ -2332,7 +2338,7 @@ function baziImpactItems(c){
   if(c.dayun){
     var cur=c.dayun.steps.filter(function(s){return s.cur;})[0];
     if(cur){var curSS=shiShen(c.dayP.g,cur.g);
-      items.push("目前階段影響："+dayunYearText(cur)+"（"+dayunAgeText(cur)+"）走"+pillarText(cur)+"大運，這十年主題偏向"+SS_PLAIN[curSS].split("：")[1]+"，順著這個主題安排事業與生活比較省力，逆著做會特別累。");}
+      items.push("目前階段影響："+dayunYearText(cur)+"（"+dayunAgeText(cur)+"）走"+pillarText(cur)+"大運，這十年主題偏向"+SS_WORK[curSS]+"，順著這個主題安排事業與生活比較省力，逆著做會特別累。");}
   }
   /* 注意事項：照實講要防什麼，不講好聽話 */
   var warns=[];
@@ -2395,20 +2401,20 @@ function buildLunshu(c){
     var dyText="【大運與流年重點】大運是約每十年換一次的人生階段（像十年一個主題），流年是每一年的主題，疊在大運上看。你約"+c.dayun.startText+"起運（"+c.dayun.startDateText+"前後），"+(c.dayun.forward?"順行":"逆行")+"。";
     if(curIdx>=0){
       var cur=c.dayun.steps[curIdx],curSS=shiShen(c.dayP.g,cur.g);
-      dyText+="目前走"+pillarText(cur)+"大運："+dayunYearText(cur)+"・"+dayunAgeText(cur)+"，天干十神是"+curSS+"，這十年主題偏向"+SS_PLAIN[curSS].split("：")[1]+"。";
+      dyText+="目前走"+pillarText(cur)+"大運："+dayunYearText(cur)+"・"+dayunAgeText(cur)+"，天干十神是"+curSS+"，這十年主題偏向"+SS_WORK[curSS]+"。";
       if(curIdx+1<c.dayun.steps.length){var nx=c.dayun.steps[curIdx+1],nxSS=shiShen(c.dayP.g,nx.g);
-        dyText+="下一步"+pillarText(nx)+"大運："+dayunYearText(nx)+"・"+dayunAgeText(nx)+"，主題轉向"+SS_PLAIN[nxSS].split("：")[1]+"，可以提前佈局。";}
+        dyText+="下一步"+pillarText(nx)+"大運："+dayunYearText(nx)+"・"+dayunAgeText(nx)+"，主題轉向"+SS_WORK[nxSS]+"，可以提前佈局。";}
     }else dyText+="目前尚未起運或已過第十步大運，以流年為主參考。";
     var nowY=currentGzYear();
     [nowY,nowY+1].forEach(function(y){
       var ln=liunian(y),ss=shiShen(c.dayP.g,ln.g);
-      dyText+=y+"年（約"+(y-c.birth.solar.y)+"歲）流年"+pillarText(ln)+"，天干十神"+ss+"，該年主題偏向"+SS_PLAIN[ss].split("：")[1]
+      dyText+=y+"年（約"+(y-c.birth.solar.y)+"歲）流年"+pillarText(ln)+"，天干十神"+ss+"，該年主題偏向"+SS_WORK[ss]
         +(c.xiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬忌神，宜穩紮穩打":""))+"。";
     });
     items.push({t:dyText,b:"大運順逆與起運計算、流年以立春換年"});
   }else{
     var nowY2=currentGzYear(),ln2=liunian(nowY2);
-    items.push({t:"【大運與流年重點】大運需要性別才能排（順逆不同），選了性別後這裡會講目前十年階段。目前流年"+nowY2+"年"+pillarText(ln2)+"，天干十神是"+shiShen(c.dayP.g,ln2.g)+"，今年主題偏向"+SS_PLAIN[shiShen(c.dayP.g,ln2.g)].split("：")[1]+"。",
+    items.push({t:"【大運與流年重點】大運需要性別才能排（順逆不同），選了性別後這裡會講目前十年階段。目前流年"+nowY2+"年"+pillarText(ln2)+"，天干十神是"+shiShen(c.dayP.g,ln2.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln2.g)]+"。",
       b:"流年以立春換年"});
   }
   return items;
@@ -2423,7 +2429,7 @@ function ssLunshuHTML(c){
   var present=SS_ORDER.filter(function(k){return pos[k].count>0;});
   var absent=SS_ORDER.filter(function(k){return pos[k].count===0;});
   var top=present.slice().sort(function(a,b){return pos[b].count-pos[a].count;})[0];
-  var html='<p class="lunshu-conclusion">十神結論：你命裡最明顯的是<b>'+top+'</b>（'+SS_PLAIN[top].split("：")[1]+'）；十神共有'
+  var html='<p class="lunshu-conclusion">十神結論：你命裡最明顯的是<b>'+top+'</b>（'+SS_WORK[top]+'）；十神共有'
     +present.length+'種出現'+(absent.length?"，沒有的是"+absent.join("、")+"（沒有不代表不好，大運流年走到時會帶來）":"，十種都有")+'。上表在看「每個字跟你的關係」，下面論述逐個講它對性格、事業、財運、感情的影響。</p>';
   var items=SS_ORDER.map(function(k){
     var p=pos[k],d=SS_DETAIL[k];
@@ -2479,7 +2485,7 @@ function buildHepan(a,b,rel){
   items.push({t:relText(yearRel,"年支（年柱生肖，立春換年；與嫻嫻派農曆生肖可能不同）"+ZHI[a.yearP.z]+"（"+a.shengxiao+"）與"+ZHI[b.yearP.z]+"（"+b.shengxiao+"）"),b:"地支合沖刑害破與三合半合表"});
   /* 十神互動 */
   var ssAB=shiShen(a.dayP.g,b.dayP.g),ssBA=shiShen(b.dayP.g,a.dayP.g);
-  items.push({t:"十神互動：在"+A+"眼中，"+B+"像「"+ssAB+"」（"+SS_PLAIN[ssAB].split("：")[1]+"）；在"+B+"眼中，"+A+"像「"+ssBA+"」（"+SS_PLAIN[ssBA].split("：")[1]+"）。看懂彼此的角色，溝通就順。",b:"以各自日主看對方日干"});
+  items.push({t:"十神互動：在"+A+"眼中，"+B+"像「"+ssAB+"」，相處模式偏向："+SS_LOVE[ssAB]+"；在"+B+"眼中，"+A+"像「"+ssBA+"」，相處模式偏向："+SS_LOVE[ssBA]+"。看懂彼此的角色，溝通就順。",b:"以各自日主看對方日干"});
   /* 大運節奏 */
   if(a.dayun&&b.dayun){
     var ca=a.dayun.steps.filter(function(s){return s.cur;})[0];
@@ -3688,7 +3694,7 @@ function renderBazi(c,inp,keepXi){
   /* 排盤依據 */
   html+='<details><summary>排盤依據（點開核對）</summary><ol class="num">'
     +"<li>出生地標準時間："+b.wallText+"（"+esc(b.tzName)+"）"+(b.corrNote?"；"+esc(b.corrNote)+"，校正後 "+b.effWallText:"")+"。</li>"
-    +"<li>年柱："+c.gzYear+" 年立春交節約 "+fmtInstantLocal(c.lichun,b.offset)+"（出生地時間，天文近似計算），出生在立春"+(b.effUtc<c.lichun?"前，屬前一年":"後")+"，年柱 "+pillarText(c.yearP)+"。</li>"
+    + "<li>年柱："+b.effWall.getUTCFullYear()+" 年立春交節約 "+fmtInstantLocal(c.lichun,b.offset)+"（出生地時間，天文近似計算），出生在立春"+(b.effUtc<c.lichun?"前，屬前一年干支（"+c.gzYear+" 年）":"後")+"，年柱 "+pillarText(c.yearP)+"。</li>"
     +"<li>月柱：出生時最近的節是"+c.curJie.name+"（約 "+fmtInstantLocal(c.curJie.t,b.offset)+"），月支"+ZHI[c.monthP.z]+"，依五虎遁月干"+GAN[c.monthP.g]+"，月柱 "+pillarText(c.monthP)+"。</li>"
     +"<li>日柱："+(c.rolled?"23:00 後換日，":"")+"以 "+c.dayDate.y+"-"+c.dayDate.m+"-"+c.dayDate.d+" 計算，日柱 "+pillarText(c.dayP)+"。</li>"
     +(c.hourP?"<li>時柱："+pad(b.effWall.getUTCHours())+":"+pad(b.effWall.getUTCMinutes())+" 為"+ZHI[c.hourP.z]+"時，依五鼠遁時干"+GAN[c.hourP.g]+"，時柱 "+pillarText(c.hourP)+"。</li>":"<li>時柱：不知道時辰，不排。</li>")
@@ -3712,9 +3718,9 @@ function renderBazi(c,inp,keepXi){
     html+='<p class="note">大運是約每十年換一次的人生階段，每一步有自己的主題。約 <b>'+d.startText+"</b> 起運（"+d.startDateText+" 前後，"+(d.forward?"順行":"逆行")+"）。</p>";
     if(curStep){
       var curSS2=shiShen(c.dayP.g,curStep.g);
-      html+='<p class="lunshu-conclusion">目前走<b>'+pillarText(curStep)+'大運</b>：<b>'+dayunYearText(curStep)+"・"+dayunAgeText(curStep)+'</b>，這十年主題偏向'+SS_PLAIN[curSS2].split("：")[1]+"。";
+      html+='<p class="lunshu-conclusion">目前走<b>'+pillarText(curStep)+'大運</b>：<b>'+dayunYearText(curStep)+"・"+dayunAgeText(curStep)+'</b>，這十年主題偏向'+SS_WORK[curSS2]+"。";
       if(curIdx+1<d.steps.length){var nxStep=d.steps[curIdx+1];
-        html+="下一步<b>"+pillarText(nxStep)+"大運</b>："+dayunYearText(nxStep)+"・"+dayunAgeText(nxStep)+"，主題轉向"+SS_PLAIN[shiShen(c.dayP.g,nxStep.g)].split("：")[1]+"。";}
+        html+="下一步<b>"+pillarText(nxStep)+"大運</b>："+dayunYearText(nxStep)+"・"+dayunAgeText(nxStep)+"，主題轉向"+SS_WORK[shiShen(c.dayP.g,nxStep.g)]+"。";}
       html+="</p>";
     }else html+='<p class="lunshu-conclusion">目前尚未起運或已過第十步大運，以流年為主參考。</p>';
     html+='<details><summary>起運算法（點開）</summary><ol class="num">'
@@ -3727,7 +3733,7 @@ function renderBazi(c,inp,keepXi){
     html+='<p class="note">這張表在看：你一生十步大運各是哪十年、幾歲到幾歲、主題是什麼。紅色標示的是目前走的這一步。</p>';
     html+="<table><tr><th>大運</th><th>這十年主題（十神）</th><th>年份</th><th>歲數</th></tr>";
     d.steps.forEach(function(s){
-      html+='<tr'+(s.cur?' class="cur"':"")+'><td><b class="big">'+gzSpan(s)+"</b> "+wxSpan(GAN_WX[s.g],GAN_WX[s.g])+wxSpan(ZHI_WX[s.z],ZHI_WX[s.z])+(s.cur?' <span class="cur-badge">目前</span>':"")+"</td><td>"+shiShen(c.dayP.g,s.g)+"／"+shiShen(c.dayP.g,CANG_MAP[s.z][0][0])+"<br><span class=\"note\">"+SS_PLAIN[shiShen(c.dayP.g,s.g)].split("：")[1]+"</span></td><td><b>"+dayunYearText(s)+"</b></td><td><b>"+dayunAgeText(s)+"</b></td></tr>";
+      html+='<tr'+(s.cur?' class="cur"':"")+'><td><b class="big">'+gzSpan(s)+"</b> "+wxSpan(GAN_WX[s.g],GAN_WX[s.g])+wxSpan(ZHI_WX[s.z],ZHI_WX[s.z])+(s.cur?' <span class="cur-badge">目前</span>':"")+"</td><td>"+shiShen(c.dayP.g,s.g)+"／"+shiShen(c.dayP.g,CANG_MAP[s.z][0][0])+"<br><span class=\"note\">"+SS_WORK[shiShen(c.dayP.g,s.g)]+"</span></td><td><b>"+dayunYearText(s)+"</b></td><td><b>"+dayunAgeText(s)+"</b></td></tr>";
     });
     html+="</table>";
     html+='<button class="btn2" type="button" data-close="details">收合大運表</button></details>';
@@ -3801,11 +3807,11 @@ function renderBazi(c,inp,keepXi){
       var rels=branchRelations(ln.z,c.dayP.z);
       var xiNote=c.xiWx.indexOf(GAN_WX[ln.g])>=0?"天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[ln.g])>=0?"天干五行屬忌神，宜穩紮穩打":"天干五行中性");
       $("ln-out").innerHTML=numbered([
-        {h:y+"年（約"+(y-c.birth.solar.y)+"歲）流年<b class=\"big\">"+gzSpan(ln)+"</b>（"+wxSpan(GAN_WX[ln.g],GAN_WX[ln.g])+wxSpan(ZHI_WX[ln.z],ZHI_WX[ln.z])+"，生肖"+SHENGXIAO[ln.z]+"），天干十神是"+ss+"：這一年主題偏向"+esc(SS_PLAIN[ss].split("：")[1])+"。",b:"流年以立春換年"},
-        {t:xiNote+"。",b:"喜用"+(c.xiWx.join("、")||"未定")+"、忌神"+(c.jiWx.join("、")||"未定")},
+        {h:y+"年（約"+(y-c.birth.solar.y)+"歲）流年<b class=\"big\">"+gzSpan(ln)+"</b>（"+wxSpan(GAN_WX[ln.g],GAN_WX[ln.g])+wxSpan(ZHI_WX[ln.z],ZHI_WX[ln.z])+"，生肖"+SHENGXIAO[ln.z]+"），天干十神是"+ss+"：這一年主題偏向"+esc(SS_WORK[ss])+"。",b:"流年以立春換年"},
+        {t:xiNote+"。",b:"喜用"+(c.xiWx.join("、")||"未定")+"、忌神"+(c.jiWx.join("、")||"無明顯忌神")},
         {t:rels.length?("流年地支與日支"+rels.join("、")+"，感情與生活面留意溝通與變動。"):"流年地支與日支無明顯合沖，相對平穩。",b:"地支關係表"},
         {t:(c.kong.indexOf(ln.z)>=0
-          ?("注意："+y+"年流年地支"+ZHI[ln.z]+"落你的空亡（"+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"），是空亡年：這年主題"+SS_PLAIN[ss].split("：")[1]+"容易打折、計畫容易落空或變卦。注意事項：重大投資、簽約、借錢、合夥不要押滿，承諾白紙黑字，好事不要先講滿；適合學習進修、整理舊事、把基礎打好；好事打折的同時壞事也減輕，把事情做實就能補回來。")
+          ?("注意："+y+"年流年地支"+ZHI[ln.z]+"落你的空亡（"+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"），是空亡年：這年主題"+SS_WORK[ss]+"容易打折、計畫容易落空或變卦。注意事項：重大投資、簽約、借錢、合夥不要押滿，承諾白紙黑字，好事不要先講滿；適合學習進修、整理舊事、把基礎打好；好事打折的同時壞事也減輕，把事情做實就能補回來。")
           :(y+"年流年地支"+ZHI[ln.z]+"不是你的空亡（空亡是"+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"），這年不用特別防空亡打折。")),
          b:"空亡依日柱所在旬"}],true);
     };
@@ -4081,7 +4087,7 @@ var lines=[];
 lines.push({label:"重點",html:'<span class="zw-pal-title">【'+p.name+"】力量"+n.level+"</span>・"+esc(ZW_PALACE_PLAIN[p.name])
 +(p.isShen?"・身宮在這":"")});
 if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看好壞"});
-else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+zwChips(z,opp,zwNames(opp,"main"),"main")+"力量打折、較受環境與對方影響"});
+else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"（對宮也無主星）")+"力量打折、較受環境與對方影響"});
 lines.push({label:"吉星",html:base.aux.length?zwChips(z,p,base.aux,"aux")+"加分，有人幫、托起主星":"無，沒有貴人加分"});
 var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
 lines.push({label:"煞星",html:shaPlain.length?zwChips(z,p,shaPlain,"sha")+"扣分，脾氣衝突波折，做事先停三秒":"無，相對平順"});
@@ -5274,27 +5280,27 @@ function nmBaziVerdictHTML(res,ctx){
   else{word="平平";color="#7d6444";}
   var p="";
   if(ctx.xiManual){
-    p+="依你手動設定的喜用五行：喜"+xi.join("、")+"、忌"+ji.join("、")
+    p+="依你手動設定的喜用五行：喜"+xi.join("、")+(ji.length?"、忌"+ji.join("、"):"、無明顯忌神")
       +(xi.length>1?"，其中以"+first+"為先":"")
       +"。手動設定優先於自動制定，你選的方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」只作提醒，剖析照手動喜用算。";
   }else if(ctx.bazi){
-    p+="你的八字喜用神是"+ctx.xiWx.join("、")+"、忌"+(ctx.jiWx||[]).join("、")+"（固定不動，僅供對照）"
+    p+="你的八字喜用神是"+ctx.xiWx.join("、")+((ctx.jiWx||[]).length?"、忌"+ctx.jiWx.join("、"):"、無明顯忌神")+"（固定不動，僅供對照）"
       +"；姓名學可以依目的取捨，你選的方向是「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」，依這個方向制定的姓名取向喜用是"+xi.join("、")
       +(xi.length>1?"，其中以"+first+"為首選★":"")+"，以下剖析以姓名取向喜用為準。"
       +(ctx.bazi.xiDetail&&ctx.bazi.xiDetail.lowConfidence
         ?"本站八字喜用神這次判定信心較低（喜用需人工確認）；若你記得別的版本，可在上方按鈕修正，剖析會即時重算。":"");
   }else{
-    p+="你點選的喜用五行是"+xi.join("、")+"、忌"+ji.join("、")
+    p+="你點選的喜用五行是"+xi.join("、")+(ji.length?"、忌"+ji.join("、"):"、無明顯忌神")
       +(xi.length>1?"，其中以"+first+"為先":"")
       +"。還沒填生辰，方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」無法依命盤細分，先照點選喜用剖析；填生辰後會依方向重新制定姓名取向喜用。";
   }
   if(px&&px.warn)p+=px.warn;
   p+="名字用字的五行組合是「"+combo+"」";
   var parts=[];
-  if(bu.length)parts.push(bu.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，正好補到姓名取向喜用");
-  if(chong.length)parts.push(chong.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，落在忌的五行");
-  if(neutral.length)parts.push(neutral.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"，不補喜也不沖忌，算中性");
-  p+="："+parts.join("；")+"。";
+  if(bu.length)parts.push(uniqList(bu.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，正好補到姓名取向喜用");
+  if(chong.length)parts.push(uniqList(chong.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，落在忌的五行");
+  if(neutral.length)parts.push(uniqList(neutral.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，不補喜也不沖忌，算中性");
+  p+="："+(parts.length?parts.join("；"):"名字用字五行還沒定，先看五格與字義")+"。";
   if(bu.some(function(x){return x.wx===first;}))p+="其中補到首選五行"+first+"，加分更明顯。";
   if(word==="大吉"){
     p+="名字用字全部補到姓名取向喜用，傳統上認為是很好的助力。";
@@ -5437,10 +5443,10 @@ function nmSimpleSummaryHTML(res,ctx){
     var jiWx=px?px.ji:(ctx.jiWx||[]);
     var bu=giv.filter(function(x){return xi.indexOf(x.wx)>=0;});
     var chong=giv.filter(function(x){return jiWx.indexOf(x.wx)>=0;});
-    items.push({lead:"八字喜用對照",body:"名字五行是「"+giv.map(function(x){return x.wx||"？";}).join("")
+    items.push({lead:"八字喜用對照",body:"名字五行是「"+(giv.map(function(x){return x.wx||"？";}).join("")||"未定")
       +"」，姓名取向喜用是"+xi.join("、")
-      +(bu.length?"，"+bu.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"正好補到喜用":"，沒有字補到喜用")
-      +(chong.length?"；"+chong.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"落在忌神，多留意就好":"")
+      +(bu.length?"，"+uniqList(bu.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"正好補到喜用":"，沒有字補到喜用")
+      +(chong.length?"；"+uniqList(chong.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"落在忌神，多留意就好":"")
       +"。剖析結果與說明在下方八字姓名學。"});
   }
   return '<div class="nm-simple"><ul>'+items.map(function(it){
@@ -5684,7 +5690,7 @@ function nmSectionsHTML(res,ctx,nameIdx){
     }).join("；");
     var renRel=nmWxRel(ren.wx,z.bureauWx),zongRel=nmWxRel(zong.wx,z.bureauWx);
     items.push({t:"紫微姓名學：命宮"+(borrowed?"無主星，借對宮":"")+"主星 "+starText+"；五行局是"+z.bureauWx+z.bureau+"局。"
-      +"名字用字與五行局對照："+echo+"。人格五行"+ren.wx+"對局是"+renRel+"、總格五行"+zong.wx+"對局是"+zongRel
+      +"名字用字與五行局對照："+(echo||"名字用字五行未定")+"。人格五行"+ren.wx+"對局是"+renRel+"、總格五行"+zong.wx+"對局是"+zongRel
       +"。相生或比和代表名字氣勢與天生才華方向呼應；相剋代表需要後天調和，不代表不好。",
       b:"本站紫微排盤命宮主星與五行局；主星五行為傳統星曜五行對照，非任何一家獨家算法"});
   }else{
@@ -9862,7 +9868,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone73</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone74</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
