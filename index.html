@@ -460,6 +460,14 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .dayun-chip.cur{border:2.5px solid #b83a26;background:#fff3df;font-weight:900;color:#8f3410}
 .cur-badge{background:#b83a26;color:#fff;border-radius:999px;padding:1px 11px;font-size:.85em;font-weight:900;white-space:nowrap}
 @media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary{font-size:1.3rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
+/* 嫻嫻派兩步：第一步名字本身吉兇（綠）、第二步跟命主合（紅） */
+.mp-name-self{border:2px solid #7fae6d;background:#f4f8ec;border-radius:12px;padding:10px 14px;margin:10px 0}
+.mp-name-self>h4{background:#35703a;color:#fff;border:1.5px solid #35703a;font-size:1.22rem;margin:.1em 0 .55em}
+.mp-name-self>h4 .pname{color:inherit}
+.mp-name-self p{margin:.45em 0;line-height:1.7}
+.mp-self-verdict{font-size:1.12em;font-weight:800;color:#245c2a;background:#e3f0e0;border:1.5px solid #7fae7a;border-radius:10px;padding:8px 12px}
+.mp-name-self ol.num li{margin:.3em 0;line-height:1.65}
+h4.mp-step2-h{background:#b83a26;color:#fff;border:1.5px solid #b83a26;font-size:1.22rem;margin:14px 0 .55em}
 /* 說明段收合成小按鈕，不佔手機版面 */
 details.note-fold{border:none;background:transparent;padding:0;margin:2px 0 8px}
 details.note-fold>summary{list-style:none;display:inline-block;cursor:pointer;border:1.5px solid #dfb877;background:#fffdf7;color:#8a5a2b;border-radius:999px;padding:3px 14px;font-size:.88em;font-weight:700;min-height:0}
@@ -518,18 +526,18 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：家庭（預設）／朋友／同學／男女朋友／同事／雇傭關係（夫妻在家庭裡面選；選家庭時，每位家庭成員可再選長輩／平輩／晚輩／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。平輩照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照三項算：五格（人格、地格、外格、總格四格；天格只列出不參與、三才不算）約三成五、生肖約四成五、字根交叉約二成；沒填生肖先算中間，不加不扣）。字根交叉的用法：只看名字、不看姓氏，你的名字對他的生肖、他的名字對你的生肖，逐字看部首是對方生肖喜用（宜用）還是忌諱（避忌），兩邊各佔一半、中間分起算，看後天的互動感受，細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填齊了生肖佔約四成五，多看生肖關係與字根交叉（你的名字對他的生肖、他的名字對你的生肖），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果先看判定一句話、「影響與注意事項」與直接顯示的「逐層對照」表（每一格的數字、五行、誰生誰剋誰、互動解讀，一格不好不代表全盤不好，四層合起來才是判定），用最直白的話講，生我剋我我剋我生都照身份解讀（我剋晚輩子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋長輩是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋平輩夫妻朋友是強勢壓人，長輩剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、晚輩子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向：家庭（預設）／朋友／同學／男女朋友／同事／雇傭關係（夫妻在家庭裡面選；選家庭時，每位家庭成員可再選長輩／平輩／晚輩／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。平輩照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步這位成員名字本身吉兇佔60分（六成；熊崎四格40分＋生肖姓名學字根20分，字根看他自己名字合不合他自己生肖、含在這60分裡，不再兩邊交叉另算；天格只列出不參與、三才不算），名字本身若很差，總評先被這六成拉低；第二步再跟命主合佔40分（四成；五格生剋20分＋生肖關係20分）。沒填生肖的那一項先算中間分，不加不扣。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步60分裡的20分）與兩人生肖關係（第二步40分裡的20分），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看：第一步先分析名字本身吉兇（佔總評60分；熊崎五格判人格、地格、外格、總格四格，天格只列不參與；生肖姓名學看名字用字部首合不合自己的生肖，沒填生肖字根那20分先算中間10分），命主自己也先看一次（命主自己名字不算進成員總分）；第二步再拿出來跟命主合（佔總評40分），看判定一句話、「影響與注意事項」與直接顯示的「逐層對照」表（每一格的數字、五行、誰生誰剋誰、互動解讀，一格不好不代表全盤不好，四層合起來才是判定），用最直白的話講，生我剋我我剋我生都照身份解讀（我剋晚輩子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋長輩是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋平輩夫妻朋友是強勢壓人，長輩剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、晚輩子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
-<li><b>專看合不合。</b>「嫻嫻派」專門看兩個人合不合，依方向分家庭（預設）、朋友、同學、男女朋友、同事、雇傭關係，家庭裡面每位再分長輩、平輩、晚輩、子女、兄弟姐妹、夫妻，也可按「清除輩份」改成不論輩份；平輩照實講不修飾，兄弟姐妹分長幼（哥哥姐姐／弟弟妹妹）照誰年長講誰管誰，長輩、晚輩、子女照輩份婉轉，僅供參考。</li>
-<li><b>三項一起看：五格約三成五、生肖約四成五、字根交叉約二成。</b>五格只算人格、地格、外格、總格四格（天格是祖上、由姓氏筆畫決定，不能改，姓名學不把天格算進分析，本站只列出不參與、三才也不算），不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，點生肖下方「年歲查生肖」展開，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看生肖關係（六合、三合半合、<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、<button type="button" class="term term-xing" data-term="自刑" aria-label="點開看自刑說明">自刑</button>、同生肖）與字根交叉（你的名字對他的生肖宜忌、他的名字對你的生肖宜忌）——三項一起算進總評與排序（總分100：五格35分、生肖45分、字根20分，表上五格約30–40％取35、生肖約40–50％取45；生肖中間分起算，六合往上、相沖往下）；沒填齊生肖先算中間分，不加不扣。生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題；有輩份或身分時（子女晚輩對父母長輩、你對長輩、雇傭關係）顧著尊嚴與面子，扣分減半、講法婉轉；平輩與兄弟姐妹照實講不修飾。沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
-<li><b>字根交叉怎麼算（約二成，姓名學用字很重要）。</b>字根就是名字用字的部首偏旁。用法是兩邊交叉比對：你的名字裡有沒有對方生肖「喜用」的字根（宜用部首）或「忌諱」的字根（避忌部首），反過來他的名字也對你的生肖看一次。只看名字、不看姓氏，逐字以字典部首檢查（字中其他偏旁未全查，所以分數不打到滿分或零分）；十二生肖各自宜用、避忌哪些部首，列在「姓名分析」分頁的「姓名分析方法與規則說明」裡。判法：一邊有宜用、沒避忌算合拍，有避忌、沒宜用算比較不合拍，一宜一忌互相抵銷算中性，都沒有或部首查不到也算中性。計分：總分 100 分裡字根佔 20 分（約二成），中間 10 分起算，兩邊各佔一半，一邊合拍加 4 分、比較不合拍扣 4 分；只填一邊生肖就只算那一邊，兩邊都沒填先算中間 10 分、不加不扣。看的是後天的互動感受——對方講話、做事讓你覺得舒服，還是莫名容易踩到你的雷；有避忌字根只是多留意溝通，不是這個人或生肖有問題，也不是名字不能用。</li>
+<li><b>先看名字本身，再看合不合。</b>「嫻嫻派」原則上先分析名字本身吉兇——熊崎五格（人格、地格、外格、總格四格；天格只列不參與、三才不算）加生肖姓名學（名字用字部首合不合自己的生肖，只看名字、不看姓氏，沒填生肖字根那20分先算中間10分）——命主自己與每位想問的名字都先看一次；然後第二步才拿出來跟命主合，看兩個人合不合。第一步佔總評60分（六成）：熊崎四格40分＋生肖姓名學字根20分（字根看自己名字合不合自己生肖，含在這60分裡，不再兩邊交叉另算）；成員名字本身若很差，總評先被這六成拉低，跟命主再合也補不回來。第二步跟命主合佔40分（四成）：五格生剋20分＋生肖關係20分。命主自己名字也先看一次，但不算進成員總分。方向分家庭（預設）、朋友、同學、男女朋友、同事、雇傭關係，家庭裡面每位再分長輩、平輩、晚輩、子女、兄弟姐妹、夫妻，也可按「清除輩份」改成不論輩份；平輩照實講不修飾，兄弟姐妹分長幼（哥哥姐姐／弟弟妹妹）照誰年長講誰管誰，長輩、晚輩、子女照輩份婉轉，僅供參考。</li>
+<li><b>兩步一起看：名字本身60分（六成）、跟命主合40分（四成）。</b>五格只算人格、地格、外格、總格四格（天格是祖上、由姓氏筆畫決定，不能改，姓名學不把天格算進分析，本站只列出不參與、三才也不算），不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，點生肖下方「年歲查生肖」展開，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看生肖關係（六合、三合半合、<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、<button type="button" class="term term-xing" data-term="自刑" aria-label="點開看自刑說明">自刑</button>、同生肖）——兩步一起算進總評與排序（總分100：第一步名字本身60分＝熊崎四格40分＋生肖姓名學字根20分，字根含在名字本身吉兇裡、不再交叉另算；第二步跟命主合40分＝五格生剋20分＋生肖關係20分；生肖關係中間10分起算，六合往上、相沖往下）；沒填齊生肖，缺的那一項先算中間分，不加不扣。生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題；有輩份或身分時（子女晚輩對父母長輩、你對長輩、雇傭關係）顧著尊嚴與面子，扣分減半、講法婉轉；平輩與兄弟姐妹照實講不修飾。沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
+<li><b>字根怎麼算（在名字本身60分裡佔20分，不再兩邊交叉）。</b>字根就是名字用字的部首偏旁。嫻嫻派先看名字本身吉兇，字根就含在這一步：看他自己名字裡有沒有自己生肖「喜用」的字根（宜用部首）或「忌諱」的字根（避忌部首），只看名字、不看姓氏，逐字以字典部首檢查（字中其他偏旁未全查，所以分數不打到滿分或零分）；十二生肖各自宜用、避忌哪些部首，列在「姓名分析」分頁的「姓名分析方法與規則說明」裡。判法：有宜用、沒避忌算合自己生肖，有避忌、沒宜用算比較不合，一宜一忌互相抵銷算中性，都沒有或部首查不到也算中性。計分：名字本身60分裡，熊崎四格佔40分、字根佔20分，字根中間10分起算，合自己生肖加6分、比較不合扣6分，沒填生肖先算中間10分、不加不扣。有避忌字根只是多留意，不是這個人或生肖有問題，也不是名字不能用。</li>
 <li><b>以命主（我）為準，用我生我剋分層看關係，生剋依身份解讀不同。</b>同樣是我剋對方：我剋晚輩、子女、員工是合理管教、管得住；我剋長輩是以下犯上、壓到長輩、傷面子；我剋弟弟妹妹是長兄長姊管得住，我剋哥哥姐姐是弟妹頂撞；我剋平輩、夫妻、朋友、同事沒有誰管誰的道理，是強勢壓人、對方心裡不服。同樣是對方剋我：長輩剋我是長輩管教、權威；晚輩、子女、員工剋我是不服管、容易頂撞；平輩等剋我是摩擦互不相讓。生也一樣：長輩生我是疼愛護佑，晚輩、子女生我是貼心回報，我生晚輩、子女是陪教，我生長輩是反哺照顧，我生平輩、夫妻、朋友是照顧收尾易不平衡。判定、影響、分層、總評與排序分數都照身份算，不套同一句。對照口訣：先看誰生誰、誰剋誰（能量流向），再對照兩人的現實角色（上對下、平對平、下對上）。上對下（我對晚輩、子女、員工）：我生是自然提攜、他生是晚輩體貼、我剋是合理管教、他剋是晚輩叛逆、比和是亦師亦友。平對平：我生是主動付出、他生是受對方照顧、我剋是強勢主導、他剋是配合受壓、比和是默契十足。下對上（我對長輩）：我生是孝順反哺、他生是自然受惠、我剋是易有頂撞（以下犯上）、他剋是服從受教、比和是平起平坐。實際吉凶仍受雙方吉凶數強弱與生肖合沖影響；一格不好不代表全盤不好，例如外格我剋他有壓力、人格地格相生有滋養，表面有強弱摩擦，私底下其實能互相照顧，所以判定用多層一起看。依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數助力較強、凶數助力較弱（凶數不是影響小，而是比較不順、更要經營））。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。天格只列出不參與，三才也不算。</li>
-<li><b>六個方向可選，重點格與講法不同：</b>「家庭」我與家庭成員，每位再選身分——長輩（人格為主，看長輩性格與講話份量，總格為輔，講敬重與照顧）、平輩（外格人格為主，講平輩相處，照實講不修飾）、晚輩（地格晚輩互動、家庭基礎，人格為輔，講陪伴教導）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、哥哥姐姐／弟弟妹妹（分長幼，外格手足緣、人格為輔，逐層對照外格、人格、總格、地格：我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞；講手足相處與照顧父母分工，生肖照實講）、夫妻（我與另一半，地格子女宮、配偶子女家庭基礎與外格夫妻宮為主，再看人格對外格的婚姻相處與人格對地格的子女家庭互動，任一方外格是凶數會明顯提醒婚後人緣親友助力弱、婚姻要特別留意，地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫：相處、婆媳親友、婚後分工），每位可各自選、講法跟著身分走，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」男方、女方，地格外格為主，講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。總評三項一起看：五格約三成五、生肖關係（六合、三合半合、沖害刑破自刑、同生肖）約四成五、字根交叉約二成，存檔紀錄含方向。</li>
+<li><b>六個方向可選，重點格與講法不同：</b>「家庭」我與家庭成員，每位再選身分——長輩（人格為主，看長輩性格與講話份量，總格為輔，講敬重與照顧）、平輩（外格人格為主，講平輩相處，照實講不修飾）、晚輩（地格晚輩互動、家庭基礎，人格為輔，講陪伴教導）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、哥哥姐姐／弟弟妹妹（分長幼，外格手足緣、人格為輔，逐層對照外格、人格、總格、地格：我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞；講手足相處與照顧父母分工，生肖照實講）、夫妻（我與另一半，地格子女宮、配偶子女家庭基礎與外格夫妻宮為主，再看人格對外格的婚姻相處與人格對地格的子女家庭互動，任一方外格是凶數會明顯提醒婚後人緣親友助力弱、婚姻要特別留意，地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫：相處、婆媳親友、婚後分工），每位可各自選、講法跟著身分走，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」男方、女方，地格外格為主，講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。總評兩步一起看：名字本身60分（熊崎四格40分＋生肖姓名學字根20分）、跟命主合40分（五格生剋20分＋生肖關係（六合、三合半合、沖害刑破自刑、同生肖）20分），存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；家庭裡夫妻與男女朋友地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
-<li><b>結果先講人話，分析收合在下面。</b>每位想問的名字先顯示判定一句話，再來是「影響與注意事項」與直接顯示的「逐層對照」表（每一格數字、五行、誰生誰剋誰與互動解讀，四層合起來才是判定），用最直白的話講這個人對你怎樣、要注意什麼、怎麼相處最好；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點了跳對話框，關閉回原文。總覽排序放在結果上方，一眼可見。</li>
+<li><b>結果分兩步、先講人話，分析收合在下面。</b>每位想問的名字先顯示「第一步：先看名字本身吉兇」（佔總評60分，熊崎五格四格40分加生肖姓名學字根20分），再顯示「第二步：再拿出來跟命主合」（佔總評40分，五格生剋20分加生肖關係20分）的判定一句話、「影響與注意事項」與直接顯示的「逐層對照」表（每一格數字、五行、誰生誰剋誰與互動解讀，四層合起來才是判定），用最直白的話講這個人對你怎樣、要注意什麼、怎麼相處最好；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點了跳對話框，關閉回原文。總覽排序放在結果上方，一眼可見。</li>
 <li><b>每位都有「影響與注意事項」</b>：依方向講影響、相處要注意什麼與建議（家庭照身分講（長輩敬重照顧、平輩照實講、晚輩陪伴教導、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、朋友同學講相處、男女朋友講感情、同事講工作配合、雇傭講工作分配），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
 <li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；同一命主同一方向只留一筆，加人再存會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
@@ -2381,7 +2389,7 @@ var GLOSSARY={
 "外格":"姓名五格之一，看外在人際與社交面。",
 "總格":"姓名五格之一，看整體後運與一生總基調。",
 "字根":"名字用字的部首偏旁；只看名字不看姓氏，逐字看部首對生肖是喜用（宜用）還是忌諱（避忌）。",
-"字根交叉":"你的名字對他的生肖、他的名字對你的生肖，兩邊交叉看字根宜忌，約佔二成，看後天互動感受。",
+"字根交叉":"舊算法是你的名字對他的生肖、他的名字對你的生肖兩邊交叉看；現在不再交叉另算，每個人名字字根合不合自己生肖，含在第一步名字本身60分裡（佔20分）。",
 "部首":"字的一部分，如氵、木、扌，姓名學用它看五行與生肖宜忌。",
 "筆畫":"字的筆劃數，姓名學用康熙筆畫算五格。",
 "康熙筆畫":"依康熙字典算的筆畫，跟現代寫法可能不同，姓名學用這套。",
@@ -2391,6 +2399,10 @@ var GLOSSARY={
 "凶數":"數理上比較不順的數字，不是影響小，而是要多經營。",
 "剖象圖":"把姓名五格畫成圖，一眼看天、人、地、外、總格與吉凶。",
 "熊崎":"日本姓名學家熊崎健翁，五格剖象是他整理的方法。",
+"熊崎五格":"日本熊崎健翁的姓名學：用筆畫算天、人、地、外、總五格看吉凶；本站天格只列不參與、三才不算。",
+"生肖姓名學":"看名字用字的部首合不合自己的生肖：宜用部首加分，避忌部首多留意，只看名字不看姓氏。",
+"宜用部首":"這個生肖喜用的名字部首，名字裡有它傳統上算加分。",
+"避忌部首":"這個生肖忌諱的名字部首，名字裡有它傳統上建議多留意，不是名字不能用。",
 "骨重":"秤骨算出的總重量，越重傳統上福氣越厚，僅供參考。",
 "秤骨":"用農曆年月日時換成重量粗看福氣的習俗。",
 "四字斷終生":"用出生日、月、時的字查表，得一句四字評語，不是定論。",
@@ -5039,7 +5051,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：宜用部首 "+r.yi.join("、")+"；避忌部首 "+r.ji.join("、")+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；天格只列出不參與、三才不算）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以命主（我）為準、依方向重點格為主、輔格為輔，用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖）與字根交叉（你的名字對他的生肖、他的名字對你的生肖），總評五格約三成五（人格、地格、外格、總格四格）、生肖約四成五、字根約二成一起算；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；天格只列出不參與、三才不算）、生肖姓名學（生肖宜忌部首）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以命主（我）為準、依方向重點格為主、輔格為輔，用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：成員名字本身吉兇佔60分（熊崎四格40分＋生肖姓名學字根20分，字根看自己名字合不合自己生肖、含在這60分裡，不再兩邊交叉另算）、跟命主合佔40分（五格生剋20分＋生肖關係20分）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才不算：天格是祖上、由姓氏決定，只列出數字不參與分析與算分，所以天、人、地三才組合也不列入判讀；判讀只看人格、地格、外格、總格四格，五行由格數尾數定（1,2木 3,4火 5,6土 7,8金 9,0水）。</li>"
@@ -5048,7 +5060,7 @@ function nmRulesHTML(){
     +"<li>八字喜用判定三法並陳：調候看出生季節冷暖燥濕、最優先（十天干×十二月調候表，寒冬先暖局、炎夏先潤局）、扶抑看身強身弱（強者宜洩宜剋、弱者宜生宜扶）、病藥與格局找命盤最大的毛病、能治的就是藥（過旺為病，剋病洩病為藥，含通關與格局調整），透明計分，判定依據點開跳對話框可看、結論先行。各派判定可能不同，喜用可點選修正（多選＋首選★），改了剖析結果即時重算並標示「手動設定喜用」；強弱接近中和或格局特殊時標示「喜用需人工確認」。剖析總評分大吉／吉大於凶／吉凶參半／凶大於吉，首選五行加權。</li>"
     +"<li>姓名學運用取向與姓名取向喜用：八字喜用神（調候、扶抑、病藥三法）固定不動、僅供對照，八字排盤不依方向改喜用；姓名學可以依目的取捨，命主想要的方向總概括就是福祿壽喜四種，先選大類再選子方向——福（福氣圓滿：圓滿均衡照八字喜用神、人緣看比肩劫財同輩助力＋印星的包容＋木火親和＋五格人格吉數）、祿（財祿功名：財運看財星＋食傷生財、身弱先扶身不可硬補財星；事業看官印相生、身弱先印星扶身）、壽（健康長壽：五行偏枯＋調候，太寒補火、太燥補水，溫和補弱，臟腑對應僅民俗參考、非醫療判斷）、喜（喜事臨門：感情圓滿看日支夫妻宮＋配偶星、男看財星女看官星、避開沖剋夫妻宮；出名看食傷主表現名氣＋火主曝光＋五格人格總格吉數）——網站依方向制定姓名取向喜用（首選★＋輔助）與建議補字優先順序，姓名剖析以姓名取向喜用為準即時重算；就算與八字喜用或生肖有衝突也照命主選擇呈現，只小段提醒取捨。手動修正喜用優先於自動制定並標示。</li>"
     +"<li>紫微派方法：用本站紫微排盤的命宮主星（無主星借對宮）與五行局，對照名字各字五行、人格與總格五行與五行局的生剋關係，並看主星特質與用字傾向是否呼應。這是本站整理的方法，不是任何一家的獨家算法；沒填時辰這一派無法完整判斷。</li>"
-    +"<li>字根交叉（嫻嫻派用，約二成）：姓名學用字很重要，字根是名字用字的部首偏旁。兩個人比對時交叉看——你的名字對他的生肖、他的名字對你的生肖，只看名字、不看姓氏，逐字以字典部首對照下方十二生肖宜忌部首表：有對方生肖喜用（宜用）部首、沒忌諱（避忌）部首算合拍加分，有忌諱、沒喜用算比較不合拍扣分，一宜一忌抵銷、都沒有或部首查不到算中性。總分100裡佔20分，中間10分起算、兩邊各一半，一邊合拍加4分、比較不合拍扣4分（字中其他偏旁未全查，不打滿分或零分）；只填一邊生肖只算那一邊，沒填先算中間分、不加不扣。看的是後天互動感受，舒服還是容易踩雷，不是誰有問題，也不是名字不能用。</li>"
+    +"<li>字根（嫻嫻派用，含在名字本身60分裡佔20分，不再兩邊交叉）：姓名學用字很重要，字根是名字用字的部首偏旁。嫻嫻派先分析名字本身吉兇，字根就在這一步看他自己名字合不合他自己生肖，只看名字、不看姓氏，逐字以字典部首對照下方十二生肖宜忌部首表：有自己生肖喜用（宜用）部首、沒忌諱（避忌）部首算合自己生肖，有忌諱、沒喜用算比較不合，一宜一忌抵銷、都沒有或部首查不到算中性。名字本身60分裡熊崎四格40分、字根20分，字根中間10分起算，合自己生肖加6分、比較不合扣6分（字中其他偏旁未全查，不打滿分或零分）；沒填生肖先算中間10分、不加不扣。剩下40分才是跟命主合（五格生剋20分＋生肖關係20分）。有避忌字根只是多留意，不是誰有問題，也不是名字不能用。</li>"
     +"<li>生肖宜忌部首表（以字典部首檢查，字中其他偏旁未全查）：</li></ol><ol class=\"num\">"+zodiacRows+"</ol>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81數理吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），短解為本站原創；本站計分大吉與吉同為2分、凶與大凶同為0分，差別只在標籤強弱。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
@@ -5264,10 +5276,10 @@ friend:"朋友看外格（人緣）與人格（性格）為主，生肖填了更
 classmate:"同學看外格（人緣）與人格（性格）為主，生肖填了更好。",
 family:"家庭每位可選長輩／平輩／晚輩／子女／哥哥姐姐／弟弟妹妹／夫妻，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係：長輩看人格（性格、講話有份量）、平輩看外格（人緣，照實講不修飾）、哥哥姐姐／弟弟妹妹分長幼看外格（手足緣）、人格、總格、地格逐層對照、晚輩與子女看地格（晚輩互動、子女宮）、夫妻看地格（子女宮、家庭基礎）與外格（夫妻宮）。",
 elder:"長輩看人格（性格、講話有份量、管教權威）為主、總格為輔，生肖填了更好。天格是祖上，只列出不參與、三才也不算。",
-peer:"平輩看外格（人緣）與人格（性格）為主，照實講不修飾；五格三成五、生肖四成五、字根二成，沒填生肖先算中間。",
+peer:"平輩看外格（人緣）與人格（性格）為主，照實講不修飾；名字本身佔60分、跟命主合佔40分，沒填生肖先算中間。",
 junior:"晚輩看地格（晚輩互動、家庭基礎）與人格（性格）為主，生肖填了更好。",
 child:"子女看地格（子女宮、親子互動）與人格（性格）為主，生肖填了更好。",
-sibling:"兄弟姐妹分長幼看外格（手足緣）與人格（性格）為主，逐層對照外格、人格、總格、地格；五格三成五、生肖四成五、字根二成，沒填生肖先算中間。",
+sibling:"兄弟姐妹分長幼看外格（手足緣）與人格（性格）為主，逐層對照外格、人格、總格、地格；名字本身佔60分、跟命主合佔40分，沒填生肖先算中間。",
 dating:"男女朋友看地格（相處基礎）與外格（感情與人緣）為主，生肖填了更好。",
 couple:"夫妻看地格（子女宮、家庭基礎）與外格（夫妻宮）為主，生肖填了更好。",
 colleague:"同事看外格（職場人緣、配合）與人格（性格）為主，生肖填了更好。",
@@ -6015,7 +6027,7 @@ function mpPrimaryRaw(ownerRes,res){
    四層裡三層順，加上孩子自己人格、地格同屬土比和（性情穩、守規矩），
    實際是最服從、信任經驗、最聽話。改為多層加權：主格與人格權重2、其他層權重1，
    整體為順時，單一格相剋只作小摩擦提醒，不翻盤成「頂你」；反之亦然。
-   總評三項：五格35、生肖45、字根20一起算進總評與排序（見 mpZodiacAnalysis）。 */
+   總評兩步：名字本身60（熊崎四格40＋字根20）、跟命主合40（五格生剋20＋生肖20）一起算進總評與排序（見 mpZodiacAnalysis）。 */
 /* 校準加權照身份，見 mpRelVal：合理管教算順，以下犯上／不服管／平輩強勢壓人算摩擦 */
 function mpLayerIdxs(){
   if(mpMode==="couple"||mpMode==="dating")return [3,2,1,4];
@@ -6482,8 +6494,73 @@ var html='<h3>'+esc(roleLabel)+'：<span class="pname">'+esc(full)+"</span>"
 if(res.entry.zodiac)html+=mpFortuneHTML(res.entry.zodiac);
 return html;
 }
-/* 姓名分析細節（筆畫、五格；天格只列不參與、三才不算）：收合在「分析解釋」裡，筆畫沒填好時才直接顯示 */
-function mpPersonDetailHTML(res,personKey){
+/* ===== 第一步：先分析名字本身吉兇（熊崎五格＋生肖姓名學），再拿出來跟命主合 =====
+   熊崎只判人格、地格、外格、總格四格（天格只列不參與、三才不算）；
+   生肖姓名學看名字用字部首合不合自己的生肖（只看名字、不看姓氏），字根含在這一步。
+   總評100分：第一步名字本身佔60分（熊崎四格40分＋字根20分），成員名字本身若很差，
+   總評先被這六成拉低；第二步跟命主合佔40分（五格生剋20分＋生肖關係20分）。
+   命主自己名字也先看一次，但不算進成員總分。 */
+function mpNameSelfInfo(res){
+  if(!res||!res.grids)return null;
+  var four=[res.grids[1],res.grids[2],res.grids[3],res.grids[4]];
+  var ji=0,ban=0,xiong=0,pts=0;
+  four.forEach(function(g){
+    pts+=g.luck.pts;
+    if(g.luck.pts===2)ji++;else if(g.luck.pts===1)ban++;else xiong++;
+  });
+  var bearShort="熊崎四格 "+ji+" 吉"+(ban?"、"+ban+" 半吉":"")+(xiong?"、"+xiong+" 凶":"");
+  var zod=res.entry.zodiac||"",rad=zod?mpRadicalCheck(res,zod):null;
+  var radWord,radShort;
+  if(!zod){radWord="還沒填生肖，字根那20分先算中間10分、不加不扣；補上生肖就能看名字用字合不合自己生肖。";radShort="生肖未填、字根先算中間分";}
+  else if(rad.yi.length&&!rad.ji.length){radWord="有宜用部首、沒有避忌部首，名字用字合自己生肖。";radShort="生肖姓名學合自己生肖";}
+  else if(rad.ji.length&&!rad.yi.length){radWord="有避忌部首、沒有宜用部首，傳統上認為名字用字比較不合自己生肖，多留意就好，不是名字不能用、也不是這個人有問題。";radShort="生肖姓名學有避忌部首";}
+  else if(rad.yi.length&&rad.ji.length){radWord="一宜一忌互相抵銷，避忌那個字平常多留意就好，不必因此否定這個名字。";radShort="生肖姓名學一宜一忌抵銷";}
+  else{radWord="沒有宜用也沒有避忌部首，中性，不影響大方向。";radShort="生肖姓名學中性";}
+  var total=pts+(rad?rad.pts:0);
+  var word=total>=7?"名字本身偏吉":(total>=5?"名字本身吉多於凶":(total===4?"名字本身吉凶參半":(total>=2?"名字本身凶多於吉，要多經營":"名字本身偏凶，要多經營")));
+  /* 名字本身60分：熊崎四格40分（四格吉凶分0–8換算）＋生肖姓名學字根20分
+     （中間10分起算，合自己生肖＋6、比較不合－6，不打滿不打零；沒填生肖先算中間10分） */
+  var bear40=pts/8*40;
+  var root20=zod?Math.max(0,Math.min(20,10+rad.pts*6)):10;
+  var self60=bear40+root20;
+  return {four:four,ji:ji,ban:ban,xiong:xiong,pts:pts,bearShort:bearShort,
+    zod:zod,rad:rad,radWord:radWord,radShort:radShort,word:word,
+    bear40:bear40,root20:root20,self60:self60};
+}
+function mpGridCardsHTML(res){
+  return '<div class="mp-grids">'+res.grids.map(function(g){
+    if(g.name==="天格")return '<div class="mp-grid"><div class="gn">天格</div>'
+      +'<div class="gv">'+g.value+'</div><div class="note">只列出<br>不參與</div></div>';
+    return '<div class="mp-grid'+(g.main?" main":"")+'"><div class="gn">'+g.name+(g.main?"★":"")+'</div>'
+      +'<div class="gv">'+g.value+'</div><div>【<span class="gw" style="color:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>】</div>"
+      +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></div>";
+  }).join("")+"</div>";
+}
+function mpNameSelfHTML(res,whoLabel,nextText,isOwner){
+  var info=mpNameSelfInfo(res);
+  if(!info)return "";
+  var full=res.entry.surname+res.entry.given;
+  var roleShort={"人格":"主運性格","地格":"家庭與晚輩緣","外格":"人際與外在助力","總格":"整體與後運"};
+  var html='<div class="mp-name-self"><h4>第一步：先看名字本身吉兇（'+esc(whoLabel)+'：<span class="pname">'+esc(full)+"</span>）</h4>"
+    +'<p class="mp-self-verdict">'+esc(info.word)+"（"+esc(info.bearShort)+"；"+esc(info.radShort)+"）。名字本身約 "+Math.round(info.self60)+"／60（熊崎四格約 "+Math.round(info.bear40)+"／40＋生肖姓名學字根約 "+Math.round(info.root20)+"／20），"
+    +(isOwner?"這是命主自己名字、先看清就好，不算進成員總分；成員總分看成員自己名字六成＋跟命主合四成。":"佔這位總評六成，名字本身若很差，總評先被這六成拉低，第二步跟命主再合也補不回來。")+"</p>"
+    +"<p><b>熊崎五格：</b>判人格、地格、外格、總格四格，天格是祖上、由姓氏決定，只列出不參與，三才也不算。</p>"
+    +mpGridCardsHTML(res)
+    +'<ol class="num">'+info.four.map(function(g){
+      return "<li><b>"+g.name+" "+g.value+"【"+mpWx(g.wx)+"】"+g.luck.label+"</b>（"+roleShort[g.name]+"）："+esc(g.text)+"。</li>";
+    }).join("")+"</ol>";
+  if(info.zod){
+    html+="<p><b>生肖姓名學（屬"+esc(info.zod)+"）：</b>名字逐字看部首——"
+      +esc(info.rad.ordered.join("、"))+"。"+esc(info.radWord)
+      +"（"+esc(info.rad.why)+"；只看名字、不看姓氏，以字典部首檢查，偏旁未全查。）</p>";
+  }else{
+    html+="<p><b>生肖姓名學：</b>"+esc(info.radWord)+"</p>";
+  }
+  html+='<p class="note">'+esc(nextText)+"</p></div>";
+  return html;
+}
+/* 姓名分析細節（筆畫修正；五格已在第一步顯示，不重複佔版面）：收合在「分析解釋」裡，筆畫沒填好時才直接顯示 */
+function mpPersonDetailHTML(res,personKey,hideGrids){
 var html='<div class="mp-strokes"><span class="note">康熙筆畫（可修正）：</span>'
 +res.infos.map(function(info){
 return '<span class="mp-stroke-item"><span class="c">'+esc(info.ch)+"</span>"
@@ -6500,13 +6577,7 @@ if(!res.grids){
 html+='<p class="note">筆畫填好後，這裡會顯示五格與關係分析。</p>';
 return html;
 }
-html+='<div class="mp-grids">'+res.grids.map(function(g){
-if(g.name==="天格")return '<div class="mp-grid"><div class="gn">天格</div>'
-+'<div class="gv">'+g.value+'</div><div class="note">只列出<br>不參與</div></div>';
-return '<div class="mp-grid'+(g.main?" main":"")+'"><div class="gn">'+g.name+(g.main?"★":"")+'</div>'
-+'<div class="gv">'+g.value+'</div><div>【<span class="gw" style="color:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>】</div>"
-+'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></div>";
-}).join("")+"</div>"
+if(!hideGrids)html+=mpGridCardsHTML(res)
 +'<p class="note">天格是祖上、由姓氏決定，只列出不參與、不拿來判人際；分析只看人格、地格、外格、總格四格，三才也不算。</p>';
 return html;
 }
@@ -6863,7 +6934,7 @@ function mpImpactHTML(totalRel,renRel,res,ownerRes,calibrated,zod,prim){
    更不是誰不孝或不服管；有輩份身分時一律婉轉講，不說互相妨礙、互相折磨、誰也不服誰。
    輩份／身分先行：子女晚輩對父母長輩、你對長輩、雇傭關係，都有尊嚴與面子要顧，
    就算心裡不完全認同，也不會當面頂撞，多半先順著，再換個方式慢慢講、讓對方點頭同意；
-   這種實際表現比生肖字面緩和，扣分減半；生肖佔約四成五、五格約三成五、字根約二成。
+   這種實際表現比生肖字面緩和，扣分減半；總評名字本身佔60分、跟命主合佔40分（五格生剋20分、生肖20分）。
    平輩不修飾；兄弟姐妹分長幼只影響五格誰管誰，生肖刑沖害照實講準、扣分照算
    （例：屬狗對屬牛，狗牛相刑就是準，不修飾成沒事）。
    兄弟姐妹愛恨又比一般平輩更深：親時最親、翻臉比仇人更仇。
@@ -6888,10 +6959,10 @@ function mpZodiacDignity(){
     soften:"兄弟姐妹就算分長幼，生肖刑沖害還是照實講、扣分照算（長幼只影響五格誰管誰的講法）；手足愛恨比一般平輩更深，親的時候最親，翻臉的時候比仇人更仇、舊帳記得最久。",
     advice:"錢、財產、照顧父母的責任先講明、白紙黑字，不要讓父母當傳話筒或拉父母站邊；合不來的事少綁在一起，保持距離反而保得住手足情。"};
   if(mpMode==="peer")return {hier:false,note:"生肖刑沖・平輩互不相讓",shortNote:"",
-    soften:"平輩沒有輩份可以緩和，就算心裡不認同也不會因為輩份忍讓，生肖刑沖害就是準，生肖那四成五扣分照算。",
+    soften:"平輩沒有輩份可以緩和，就算心裡不認同也不會因為輩份忍讓，生肖刑沖害就是準，生肖那20分扣分照算。",
     advice:"錢、責任、分工先講明、白紙黑字，合不來的事少綁在一起，保持適當距離反而長久。"};
   if(mpMode==="family")return {hier:false,note:"生肖想法不同・不論輩份",shortNote:"不論輩份",
-    soften:"不論輩份就不硬套輩份講法、沒有輩份緩和，生肖刑沖害照實講、扣分不減半；五格三成五、生肖四成五、字根二成照算。家裡顧著面子，私下換個方式慢慢講、讓對方點頭同意，還是比當面頂撞好。",
+    soften:"不論輩份就不硬套輩份講法、沒有輩份緩和，生肖刑沖害照實講、扣分不減半；名字本身60分、跟命主合40分照算。家裡顧著面子，私下換個方式慢慢講、讓對方點頭同意，還是比當面頂撞好。",
     advice:"不在父母親友面前互不給台階，私下講清、給台階，家和最重要。"};
   if(mpMode==="colleague")return {hier:false,note:"生肖想法不同・職場留面子",shortNote:"職場留面子",
     soften:"職場上顧著彼此面子，就算想法不同，也不會當眾頂撞；多半私下溝通、用成果與理由慢慢說服。",
@@ -6906,20 +6977,20 @@ function mpZodiacRel(a,b){
     if((q[0]===ia&&q[1]===ib)||(q[0]===ib&&q[1]===ia))return true;}return false;}
   if(ia===ib){
     if(ZHI_ZIXING.indexOf(ia)>=0)
-      items.push({name:"自刑",pts:-2,text:sib?"同屬"+a+"又逢自刑，手足脾氣太像、都鑽牛角尖，意見不同時悶著記舊帳，翻臉比仇人更仇；就是容易自己跟自己、也跟對方過不去。":(peer?"同屬"+a+"又逢自刑，平輩脾氣太像、都鑽牛角尖，意見不同時悶著記在心裡；就是容易互相磨、誰也不先低頭。":(fam?"同屬"+a+"又逢自刑，不論輩份照實看：脾氣太像、都鑽牛角尖，沒有輩份緩和，意見不同互不相讓，生肖那四成五扣分不減半。":"同屬"+a+"又逢自刑，想法節奏很像，意見不同時兩邊都容易先悶著想、自己跟自己過不去；不是誰不好，是太像了反而需要有人先給台階。"))});
+      items.push({name:"自刑",pts:-2,text:sib?"同屬"+a+"又逢自刑，手足脾氣太像、都鑽牛角尖，意見不同時悶著記舊帳，翻臉比仇人更仇；就是容易自己跟自己、也跟對方過不去。":(peer?"同屬"+a+"又逢自刑，平輩脾氣太像、都鑽牛角尖，意見不同時悶著記在心裡；就是容易互相磨、誰也不先低頭。":(fam?"同屬"+a+"又逢自刑，不論輩份照實看：脾氣太像、都鑽牛角尖，沒有輩份緩和，意見不同互不相讓，生肖那20分扣分不減半。":"同屬"+a+"又逢自刑，想法節奏很像，意見不同時兩邊都容易先悶著想、自己跟自己過不去；不是誰不好，是太像了反而需要有人先給台階。"))});
     else
       items.push({name:"同生肖",pts:1,text:sib?"同屬"+a+"，手足脾氣節奏像，親的時候最親、好懂對方，但同樣的毛病一起犯、舊帳也記得一樣久，愛恨都深。":(peer?"同屬"+a+"，平輩脾氣節奏像、好懂對方，但同樣的毛病一起犯，僵起來誰也不先低頭。":"同屬"+a+"，脾氣節奏像、好懂對方，但同樣的毛病也會一起犯。")});
   }else{
     if(inPair(ZHI_LIUHE))items.push({name:"六合",pts:3,text:sib?a+b+"六合，手足天生合得來、親的時候最親、願意配合；分工與錢講明，好感情才不被小事磨掉。":(peer?a+b+"六合，平輩天生合得來、願意配合；錢與責任講明，好感情才不被小事磨掉。":a+b+"六合是天生合得來、互相吸引、願意配合，像一拍即合，生肖這邊很合拍。")});
     var sanhe=ZHI_SANHE.some(function(g){return g.indexOf(ia)>=0&&g.indexOf(ib)>=0;});
     if(sanhe)items.push({name:"三合半合",pts:2,text:sib?a+b+"同屬一個三合局、兩支半合，手足是同一隊、親的時候最親，家裡有事一起扛；錢與照顧父母分工講明，默契才長久。":(peer?a+b+"同屬一個三合局、兩支半合，平輩是同一隊、家裡有事一起扛；錢與責任分工講明，默契才長久。":a+b+"同屬一個三合局、兩支半合，是同一隊的夥伴，天生看得順眼，目標一致時互相加分，適合一起做事。")});
-    if(inPair(ZHI_CHONG))items.push({name:"相沖",pts:-3,text:sib?a+b+"相沖，手足想法方向正好相反，一個想快、一個想穩，越催越僵、越講越翻舊帳；沒有輩份緩和，就是容易正面衝突、翻臉比仇人更仇。":(peer?a+b+"相沖，平輩想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，就是容易正面衝突、互不相讓。":(fam?a+b+"相沖，不論輩份照實看：想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，就是容易正面衝突、互不相讓，生肖那四成五扣分不減半。":a+b+"相沖是想法方向容易不一樣，一個想快、一個想穩，越催越僵，意見不同時需要多一點時間互相說服、不要當場逼表態；不是誰的生肖有問題。"))});
-    if(inPair(ZHI_HAI))items.push({name:"相害",pts:-2,text:sib?a+b+"相害，手足容易因為沒講清楚而誤會，疙瘩記得比外人久、舊帳累積；就是暗地裡互相消耗，錢與責任不講明最傷。":(peer?a+b+"相害，平輩容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；就是暗地裡互相消耗，錢與責任不講明最傷。":(fam?a+b+"相害，不論輩份照實看：容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；沒有輩份緩和，就是暗地裡互相消耗，生肖那四成五扣分不減半，錢與責任先講明。":a+b+"相害是容易因為沒講清楚而誤會，心裡留個小疙瘩；不是誰故意妨礙誰，講明了就沒事。"))});
-    if(inPair(ZHI_XING))items.push({name:"相刑",pts:-2,text:sib?a+b+"相刑，手足講話方式與做事節奏就是互相磨、互不服氣，舊帳記得久；沒有輩份緩和，就是準，吵起來愛恨深、比仇人更仇。":(peer?a+b+"相刑，平輩講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，就是準，吵起來互不相讓。":(fam?a+b+"相刑，不論輩份照實看：講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，就是準，意見不同會直接頂回來，生肖那四成五扣分不減半。":a+b+"相刑是講話方式與做事節奏容易互相磨，意見不同時心裡不完全認同、需要時間消化；不是誰不服誰，是需要換個說法慢慢溝通。"))});
-    if(inPair(ZHI_PO))items.push({name:"相破",pts:-1,text:sib?a+b+"相破，手足小地方容易沒接好、計畫被打折，小事也容易翻成舊帳；細節與分工先確認、白紙黑字，免得小破變大仇。":(peer?a+b+"相破，平輩小地方容易沒接好、計畫被打折，小事也容易記成疙瘩；細節與分工先確認、白紙黑字。":(fam?a+b+"相破，不論輩份照實看：小地方容易沒接好、計畫被打折，小事也容易記成疙瘩；沒有輩份緩和，生肖那四成五扣分不減半，細節與分工先確認、白紙黑字。":a+b+"相破是小地方容易沒接好、計畫被打折，細節先確認就好；不是誰故意破壞。"))});
+    if(inPair(ZHI_CHONG))items.push({name:"相沖",pts:-3,text:sib?a+b+"相沖，手足想法方向正好相反，一個想快、一個想穩，越催越僵、越講越翻舊帳；沒有輩份緩和，就是容易正面衝突、翻臉比仇人更仇。":(peer?a+b+"相沖，平輩想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，就是容易正面衝突、互不相讓。":(fam?a+b+"相沖，不論輩份照實看：想法方向正好相反，一個想快、一個想穩，越催越僵；沒有輩份緩和，就是容易正面衝突、互不相讓，生肖那20分扣分不減半。":a+b+"相沖是想法方向容易不一樣，一個想快、一個想穩，越催越僵，意見不同時需要多一點時間互相說服、不要當場逼表態；不是誰的生肖有問題。"))});
+    if(inPair(ZHI_HAI))items.push({name:"相害",pts:-2,text:sib?a+b+"相害，手足容易因為沒講清楚而誤會，疙瘩記得比外人久、舊帳累積；就是暗地裡互相消耗，錢與責任不講明最傷。":(peer?a+b+"相害，平輩容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；就是暗地裡互相消耗，錢與責任不講明最傷。":(fam?a+b+"相害，不論輩份照實看：容易因為沒講清楚而誤會，疙瘩悶在心裡記得久；沒有輩份緩和，就是暗地裡互相消耗，生肖那20分扣分不減半，錢與責任先講明。":a+b+"相害是容易因為沒講清楚而誤會，心裡留個小疙瘩；不是誰故意妨礙誰，講明了就沒事。"))});
+    if(inPair(ZHI_XING))items.push({name:"相刑",pts:-2,text:sib?a+b+"相刑，手足講話方式與做事節奏就是互相磨、互不服氣，舊帳記得久；沒有輩份緩和，就是準，吵起來愛恨深、比仇人更仇。":(peer?a+b+"相刑，平輩講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，就是準，吵起來互不相讓。":(fam?a+b+"相刑，不論輩份照實看：講話方式與做事節奏就是互相磨、互不服氣；沒有輩份緩和，就是準，意見不同會直接頂回來，生肖那20分扣分不減半。":a+b+"相刑是講話方式與做事節奏容易互相磨，意見不同時心裡不完全認同、需要時間消化；不是誰不服誰，是需要換個說法慢慢溝通。"))});
+    if(inPair(ZHI_PO))items.push({name:"相破",pts:-1,text:sib?a+b+"相破，手足小地方容易沒接好、計畫被打折，小事也容易翻成舊帳；細節與分工先確認、白紙黑字，免得小破變大仇。":(peer?a+b+"相破，平輩小地方容易沒接好、計畫被打折，小事也容易記成疙瘩；細節與分工先確認、白紙黑字。":(fam?a+b+"相破，不論輩份照實看：小地方容易沒接好、計畫被打折，小事也容易記成疙瘩；沒有輩份緩和，生肖那20分扣分不減半，細節與分工先確認、白紙黑字。":a+b+"相破是小地方容易沒接好、計畫被打折，細節先確認就好；不是誰故意破壞。"))});
   }
   if(!items.length)items.push({name:"無特殊合沖",pts:0,
-    text:"沒有六合、三合半合，也沒有沖害刑破，生肖這邊平平、不加不扣，再看五格與字根交叉。"});
+    text:"沒有六合、三合半合，也沒有沖害刑破，生肖這邊平平、不加不扣，再看名字本身與五格生剋。"});
   var score=items.reduce(function(x,it){return x+it.pts;},0);
   var hasGood=items.some(function(it){return it.pts>0;}),hasBad=items.some(function(it){return it.pts<0;});
   var dignity=mpZodiacDignity();
@@ -6934,7 +7005,7 @@ function mpZodiacRel(a,b){
   return {items:items,score:score,label:label,short:short,main:main,plain:plain,
     mixed:hasGood&&hasBad,hasBad:hasBad,hier:dignity.hier,dignity:dignity};
 }
-/* 字根交叉：名字對對方生肖的宜忌（你的名字對他的生肖、他的名字對你的生肖），用姓名分析生肖派既有規則（只看名字、不看姓氏） */
+/* 字根檢查：名字對「自己」生肖的宜忌（第一步名字本身60分裡的20分），用姓名分析生肖派既有規則（只看名字、不看姓氏）；不再兩邊交叉另算 */
 function mpRadicalCheck(res,zodiac){
   var rule=NM_ZODIAC[zodiac];
   var yi=[],ji=[],neutral=[],ordered=[];
@@ -6950,36 +7021,36 @@ function mpRadicalCheck(res,zodiac){
     :"沒有宜用也沒有避忌部首，中性，不影響大方向。";
   return {yi:yi,ji:ji,neutral:neutral,ordered:ordered,pts:pts,verdict:verdict,why:rule.why};
 }
-/* 總評權重照朱朱小米給的表（2026-12-17）：只有生肖＋姓名時，
-   姓名五格五行互動（人格、地格、外格、總格四格；天格只列不參與、三才不算）約30–40％取35分、生肖地支關係約40–50％取45分、
-   姓名「字根」交叉比對約20％取20分，總分100一起算進總評與排序。
-   五格35：方向主格為主、輔格為輔（人格、總格都在分層裡），照 prim.score 比例換算。
-   生肖45：中間22.5分起算，關係每1點換7分（六合約44、三合半合約37、同生肖約30、
-   相破約16、相害／相刑／自刑約9、相沖約2），有輩份身分扣分減半照舊。
-   字根20：中間10分起算，你的名字對他的生肖、他的名字對你的生肖各佔一半，
-   一邊宜用＋4、避忌－4（以字典部首檢查、偏旁未全查，所以不打到滿分或零分）。
-   沒填齊生肖，缺的那項先算中間分，不加不扣，名字判定句照常講。 */
-function mpGrid35(prim){
+/* 總評權重照朱朱小米定的兩步（2026-12-18）：總分100分，
+   第一步成員名字本身吉兇佔60分（六成）——熊崎四格40分＋生肖姓名學字根20分，
+   字根看他自己名字合不合他自己生肖、含在這60分裡，不再兩邊交叉另算；
+   名字本身若很差，總評先被這六成拉低，跟命主再合也補不回來。
+   第二步跟命主合佔40分（四成）——五格生剋20分（人格、地格、外格、總格四格；
+   天格只列不參與、三才不算，方向主格為主、輔格為輔，照 prim.score 比例換算）
+   ＋生肖關係20分（中間10分起算，關係每1點換3分：六合約19、三合半合約16、
+   同生肖約13、相破約7、相害／相刑／自刑約4、相沖約1，有輩份身分扣分減半照舊）。
+   沒填齊生肖，缺的那一項先算中間分，不加不扣。命主自己名字不算進成員總分。 */
+function mpSelf60(res){
+  var info=mpNameSelfInfo(res);
+  return info?info.self60:30;
+}
+function mpGrid20(prim){
   var max=(mpMode==="couple"||mpMode==="dating")?18:12;
   var s=prim?prim.score:0;
-  return Math.max(0,Math.min(max,s))/max*35;
+  return Math.max(0,Math.min(max,s))/max*20;
 }
-function mpZodiac45(rel){
+function mpZodiac20(rel){
   var eff=rel?(rel.score<0&&rel.hier?rel.score*0.5:rel.score):0;
-  return Math.max(0,Math.min(45,22.5+eff*7));
+  return Math.max(0,Math.min(20,10+eff*3));
 }
-function mpRoot20(crossPts){
-  return Math.max(0,Math.min(20,10+(crossPts||0)*4));
-}
-function mpTotalScore(prim,zod){
-  return mpGrid35(prim)
-    +(zod&&typeof zod.zodiac45==="number"?zod.zodiac45:22.5)
-    +(zod&&typeof zod.root20==="number"?zod.root20:10);
+function mpTotalScore(prim,zod,res){
+  return mpSelf60(res)
+    +(zod&&typeof zod.compat40==="number"?zod.compat40:mpGrid20(prim)+10);
 }
 function mpZodiacClause(rel){
   if(!rel||rel.plain)return {clause:"",badgeSuffix:"",impact:""};
   var adj=rel.score<0&&rel.hier?rel.score*0.5:rel.score;
-  var word=adj>0?"生肖佔約四成五，整體拉高":(adj<0?"生肖佔約四成五，整體拉低":"生肖佔約四成五，加扣相抵");
+  var word=adj>0?"生肖在跟命主合的四成裡佔20分，整體拉高":(adj<0?"生肖在跟命主合的四成裡佔20分，整體拉低":"生肖在跟命主合的四成裡佔20分，加扣相抵");
   var famNote=mpMode==="family"?(adj<0?"不論輩份、沒有輩份緩和，扣分不減半；":"不論輩份照實算；"):"";
   return {clause:"（"+rel.short+"，"+famNote+word+"。）",badgeSuffix:"",impact:""};
 }
@@ -6990,10 +7061,10 @@ function mpApplyZodiacToPrim(prim,zod){
   if(zod.badgeSuffix)prim.t.badge+=zod.badgeSuffix;
   if(zod.clause)prim.t.verdict+=" "+zod.clause;
 }
-/* 生肖分析＋與五格一起的總評；回傳 {html,adjust}，兩邊都沒填生肖回傳 null */
+/* 生肖關係（第二步40分裡的20分）＋兩步總評（名字本身60＋跟命主合40）；
+   生肖沒填齊也回傳，缺的那一項先算中間分，總評照常顯示 */
 function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
-  if(!owner.zodiac&&!otherEntry.zodiac)return null;
-  var L=mpLabels(),friend=(mpMode==="friend"||mpMode==="classmate"||mpMode==="colleague"||mpMode==="peer"),colleague=mpMode==="colleague",couple=mpMode==="couple",dating=mpMode==="dating",family=mpMode==="family",elder=mpMode==="elder",peer=mpMode==="peer",junior=mpMode==="junior",child=mpMode==="child",sibling=mpMode==="sibling",famLike=(family||elder||peer||junior||child||sibling),parts=[],rel=null,rad=null,radOwner=null;
+  var L=mpLabels(),friend=(mpMode==="friend"||mpMode==="classmate"||mpMode==="colleague"||mpMode==="peer"),couple=mpMode==="couple",dating=mpMode==="dating",family=mpMode==="family",elder=mpMode==="elder",peer=mpMode==="peer",junior=mpMode==="junior",child=mpMode==="child",sibling=mpMode==="sibling",parts=[],rel=null;
   if(owner.zodiac&&otherEntry.zodiac){
     rel=mpZodiacRel(owner.zodiac,otherEntry.zodiac);
     parts.push("<p><b>生肖關係：</b>"+esc(L.self)+"屬"+esc(owner.zodiac)+" 對 "+esc(L.other)+"屬"+esc(otherEntry.zodiac)
@@ -7001,30 +7072,15 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
       +"</p>");
   }else if(owner.zodiac){
     parts.push('<p class="note">生肖關係要兩邊都填才看得到：'+esc(L.self)+"已填屬"+esc(owner.zodiac)
-      +"，這位"+esc(L.other)+"還沒填生肖，補上（按上方「更改」）就能看生肖合不合。</p>");
-  }else{
+      +"，這位"+esc(L.other)+"還沒填生肖，補上（按上方「更改」）就能看生肖合不合；還沒填之前，第二步生肖那20分先算中間10分、不加不扣。</p>");
+  }else if(otherEntry.zodiac){
     parts.push('<p class="note">生肖關係要兩邊都填才看得到：這位'+esc(L.other)+"已填屬"+esc(otherEntry.zodiac)
-      +"，"+esc(L.self)+"還沒填生肖，補上（按上方「更改」）就能看生肖合不合。字根交叉先看下面。</p>");
+      +"，"+esc(L.self)+"還沒填生肖，補上（按上方「更改」）就能看生肖合不合；還沒填之前，第二步生肖那20分先算中間10分、不加不扣。</p>");
+  }else{
+    parts.push('<p class="note">兩邊都還沒填生肖：第一步字根那20分、第二步生肖那20分先算中間分、不加不扣，補上生肖就能看名字字根合不合自己生肖、兩人生肖合不合。</p>');
   }
-  /* 字根交叉：對方的名字對你的生肖、你的名字對對方的生肖 */
-  if(owner.zodiac){
-    rad=mpRadicalCheck(res,owner.zodiac);
-    parts.push("<p><b>"+esc(L.other)+"名字字根對"+esc(L.self)+"屬"+esc(owner.zodiac)+"的宜忌：</b>"
-      +esc(rad.ordered.join("、"))+"。"+esc(rad.verdict)
-      +"（"+esc(rad.why)+"；以字典部首檢查，偏旁未全查。）</p>");
-  }
-  if(otherEntry.zodiac&&ownerRes&&ownerRes.grids){
-    radOwner=mpRadicalCheck(ownerRes,otherEntry.zodiac);
-    parts.push("<p><b>"+esc(L.self)+"名字字根對"+esc(L.other)+"屬"+esc(otherEntry.zodiac)+"的宜忌：</b>"
-      +esc(radOwner.ordered.join("、"))+"。"+esc(radOwner.verdict)
-      +"（"+esc(radOwner.why)+"；兩邊交叉看，以字典部首檢查，偏旁未全查。）</p>");
-  }
-  var crossPts=(rad?rad.pts:0)+(radOwner?radOwner.pts:0);
-  /* 總評：五格35、生肖45、字根20一起算（見 mpGrid35／mpZodiac45／mpRoot20） */
-  var gridS=mpRelVal(totalRel)
-    +(renRel==="shengwo"?0.5:(mpRelVal(renRel)<0?-0.5:0));
-  if(prim&&prim.synth)gridS=prim.composite/4;
-  else if(prim&&prim.calibrated)gridS=prim.calibratedSmooth?1.5:-1.5;
+  /* 總評兩步：名字本身60（熊崎四格40＋字根20）＋跟命主合40（五格生剋20＋生肖20） */
+  var selfInfo=mpNameSelfInfo(res);
   var gridName=couple?"夫妻宮（外格）":(dating?"外格（感情與人緣）"
     :(elder?"長輩性格（人格）":(junior?"晚輩互動（地格）":(child?"子女宮（地格）":(sibling?"手足緣（外格）"
     :(family?"家庭基礎（地格）":(friend?"人緣（外格）":"總格")))))));
@@ -7035,32 +7091,25 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
     gridWord="名字整體多層加權為順（生剋照身份算，只有"+res.grids[prim.primaryIdx].name+"一層"+mpRelShortWord(totalRel)+"小摩擦）";
   else if(prim&&prim.calibrated)
     gridWord="名字整體多層加權為摩擦（"+res.grids[prim.primaryIdx].name+"單看是"+mpRelShortWord(totalRel)+"，整體照身份算仍是摩擦）";
-  var dailyWord=couple?"夫妻相處":(dating?"感情相處":(elder?"跟長輩相處":(peer?"跟平輩相處":(junior?"跟晚輩相處":(child?"跟子女相處":(sibling?"跟兄弟姐妹相處":(family?"家庭相處":(friend?"相處":"做事"))))))));
-  var grid35=mpGrid35(prim),zodiac45=mpZodiac45(rel),root20=mpRoot20(crossPts);
-  var total100=grid35+zodiac45+root20;
+  var grid20=mpGrid20(prim),zodiac20=mpZodiac20(rel);
+  var compat40=grid20+zodiac20;
+  var self60=selfInfo?selfInfo.self60:30;
+  var total100=self60+compat40;
   var level=total100>=65?"整體合拍":(total100>=50?"整體平順":(total100>=35?"整體要多磨合":"整體摩擦多"));
-  var scoreWord="合計約 "+Math.round(total100)+"／100（五格約 "+Math.round(grid35)+"／35＋生肖約 "
-    +Math.round(zodiac45)+"／45＋字根約 "+Math.round(root20)+"／20），"+level+"。";
-  var total;
-  if(!rel){
-    total="五格約三成五："+gridWord+"。生肖約四成五沒填齊，先算中間分，不加不扣。"
-      +((rad||radOwner)?(crossPts>0?"字根交叉合拍，字根那二成加分。":(crossPts<0?"字根交叉比較不合拍，字根那二成扣分。":"字根交叉中性。")):"")
-      +scoreWord;
-  }else{
-    var relEff=rel.score<0&&rel.hier?rel.score*0.5:rel.score; /* 有輩份身分，扣分再減半 */
-    var rootWord=crossPts>0?"交叉合拍、加分":(crossPts<0?"交叉比較不合拍、扣分":"交叉中性");
-    total="五格約三成五："+gridWord+"。生肖約四成五："+rel.label+"，"
-      +(relEff>0?"把整體拉高":(relEff<0?"把整體拉低":"加扣相抵"))
-      +"。字根約二成："+rootWord+"。"+scoreWord;
-  }
-  parts.push('<p class="mp-total"><b>總評（五格三成五、生肖四成五、字根二成）：</b>'+escXing(total)+"</p>");
+  var scoreWord="合計約 "+Math.round(total100)+"／100（第一步名字本身約 "+Math.round(self60)+"／60＋第二步跟"+L.self+"合約 "
+    +Math.round(compat40)+"／40；跟"+L.self+"合裡面五格生剋約 "+Math.round(grid20)+"／20＋生肖約 "+Math.round(zodiac20)+"／20），"+level+"。";
+  var relEff=rel?(rel.score<0&&rel.hier?rel.score*0.5:rel.score):0; /* 有輩份身分，扣分再減半 */
+  var total="第一步名字本身佔六成："+(selfInfo?selfInfo.word+"（"+selfInfo.bearShort+"；"+selfInfo.radShort+"）":"")
+    +"，名字本身若很差，總評先被這六成拉低。第二步跟"+L.self+"合佔四成：五格生剋20分裡，"+gridWord
+    +"；生肖20分裡，"+(rel?rel.label+"，"+(relEff>0?"把這四成拉高":(relEff<0?"把這四成拉低":"加扣相抵")):"生肖沒填齊，先算中間10分，不加不扣")
+    +"。"+scoreWord;
+  parts.push('<p class="mp-total"><b>總評（名字本身六成、跟'+esc(L.self)+'合四成）：</b>'+escXing(total)+"</p>");
   var cz=mpZodiacClause(rel);
-  return {html:'<div class="mp-zodiac-box"><h4>生肖與字根（生肖約四成五、字根約二成，選填）</h4>'+parts.join("")+"</div>",
-    zodiac45:zodiac45,root20:root20,grid35:grid35,total100:total100,
+  return {html:'<div class="mp-zodiac-box"><h4>生肖關係與總評（名字本身60分、跟'+esc(L.self)+'合40分）</h4>'+parts.join("")+"</div>",
+    zodiac20:zodiac20,grid20:grid20,compat40:compat40,self60:self60,total100:total100,
     clause:cz.clause,badgeSuffix:cz.badgeSuffix,impact:cz.impact,
-    /* 判定句已講生肖關係時，句尾不再重複貼括號註記；只有生肖平平（判定句沒講）或沒填齊生肖時才顯示 */
-    zodNote:cz.clause?"":(rel?("生肖"+rel.label.replace(/^生肖/,""))
-      :((rad||radOwner)?(crossPts>0?"字根交叉合拍":(crossPts<0?"字根交叉要留意":"字根交叉中性")):""))};
+    /* 判定句已講生肖關係時，句尾不再重複貼括號註記；只有生肖平平（判定句沒講）時才顯示 */
+    zodNote:cz.clause?"":(rel?("生肖"+rel.label.replace(/^生肖/,"")):"")};
 }
 function renderMpResults(){
   if(!mpState)return;
@@ -7074,7 +7123,7 @@ var addMoreBtn='<div class="flexbtns">'+(mpIsPair(mpMode)?"":'<button type="butt
 +'<button type="button" class="btn2 mp-restart">重新算另一組</button>'
 +'<button type="button" class="btn2 mp-save-btn">'+(mpAlreadySaved?"已存檔 ✓":"存檔這次分析")+"</button>"
 +'<span class="mp-save-msg" role="status"></span></div><div class="mp-restart-box"></div>';
-  /* 先全部算好，總覽排序放結果上方一眼可見；每位先判定一句話＋影響與注意事項，姓名分析收合在下方 */
+  /* 先全部算好，總覽排序放結果上方一眼可見（名字本身吉兇在前、跟命主合在後）；每位第一步先看名字本身吉兇（熊崎＋生肖姓名學），第二步再跟命主合（判定＋影響＋逐層對照），細節收合在下方 */
 var computed=otherRes.map(function(res,i){
 var eff=mpEffMode(mpState.mode,res.entry);
 if(!ownerRes.grids||!res.grids)return {res:res,i:i,eff:eff,prim:null,zod:null};
@@ -7084,10 +7133,12 @@ var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,prim.totalRel,prim.renRel,p
 mpApplyZodiacToPrim(prim,zod);
 return {prim:prim,zod:zod};},res.entry);
 return {res:res,i:i,eff:eff,prim:out.prim,zod:out.zod,
-score:mpTotalScore(out.prim,out.zod)};
+score:mpTotalScore(out.prim,out.zod,res)};
 });
 var ranked=computed.filter(function(c){return c.prim;}).map(function(c){
+var selfInfo=mpNameSelfInfo(c.res);
 return {label:L.rowLabel+mpOtherTag(mpState.mode,c.i)+(mpGenTag(mpState.mode,c.res.entry)?"（"+mpGenTag(mpState.mode,c.res.entry)+"）":""),name:c.res.entry.surname+c.res.entry.given,
+selfWord:selfInfo?selfInfo.word:"",selfShort:selfInfo?(selfInfo.bearShort+"；"+selfInfo.radShort+"；名字本身約"+Math.round(selfInfo.self60)+"／60"):"",
 badge:c.prim.t.badge,cls:c.prim.t.cls,verdict:c.prim.t.verdict,
 zodNote:c.zod?c.zod.zodNote:"",score:c.score};
 });
@@ -7096,18 +7147,20 @@ if(otherRes.length>1&&ranked.length){
 ranked.sort(function(a,b){return b.score-a.score;});
 html+='<div class="mp-person mp-rank-box"><h3>'+esc(L.rankTitle)+"</h3><ol class=\"mp-rank\">"
 +ranked.map(function(r){
-return "<li><b>"+esc(r.label)+'：<span class="pname">'+esc(r.name)+'</span></b> <span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+escXing(r.verdict)
-+(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+"）</span>":"")+"</li>";
+return "<li><b>"+esc(r.label)+'：<span class="pname">'+esc(r.name)+'</span></b> 名字本身：'+esc(r.selfWord)+' <span class="note">（'+esc(r.selfShort)+'）</span> → 跟'+esc(L.self)+'合：<span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+escXing(r.verdict)
++(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+"）</span>":"")
++' <span class="note">合計約'+Math.round(r.score)+'／100（名字本身六成＋跟'+esc(L.self)+'合四成）</span>'+"</li>";
 }).join("")+"</ol>";
 if(ranked.length<otherRes.length)
 html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
-html+='<details><summary>排序說明（點開）</summary><p class="note">排序三項一起算（總分100：五格35分（人格、地格、外格、總格四格；天格只列出不參與、三才不算）、生肖45分、字根交叉20分，生肖與字根中間分起算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；字根是你名字對他生肖、他名字對你生肖交叉看；長輩、晚輩、子女、雇傭有輩份身分，生肖扣分減半；五格生剋照身份算分：我剋晚輩子女員工、長輩剋我是合理管教不重扣，我剋長輩是以下犯上、晚輩子女員工剋我是不服管才重扣，平輩夫妻朋友我剋是強勢壓人）。沒填齊生肖的先算中間分、不加不扣，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不減半），比較時請留意。細節在每位下方的「分析解釋」。</p>'
+html+='<details><summary>排序說明（點開）</summary><p class="note">排序照兩步合計（總分100）：第一步每位名字本身吉兇佔60分（熊崎四格40分（人格、地格、外格、總格；天格只列出不參與、三才不算）＋生肖姓名學字根20分，字根看他自己名字合不合他自己生肖、含在這60分裡，不再兩邊交叉另算；名字本身若很差，總評先被這六成拉低），第二步跟命主合佔40分（五格生剋20分＋生肖關係20分，生肖中間10分起算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；長輩、晚輩、子女、雇傭有輩份身分，生肖扣分減半；五格生剋照身份算分：我剋晚輩子女員工、長輩剋我是合理管教不重扣，我剋長輩是以下犯上、晚輩子女員工剋我是不服管才重扣，平輩夫妻朋友我剋是強勢壓人）。沒填齊生肖的先算中間分、不加不扣，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不減半），比較時請留意。細節在每位下方的「分析解釋」。</p>'
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
 if(ownerRes.grids)
-html+='<details class="mp-detail"><summary>分析解釋：'+esc(L.self)+'的姓名怎麼算的（點開）</summary>'
-+mpPersonDetailHTML(ownerRes,"owner")
+html+=mpNameSelfHTML(ownerRes,L.self,"這一步只看"+L.self+"自己名字本身；跟對方合不合，看下面每位的第二步。",true)
++'<details class="mp-detail"><summary>筆畫修正：'+esc(L.self)+'的康熙筆畫（點開，五格已在第一步顯示）</summary>'
++mpPersonDetailHTML(ownerRes,"owner",true)
 +'<button class="btn2" type="button" data-close="details">收合</button></details>';
 else
 html+=mpPersonDetailHTML(ownerRes,"owner");
@@ -7116,15 +7169,18 @@ computed.forEach(function(c){
 var res=c.res,i=c.i;
 html+='<div class="mp-person" id="mp-person-'+i+'">'+mpPersonHeadHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),mpGenTag(mpState.mode,res.entry));
 if(!c.prim){
-html+=mpPersonDetailHTML(res,String(i));
-html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看關係分析。</p></div>";
+if(res.grids)html+=mpNameSelfHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),"這一步只看名字本身；筆畫填齊後，第二步再拿出來跟"+L.self+"合。");
+html+=mpPersonDetailHTML(res,String(i),!!res.grids);
+html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看第二步跟"+esc(L.self)+"合。</p></div>";
 return;
 }
 var prim=c.prim,totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t;
 var vsLabel=L.other+mpOtherTag(mpState.mode,i)+(mpGenTag(mpState.mode,res.entry)?"（"+mpGenTag(mpState.mode,res.entry)+"）":"");
 var detailWho=mpState.mode==="family"?vsLabel:L.other;
+html+=mpNameSelfHTML(res,vsLabel,"這一步只看名字本身，還沒跟"+L.self+"合；合不合看下面第二步。");
 html+=mpWithMode(c.eff,function(){
-var h='<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>";
+var h='<h4 class="mp-step2-h">第二步：再拿出來跟'+esc(L.self)+'合（佔總評40分）</h4>'
++'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>";
 h+=mpImpactHTML(prim.displayRel||totalRel,renRel,res,ownerRes,prim.calibratedSmooth,c.zod,prim);
 if(c.eff!=="couple"&&c.eff!=="dating")h+=mpLayerTableHTML(ownerRes,res);
 h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
@@ -7134,14 +7190,14 @@ h+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box
 h+=(c.eff==="couple"||c.eff==="dating")?"<h4>分層看（逐層比）</h4>"+mpLayersHTML(ownerRes,res):"<h4>分層細節（生剋力道與化解）</h4>"+mpLayersHTML(ownerRes,res);
 h+=mpTongguanHTML(totalRel,res,ownerRes,prim.calibratedSmooth);
 if(c.zod)h+=c.zod.html;
-h+="<h4>"+esc(detailWho)+"的五格（天格只列不參與）</h4>"+mpPersonDetailHTML(res,String(i));
+h+="<h4>"+esc(detailWho)+"的筆畫修正（五格已在第一步顯示）</h4>"+mpPersonDetailHTML(res,String(i),true);
 h+='<button class="btn2" type="button" data-close="details">收合分析解釋</button></details>';
 return h;},res.entry);
 html+="</div>";
 });
 html+=addMoreBtn;
   var anyZodiac=mpState.owner.zodiac||mpState.others.some(function(o){return o.zodiac;});
-  html+='<details class="mp-detail"><summary>分析依據與來源（點開）</summary><p class="basis">依據：嫻嫻派不看八字、紫微，總評三項：五格約三成五（人格、地格、外格、總格四格；天格只列出不參與、三才不算）、生肖約四成五、字根交叉約二成；'
+  html+='<details class="mp-detail"><summary>分析依據與來源（點開）</summary><p class="basis">依據：嫻嫻派先分析名字本身吉兇（熊崎五格判人格、地格、外格、總格四格，天格只列不參與、三才不算；生肖姓名學看名字用字部首合不合自己的生肖，只看名字、不看姓氏，沒填生肖先跳過），再拿出來跟命主合；不看八字、紫微，總評照兩步算：第一步成員名字本身佔60分（熊崎四格40分（人格、地格、外格、總格；天格只列出不參與、三才不算）＋生肖姓名學字根20分，字根含在名字本身裡、不再兩邊交叉另算，名字本身若很差總評先被這六成拉低）、第二步跟命主合佔40分（五格生剋20分＋生肖關係20分）；命主自己名字不算進成員總分；'
     +({couple:"夫妻看地格（子女宮、家庭基礎）與外格（夫妻宮）為主，再看人格對外格、人格對地格。地格外格派別說法參考福山堂姓名學課程與公開姓名學講稿，白話重寫。",
       dating:"男女朋友方向看地格（相處基礎）與外格（感情與人緣）為主，再看人格對外格、人格對地格。地格外格派別說法參考福山堂姓名學課程與公開姓名學講稿，白話重寫。",
       friend:"朋友方向看外格（人緣）與人格（性格）為主，分外格、人格、總格、地格四層用我生我剋直白形容。",
@@ -7156,8 +7212,8 @@ html+=addMoreBtn;
       staff:"雇傭方向以命主（我）是管人／帶人的一方為準（員工問老闆請對調命主與對方），看總格與人格為主，分總格、人格、外格、地格四層用我生我剋直白形容。"}[mpMode])
     +"五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫。"
     +"判定以主格為主、輔格為輔（夫妻與男女朋友輔格是地格、長輩輔格是總格、其他方向輔格是人格；天格是祖上、由姓氏決定，只列出不參與、三才也不算），再用同格四層加權校準（畫面分層是逐層講法，校準另用同格四層，都是人格、地格、外格、總格，依方向重點排序）。生我、剋我、我剋、我生全部照身份解讀與算分：我剋晚輩、子女、員工是合理管教、管得住，長輩剋我是長輩管教權威，這兩種算順不重扣；我剋長輩是以下犯上壓長輩，晚輩、子女、員工剋我是不服管頂撞，這兩種算摩擦重扣；我剋弟弟妹妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，哥哥姐姐剋我是兄姊威嚴、我剋兄姊是弟妹頂撞；平輩、夫妻、男女朋友、朋友、同學、同事、不論輩份沒有誰管誰的道理，哪邊剋都是強勢壓人、對方心裡不服。生也分身份：長輩生我是疼愛護佑，晚輩子女生我是貼心回報，我生晚輩子女是陪教，我生長輩是反哺照顧，我生平輩夫妻朋友是照顧收尾易不平衡。四層有合有磨時判定照四層逐層講（例：外格默契、人格他有主見、總格長遠壓得住、地格日常小摩擦），不翻成最差那一層，單一格相剋不直接定論，一格不好不代表全盤不好。子女、晚輩自己人格與地格同五行比和（性情穩、守規矩）另加穩定分。"
-     +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖）與字根交叉（你的名字對他的生肖、他的名字對你的生肖），三項一起算進總評與排序（總分100：五格35分、生肖45分、字根20分，生肖與字根中間分起算；長輩、晚輩、子女、雇傭有輩份身分，扣分減半、講法婉轉，顧著尊嚴與面子；平輩與兄弟姐妹照實講準不修飾，例：屬狗對屬牛，狗牛<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" data-xing-pair=\"狗牛\" aria-label=\"點開看相刑說明\">相刑</button>就是準，生肖那四成五扣分照算）。"
-      :"生肖沒填齊，這次生肖與字根先算中間分、不加不扣（有選輩分仍照輩分講法）；填齊後五格三成五、生肖四成五、字根二成一起算。")
+     +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），兩步一起算進總評與排序（總分100：名字本身60分（熊崎四格40分＋生肖姓名學字根20分）＋跟命主合40分（五格生剋20分＋生肖關係20分，生肖中間10分起算）；長輩、晚輩、子女、雇傭有輩份身分，扣分減半、講法婉轉，顧著尊嚴與面子；平輩與兄弟姐妹照實講準不修飾，例：屬狗對屬牛，狗牛<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" data-xing-pair=\"狗牛\" aria-label=\"點開看相刑說明\">相刑</button>就是準，生肖那20分扣分照算）。"
+      :"生肖沒填齊，這次字根那20分與生肖關係那20分先算中間分、不加不扣（有選輩分仍照輩分講法）；總評照名字本身60分、跟命主合40分算。")
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
@@ -7394,7 +7450,9 @@ if(mpIsPair(mode))others=others.slice(0,1);
 var rows=others.map(function(entry,i){
 var res=nmAnalyzeName(entry);
 var eff=mpEffMode(mode,entry);
+var selfInfo=mpNameSelfInfo(res);
 var row={label:L.rowLabel+mpOtherTag(mode,i)+(mpGenTag(mode,entry)?"（"+mpGenTag(mode,entry)+"）":""),name:entry.surname+entry.given,zodiac:entry.zodiac||"",eff:eff,
+selfWord:selfInfo?selfInfo.word:"",selfShort:selfInfo?(selfInfo.bearShort+"；"+selfInfo.radShort+"；名字本身約"+Math.round(selfInfo.self60)+"／60"):"",
 badge:"",cls:"",verdict:"",zodNote:"",score:null,
 zong:res.grids?res.grids[4]:null,ren:res.grids?res.grids[1]:null,
 di:res.grids?res.grids[2]:null,wai:res.grids?res.grids[3]:null,tian:res.grids?res.grids[0]:null};
@@ -7409,7 +7467,7 @@ var totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t,score=prim.score;
 var zod=out.zod;
 row.badge=t.badge;row.cls=t.cls;row.verdict=t.verdict;
 row.zodNote=zod?zod.zodNote:"";
-row.score=mpTotalScore(prim,zod);
+row.score=mpTotalScore(prim,zod,res);
 }
 return row;
 });
@@ -7490,8 +7548,10 @@ html+='<p class="note">存檔：'+esc(mpRecordDate(rec))+'｜方向：'+esc(L.mo
 +sum.rows.map(function(r){
 return '<li><b>'+esc(r.label)+'：<span class="pname">'+esc(r.name)+'</span></b>'
 +(r.zodiac?"（屬"+esc(r.zodiac)+"）":"")
++(r.selfWord?' 名字本身：'+esc(r.selfWord)+' <span class="note">（'+esc(r.selfShort)+'）</span> → 跟'+esc(L.self)+'合：':"")
 +(r.badge?' <span class="mp-badge '+r.cls+'">'+esc(r.badge)+'</span> '+escXing(r.verdict)
 +(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+'）</span>':"")
+ +(r.score!=null?' <span class="note">合計約'+Math.round(r.score)+'／100（名字本身六成＋跟命主合四成）</span>':"")
  +(r.zong?' <span class="note">'+mpSavedGridNote(r.eff||rec.mode,[r.tian,r.ren,r.di,r.wai,r.zong])+"</span>":"")
 :' <span class="note">筆畫未填齊，載入後填好筆畫再看。</span>')
 +'</li>';
@@ -7697,7 +7757,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone53</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone54</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
