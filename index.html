@@ -524,6 +524,17 @@ h4.mp-step2-h{background:#b83a26;color:#fff;border:1.5px solid #b83a26;font-size
 .mp-compat-headline{font-size:1.18em;font-weight:900;color:#8f3410;line-height:1.55}
 .mp-compat-good{color:#2c662e}
 .mp-compat-warn{color:#b83a26}
+/* 契合度總分（55～95分）：與命主關係頂部，總分＋定調＋生肖徽章＋本次權重小字，手機自動換行 */
+.mp-compat-score{border:2px solid #d9a441;background:#fff3df;border-radius:12px;padding:10px 14px;margin:10px 0}
+.mp-compat-score-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.mp-compat-score-label{font-size:1.08em;font-weight:900;color:#8f3410}
+.mp-compat-score-num{font-size:1.9em;font-weight:900;color:#b83a26;line-height:1.1;white-space:nowrap}
+.mp-compat-score-band{font-weight:900;color:#fff;background:#b83a26;border-radius:999px;padding:2px 13px;white-space:nowrap}
+.mp-compat-zbadge{font-weight:800;border-radius:999px;padding:2px 12px;border:1.5px solid #7fae6d;background:#eef6e6;color:#245c2a}
+.mp-compat-zbadge.bad{border-color:#d98a6a;background:#fbe3d8;color:#8f2a18}
+.mp-compat-zbadge.mixed{border-color:#d9a441;background:#fff8ec;color:#8a5a2b}
+.mp-compat-weights{margin:.45em 0 0;font-size:.92em;font-weight:700;color:#8a5a2b;line-height:1.6}
+.mp-compat-leader{margin:.45em 0 0;font-weight:700;color:#7a3410;line-height:1.65}
 @media(max-width:720px){.mp-compat-grid{grid-template-columns:1fr}}
 /* 說明段收合成小按鈕，不佔手機版面 */
 details.note-fold{border:none;background:transparent;padding:0;margin:2px 0 8px}
@@ -615,7 +626,7 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，名字本身若很差，總評會先被拉低；第二步再看跟命主合不合（五格生剋＋生肖關係）。沒填生肖的那一項先算中間分，不加不扣。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方人格五行與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，名字本身若很差，總評會先被拉低；第二步再看跟命主合不合（五格生剋＋生肖關係）。沒填生肖的那一項先算中間分，不加不扣。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；相生加三合六合落在82～95分、比和平穩70～81分、相剋加六沖六害55～68分定調高磨合挑戰組），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方人格五行與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -2487,6 +2498,7 @@ var GLOSSARY={
 "六破":"六組小地方沒接好的生肖，計畫容易被打折。",
 "三刑":"三個生肖互相磨：虎蛇猴一組、牛羊狗一組，鼠兔也相刑，誰也不服誰。",
 "六合":"兩個生肖天生合得來，互相幫忙、相處順。",
+"首領數":"21、23、29、33、39這類事業強數，傳統稱女忌首領數；現代看是獨立、有魄力、扛得住事，感情與家庭裡標準較高、重視界線與尊重。",
 "三合":"三個生肖一組互相照應，合得來、能互相幫忙。",
 "半合":"三合組裡到了兩個，合得來但力量只有一半。",
 "會合":"兩個字互相牽引合在一起，力量會跟著變。",
@@ -7719,15 +7731,22 @@ if(generates[b]===a)return "B_GEN_A";
 if(overcomes[a]===b)return "A_OVER_B";
 return "B_OVER_A";
 }
-function getZodiacInteraction(zA,zB){
-if(!zA||!zB)return "未填寫雙方生肖，本次僅以姓名五格五行進行互動分析。補上生肖（按上方「更改」）就能再看生肖合不合。";
+/* 生肖互動結構化結果：文字照舊給卡片講，kinds／score／badge 給動態權重計分與生肖徽章用。
+   子分數：六合95、三合92、同生肖74、無特殊72、相破64、自刑62、相刑58、六害48、六沖40；
+   多個關係同時成立取平均（如寅亥六合又相破）。 */
+function getZodiacInteractionInfo(zA,zB){
+if(!zA||!zB)return {filled:false,kinds:[],score:null,badge:"",badgeTone:"",hasGood:false,hasBad:false,
+text:"未填寫雙方生肖，本次僅以姓名五格五行進行互動分析。補上生肖（按上方「更改」）就能再看生肖合不合。"};
 var zodiacMap={"鼠":"子","牛":"丑","虎":"寅","兔":"卯","龍":"辰","蛇":"巳","馬":"午","羊":"未","猴":"申","雞":"酉","狗":"戌","豬":"亥"};
 var bA=zodiacMap[zA],bB=zodiacMap[zB];
-if(!bA||!bB)return "生肖沒填對，本次僅以姓名五格五行進行互動分析。";
+if(!bA||!bB)return {filled:false,kinds:[],score:null,badge:"",badgeTone:"",hasGood:false,hasBad:false,
+text:"生肖沒填對，本次僅以姓名五格五行進行互動分析。"};
 if(zA===zB){
 if("辰午酉亥".indexOf(bA)>=0)
-return "雙方同屬「"+zA+"」又逢自刑：價值觀與行事節奏相近，但脾氣也一樣，遇到原則問題容易互相僵持、都鑽牛角尖，需要有人先給台階。";
-return "雙方同屬「"+zA+"」，價值觀與行事節奏相近，但遇到原則問題也容易互相僵持。";
+return {filled:true,kinds:[{name:"自刑",score:62}],score:62,badge:"生肖自刑：有人先給台階",badgeTone:"bad",hasGood:false,hasBad:true,
+text:"雙方同屬「"+zA+"」又逢自刑：價值觀與行事節奏相近，但脾氣也一樣，遇到原則問題容易互相僵持、都鑽牛角尖，需要有人先給台階。"};
+return {filled:true,kinds:[{name:"同生肖",score:74}],score:74,badge:"同生肖：節奏相近好懂對方",badgeTone:"",hasGood:false,hasBad:false,
+text:"雙方同屬「"+zA+"」，價值觀與行事節奏相近，但遇到原則問題也容易互相僵持。"};
 }
 var bPair=[bA,bB].sort().join("");
 function inList(list){return list.some(function(p){return p.split("").sort().join("")===bPair;});}
@@ -7737,16 +7756,29 @@ var liuChong=["子午","丑未","寅申","卯酉","辰戌","巳亥"];
 var liuHai=["子未","丑午","寅巳","卯辰","申亥","酉戌"];
 var xiangXing=["寅巳","巳申","寅申","丑未","未戌","丑戌","子卯"];
 var xiangPo=["子酉","卯午","丑辰","未戌","寅亥","巳申"];
-var parts=[],good=false,bad=false;
-if(inList(liuHe)){good=true;parts.push("生肖「"+zA+"與"+zB+"」為「六合」（大吉）：天生磁場契合，容易互相體諒與暗中相助。");}
-if(sanHeGroups.some(function(g){return g.indexOf(bA)>=0&&g.indexOf(bB)>=0;})){good=true;parts.push("生肖「"+zA+"與"+zB+"」為「三合」（吉）：合作默契佳，目標一致時能發揮一加一大於二的威力。");}
-if(inList(liuChong)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「六沖」（需磨合）：兩人看事情的角度與節奏容易相反，溝通需多留緩衝空間。");}
-if(inList(liuHai)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「六害」（防誤會）：容易因為小事產生心結或覺得付出不被理解，話要講開別悶在心裡。");}
-if(inList(xiangXing)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「相刑」（互相磨）：講話方式與做事節奏容易互相磨、互不服氣，意見不同時換個說法慢慢講。");}
-if(inList(xiangPo)){bad=true;parts.push("生肖「"+zA+"與"+zB+"」為「相破」（小地方沒接好）：計畫容易被打折、細節容易漏，先確認再做就好。");}
-if(!parts.length)return "生肖「"+zA+"與"+zB+"」無明顯沖剋，相處品質主要看雙方的姓名五行與溝通方式。";
+var parts=[],kinds=[],good=false,bad=false;
+if(inList(liuHe)){good=true;kinds.push({name:"六合",score:95});parts.push("生肖「"+zA+"與"+zB+"」為「六合」（大吉）：天生磁場契合，容易互相體諒與暗中相助。");}
+if(sanHeGroups.some(function(g){return g.indexOf(bA)>=0&&g.indexOf(bB)>=0;})){good=true;kinds.push({name:"三合",score:92});parts.push("生肖「"+zA+"與"+zB+"」為「三合」（吉）：合作默契佳，目標一致時能發揮一加一大於二的威力。");}
+if(inList(liuChong)){bad=true;kinds.push({name:"六沖",score:40});parts.push("生肖「"+zA+"與"+zB+"」為「六沖」（需磨合）：兩人看事情的角度與節奏容易相反，溝通需多留緩衝空間。");}
+if(inList(liuHai)){bad=true;kinds.push({name:"六害",score:48});parts.push("生肖「"+zA+"與"+zB+"」為「六害」（防誤會）：容易因為小事產生心結或覺得付出不被理解，話要講開別悶在心裡。");}
+if(inList(xiangXing)){bad=true;kinds.push({name:"相刑",score:58});parts.push("生肖「"+zA+"與"+zB+"」為「相刑」（互相磨）：講話方式與做事節奏容易互相磨、互不服氣，意見不同時換個說法慢慢講。");}
+if(inList(xiangPo)){bad=true;kinds.push({name:"相破",score:64});parts.push("生肖「"+zA+"與"+zB+"」為「相破」（小地方沒接好）：計畫容易被打折、細節容易漏，先確認再做就好。");}
+if(!parts.length)return {filled:true,kinds:[{name:"無特殊合沖",score:72}],score:72,
+badge:"生肖平平：看五行與溝通",badgeTone:"",hasGood:false,hasBad:false,
+text:"生肖「"+zA+"與"+zB+"」無明顯沖剋，相處品質主要看雙方的姓名五行與溝通方式。"};
 if(good&&bad)parts.push("生肖一合一磨：合的那面是助力，磨的那面先講明、留緩衝，就不會把好默契磨掉。");
-return parts.join("");
+var score=kinds.reduce(function(x,k){return x+k.score;},0)/kinds.length;
+var badge,badgeTone;
+if(good&&bad){badge="生肖"+kinds.map(function(k){return k.name;}).join("＋")+"：一合一磨";badgeTone="mixed";}
+else if(good){badge=kinds[0].name==="六合"?"生肖六合：磁場契合加成":"生肖三合：默契加成";badgeTone="";}
+else{var worst=kinds.slice().sort(function(x,y){return x.score-y.score;})[0];
+badge="生肖"+worst.name+"："+({"六沖":"留意溝通節奏","六害":"話要講開防誤會","相刑":"換個說法慢慢講","相破":"細節先確認"}[worst.name]||"多留緩衝");
+badgeTone="bad";}
+return {filled:true,kinds:kinds,score:score,badge:badge,badgeTone:badgeTone,
+hasGood:good,hasBad:bad,text:parts.join("")};
+}
+function getZodiacInteraction(zA,zB){
+return getZodiacInteractionInfo(zA,zB).text;
 }
 /* 八種關係的情境翻譯模板（{A}=我方, {B}=對方） */
 var CONTEXT_TEMPLATES={
@@ -7927,6 +7959,42 @@ friction:"脾氣也一樣，意見不同時兩邊都僵著，誰也不先低頭�
 advice:"分工與期限先寫下來，意見不同私下講、給台階。"}
 }
 };
+/* 現代化動態權重計分（2026-12-18 朱朱小米定）：
+   依方向分三組配權重（人格五行互動／81靈數格局／生肖合沖）——
+   理性合作組（同事、合夥人、雇傭關係）50／30／20；
+   親密長期組（男女朋友、家庭、親戚）40／20／40；
+   輕鬆社交組（朋友、同學）45／25／30。
+   任一方未選生肖自動改五行60／靈數40、生肖0%，總分基準不失真。
+   總分鎖55～95分：相生＋三合／六合落在82～95（默契加成組）、比和平穩70～81（平穩互補組）、
+   相剋＋六沖／六害55～68（高磨合挑戰組，不唱衰）。
+   女忌首領數21、23、29、33、39現代轉譯：理性合作組視為加分（每位帶首領數者＋2分），
+   男女朋友／家庭只顯示溫和提醒、不扣分；其他方向不另外講。
+   PersonProfile.grids：人格、地格、外格、總格四格 {name,num,pts}（pts為81數吉凶：大吉吉2、半吉1、凶大凶0），
+   靈數格局子分數看雙方四格（人格加倍）換算55～95；沒給 grids 時以人格數估、缺資料給中間分。 */
+var COMPAT_LEADER_NUMS=[21,23,29,33,39];
+function compatWeights(relation,hasZodiac){
+var group,base;
+if(relation==="同事"||relation==="合夥人"||relation==="雇傭關係"){group="理性合作組";base={element:50,numerology:30,zodiac:20};}
+else if(relation==="男女朋友"||relation==="家庭"||relation==="親戚"){group="親密長期組";base={element:40,numerology:20,zodiac:40};}
+else{group="輕鬆社交組";base={element:45,numerology:25,zodiac:30};}
+if(!hasZodiac)return {group:group,element:60,numerology:40,zodiac:0,noZodiac:true};
+return {group:group,element:base.element,numerology:base.numerology,zodiac:base.zodiac,noZodiac:false};
+}
+function compatNumerology(personA,personB){
+var sum=0,max=0,leaders=[];
+[personA,personB].forEach(function(person){
+var grids=person.grids&&person.grids.length?person.grids
+:(person.renNum!=null?[{name:"人格",num:person.renNum,pts:(typeof nmLuck==="function"?nmLuck(person.renNum).pts:1)}]:[]);
+var nums=[];
+grids.forEach(function(g){
+var w=g.name==="人格"?2:1;
+sum+=(g.pts==null?1:g.pts)*w;max+=2*w;
+if(COMPAT_LEADER_NUMS.indexOf(g.num)>=0&&nums.indexOf(g.num)<0)nums.push(g.num);
+});
+if(nums.length)leaders.push({name:person.name,nums:nums});
+});
+return {score:max?55+40*(sum/max):75,leaders:leaders};
+}
 function analyzeCompatibility(relation,personA,personB){
 var key=getInteractionKey(personA.renElement,personB.renElement);
 var tpl=(CONTEXT_TEMPLATES[relation]||CONTEXT_TEMPLATES["朋友"])[key];
@@ -7940,13 +8008,44 @@ else if(key==="A_GEN_B")elementRelation=aRen+"、"+bRen+"，"+aEl+"生"+bEl+"相
 else if(key==="B_GEN_A")elementRelation=aRen+"、"+bRen+"，"+bEl+"生"+aEl+"相生——"+personB.name+"的人格五行滋養"+personA.name+"，對方較常支援你。";
 else if(key==="A_OVER_B")elementRelation=aRen+"、"+bRen+"，"+aEl+"剋"+bEl+"相剋——"+personA.name+"較能主導"+personB.name+"，對方多半配合，心裡不一定服氣。";
 else elementRelation=aRen+"、"+bRen+"，"+bEl+"剋"+aEl+"相剋——"+personB.name+"較能主導"+personA.name+"，你多半配合，心裡不一定服氣。";
+/* 動態權重計分：五行子分數 相生92／比和78／相剋55；靈數、生肖子分數見上 */
+var zod=getZodiacInteractionInfo(personA.zodiac,personB.zodiac);
+var weights=compatWeights(relation,zod.filled);
+var elementScore=key==="SAME"?78:((key==="A_GEN_B"||key==="B_GEN_A")?92:55);
+var numer=compatNumerology(personA,personB);
+var isWork=relation==="同事"||relation==="合夥人"||relation==="雇傭關係";
+var leaderBonus=isWork?numer.leaders.length*2:0;
+var raw=(elementScore*weights.element+numer.score*weights.numerology
++(zod.filled?zod.score*weights.zodiac:0))/100+leaderBonus;
+var kindNames=zod.kinds.map(function(k){return k.name;});
+var zGood=kindNames.indexOf("三合")>=0||kindNames.indexOf("六合")>=0;
+var zChongHai=kindNames.indexOf("六沖")>=0||kindNames.indexOf("六害")>=0;
+var isGen=key==="A_GEN_B"||key==="B_GEN_A",isOver=key==="A_OVER_B"||key==="B_OVER_A";
+var lo=55,hi=95;
+if(isGen&&zGood&&!zChongHai)lo=82;
+else if(isOver&&zChongHai&&!zGood)hi=68;
+else if(key==="SAME"&&(!zod.filled||kindNames.join()==="同生肖"||kindNames.join()==="無特殊合沖")){lo=70;hi=81;}
+var score=Math.max(lo,Math.min(hi,Math.round(raw)));
+var scoreLabel=score>=82?"默契加成組":(score>=70?"平穩互補組":"高磨合挑戰組");
+var weightText="本次權重（"+weights.group+"） 五行"+weights.element+"%／靈數"+weights.numerology+"%／生肖"+weights.zodiac+"%"
++(weights.noZodiac?"（未填齊雙方生肖，生肖不計）":"");
+var leaderNote="";
+if(numer.leaders.length){
+var who=numer.leaders.map(function(l){return l.name+"帶"+l.nums.join("、");}).join("、");
+/* 嫻嫻派沒填性別，照姓名分析既有作法用「若是女性」條件講法，不直接斷定女忌 */
+if(isWork)leaderNote="首領數加成："+who+"這類首領數，若是女性，傳統稱女忌首領數；現代看放在工作場合視為加分——獨立、有魄力、扛得住事。";
+else if(relation==="男女朋友"||relation==="家庭")
+leaderNote="首領數溫和提醒："+who+"這類首領數，若是女性，標準較高、重視界線與尊重；相處先講好分工與界線、給台階，關係就穩。";
+}
 return {
 headline:fill(tpl.headline),
 elementRelation:elementRelation,
-zodiacRelation:getZodiacInteraction(personA.zodiac,personB.zodiac),
+zodiacRelation:zod.text,
 strength:fill(tpl.strength),
 friction:fill(tpl.friction),
-advice:fill(tpl.advice)
+advice:fill(tpl.advice),
+score:score,scoreLabel:scoreLabel,weights:weights,weightText:weightText,
+zodiacBadge:zod.filled?zod.badge:"",zodiacBadgeTone:zod.badgeTone,leaderNote:leaderNote
 };
 }
 /* 方向（mpMode／家庭身分 eff）對到 analyzeCompatibility 的八種關係：
@@ -7957,14 +8056,31 @@ return {family:"家庭",parents:"家庭",inlawsH:"家庭",inlawsW:"家庭",child
 relative:"親戚",friend:"朋友",classmate:"同學",dating:"男女朋友",colleague:"同事",
 partner:"合夥人",staff:"雇傭關係"}[effMode]||"朋友";
 }
-/* 四塊卡片：1總評（headline＋elementRelation）2生肖關係（zodiacRelation）
+/* 契合度總分＋四塊卡片：1總評（headline＋elementRelation）2生肖關係（zodiacRelation）
 3互補與雷點（strength＋friction）4實務建議（advice）；取代原本「影響與注意事項」空泛文字。
-用雙方算好的人格五行 ren.element（grids[1].element）與生肖呼叫 analyzeCompatibility。 */
-function mpCompatCardsHTML(ownerRes,res,effMode){
-var ownerRen=ownerRes.grids[1],otherRen=res.grids[1];
-var report=analyzeCompatibility(mpCompatRelation(effMode),
-{name:ownerRes.entry.surname+ownerRes.entry.given,renElement:ownerRen.element,renNum:ownerRen.numerologyNum,zodiac:ownerRes.entry.zodiac||""},
-{name:res.entry.surname+res.entry.given,renElement:otherRen.element,renNum:otherRen.numerologyNum,zodiac:res.entry.zodiac||""});
+用雙方算好的人格五行 ren.element（grids[1].element）、四格81靈數與生肖呼叫 analyzeCompatibility，
+總分照方向動態權重計（55～95分），放「與命主關係」頂部。 */
+function mpCompatReport(ownerRes,res,effMode){
+function person(r){
+return {name:r.entry.surname+r.entry.given,renElement:r.grids[1].element,
+renNum:r.grids[1].numerologyNum,zodiac:r.entry.zodiac||"",
+grids:r.grids.slice(1,5).map(function(g){return {name:g.name,num:g.numerologyNum,pts:g.luck.pts};})};
+}
+return analyzeCompatibility(mpCompatRelation(effMode),person(ownerRes),person(res));
+}
+/* 契合度總分區塊：放「與命主關係」頂部，總分（55～95分）＋定調＋生肖徽章＋本次權重小字 */
+function mpCompatScoreHTML(report){
+return '<div class="mp-compat-score"><div class="mp-compat-score-main">'
++'<span class="mp-compat-score-label">契合度總分（55～95分）</span>'
++'<span class="mp-compat-score-num">'+report.score+'分</span>'
++'<span class="mp-compat-score-band">'+esc(report.scoreLabel)+'</span>'
++(report.zodiacBadge?'<span class="mp-compat-zbadge'+(report.zodiacBadgeTone?" "+report.zodiacBadgeTone:"")+'">'
++escXing(report.zodiacBadge)+'</span>':"")
++'</div><p class="mp-compat-weights">'+esc(report.weightText)+'</p>'
++(report.leaderNote?'<p class="mp-compat-leader">'+escXing(report.leaderNote)+'</p>':"")
++'</div>';
+}
+function mpCompatCardsHTML(report){
 function card(cls,title,body){
 return '<div class="mp-compat-card '+cls+'"><h5>'+esc(title)+'</h5>'+body+'</div>';
 }
@@ -8200,9 +8316,11 @@ var vsLabel=L.other+mpOtherTag(mpState.mode,i)+(mpGenTag(mpState.mode,res.entry)
 var detailWho=mpState.mode==="family"?vsLabel:L.other;
 html+=mpNameSelfHTML(res,vsLabel,"這裡只看名字本身，還沒跟"+L.self+"合；合不合看下面「與命主關係」。",false,c.eff);
 html+=mpWithMode(c.eff,function(){
+var compatReport=mpCompatReport(ownerRes,res,c.eff);
 var h='<h4 class="mp-step2-h">與命主關係</h4>' /* 標題就寫「與命主關係」（2026-12-18 朱朱小米定） */
++mpCompatScoreHTML(compatReport) /* 契合度總分（55～95分）＋本次權重＋生肖徽章，放雙人分析頂部 */
 +'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>";
-h+=mpCompatCardsHTML(ownerRes,res,c.eff); /* 四塊卡片取代原本影響與注意事項空泛文字 */
+h+=mpCompatCardsHTML(compatReport); /* 四塊卡片取代原本影響與注意事項空泛文字 */
 h+=mpLayerTableHTML(ownerRes,res); /* 夫妻／男女朋友也拆地格＋外格比，不用每格全部比 */
 h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
 h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
@@ -8237,6 +8355,7 @@ html+=addMoreBtn;
     +"第二步看命主主要要的東西再拆格比較，不用每格都全部比一次：只比主格與輔格兩格（夫妻與男女朋友比地格＋外格、自己父母比人格＋總格、公婆比外格＋人格、岳父母比人格＋外格、親戚比外格＋地格、子女家庭比地格＋人格、朋友同學手足同事比外格＋人格、合夥人與雇傭比總格＋人格；天格是祖上、由姓氏決定，只列出不參與、三才也不算），其他格第一步已看名字本身與81數理、不重複比；判定主格為主、輔格為輔，兩格有合有磨就拆格講。生我、剋我、我剋、我生全部照身份解讀與算分：我剋子女、員工是合理管教、管得住，父母公婆岳父母剋我是長輩管教權威，這兩種算順不重扣；我剋父母公婆岳父母是以下犯上壓到他們，子女、員工剋我是不服管頂撞，這兩種算摩擦重扣；我剋弟弟妹妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，哥哥姐姐剋我是兄姊威嚴、我剋兄姊是弟妹頂撞；親戚、夫妻、男女朋友、朋友、同學、同事、合夥人、不論輩份沒有誰管誰的道理，哪邊剋都是強勢壓人、對方心裡不服。生也分身份：父母公婆岳父母生我是疼愛護佑，子女生我是貼心回報，我生子女是陪教，我生父母公婆岳父母是反哺照顧，我生親戚夫妻朋友合夥人是照顧收尾易不平衡。重點兩格有合有磨時判定照兩格拆格講（例：外格默契、人格他有主見），不翻成最差那一格，單一格相剋不直接定論，一格不好不代表全盤不好。子女自己人格與地格同五行比和（性情穩、守規矩）另加穩定分。"
      +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），兩步一起算進總評與排序（第一步名字本身：尾數格局＋生肖姓名學字根；第二步跟命主合：五格生剋＋生肖關係，生肖沒填先算中間）；父母、公婆、岳父母、子女、雇傭有輩份身分，扣分從輕、講法婉轉，顧著尊嚴與面子；親戚與兄弟姐妹照實講準不修飾，例：屬狗對屬牛，狗牛<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" data-xing-pair=\"狗牛\" aria-label=\"點開看相刑說明\">相刑</button>就是準，生肖扣分照算）。"
       :"生肖沒填齊，這次字根與生肖關係先算中間、不加不扣（有選輩分仍照輩分講法）；總評照兩步算。")
+    +"「與命主關係」頂部的契合度總分（55～95分）照方向動態配權重：理性合作組（同事、合夥人、雇傭關係）人格五行互動50%＋81靈數格局30%＋生肖合沖20%，親密長期組（男女朋友、家庭、親戚）40%／20%／40%，輕鬆社交組（朋友、同學）45%／25%／30%；任一方未選生肖自動改五行60%／靈數40%、生肖0%。相生加三合六合落在82～95分（默契加成組），比和平穩70～81分（平穩互補組），相剋加六沖六害55～68分（高磨合挑戰組）。首領數21、23、29、33、39在理性合作組視為加分（獨立、有魄力、扛得住事），男女朋友與家庭只溫和提醒標準較高、重視界線與尊重。"
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
@@ -8812,7 +8931,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone63</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone64</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
