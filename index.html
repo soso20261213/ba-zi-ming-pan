@@ -218,14 +218,14 @@ tr.nm-main td{background:#fbe3c2}
 .nm-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .nm-pick-char{border:1.5px solid var(--line);border-radius:12px;background:var(--cream);cursor:pointer;min-height:3.6rem;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit}
 .nm-pick-char .c{font-size:1.35em;font-weight:800;line-height:1.15;color:#1e6b34}
-.nm-pick-char .meta{font-size:.68em;color:var(--mut);line-height:1.35;text-align:center}
+.nm-pick-char .meta{font-size:.68em;color:#2b2118;line-height:1.35;text-align:center}
 .nm-pick-tip{margin:6px 0 2px;font-weight:700;color:#8a5a2b}
 .nm-pick-char.ke{opacity:.45}
 .nm-pick-char.ke.sel{opacity:1}
-.nm-pick-char .rel-sheng{color:#2c662e;font-weight:800}
-.nm-pick-char .rel-bi{color:#2f7f6f;font-weight:800}
-.nm-pick-char .rel-ke{color:#b83a26;font-weight:800}
-.nm-pick-char .rel-chain{color:#a63d17;font-weight:800}
+.nm-pick-char .rel-sheng{color:#2b2118;font-weight:800}
+.nm-pick-char .rel-bi{color:#2b2118;font-weight:800}
+.nm-pick-char .rel-ke{color:#a31621;font-weight:800}
+.nm-pick-char .rel-chain{color:#5a3a1a;font-weight:800}
 .nm-pick-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:1.05em;font-weight:700}
 .nm-pick-flow .arrow{color:var(--mut);font-weight:800}
 .nm-pick-chain-badge{background:#2c662e;color:#fff7ea;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.92em}
@@ -233,6 +233,7 @@ tr.nm-main td{background:#fbe3c2}
 .btn:disabled{opacity:.45;box-shadow:none;cursor:default}
 .nm-pick-char.sel{background:var(--gold);border-color:var(--gold)}
 .nm-pick-char.sel .c,.nm-pick-char.sel .meta{color:#fff7ea}
+.nm-pick-char.sel .meta b,.nm-pick-char.sel .meta span:not(.wx-dot){color:#fff7ea!important}
 .nm-pick-char.ji{opacity:.55}
 .nm-pick-preview{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .nm-pick-name{font-size:1.5em;font-weight:800;color:#1e6b34;letter-spacing:.08em}
@@ -6432,11 +6433,11 @@ function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter,link){
 }
 function nmPickCharHTML(it,zone,xiInfo,zodiac,selected){
   var badges="";
-  if(it.wx)badges+='<span style="color:'+WX_COLOR[it.wx]+'">●</span>'+it.wx;
-  if(xiInfo.first&&it.wx===xiInfo.first)badges+='<b style="color:#2c662e">首選★</b>';
-  else if(xiInfo.xi.indexOf(it.wx)>=0)badges+='<b style="color:#2c662e">喜用</b>';
-  if(it.yiT.length)badges+=' <b style="color:#2c662e" title="生肖喜用字根">＋</b>';
-  if(it.jiT.length)badges+=' <b style="color:#b83a26">避忌</b>';
+  if(it.wx)badges+='<span class="wx-dot" style="color:'+WX_COLOR[it.wx]+'">●</span>'+it.wx;
+  if(xiInfo.first&&it.wx===xiInfo.first)badges+='<b style="color:#2b2118">首選★</b>';
+  else if(xiInfo.xi.indexOf(it.wx)>=0)badges+='<b style="color:#2b2118">喜用</b>';
+  if(it.yiT.length)badges+=' <b style="color:#2b2118" title="生肖喜用字根">＋</b>';
+  if(it.jiT.length)badges+=' <b style="color:#2b2118">避忌</b>';
   if(it.rel==="相生")badges+=' <span class="rel-sheng">相生</span>';
   else if(it.rel==="比和")badges+=' <span class="rel-bi">比和</span>';
   else if(it.rel==="相剋")badges+=' <span class="rel-ke">相剋</span>';
@@ -10740,7 +10741,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone84</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone85</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
