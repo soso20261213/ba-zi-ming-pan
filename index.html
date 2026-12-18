@@ -141,6 +141,20 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .pk-grid button.sel{background:var(--gold);color:#fff7ea;font-weight:800}
 .pk-grid button:active{background:var(--gold);color:#fff7ea}
 .flexbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+/* 命主資料：各分頁輸入區一列「選命主／存為命主」，選了直接帶入排盤 */
+.people-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:#eef5e4;border:1.5px solid #a9c79b;border-radius:12px;padding:7px 10px;margin:0 0 10px}
+.people-lab{font-weight:900;color:#245c2a;white-space:nowrap}
+.people-bar .people-sel{flex:1 1 170px;min-width:0}
+.people-bar .btn2{padding:6px 14px;white-space:nowrap}
+.people-msg{flex:1 1 100%;font-weight:700;color:#245c2a}
+.people-msg:empty{display:none}
+.nm-summary-bar+.people-bar{margin-top:8px}
+.people-item{align-items:flex-start}
+.people-go{align-items:center}
+.people-go .btn2{padding:5px 12px;font-size:.92em}
+.people-del{color:var(--red);border-color:#e0a08a}
+.people-edit{flex:1 1 100%;border-top:1.5px dashed #dfb877;padding-top:10px;margin-top:4px}
+@media print{.people-bar{display:none!important}}
 svg.chart{width:100%;height:auto;background:#fff8ec;border:1px solid var(--line);border-radius:12px}
 .ss-box{background:#fff3df;border:2px solid #e8b877;border-radius:14px;padding:12px 12px 6px;margin:14px 0}
 .ss-box .ss-title{font-size:1.45rem;font-weight:900;color:#a63d17;margin:.1em 0 .45em;letter-spacing:.02em}
@@ -466,7 +480,7 @@ button[data-mp-del],button[data-del]{color:var(--red);border-color:#e0a08a}
 .mp-saved-item{border:2px solid #dfb877;background:#fff8ec;border-radius:12px;padding:4px 13px}
 .mp-saved-item>summary{color:#3d2b1a;font-weight:800;font-size:1.02em;padding:9px 0}
 .mp-saved-item>summary .pname{color:#1e6b34}
-/* 已存命盤：分頁與標題同等醒目 */
+/* 命主資料：分頁與標題同等醒目 */
 .tabs button.tab-saved{border:2.5px solid #b83a26;background:#fff3df;color:#8f3410}
 .tabs button.tab-saved.on{background:#b83a26;border-color:#b83a26;color:#fff}
 .tab-count{background:#b83a26;color:#fff;font-size:.78em;padding:0 10px}
@@ -652,14 +666,14 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <div class="wrap">
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。姓名生辰存成「命主資料」後，每個分頁都能選命主直接帶入排盤，不用重填。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
 <button data-tab="name">姓名分析</button>
-<button data-tab="saved" class="tab-saved">★ 已存命盤 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
+<button data-tab="saved" class="tab-saved">★ 命主資料 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
 </nav>
 <div class="export-bar">
 <button class="btn" type="button" id="export-all-btn">匯出全部分析（預覽後列印／存 PDF）</button>
@@ -791,8 +805,8 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 </section>
 
 <section class="panel" id="panel-saved">
-<div class="card saved-card"><h2 class="saved-h2"><span>★ 已存命盤</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">這裡只存八字命盤的輸入（跟嫻嫻派下方「已存紀錄」是兩種存檔），存在這台裝置的瀏覽器裡，不上傳；同一張命盤重複儲存會存成多筆、不自動合併。載入時生辰會同步到其他盤（合盤第一人、紫微、姓名分析）。清除瀏覽器資料會一併刪掉。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<div class="card saved-card"><h2 class="saved-h2"><span>★ 命主資料</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。每個分頁輸入區都能選命主直接帶入排盤，也能把填好的存為命主；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（嫻嫻派下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -3192,6 +3206,7 @@ function formHTML(p,opts){
   opts=opts||{};
   var tzOpts=TZ_LIST.map(function(t,i){return '<option value="'+i+'">'+esc(t[0])+'</option>';}).join("");
   return '<form id="form-'+p+'" autocomplete="off">'
+  +peopleBarHTML(p)
   +(opts.share?'<div class="row"><label class="chk"><input type="checkbox" id="'+p+'-share">延用同一組生辰</label>'
     +'<span class="seg" id="'+p+'-mode" style="align-self:center"><button type="button" data-v="all">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
     +'<span class="note" id="'+p+'-share-note" style="align-self:center"></span></div>':"")
@@ -3210,7 +3225,6 @@ function formHTML(p,opts){
   +'<div class="field"><label for="'+p+'-tz">出生地時區</label><select id="'+p+'-tz">'+tzOpts+'</select></div>'
   +'<label class="chk"><input type="checkbox" id="'+p+'-ts">真太陽時校正</label>'
   +'<div class="field"><label for="'+p+'-lon">出生地經度（東經正）</label><input type="number" step="0.1" id="'+p+'-lon" placeholder="預設" style="width:6.5em"></div>'
-  +(opts.savedSelect?'<div class="field"><label for="'+p+'-saved">載入已存命盤</label><select id="'+p+'-saved"><option value="">— 選擇 —</option></select></div>':"")
   +'</div>'
   +(opts.noSubmit?"":'<div class="row"><button class="btn" type="submit">'+esc(opts.submitText||"排盤")+'</button></div>')
   +'<p class="err" id="'+p+'-err"></p>'
@@ -3297,20 +3311,6 @@ function wireForm(p){
     });
   });
   wireSeg(p+"-gender");wireSeg(p+"-cal",function(){updateLeap(p);});
-  var saved=$(p+"-saved");
-  if(saved)saved.addEventListener("change",function(){
-    if(saved.value==="")return;
-    var list=loadSaved();var item=list[Number(saved.value)];
-    if(item){fillForm(p,item.input);shareSyncFrom(p);shareNotes();draftSave();}
-  });
-}
-function refreshSavedSelects(){
-  var list=loadSaved();
-  ["hpa","hpb"].forEach(function(p){
-    var sel=$(p+"-saved");if(!sel)return;
-    sel.innerHTML='<option value="">— 選擇 —</option>'+list.map(function(it,i){
-      return '<option value="'+i+'">'+esc(savedTitle(it))+'</option>';}).join("");
-  });
 }
 /* ============ 生辰延用：八字／合盤第一人／紫微／姓名分析共用同一組 ============ */
 /* 勾選「延用同一組生辰」的盤互相同步（國曆/農曆、年月日時分、性別；姓名不延用）；
@@ -3451,7 +3451,7 @@ function wireShare(){
   shareNotes();
 }
 /* ============ 自動草稿：生辰與各盤輸入自動存在這台裝置，不用按存檔 ============
-   存檔（已存命盤／已存紀錄）是正式紀錄；草稿只是把目前輸入留著，關掉重開還在。 */
+   存檔（命主資料／已存紀錄）是正式紀錄；草稿只是把目前輸入留著，關掉重開還在。 */
 var DRAFT_KEY="xianxian-suan-suan-draft-v1";
 var draftReady=false;
 function draftSave(){
@@ -3552,13 +3552,450 @@ function draftRestore(){
   }
   shareNotes();
 }
-/* 已存命盤 localStorage */
-var LS_KEY="bazi-saved-charts-v1";
-function loadSaved(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"[]");}catch(e){return [];}}
-function storeSaved(list){try{localStorage.setItem(LS_KEY,JSON.stringify(list));}catch(e){}}
-function savedTitle(it){
-  var i=it.input;
-  return (i.name?i.name+"｜":"")+(i.cal==="lunar"?"農曆":"國曆")+" "+i.y+"-"+i.m+"-"+i.d+(i.unknownTime?" 時辰未知":" "+pad(i.hh||0)+":"+pad(i.mm||0))+(i.gender?" "+i.gender:"");
+/* ============ 命主資料：全 App 通用（一筆姓名＋性別＋生辰＋生肖） ============
+   每個分頁輸入區都有一列「選命主／存為命主」：選了直接帶入並排盤，
+   填好也能存為命主；同姓名同生辰更新同一筆、不重複。
+   舊「已存命盤」(bazi-saved-charts-v1) 首次開啟自動遷移進來，舊資料保留不刪當備份。
+   只存這台裝置 localStorage，不上傳。嫻嫻派「已存紀錄」是分析紀錄，維持原樣。 */
+var PEOPLE_KEY="xianxian-people-v1";
+var OLD_SAVED_KEY="bazi-saved-charts-v1";
+var COMPOUND_SURNAMES=["歐陽","司馬","上官","夏侯","諸葛","東方","皇甫","尉遲","公孫","慕容","長孫","宇文","司徒","司空","司寇","公西","谷梁","拓跋","軒轅","令狐","段干","百里","呼延","東郭","南門","羊舌","微生","梁丘","左丘","西門","東門","第五","南榮","東里","東宮","仲長","子書","子桑","即墨","達奚","褚師","申屠","公冶","宗政","濮陽","淳于","單于","太叔","仲孫","鍾離","鮮于","閭丘","丌官","仉督","子車","顓孫","端木","巫馬","漆雕","樂正","壤駟","公良","夾谷","宰父","閆法","汝鄢","涂欽","歸海","岳帥","緱亢","況後","有琴","商牟","佘佴","公戶","公玉","公儀","公仲","公上","公門","公山","公堅","公伯","公祖","公乘","貫丘","公皙","吳銘","聞人","赫連","澹台","晉楚"];
+function splitName(name){
+  var chars=Array.from((name||"").trim());
+  if(!chars.length)return {surname:"",given:""};
+  if(chars.length>=3&&COMPOUND_SURNAMES.indexOf(chars[0]+chars[1])>=0)
+    return {surname:chars[0]+chars[1],given:chars.slice(2).join("")};
+  return {surname:chars[0],given:chars.slice(1).join("")};
+}
+function personHasBirth(p){return !!(p&&p.y!=null&&p.m!=null&&p.d!=null);}
+function personBirthSig(p){
+  if(!personHasBirth(p))return "";
+  return [p.cal||"solar",p.leap?1:0,p.y,p.m,p.d,
+    p.unknownTime?"u":(p.hh==null?"":p.hh),p.unknownTime?"":(p.mm||0)].join("-");
+}
+/* 生肖：有生辰自動帶（農曆新年換年，跟嫻嫻派同口徑），沒生辰用手選的 */
+function personZodiac(p){
+  if(personHasBirth(p)){
+    if(p.cal==="lunar")return mpZodiacOfYear(p.y);
+    var l=solarToLunar(p.y,p.m,p.d);
+    return mpZodiacOfYear(l?l.y:p.y);
+  }
+  return (p&&p.zodiac)||"";
+}
+function normalizePerson(raw){
+  raw=raw||{};
+  var name=(raw.name||"").trim();
+  var sur=(raw.surname||"").trim(),giv=(raw.given||"").trim();
+  if(!sur&&!giv&&name){var s=splitName(name);sur=s.surname;giv=s.given;}
+  if(sur||giv)name=sur+giv;
+  function num(v){return v==null||v===""?null:Number(v);}
+  var p={id:raw.id||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
+    name:name,surname:sur,given:giv,gender:raw.gender||"",
+    cal:raw.cal==="lunar"?"lunar":"solar",leap:!!raw.leap,
+    y:num(raw.y),m:num(raw.m),d:num(raw.d),
+    hh:num(raw.hh),mm:num(raw.mm),unknownTime:!!raw.unknownTime,
+    tzIndex:raw.tzIndex||0,trueSolar:!!raw.trueSolar,lon:num(raw.lon),
+    zodiac:raw.zodiac||"",
+    savedAt:raw.savedAt||Date.now(),updatedAt:raw.updatedAt||raw.savedAt||Date.now()};
+  if(personHasBirth(p))p.zodiac=personZodiac(p);
+  return p;
+}
+function loadPeople(){
+  try{
+    var v=JSON.parse(localStorage.getItem(PEOPLE_KEY)||"null");
+    return Array.isArray(v)?v.map(normalizePerson):null;
+  }catch(e){return null;}
+}
+function storePeople(list){
+  try{localStorage.setItem(PEOPLE_KEY,JSON.stringify(list));return true;}catch(e){return false;}
+}
+/* 同姓名同生辰併成一筆；同姓名一邊沒生辰也併（補齊資料）；
+   同姓名兩邊生辰不同視為同名不同人，分開存。沒姓名的舊資料照生辰併。 */
+function mergePersonInto(list,incoming){
+  var sig=personBirthSig(incoming),idx=-1,i,q;
+  for(i=0;i<list.length;i++){
+    q=list[i];
+    if(sig&&personBirthSig(q)===sig&&(!incoming.name||!q.name||q.name===incoming.name)){idx=i;break;}
+  }
+  if(idx<0&&incoming.name){
+    for(i=0;i<list.length;i++){
+      q=list[i];
+      if(q.name===incoming.name&&(!personHasBirth(q)||!personHasBirth(incoming))){idx=i;break;}
+    }
+  }
+  if(idx<0){list.unshift(incoming);return {person:incoming,updated:false};}
+  var cur=list[idx];
+  ["name","surname","given","gender","zodiac"].forEach(function(k){
+    if(incoming[k])cur[k]=incoming[k];});
+  if(personHasBirth(incoming)){
+    ["cal","leap","y","m","d","hh","mm","unknownTime","tzIndex","trueSolar","lon"]
+      .forEach(function(k){cur[k]=incoming[k];});
+  }
+  if(personHasBirth(cur))cur.zodiac=personZodiac(cur);
+  cur.updatedAt=Date.now();
+  list.splice(idx,1);list.unshift(cur);
+  return {person:cur,updated:true};
+}
+/* 首次開啟：舊已存命盤自動遷移成命主資料（同姓名同生辰合併留最新），舊資料保留不刪 */
+function migratePeople(){
+  var list=loadPeople();
+  if(list)return list;
+  list=[];
+  try{
+    var old=JSON.parse(localStorage.getItem(OLD_SAVED_KEY)||"[]");
+    if(Array.isArray(old)){
+      /* 舊的在前、新的在後併入，merge 會把更新的移到最前 */
+      old.slice().reverse().forEach(function(it){
+        if(it&&it.input)
+          mergePersonInto(list,normalizePerson(Object.assign({},it.input,{savedAt:it.savedAt||Date.now()})));
+      });
+    }
+  }catch(e){}
+  storePeople(list);
+  return list;
+}
+function savePerson(raw){
+  var list=migratePeople();
+  var r=mergePersonInto(list,normalizePerson(raw));
+  if(!storePeople(list))return null;
+  refreshPeopleUI();renderPeople();
+  return r;
+}
+function personTitle(p){
+  var z=personZodiac(p),parts=[];
+  if(z)parts.push("屬"+z);
+  if(p.gender)parts.push(p.gender);
+  if(personHasBirth(p))
+    parts.push((p.cal==="lunar"?"農曆":"國曆")+" "+p.y+"-"+p.m+"-"+p.d
+      +(p.cal==="lunar"&&p.leap?"（閏月）":"")
+      +(p.unknownTime?" 時辰未知":(p.hh!=null?" "+pad(p.hh)+":"+pad(p.mm||0):"")));
+  else parts.push("未填生辰");
+  return (p.name||"（未填姓名）")+"｜"+parts.join("｜");
+}
+function peopleBarHTML(target){
+  return '<div class="people-bar" data-people-bar="'+target+'">'
+    +'<span class="people-lab">★ 命主資料</span>'
+    +'<select class="people-sel" data-people-target="'+target+'" aria-label="選命主直接帶入排盤">'
+    +'<option value="">選命主…</option></select>'
+    +'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>'
+    +'<span class="people-msg" role="status"></span></div>';
+}
+function refreshPeopleUI(){
+  var list=migratePeople();
+  document.querySelectorAll(".people-sel").forEach(function(sel){
+    var cur=sel.value;
+    sel.innerHTML='<option value="">'+(list.length?"選命主…":"尚無命主資料")+"</option>"
+      +list.map(function(p){
+        return '<option value="'+esc(p.id)+'">'+esc(personTitle(p))+"</option>";}).join("");
+    sel.disabled=!list.length;
+    if(cur)sel.value=cur;
+  });
+  var c1=$("saved-tab-count"),c2=$("saved-panel-count");
+  if(c1)c1.textContent=list.length;
+  if(c2)c2.textContent=list.length+" 筆";
+}
+function peopleMsg(target,text){
+  document.querySelectorAll('[data-people-bar="'+target+'"] .people-msg')
+    .forEach(function(el){el.textContent=text;});
+}
+/* ---- 各分頁把填好的資料存為命主 ---- */
+function collectPersonFromForm(p){
+  var inp=readForm(p);
+  if(!inp.name)return {error:"先填姓名再存為命主（生辰可之後在「命主資料」補）。",focus:p+"-name"};
+  var filled=[inp.y,inp.m,inp.d].filter(function(v){return v!=null;}).length;
+  if(filled>0&&filled<3)return {error:"出生年月日還沒填完，補齊或清空再存。",focus:p+"-y"};
+  return {person:inp};
+}
+function collectPersonFromName(){
+  var sur=$("nm-sur-0").value.trim(),giv=$("nm-giv-0").value.trim();
+  if(!sur||!giv)return {error:"先填姓氏與名字再存為命主。",focus:"nm-sur-0"};
+  function num(id){var v=$(id).value.trim();return v===""?null:Number(v);}
+  var y=num("nm-y"),m=num("nm-m"),d=num("nm-d");
+  var filled=[y,m,d].filter(function(v){return v!=null;}).length;
+  if(filled>0&&filled<3)return {error:"出生年月日還沒填完，補齊或清空再存。",focus:"nm-y"};
+  return {person:{surname:sur,given:giv,gender:segValue("nm-gender"),cal:"solar",
+    y:y,m:m,d:d,hh:num("nm-hh"),mm:num("nm-mm"),unknownTime:$("nm-unknown").checked,
+    zodiac:segValue("nm-zodiac")}};
+}
+function collectPersonFromMp(){
+  var sur=$("mp-owner-sur").value.trim(),giv=$("mp-owner-giv").value.trim();
+  if(!sur||!giv)return {error:"先填命主（我）的姓氏與名字再存為命主。",focus:"mp-owner-sur"};
+  return {person:{surname:sur,given:giv,zodiac:segValue("mp-owner-zodiac")}};
+}
+function savePersonFromTarget(target){
+  var r=target==="nm"?collectPersonFromName()
+    :target==="mp"?collectPersonFromMp():collectPersonFromForm(target);
+  if(r.error){
+    peopleMsg(target,r.error);
+    var f=$(r.focus);if(f)f.focus();
+    return;
+  }
+  var saved=savePerson(r.person);
+  peopleMsg(target,saved
+    ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，每個分頁都能選命主直接排。"
+    :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");
+}
+/* ---- 選命主直接帶入並排盤 ---- */
+function personToInput(p){
+  return {name:p.name,gender:p.gender,cal:p.cal,leap:p.leap,y:p.y,m:p.m,d:p.d,
+    hh:p.hh,mm:p.mm,unknownTime:p.unknownTime,
+    tzIndex:p.tzIndex,trueSolar:p.trueSolar,lon:p.lon};
+}
+function applyPersonToForm(p,person){
+  fillForm(p,personToInput(person));
+  if(SHARE_TABS[p]&&personHasBirth(person))shareSyncFrom(p);
+  else if(SHARE_TABS[p]&&!shareOptOut[p]){
+    /* 換成沒生辰的命主：延用的舊生辰一起清掉，免得切分頁舊生辰跑回來跟新名字混在一起 */
+    sharedBirth={cal:"solar",leap:false,y:null,m:null,d:null,hh:null,mm:0,
+      unknownTime:false,gender:person.gender||"",src:p};
+    Object.keys(SHARE_TABS).forEach(function(q){
+      if(q!==p&&!shareOptOut[q])shareWrite(q,sharedBirth);});
+  }
+  shareNotes();draftSave();
+}
+function personReadyToRun(p,person){
+  if(!personHasBirth(person)){
+    peopleMsg(p,"已帶入"+(person.name||"命主")+"，這位還沒填生辰，補上年月日再排盤。");return false;}
+  if(!person.gender){
+    peopleMsg(p,"已帶入"+person.name+"，還沒選性別，選了按排盤。");return false;}
+  if(!person.unknownTime&&person.hh==null){
+    peopleMsg(p,"已帶入"+person.name+"，還沒填出生時（或勾不知道時辰），補上再排盤。");return false;}
+  return true;
+}
+function applyPerson(target,person){
+  if(target==="bz"||target==="zw"){
+    applyPersonToForm(target,person);
+    if(personReadyToRun(target,person))
+      $("form-"+target).dispatchEvent(new Event("submit",{cancelable:true}));
+  }else if(target==="hpa"||target==="hpb"){
+    applyPersonToForm(target,person);
+    function ready(r){return r.y!=null&&r.m!=null&&r.d!=null&&r.gender&&(r.unknownTime||r.hh!=null);}
+    if(ready(readForm("hpa"))&&ready(readForm("hpb")))renderHepan();
+    else peopleMsg(target,"已帶入"+(person.name||"命主")+"到"
+      +(target==="hpa"?"第一個人":"第二個人")+"，另一位也選好（或填好）就會自動合盤。");
+  }else if(target==="nm"){
+    applyPersonToName(person);
+  }else if(target==="mp"){
+    applyPersonToMp(person);
+  }
+}
+function applyPersonToName(person){
+  $("nm-sur-0").value=person.surname||"";
+  $("nm-giv-0").value=person.given||"";
+  segSet("nm-gender",person.gender||"");
+  var y=person.y,m=person.m,d=person.d;
+  if(personHasBirth(person)&&person.cal==="lunar"){
+    var sol=lunarToSolar(y,m,d,person.leap);
+    if(sol){y=sol.y;m=sol.m;d=sol.d;}
+  }
+  $("nm-y").value=personHasBirth(person)?y:"";
+  $("nm-m").value=personHasBirth(person)?m:"";
+  $("nm-d").value=personHasBirth(person)?d:"";
+  $("nm-hh").value=person.hh==null?"":person.hh;
+  $("nm-mm").value=person.mm==null?"":person.mm;
+  $("nm-unknown").checked=!!person.unknownTime;
+  segSet("nm-zodiac",personZodiac(person));
+  if(personHasBirth(person)&&!shareOptOut.nm){
+    sharedBirth={cal:person.cal,leap:person.leap,y:person.y,m:person.m,d:person.d,
+      hh:person.hh,mm:person.mm,unknownTime:person.unknownTime,
+      gender:person.gender,src:"nm"};
+    ["bz","hpa","zw"].forEach(function(q){
+      if(!shareOptOut[q])shareWrite(q,sharedBirth);});
+    shareNotes();
+  }else if(!shareOptOut.nm){
+    /* 沒生辰的命主：延用的舊生辰一起清掉，不跟新名字混 */
+    sharedBirth={cal:"solar",leap:false,y:null,m:null,d:null,hh:null,mm:0,
+      unknownTime:false,gender:person.gender||"",src:"nm"};
+    ["bz","hpa","zw"].forEach(function(q){
+      if(!shareOptOut[q])shareWrite(q,sharedBirth);});
+    shareNotes();
+  }
+  $("nm-summary").style.display="none";
+  $("form-nm").style.display="";$("nm-rules").style.display="";$("nm-intro").style.display="";
+  draftSave();
+  if(person.surname&&person.given)submitName();
+  else peopleMsg("nm","已帶入，補上姓氏與名字再鑑定。");
+}
+function applyPersonToMp(person){
+  $("mp-owner-sur").value=person.surname||"";
+  $("mp-owner-giv").value=person.given||"";
+  segSet("mp-owner-zodiac",personZodiac(person));
+  delete $("mp-owner-sur").dataset.ov;
+  $("mp-summary").style.display="none";$("form-mp").style.display="";
+  $("mp-intro").style.display="";$("mp-about").style.display="";
+  draftSave();
+  var otherFilled=Array.prototype.some.call(
+    document.querySelectorAll("#mp-others .mp-emp"),function(row){
+      return row.querySelector(".mp-sur").value.trim()
+        &&row.querySelector(".mp-giv").value.trim();});
+  if(person.surname&&person.given&&otherFilled)mpSubmit();
+  else peopleMsg("mp","已帶入命主（我）"+person.name
+    +(personZodiac(person)?"（屬"+personZodiac(person)+"）":"")
+    +"，填好對方按開始分析。");
+}
+function goPerson(person,dest){
+  if(dest==="bazi"){switchTab("bazi");applyPerson("bz",person);}
+  else if(dest==="ziwei"){switchTab("ziwei");applyPerson("zw",person);}
+  else if(dest==="name"){switchTab("name");applyPerson("nm",person);}
+  else if(dest==="hepanA"){switchTab("hepan");applyPerson("hpa",person);}
+  else if(dest==="hepanB"){switchTab("hepan");applyPerson("hpb",person);}
+  else if(dest==="xianxian"){switchTab("xianxian");applyPerson("mp",person);}
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("change",function(e){
+    var sel=e.target.closest?e.target.closest(".people-sel"):null;
+    if(!sel||!sel.value)return;
+    var person=migratePeople().filter(function(p){return p.id===sel.value;})[0];
+    var target=sel.getAttribute("data-people-target");
+    sel.value="";
+    if(person)applyPerson(target,person);
+  });
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-people-save]"):null;
+    if(btn)savePersonFromTarget(btn.getAttribute("data-people-save"));
+  });
+}
+/* ---- 命主資料分頁：列出全部，可編輯、刪除、選盤直接排 ---- */
+var peopleEditingId=null,peopleDeletingId=null,peopleAdding=false;
+function personEditHTML(person){
+  var isNew=!person;
+  var p=person||normalizePerson({});
+  var tzOpts=TZ_LIST.map(function(t,i){
+    return '<option value="'+i+'"'+(i===(p.tzIndex||0)?" selected":"")+">"
+      +esc(t[0])+"</option>";}).join("");
+  var zodOpts='<option value="">有生辰自動帶</option>'+SHENGXIAO.map(function(z){
+    return '<option value="'+z+'"'
+      +(z===p.zodiac&&!personHasBirth(p)?" selected":"")+">屬"+z+"</option>";}).join("");
+  function val(v){return v==null?"":v;}
+  return '<form class="people-edit" data-people-edit="'+(isNew?"new":esc(p.id))+'">'
+    +'<div class="row">'
+    +'<div class="field"><label>姓氏</label><input type="text" class="pe-sur" value="'+esc(p.surname)+'" style="width:7em" placeholder="例：陳／歐陽"></div>'
+    +'<div class="field"><label>名字</label><input type="text" class="pe-giv" value="'+esc(p.given)+'" style="width:9em" placeholder="例：小明"></div>'
+    +'<div class="field"><label>性別</label><select class="pe-gender"><option value="">未選</option>'
+    +'<option value="男"'+(p.gender==="男"?" selected":"")+'>男</option>'
+    +'<option value="女"'+(p.gender==="女"?" selected":"")+'>女</option></select></div>'
+    +'<div class="field"><label>曆別</label><select class="pe-cal">'
+    +'<option value="solar"'+(p.cal!=="lunar"?" selected":"")+'>國曆</option>'
+    +'<option value="lunar"'+(p.cal==="lunar"?" selected":"")+'>農曆</option></select></div>'
+    +'</div><div class="row">'
+    +'<div class="field"><label>年</label><input type="number" class="pe-y yr" value="'+val(p.y)+'"></div>'
+    +'<div class="field"><label>月</label><input type="number" class="pe-m" value="'+val(p.m)+'"></div>'
+    +'<div class="field"><label>日</label><input type="number" class="pe-d" value="'+val(p.d)+'"></div>'
+    +'<label class="chk"><input type="checkbox" class="pe-leap"'+(p.leap?" checked":"")+'>閏月（農曆）</label>'
+    +'<div class="field"><label>時（0–23）</label><input type="number" class="pe-hh" value="'+val(p.hh)+'"></div>'
+    +'<div class="field"><label>分</label><input type="number" class="pe-mm" value="'+val(p.mm)+'"></div>'
+    +'<label class="chk"><input type="checkbox" class="pe-unknown"'+(p.unknownTime?" checked":"")+'>不知道時辰</label>'
+    +'</div><div class="row">'
+    +'<div class="field"><label>生肖（沒生辰才手選）</label><select class="pe-zodiac">'+zodOpts+'</select></div>'
+    +'<div class="field"><label>出生地時區</label><select class="pe-tz">'+tzOpts+'</select></div>'
+    +'<label class="chk"><input type="checkbox" class="pe-ts"'+(p.trueSolar?" checked":"")+'>真太陽時校正</label>'
+    +'<div class="field"><label>經度（東經正）</label><input type="number" step="0.1" class="pe-lon" value="'+val(p.lon)+'" style="width:6.5em"></div>'
+    +'</div>'
+    +'<div class="flexbtns" style="margin:4px 0"><button class="btn" type="submit">存好</button>'
+    +'<button class="btn2" type="button" data-people-cancel="1">取消</button>'
+    +'<span class="people-msg pe-msg" role="status"></span></div></form>';
+}
+function renderPeople(){
+  var box=$("saved-list");if(!box)return;
+  var list=migratePeople();
+  refreshPeopleUI();
+  var html='<div class="flexbtns" style="margin:2px 0 8px">'
+    +'<button class="btn2" type="button" id="people-add">＋新增命主</button>'
+    +'<span class="note">點一位選要去哪個盤，直接帶入排；編輯可補生辰、性別、生肖。</span></div>';
+  if(peopleAdding)html+=personEditHTML(null);
+  if(!list.length&&!peopleAdding)
+    html+='<p class="note">還沒有命主資料。在任一分頁填好姓名生辰按「存為命主」，'
+      +'或按上方「＋新增命主」；之後每個分頁都能選命主直接排盤。</p>';
+  html+=list.map(function(p){
+    var shownName=p.name||"（未填姓名）";
+    var title=(p.name?'<span class="pname">'+esc(p.name)+"</span>":esc(shownName))
+      +esc(personTitle(p).slice(shownName.length));
+    var h='<div class="saved-item people-item">'
+      +'<div style="flex:1 1 100%"><b>'+title+"</b>"
+      +'<div class="note">時區：'+esc(TZ_LIST[p.tzIndex||0][0])
+      +(p.trueSolar?"｜真太陽時校正":"")+"</div></div>"
+      +'<div class="flexbtns people-go" style="margin:0"><span class="note">直接排：</span>'
+      +'<button class="btn2" type="button" data-people-go="bazi" data-id="'+esc(p.id)+'">八字</button>'
+      +'<button class="btn2" type="button" data-people-go="ziwei" data-id="'+esc(p.id)+'">紫微</button>'
+      +'<button class="btn2" type="button" data-people-go="name" data-id="'+esc(p.id)+'">姓名分析</button>'
+      +'<button class="btn2" type="button" data-people-go="hepanA" data-id="'+esc(p.id)+'">合盤第一人</button>'
+      +'<button class="btn2" type="button" data-people-go="hepanB" data-id="'+esc(p.id)+'">合盤第二人</button>'
+      +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">嫻嫻派命主</button>'
+      +'<button class="btn2" type="button" data-people-edit-btn="'+esc(p.id)+'">編輯</button>'
+      +'<button class="btn2 people-del" type="button" data-people-del="'+esc(p.id)+'">'
+      +(peopleDeletingId===p.id?"確定刪除？再按一次":"刪除")+"</button></div>";
+    if(peopleEditingId===p.id)h+=personEditHTML(p);
+    return h+"</div>";
+  }).join("");
+  box.innerHTML=html;
+  wirePeopleList(box);
+}
+function wirePeopleList(box){
+  var add=$("people-add");
+  if(add)add.addEventListener("click",function(){
+    peopleAdding=!peopleAdding;peopleEditingId=null;renderPeople();});
+  box.querySelectorAll("[data-people-go]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var person=migratePeople().filter(function(p){
+        return p.id===btn.getAttribute("data-id");})[0];
+      if(person)goPerson(person,btn.getAttribute("data-people-go"));
+    });
+  });
+  box.querySelectorAll("[data-people-edit-btn]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-people-edit-btn");
+      peopleEditingId=peopleEditingId===id?null:id;
+      peopleAdding=false;peopleDeletingId=null;renderPeople();
+    });
+  });
+  box.querySelectorAll("[data-people-del]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-people-del");
+      if(peopleDeletingId!==id){peopleDeletingId=id;renderPeople();return;}
+      storePeople(migratePeople().filter(function(p){return p.id!==id;}));
+      peopleDeletingId=null;peopleEditingId=null;renderPeople();
+    });
+  });
+  box.querySelectorAll("[data-people-cancel]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      peopleAdding=false;peopleEditingId=null;renderPeople();});
+  });
+  box.querySelectorAll(".people-edit").forEach(function(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();savePeopleEdit(form);});
+  });
+}
+function savePeopleEdit(form){
+  function v(cls){return form.querySelector(cls).value.trim();}
+  function num(cls){var x=v(cls);return x===""?null:Number(x);}
+  var sur=v(".pe-sur"),giv=v(".pe-giv");
+  var msg=form.querySelector(".pe-msg");
+  if(!sur&&!giv){
+    msg.textContent="先填姓氏或名字。";
+    form.querySelector(".pe-sur").focus();return;
+  }
+  var y=num(".pe-y"),m=num(".pe-m"),d=num(".pe-d");
+  var filled=[y,m,d].filter(function(x){return x!=null;}).length;
+  if(filled>0&&filled<3){msg.textContent="出生年月日還沒填完，補齊或清空。";return;}
+  var raw={surname:sur,given:giv,gender:v(".pe-gender"),cal:v(".pe-cal"),
+    y:y,m:m,d:d,leap:form.querySelector(".pe-leap").checked,
+    hh:num(".pe-hh"),mm:num(".pe-mm"),
+    unknownTime:form.querySelector(".pe-unknown").checked,
+    zodiac:v(".pe-zodiac"),tzIndex:Number(v(".pe-tz")),
+    trueSolar:form.querySelector(".pe-ts").checked,lon:num(".pe-lon")};
+  var editId=form.getAttribute("data-people-edit");
+  var list=migratePeople();
+  if(editId&&editId!=="new"){
+    var cur=list.filter(function(p){return p.id===editId;})[0];
+    if(cur){
+      raw.id=cur.id;raw.savedAt=cur.savedAt;
+      list=list.filter(function(p){return p.id!==editId;});
+    }
+  }
+  mergePersonInto(list,normalizePerson(raw));
+  if(!storePeople(list)){msg.textContent="存檔失敗：這台裝置的瀏覽器不讓存。";return;}
+  peopleAdding=false;peopleEditingId=null;
+  renderPeople();
 }
 var lastBazi=null,lastBaziInput=null;
 var bzXiManual=null,bzLnYear=null;
@@ -3796,7 +4233,7 @@ function renderBazi(c,inp,keepXi){
   html+='<p class="note">參考解讀，不是定論。重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
   html+='<div class="card export-hide"><div class="flexbtns">'
-    +'<button class="btn2" type="button" id="bz-save">儲存這張命盤</button>'
+    +'<button class="btn2" type="button" id="bz-save">存為命主資料</button>'
     +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p></div>';
   $("out-bz").innerHTML=html;
   if(c.dayun){
@@ -3820,9 +4257,17 @@ function renderBazi(c,inp,keepXi){
     showLn();
   }
   $("bz-save").addEventListener("click",function(){
-    var list=loadSaved();list.unshift({input:lastBaziInput,savedAt:Date.now()});storeSaved(list);
-    refreshSavedSelects();renderSaved();
-    copyMsg("bz-action-msg","✓ 已儲存到這台裝置，可在「已存命盤」載入。",true);
+    var inp=Object.assign({},lastBaziInput);
+    var curName=$("bz-name").value.trim();
+    if(curName)inp.name=curName;
+    if(!inp.name){
+      copyMsg("bz-action-msg","先在上方填姓名再存為命主（生辰會一起存）。",false);
+      $("bz-name").focus();return;
+    }
+    var saved=savePerson(inp);
+    copyMsg("bz-action-msg",saved
+      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，每個分頁選命主就能直接排。"
+      :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。",!!saved);
   });
   wireXiEditor("bz",function(wx){
     var y=window.scrollY;
@@ -3885,8 +4330,26 @@ function renderHepan(){
   html+="<h3>摩擦點</h3>"+(r.friction.length?numbered(r.friction.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的摩擦點。</p>');
   html+="<h3>下一步建議</h3>"+numbered([{t:r.advice},{t:"把上面摩擦點逐項講開：每人說出自己最在意的一件事，約定一個具體做法，比算分數有用。"}]);
   html+='<div class="bar-row"><span>參考</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100</span></div>";
-  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
+  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details>';
+  html+='<div class="flexbtns export-hide"><button class="btn2" type="button" id="hp-save-a">存第一人為命主</button>'
+    +'<button class="btn2" type="button" id="hp-save-b">存第二人為命主</button>'
+    +'<span class="people-msg" id="hp-save-msg" role="status"></span></div></div>';
   $("out-hp").innerHTML=html;
+  [["hp-save-a",A,"hpa","第一個人"],["hp-save-b",B,"hpb","第二個人"]].forEach(function(cfg){
+    $(cfg[0]).addEventListener("click",function(){
+      var inp=Object.assign({},cfg[1].inp);
+      var curName=$(cfg[2]+"-name").value.trim();
+      if(curName)inp.name=curName;
+      if(!inp.name){
+        $("hp-save-msg").textContent=cfg[3]+"還沒填姓名，先填姓名再存為命主。";
+        $(cfg[2]+"-name").focus();return;
+      }
+      var saved=savePerson(inp);
+      $("hp-save-msg").textContent=saved
+        ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name
+        :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。";
+    });
+  });
   $("out-hp").scrollIntoView({block:"start"});
 }
 function ziweiPalaceYears(z,p){return (z.birth.solar.y+p.ageFrom-1)+"–"+(z.birth.solar.y+p.ageTo-1)+"年";}
@@ -4569,35 +5032,6 @@ function chengguCardHTML(b){
   html+="</div>";
   return html;
 }
-function renderSaved(){
-  var list=loadSaved(),box=$("saved-list");
-  var sc1=$("saved-tab-count"),sc2=$("saved-panel-count");
-  if(sc1)sc1.textContent=list.length;if(sc2)sc2.textContent=list.length+" 筆";
-  if(!list.length){box.innerHTML='<p class="note">還沒有存過命盤。在八字排盤排出命盤後，點「儲存這張命盤」。</p>';return;}
-  box.innerHTML=list.map(function(it,i){
-    return '<div class="saved-item"><div><b>'+(it.input.name?'<span class="pname">'+esc(it.input.name)+'</span>'+esc(savedTitle(it).slice(it.input.name.length)):esc(savedTitle(it)))+'</b>'
-      +'<details><summary>細節</summary><p class="note">時區：'+esc(TZ_LIST[it.input.tzIndex||0][0])
-      +(it.input.trueSolar?"｜真太陽時校正":"")+"</p>"
-      +'<button class="btn2" type="button" data-close="details">收合</button></details></div>'
-      +'<div class="flexbtns" style="margin:0">'
-      +'<button class="btn2" type="button" data-load="'+i+'">載入排盤</button>'
-      +'<button class="btn2" type="button" data-del="'+i+'">刪除</button></div></div>';
-  }).join("");
-  box.querySelectorAll("[data-load]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var item=loadSaved()[Number(btn.getAttribute("data-load"))];
-      if(!item)return;
-      fillForm("bz",item.input);shareSyncFrom("bz");shareNotes();switchTab("bazi");
-      $("form-bz").dispatchEvent(new Event("submit",{cancelable:true}));
-    });
-  });
-  box.querySelectorAll("[data-del]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var list2=loadSaved();list2.splice(Number(btn.getAttribute("data-del")),1);
-      storeSaved(list2);refreshSavedSelects();renderSaved();
-    });
-  });
-}
 function switchTab(name){
   var cur=document.querySelector(".panel.on");
   var curP=cur?TAB_SHARE[cur.id.replace("panel-","")]:"";
@@ -4609,7 +5043,7 @@ function switchTab(name){
   var targetP=TAB_SHARE[name];
   if(targetP&&!shareOptOut[targetP]&&shareHasDate(sharedBirth))shareWrite(targetP,sharedBirth);
   if(targetP)shareNotes();
-  if(name==="saved")renderSaved();
+  if(name==="saved")renderPeople();
   draftSave();
 }
 /* 姓名筆畫資料：康熙筆畫與部首由 Unicode Unihan 15.0 kRSKangXi（部首＋部外筆劃）推算，字五行取自 MIT 授權 shunshi-kangxi-core 資料表；少數姓名學慣用字已校正。共 13062 字。 */
@@ -5982,7 +6416,7 @@ function nameFormHTML(){
   }
   var zodiacBtns=SHENGXIAO.map(function(z){return '<button type="button" data-v="'+z+'">'+z+"</button>";}).join("");
   var xiBtns=WX.map(function(w){return '<button type="button" data-v="'+w+'">'+w+"</button>";}).join("");
-  return '<form id="form-nm-inner" autocomplete="off">'+rows
+  return '<form id="form-nm-inner" autocomplete="off">'+peopleBarHTML("nm")+rows
     +'<div class="flexbtns" style="margin:2px 0 10px"><button class="btn2" type="button" id="nm-add-compare">＋加入比較</button></div>'
     +'<div class="row"><label class="chk"><input type="checkbox" id="nm-share">延用同一組生辰</label>'
     +'<span class="seg" id="nm-mode" style="align-self:center"><button type="button" data-v="all">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
@@ -6040,7 +6474,9 @@ function submitName(){
 }
 function nmCollapseInput(summaryText){
   $("nm-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summaryText)
-    +'</span><button type="button" class="btn2" id="nm-edit-btn">更改</button></div>';
+    +'</span><button type="button" class="btn2" id="nm-edit-btn">更改</button></div>'
+    +peopleBarHTML("nm");
+  refreshPeopleUI();
   $("nm-summary").style.display="block";
   $("form-nm").style.display="none";
   $("nm-rules").style.display="none";
@@ -6249,6 +6685,7 @@ function mpFormHTML(){
     +'<button type="button" data-v="staff">雇傭關係</button></span></div></div>'
     +'<div class="mp-cols">'
     +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
+    +peopleBarHTML("mp")
     +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
     +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
     +'<div class="field"><label for="mp-owner-giv">名字</label>'
@@ -6346,7 +6783,9 @@ function mpUpdateSummary(){
   var summary=L.modeLabel+"："+L.self+" "+owner.surname+owner.given+zod(owner)
     +"｜"+L.rowLabel+" "+others.map(function(o,i){return (mpIsPair(mpMode)?"":mpLetter(i)+" ")+o.surname+o.given+zod(o,true);}).join("、");
   $("mp-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summary)
-    +'</span><button type="button" class="btn2" id="mp-edit-btn">更改</button></div>';
+    +'</span><button type="button" class="btn2" id="mp-edit-btn">更改</button></div>'
+    +peopleBarHTML("mp");
+  refreshPeopleUI();
   $("mp-summary").style.display="block";
   $("mp-edit-btn").addEventListener("click",function(){
     $("mp-summary").style.display="none";
@@ -9080,11 +9519,19 @@ if(sum.ranked.length>1)
 html+='<p class="note">總覽排序（照契合度總分由高到低）：'
 +sum.ranked.map(function(r){return esc(r.label)+' <span class="pname">'+esc(r.name)+"</span>（"+r.score+"分）";}).join(" ＞ ")+'</p>';
 html+='<div class="flexbtns"><button type="button" class="btn2" data-mp-load="'+i+'">載入重新分析</button>'
++'<button type="button" class="btn2" data-mp-people="'+i+'">命主存入命主資料</button>'
 +'<button type="button" class="btn2" data-mp-del="'+i+'">刪除這筆</button></div></details>';
 return html;
 }).join("");
 box.querySelectorAll("[data-mp-load]").forEach(function(btn){
 btn.addEventListener("click",function(){mpLoadRecord(Number(btn.getAttribute("data-mp-load")));});
+});
+box.querySelectorAll("[data-mp-people]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var rec=mpLoadRecords()[Number(btn.getAttribute("data-mp-people"))];if(!rec)return;
+var saved=savePerson({surname:rec.owner.surname,given:rec.owner.given,zodiac:rec.owner.zodiac||""});
+btn.textContent=saved?"已存入命主資料 ✓":"存檔失敗";
+});
 });
 box.querySelectorAll("[data-mp-del]").forEach(function(btn){
 btn.addEventListener("click",function(){
@@ -9782,8 +10229,8 @@ if(typeof document!=="undefined"&&$("export-all-btn")){
 }
 function init(){
   $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤",share:true});
-  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,savedSelect:true,share:true});
-  $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true,savedSelect:true});
+  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,share:true});
+  $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true});
   $("form-zw").innerHTML=formHTML("zw",{submitText:"排紫微命盤",share:true});
   $("form-nm").innerHTML=nameFormHTML();
   $("nm-rules").innerHTML=nmRulesHTML();
@@ -9833,7 +10280,7 @@ function init(){
     });
   });
   initMp();
-  refreshSavedSelects();renderSaved();
+  migratePeople();refreshPeopleUI();renderPeople();
   draftRestore();
   draftReady=true;
   ["input","change","click","submit"].forEach(function(ev){
@@ -9868,7 +10315,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone74</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone75</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
