@@ -669,7 +669,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <div class="wrap">
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。姓名生辰存成「命主資料」後，每個分頁都能選命主直接帶入排盤，不用重填。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。姓名生辰存成「命主資料」後，八字／合盤／紫微／姓名分析都能選命主直接帶入排盤，不用重填；神豬鑑定只填姓名生肖，存檔留它的「已存紀錄」。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">神豬鑑定</button>
 <button data-tab="bazi">八字排盤</button>
@@ -809,7 +809,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 
 <section class="panel" id="panel-saved">
 <div class="card saved-card"><h2 class="saved-h2"><span>★ 命主資料</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。每個分頁輸入區都能選命主直接帶入排盤，八字／合盤／紫微／姓名分析填好的也能存為命主；神豬鑑定只選命主帶入，沒有八字生辰的分析按「存檔這次分析」就留在神豬鑑定「已存紀錄」，不進這裡；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。八字／合盤／紫微／姓名分析輸入區都能選命主直接帶入排盤，填好的也能存為命主；神豬鑑定不放選命主列，要把命主帶過去按下方「神豬鑑定命主」，它的分析按「存檔這次分析」留在神豬鑑定「已存紀錄」，不進這裡；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -3556,7 +3556,7 @@ function draftRestore(){
   shareNotes();
 }
 /* ============ 命主資料：全 App 通用（一筆姓名＋性別＋生辰＋生肖） ============
-   每個分頁輸入區都有一列「選命主／存為命主」：選了直接帶入並排盤，
+   八字／合盤／紫微／姓名分析輸入區都有一列「選命主／存為命主」：選了直接帶入並排盤，
    填好也能存為命主；同姓名同生辰更新同一筆、不重複。
    舊「已存命盤」(bazi-saved-charts-v1) 首次開啟自動遷移進來，舊資料保留不刪當備份。
    只存這台裝置 localStorage，不上傳。嫻嫻派「已存紀錄」是分析紀錄，維持原樣。 */
@@ -3676,12 +3676,12 @@ function personTitle(p){
   return (p.name||"（未填姓名）")+"｜"+parts.join("｜");
 }
 function peopleBarHTML(target){
-  /* 嫻嫻派只選命主帶入（姓名＋生肖）；沒有八字生辰就存嫻嫻派已存紀錄，不存進命主資料 */
+  /* 神豬鑑定不放這一列：只填姓名生肖，存檔留已存紀錄 */
   return '<div class="people-bar" data-people-bar="'+target+'">'
     +'<span class="people-lab">★ 命主資料</span>'
     +'<select class="people-sel" data-people-target="'+target+'" aria-label="選命主直接帶入排盤">'
     +'<option value="">選命主…</option></select>'
-    +(target==="mp"?"":'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>')
+    +'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>'
     +'<span class="people-msg" role="status"></span></div>';
 }
 function refreshPeopleUI(){
@@ -3730,7 +3730,7 @@ function savePersonFromTarget(target){
   }
   var saved=savePerson(r.person);
   peopleMsg(target,saved
-    ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，每個分頁都能選命主直接排。"
+    ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析都能選命主直接排。"
     :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");
 }
 /* ---- 選命主直接帶入並排盤 ---- */
@@ -3827,9 +3827,10 @@ function applyPersonToMp(person){
       return row.querySelector(".mp-sur").value.trim()
         &&row.querySelector(".mp-giv").value.trim();});
   if(person.surname&&person.given&&otherFilled)mpSubmit();
-  else peopleMsg("mp","已帶入命主（我）"+person.name
-    +(personZodiac(person)?"（屬"+personZodiac(person)+"）":"")
-    +"，填好對方按開始分析。");
+  else{var mpMsg=$("mp-clear-msg");
+    if(mpMsg)mpMsg.textContent="已帶入我姓名："+person.name
+      +(personZodiac(person)?"（屬"+personZodiac(person)+"）":"")
+      +"，填好對方按開始分析。";}
 }
 function goPerson(person,dest){
   if(dest==="bazi"){switchTab("bazi");applyPerson("bz",person);}
@@ -3903,7 +3904,7 @@ function renderPeople(){
   if(peopleAdding)html+=personEditHTML(null);
   if(!list.length&&!peopleAdding)
     html+='<p class="note">還沒有命主資料。在八字／合盤／紫微／姓名分析填好姓名生辰按「存為命主」，'
-      +'或按上方「＋新增命主」；之後每個分頁都能選命主直接排盤。</p>';
+      +'或按上方「＋新增命主」；之後八字／合盤／紫微／姓名分析都能選命主直接排盤。</p>';
   html+=list.map(function(p){
     var shownName=p.name||"（未填姓名）";
     var title=(p.name?'<span class="pname">'+esc(p.name)+"</span>":esc(shownName))
@@ -4264,7 +4265,7 @@ function renderBazi(c,inp,keepXi){
     }
     var saved=savePerson(inp);
     copyMsg("bz-action-msg",saved
-      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，每個分頁選命主就能直接排。"
+      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析選命主就能直接排。"
       :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。",!!saved);
   });
   wireXiEditor("bz",function(wx){
@@ -6683,7 +6684,6 @@ function mpFormHTML(){
     +'<button type="button" data-v="staff">雇傭關係</button></span></div></div>'
     +'<div class="mp-cols">'
     +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
-    +peopleBarHTML("mp")
     +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
     +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
     +'<div class="field"><label for="mp-owner-giv">名字</label>'
@@ -6783,9 +6783,7 @@ function mpUpdateSummary(){
   var summary=L.modeLabel+"："+L.self+" "+owner.surname+owner.given+zod(owner)
     +"｜"+L.rowLabel+" "+others.map(function(o,i){return (mpIsPair(mpMode)?"":mpLetter(i)+" ")+o.surname+o.given+zod(o,true);}).join("、");
   $("mp-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summary)
-    +'</span><button type="button" class="btn2" id="mp-edit-btn">更改</button></div>'
-    +peopleBarHTML("mp");
-  refreshPeopleUI();
+    +'</span><button type="button" class="btn2" id="mp-edit-btn">更改</button></div>';
   $("mp-summary").style.display="block";
   $("mp-edit-btn").addEventListener("click",function(){
     $("mp-summary").style.display="none";
@@ -9592,8 +9590,7 @@ function mpClearAll(){
   $("out-mp").innerHTML="";$("mp-quick-add").innerHTML="";
   $("mp-summary").style.display="none";$("mp-summary").innerHTML="";
   $("form-mp").style.display="";$("mp-intro").style.display="";$("mp-about").style.display="";
-  $("mp-err").textContent="";peopleMsg("mp","");
-  document.querySelectorAll('.people-sel[data-people-target="mp"]').forEach(function(sel){sel.value="";});
+  $("mp-err").textContent="";
   mpClearAllResetBtn();
   if(typeof draftSave==="function")draftSave(); /* 草稿同步成空白，重開舊名單不會跑回來 */
   var msg=$("mp-clear-msg");if(msg)msg.textContent="已清除全部，回到空白一組。";
@@ -10347,7 +10344,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone77</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone78</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
