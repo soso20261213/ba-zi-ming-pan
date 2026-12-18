@@ -33,8 +33,9 @@ h1{font-size:1.7rem;margin:.3em 0 .05em;color:#a63d17;letter-spacing:.06em}
 form .row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end;margin-bottom:10px}
 .field{display:flex;flex-direction:column;gap:3px}
 .field label,.lab{font-size:.86em;color:#8a5a2b;font-weight:700}
-input[type=number],input[type=text],select{background:var(--input);border:1.5px solid #d9a05b;border-radius:10px;color:var(--txt);padding:7px 9px;font-size:1em;width:100%}
-input:focus,select:focus{outline:2px solid #e07b39;outline-offset:1px}
+input[type=number],input[type=text],select,textarea{background:#fff;border:2.5px solid #c2511f;border-radius:10px;color:var(--txt);padding:7px 9px;font-size:1em;font-weight:700;width:100%}
+input::placeholder,textarea::placeholder{font-size:.75em;color:#c2ad8f;font-weight:400;opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid #e07b39;outline-offset:1px;border-color:#a63d17}
 input[type=number]{width:5.2em}
 input.yr{width:6.2em}
 select{width:auto;max-width:100%}
@@ -323,6 +324,9 @@ tr.nm-main td{background:#fbe3c2}
 .mp-col.owner{background:#fdeeda;border-color:#e8b877}
 .mp-name-row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
 .mp-name-row .field{flex:1 1 6.5em}
+.mp-name-row .mp-fullname{flex:1 1 8em}
+.mp-double-chk{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#8a5a2b;cursor:pointer;white-space:nowrap;min-height:2.4rem;background:var(--input);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.mp-double-chk input{width:20px;height:20px;accent-color:var(--gold);margin:0;cursor:pointer}
 .mp-emp{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:10px}
 .mp-emp:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .mp-emp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -379,9 +383,20 @@ tr.nm-main td{background:#fbe3c2}
 .mp-gen .lab{font-weight:800;color:#a63d17}
 .mp-gen .seg{margin-top:3px;max-width:100%}
 .mp-gen .seg button{padding:6px 18px}
+/* 第二身分：一小格下拉跟生肖同排風格，不佔版面；例夫妻又是同事，兩段分開判、不混分數 */
+.mp-gen2{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.mp-gen2 .lab{font-weight:800;color:#a63d17}
+.mp-gen2-sel{width:auto;min-width:8.6em;font-weight:800;color:#a63d17}
+.mp-gen2-hint{font-size:.84em;color:#8a5a2b;font-weight:700;line-height:1.45}
+.mp-second-team{display:inline-block;vertical-align:middle;font-size:.68em;background:#fffdf7;color:#1e6b34;border:1.5px solid #1e6b34;border-radius:999px;padding:1px 11px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mp-second-team.no{color:#8a5a2b;border-color:#d9a05b}
+.mp-second-note{font-weight:700}
 .mp-zodiac{margin-top:9px}
-.mp-zodiac .seg{border-radius:14px;margin-top:3px}
-.mp-zodiac .seg button{padding:6px 13px}
+.mp-zodiac-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.mp-zodiac-row .lab{font-weight:800;color:#a63d17}
+input.mp-year-input{flex:0 1 8.5em;width:8.5em;text-align:center}
+.mp-zodiac-sel{width:auto;min-width:6.4em;font-weight:800;color:#a63d17}
+.mp-zodiac-hint{font-size:.84em;color:#8a5a2b;font-weight:700;margin-top:3px;line-height:1.45}
 .mp-age-lookup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
 .mp-age-lookup .lab{font-weight:800;color:#a63d17}
 .mp-age-kind{display:inline-flex;border:1.5px solid #d9a05b;border-radius:999px;overflow:hidden;background:var(--input)}
@@ -398,7 +413,6 @@ details.mp-age-fold{border:none;background:transparent;padding:0;margin:7px 0 0}
 details.mp-age-fold>summary{list-style:none;display:inline-block;cursor:pointer;border:1.5px solid #d9a05b;background:#fffdf7;color:#a63d17;border-radius:999px;padding:5px 16px;font-size:.95em;font-weight:800}
 details.mp-age-fold>summary::-webkit-details-marker{display:none}
 details.mp-age-fold[open]>summary{margin-bottom:2px}
-@media(min-width:900px){.mp-zodiac .seg button{padding:7px 16px}}
 .mp-impact{border:1.5px solid #e8b877;background:#fdf0da;border-radius:12px;padding:10px 14px;margin:10px 0}
 .mp-impact h4,.mp-zodiac-box h4{margin:.1em 0 .35em;color:#a63d17;font-size:1.02em}
 .mp-impact ul{margin:.2em 0 .3em;padding-left:1.35em}
@@ -660,6 +674,8 @@ details.note-fold>p.note{margin:4px 2px}
 .export-actions .btn[disabled]{opacity:.55}
 .export-actions[hidden]{display:none}
 #export-doc{max-width:900px;margin:0 auto;padding:8px 14px 48px}
+/* 匯出預覽／下載的 HTML 不顯示網頁存檔提示（如「✓ 已更新命主資料…」） */
+#export-doc .copy-msg{display:none!important}
 .export-head{text-align:center;padding:10px 0 4px}
 .export-head .t{font-size:1.6rem;font-weight:900;letter-spacing:.06em}
 .export-head .d{color:var(--mut);font-size:.92em;margin-top:2px}
@@ -707,8 +723,8 @@ h2,h3,h4{break-after:avoid}
 tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
 /* 紫微十二宮方格整張不跨頁切斷 */
 .zwgrid{break-inside:avoid;page-break-inside:avoid}
-/* 列印／PDF 不印：版本標記、網頁操作提示與互動元件（export-hide／op-hint）、八字重複的一句話結論（只留最上方第一份）、命盤下方單宮重複條列（全盤論述已列十二宮） */
-.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup,#nm-pick,.nm-pick-panel,#nm-trial{display:none!important}
+/* 列印／PDF 不印：版本標記、網頁操作提示與互動元件（export-hide／op-hint）、網頁存檔提示（copy-msg）、八字重複的一句話結論（只留最上方第一份）、命盤下方單宮重複條列（全盤論述已列十二宮） */
+.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup,#nm-pick,.nm-pick-panel,#nm-trial,.copy-msg{display:none!important}
 .card{box-shadow:none}
 a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
@@ -811,19 +827,19 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序與隊友編號照主身分，第二身分另註是否隊友。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
 <ol class="num">
 <li><b>先看名字本身，再看合不合。</b>「嫻嫻派」原則上先分析名字本身吉兇——尾數格局（熊崎五格人格、地格、外格、總格四格的尾數陰陽五行深度解析：核心性格、事業財運、感情人際、代表數差異，再看十位數能量層級、四格尾數生剋、同尾數重複、三格同五行優缺點；天格只列不參與、三才不算）加拆字生肖姓名學（拆字看名字字根合不合自己的生肖：高敏感字根、十二生肖喜忌字根、名一／名二位置一起看，只看名字、不看姓氏，沒填生肖字根先算中間）——命主自己與每位想問的名字都先看一次；然後第二步才拿出來跟命主合，看兩個人合不合。第一步先看名字本身：尾數格局＋生肖姓名學字根（字根看自己名字合不合自己生肖，含在名字本身裡，不再兩邊交叉另算）；名字本身先看清；總覽排序直接照第二步的契合度總分（55～95分）排，跟點進「與命主關係」看到的是同一個分數，不再另算合計百分比。第二步再看跟命主合不合：五格生剋＋生肖關係。命主自己名字也先看一次，但不算進成員總分。方向分家庭、親戚、朋友、同學、男女朋友、同事、合夥人、雇傭關係（預設朋友），親戚自己一個方向，家庭裡面每位再分自己父母、公婆（夫家父母）、岳父母（妻家父母）、子女、哥哥姐姐、弟弟妹妹、夫妻，也可按「清除輩份」改成不論輩份；親戚照實講不修飾，兄弟姐妹分長幼（哥哥姐姐／弟弟妹妹）照誰年長講誰管誰，父母、公婆、岳父母、子女照輩份婉轉。評分依身分用該看的格局與81數理：自己父母看人格（性格管教）為主、總格（長遠相處與晚年福氣）為輔，公婆看外格（婆媳緣、夫家親友助力）為主、人格（性格份量）為輔，岳父母看人格（靠山份量）為主、外格（妻家親友助力）為輔，親戚看外格（親友緣）為主、地格（親戚往來基礎）為輔，子女看地格（子女宮）為主、人格為輔，哥哥姐姐／弟弟妹妹看外格（手足緣）為主、人格為輔，夫妻看外格（夫妻宮）為主、地格（子女家庭）為輔；第一步尾數格局也依身分看重主格、輔格（其他兩格仍算、不丟掉），第二步只拆主格輔格跟命主比，不用每格都全部比一次。僅供參考。</li>
-<li><b>兩步一起看：先看名字本身、再看跟命主合。</b>五格只算人格、地格、外格、總格四格（天格是祖上、由姓氏筆畫決定，不能改，姓名學不把天格算進分析，本站只列出不參與、三才也不算），不看八字、不看紫微，也不用填生日。生肖選填：不知道生肖時，點生肖下方「年歲查生肖」展開，輸入出生年（西元如 1990、民國如 79）或歲數（虛歲，今年出生算 1 歲）按查詢就直接帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前屬前一年生肖（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都點了生肖，就多看生肖關係（六合、三合半合、<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、<button type="button" class="term term-xing" data-term="自刑" aria-label="點開看自刑說明">自刑</button>、同生肖）——第一步名字本身先看（尾數格局＋生肖姓名學字根，字根含在名字本身吉兇裡、不再交叉另算）；第二步跟命主合算出契合度總分（拆格生剋＋81靈數格局＋生肖關係，六合往上、相沖往下），總覽排序就照這個總分排、跟內頁同一個分數；沒填齊生肖，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題；有輩份或身分時（子女對父母、你對父母公婆岳父母、雇傭關係）顧著尊嚴與面子，扣分從輕、講法婉轉；親戚與兄弟姐妹照實講不修飾。沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
+<li><b>兩步一起看：先看名字本身、再看跟命主合。</b>五格只算人格、地格、外格、總格四格（天格是祖上、由姓氏筆畫決定，不能改，姓名學不把天格算進分析，本站只列出不參與、三才也不算），不看八字、不看紫微，也不用填生日。生肖選填：在「農曆年次」那格打出生年次（國曆如 1990、民國如 79 都可以打，自動判斷）就自動換生肖帶入下拉，下拉也可自己改或選不填；只知道歲數、或 1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲，今年出生算 1 歲）或月日按查詢帶入；生肖以農曆新年（正月初一）換年，1、2月出生請加填月日精確判定，農曆新年前出生算前一年（例：民國59年1月19日，農曆新年2月6日前，屬雞不是狗）；兩邊都有生肖，就多看生肖關係（六合、三合半合、<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、<button type="button" class="term term-xing" data-term="自刑" aria-label="點開看自刑說明">自刑</button>、同生肖）——第一步名字本身先看（尾數格局＋生肖姓名學字根，字根含在名字本身吉兇裡、不再交叉另算）；第二步跟命主合算出契合度總分（拆格生剋＋81靈數格局＋生肖關係，六合往上、相沖往下），總覽排序就照這個總分排、跟內頁同一個分數；沒填齊生肖，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。生肖沖害刑破自刑只代表想法與做事節奏不同，不是誰的生肖有問題；有輩份或身分時（子女對父母、你對父母公婆岳父母、雇傭關係）顧著尊嚴與面子，扣分從輕、講法婉轉；親戚與兄弟姐妹照實講不修飾。沒填生肖照原分析，不阻擋。有填生肖的人，結果區有「看屬X今年運勢」按鈕，點了就在本站內展開運勢卡（2025–2030 年可切換，當年依今天年份；2027 年為崇星堂黃正版，其他年為公開資料與地支關係整理參考），不用跳去別的網站。</li>
 <li><b>字根怎麼算（含在名字本身裡，不再兩邊交叉）。</b>用台灣實務派拆字生肖姓名學三大維度：高敏感字根、十二生肖喜忌字根、名字位置（名一、名二）。嫻嫻派先看名字本身吉兇，字根就含在這一步：看他自己名字裡有沒有自己生肖「喜用」的字根或「忌諱」的字根，只看名字、不看姓氏，逐字拆字根檢查——不只看字典部首，字裡藏的王、大、心、日、口、刀等高敏感字根與申、辰、午、未等生肖字也拆出來看（查不到的字根不亂猜，所以分數不打到滿分或零分）；十二生肖各自喜用、忌用哪些字根，列在「姓名分析」分頁的「姓名分析方法與規則說明」裡。同一個忌字根放名一多影響情緒、感情與心肺腸胃，放名二常論財庫破耗與腰部以下、婦科泌尿耗弱，第一步詳細資料裡會逐字講位置落點（預設收合、需要再點開）。判法：逐字喜忌字根多寡換算，喜用多算合自己生肖，避忌多算比較不合，一宜一忌抵銷，都沒有算中性。字根合自己生肖往上加、比較不合往下扣，沒填生肖先算中間、不加不扣。有避忌字根只是多留意，不是這個人或生肖有問題，也不是名字不能用。</li>
 <li><b>以命主（我）為準，用我生我剋分層看關係，生剋依身份解讀不同。</b>同樣是我剋對方：我剋子女、員工是合理管教、管得住；我剋父母、公婆、岳父母是以下犯上、壓到他們、傷面子；我剋弟弟妹妹是長兄長姊管得住，我剋哥哥姐姐是弟妹頂撞；我剋親戚、夫妻、朋友、同事、合夥人沒有誰管誰的道理，是強勢壓人、對方心裡不服。同樣是對方剋我：父母、公婆、岳父母剋我是長輩管教、權威；子女、員工剋我是不服管、容易頂撞；親戚等剋我是摩擦互不相讓。生也一樣：父母、公婆、岳父母生我是疼愛護佑，子女生我是貼心回報，我生子女是陪教，我生父母、公婆、岳父母是反哺照顧，我生親戚、夫妻、朋友、合夥人是照顧收尾易不平衡。判定、影響、分層、總評與排序分數都照身份算，不套同一句。對照口訣：先看誰生誰、誰剋誰（能量流向），再對照兩人的現實角色（上對下、平對平、下對上）。上對下（我對子女、員工）：我生是自然提攜、他生是子女體貼、我剋是合理管教、他剋是不服管、比和是亦師亦友。平對平：我生是主動付出、他生是受對方照顧、我剋是強勢主導、他剋是配合受壓、比和是默契十足。下對上（我對父母、公婆、岳父母）：我生是孝順反哺、他生是自然受惠、我剋是易有頂撞（以下犯上）、他剋是服從受教、比和是平起平坐。實際吉凶仍受雙方吉凶數強弱與生肖合沖影響；一格不好不代表全盤不好，例如外格我剋他有壓力、人格地格相生有滋養，表面有強弱摩擦，私底下其實能互相照顧，所以判定用多層一起看。依方向分四層逐一比（重點格不同，見下一項），每一層都有專屬形容（例如水生木滋養成長、木生火點燃熱情、火剋金情緒熔煉規則較烈、水剋火冷靜碰上熱情較緩），並看格數吉凶的力量強弱（吉數助力較強、凶數助力較弱（凶數不是影響小，而是比較不順、更要經營））。相生提醒生多反害（母多子病、子多母弱，付出受惠要平衡）；相剋分正常制衡（制化，剋得恰好成就對方）、相乘（剋太過壓到受傷）、相侮（被剋方太強反傷剋者），並給通關五行化解（例如金剋木用水通關，中間加水就一路相生）與生活化建議。天格只列出不參與，三才也不算。</li>
 <li><b>八個方向可選（預設朋友），重點格與講法不同：</b>「家庭」我與家庭成員，每位再選身分——自己父母（人格為主，看父母性格、管教與講話份量，總格為輔看長遠相處與晚年福氣，講敬重與照顧）、公婆（夫家父母，外格為主看婆媳緣與夫家親友助力、人格為輔看性格份量，講婆媳相處與界線，外格凶數會明顯提醒）、岳父母（妻家父母，人格為主看靠山份量、外格為輔看妻家親友助力，講敬重與娘家支援）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、哥哥姐姐／弟弟妹妹（分長幼，外格手足緣、人格為輔，逐層對照外格、人格、總格、地格：我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞；講手足相處與照顧父母分工，生肖照實講）、夫妻（我與另一半，地格子女宮、配偶子女家庭基礎與外格夫妻宮為主，再看人格對外格的婚姻相處與人格對地格的子女家庭互動，任一方外格是凶數會明顯提醒婚後人緣親友助力弱、婚姻要特別留意，地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫：相處、婆媳親友、婚後分工），每位可各自選、講法跟著身分走，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；「親戚」自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬，外格為主看親友緣、地格為輔看親戚往來基礎，照實講不修飾，講往來人情與界線）；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」男方、女方，地格外格為主，講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「合夥人」我與合夥人，總格（整體後運、長遠合夥與分錢）人格（性格、決策誰說了算）為主，講分工、錢與決定權，平等沒有誰管誰的道理，哪邊剋都是強勢壓人；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。總評兩步一起看：先看名字本身（尾數格局＋生肖姓名學字根）、再看跟命主合（五格生剋＋生肖關係（六合、三合半合、沖害刑破自刑、同生肖）），存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；家庭裡夫妻與男女朋友地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
 <li><b>結果分兩步、先講人話，細節預設收合、版面乾淨。</b>每位想問的名字先顯示「名字本身」（尾數格局加生肖姓名學字根），主旨直接給百分比加判定一句話，嫻嫻派主要是看與命主的合比，第一步詳細資料（四格各一句主旨、三格同五行優缺點主旨（有才列）、字根主旨、拆字生肖姓名學逐字判讀、五格卡、81數理、尾數核算、尾數深度解析）預設收合、需要再點開，外格格局為凶仍直接特別註明會影響婚姻；再顯示「與命主關係」（五格生剋加生肖關係）的判定一句話與四塊卡片（總評、生肖關係、互補與雷點、實務建議），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點開看、收合回原文。總覽排序放在結果上方，照契合度總分由高到低排，一眼可見，分數跟每位「與命主關係」頂部是同一個。</li>
-<li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
+<li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。每位可再加第二身分（選填，例：主身分夫妻、第二身分同事）：結果分開兩段判定，家裡照夫妻規則、工作照同事規則，各有自己的契合度總分與權重，不合成一個總分、不改單身分計算；總覽排序與隊友編號照主身分，第二身分另註是否隊友，存檔與匯出兩段都保留。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
 <li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；同一命主同一方向只留一筆，加人再存會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
@@ -3295,8 +3311,8 @@ function formHTML(p,opts){
   +'<p class="err" id="'+p+'-err"></p>'
   +'</form>';
 }
-function segValue(id){var el=$(id);if(!el)return "";var on=el.querySelector("button.on");return on?on.getAttribute("data-v"):"";}
-function segSet(id,v){var el=$(id);if(!el)return;el.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});}
+function segValue(id){var el=$(id);if(!el)return "";if(el.tagName==="SELECT")return el.value||"";var on=el.querySelector("button.on");return on?on.getAttribute("data-v"):"";}
+function segSet(id,v){var el=$(id);if(!el)return;if(el.tagName==="SELECT"){el.value=v||"";return;}el.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});}
 function wireSeg(id,onChange){
   var el=$(id);if(!el)return;
   el.querySelectorAll("button").forEach(function(b){
@@ -3538,12 +3554,14 @@ function draftCollect(){
       function(b){return b.getAttribute("data-v");}),
     xiFirst:nmFormXiFirst};
   d.mp={mode:mpMode,
-    owner:{sur:$("mp-owner-sur").value,giv:$("mp-owner-giv").value,
-      zodiac:segValue("mp-owner-zodiac"),ov:$("mp-owner-sur").dataset.ov||""},
+    owner:{name:$("mp-owner-name").value,double:$("mp-owner-double").checked,
+      zodiac:segValue("mp-owner-zodiac"),year:$("mp-owner-year")?$("mp-owner-year").value:"",
+      ov:$("mp-owner-name").dataset.ov||""},
     others:Array.prototype.map.call(document.querySelectorAll("#mp-others .mp-emp"),
-      function(row){return {sur:row.querySelector(".mp-sur").value,
-        giv:row.querySelector(".mp-giv").value,zodiac:mpZodiacOf(row),
-        gen:mpGenOf(row),ov:row.dataset.ov||""};})};
+      function(row){return {name:row.querySelector(".mp-name").value,
+        double:row.querySelector(".mp-double").checked,zodiac:mpZodiacOf(row),
+        year:row.querySelector(".mp-year-input")?row.querySelector(".mp-year-input").value:"",
+        gen:mpGenOf(row),gen2:mpGen2Of(row),ov:row.dataset.ov||""};})};
   return d;
 }
 function draftRestore(){
@@ -3580,23 +3598,21 @@ function draftRestore(){
     var draftGen=["parents","inlawsH","inlawsW","child","sibling","couple"].indexOf(d.mp.mode)>=0?d.mp.mode:"";
     mpMode="friend"; /* 進入嫻嫻派方向預設朋友：草稿名字/生肖/輩分保留，方向不還原舊的（舊草稿全是親戚的轉親戚方向，免得身分遺失） */
     if(d.mp.owner){
-      $("mp-owner-sur").value=d.mp.owner.sur||"";
-      $("mp-owner-giv").value=d.mp.owner.giv||"";
-      segSet("mp-owner-zodiac",d.mp.owner.zodiac||"");
-      if(d.mp.owner.ov)$("mp-owner-sur").dataset.ov=d.mp.owner.ov;
+      mpFillNameField($("mp-owner-name"),$("mp-owner-double"),d.mp.owner);
+      mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,
+        d.mp.owner.zodiac||"",d.mp.owner.year||"");
+      if(d.mp.owner.ov)$("mp-owner-name").dataset.ov=d.mp.owner.ov;
     }
-    var others=(d.mp.others&&d.mp.others.length)?d.mp.others:[{sur:"",giv:"",zodiac:"",ov:""}];
+    var others=(d.mp.others&&d.mp.others.length)?d.mp.others:[{name:"",double:false,zodiac:"",ov:""}];
     if(d.mp.mode==="relative"||(d.mp.mode==="family"&&others.length&&others.every(function(o){return o&&o.gen==="relative";})))mpMode="relative";
     var box=$("mp-others");box.innerHTML="";
     others.slice(0,20).forEach(function(entry){
       box.insertAdjacentHTML("beforeend",mpOtherRowHTML());
       var row=box.lastElementChild;
-      row.querySelector(".mp-sur").value=entry.sur||"";
-      row.querySelector(".mp-giv").value=entry.giv||"";
-      row.querySelectorAll(".mp-zodiac-seg button").forEach(function(b){
-        b.classList.toggle("on",b.getAttribute("data-v")===(entry.zodiac||""));
-      });
+      mpFillNameField(row.querySelector(".mp-name"),row.querySelector(".mp-double"),entry);
+      mpSetZodiacField(row,entry.zodiac||"",entry.year||"");
       mpSetGen(row,entry.gen||draftGen);
+      mpSetGen2(row,entry.gen2||"");
       if(entry.ov)row.dataset.ov=entry.ov;
     });
     mpApplyModeUI();
@@ -3881,17 +3897,17 @@ function applyPersonToName(person){
   else peopleMsg("nm","已帶入，補上姓氏與名字再鑑定。");
 }
 function applyPersonToMp(person){
-  $("mp-owner-sur").value=person.surname||"";
-  $("mp-owner-giv").value=person.given||"";
-  segSet("mp-owner-zodiac",personZodiac(person));
-  delete $("mp-owner-sur").dataset.ov;
+  mpSetNameField($("mp-owner-name"),$("mp-owner-double"),person.surname||"",person.given||"");
+  mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,
+    personZodiac(person),"");
+  delete $("mp-owner-name").dataset.ov;
   $("mp-summary").style.display="none";$("form-mp").style.display="";
   $("mp-intro").style.display="";$("mp-about").style.display="";
   draftSave();
   var otherFilled=Array.prototype.some.call(
     document.querySelectorAll("#mp-others .mp-emp"),function(row){
-      return row.querySelector(".mp-sur").value.trim()
-        &&row.querySelector(".mp-giv").value.trim();});
+      var nm=row.querySelector(".mp-name").value.replace(/\s+/g,"");
+      return Array.from(nm).length>(row.querySelector(".mp-double").checked?2:1);});
   if(person.surname&&person.given&&otherFilled)mpSubmit();
   else{var mpMsg=$("mp-clear-msg");
     if(mpMsg)mpMsg.textContent="已帶入我姓名："+person.name
@@ -6944,10 +6960,67 @@ function mpEffMode(mode,entry){
     return (g==="siblingElder"||g==="siblingYounger")?"sibling":g;
   return mode;
 }
-function mpWithMode(mode,fn,entry){
+function mpWithCode(mode,code,fn){
   var prev=mpMode,prevSib=mpSibKind;mpMode=mode;
-  mpSibKind=(mode==="sibling"&&entry&&(entry.gen==="siblingElder"||entry.gen==="siblingYounger"))?entry.gen:"";
+  mpSibKind=(mode==="sibling"&&(code==="siblingElder"||code==="siblingYounger"))?code:"";
   try{return fn();}finally{mpMode=prev;mpSibKind=prevSib;}
+}
+function mpWithMode(mode,fn,entry){
+  return mpWithCode(mode,entry?entry.gen:"",fn);
+}
+/* 第二身分（2026-12-18 朱朱小米定）：每位想問的人主身分外可再加一個第二身分（選填，
+   例主夫妻＋第二同事），結果分開兩段判定、各照既有該身分規則／拆格／權重，
+   不合成一個總分、不改單身分計算；隊友編號照主身分，第二身分另註是否隊友。
+   entry.gen2 存身分代碼，跟主身分一樣時自動略過（不重複算同一段）。 */
+var MP_IDENTITIES=[["couple","夫妻"],["dating","男女朋友"],["colleague","同事"],["partner","合夥人"],
+  ["staff","雇傭關係"],["friend","朋友"],["classmate","同學"],["relative","親戚"],
+  ["parents","自己父母"],["inlawsH","公婆"],["inlawsW","岳父母"],["child","子女"],
+  ["siblingElder","哥哥姐姐"],["siblingYounger","弟弟妹妹"],["sibling","兄弟姐妹"],["family","不論輩份"]];
+function mpNormGen2(v){
+  v=MP_LEGACY_GENS[v]||v||"";
+  return MP_IDENTITIES.some(function(x){return x[0]===v;})?v:"";
+}
+function mpIdentityLabel(code){
+  var hit=MP_IDENTITIES.filter(function(x){return x[0]===code;})[0];
+  return hit?hit[1]:"";
+}
+function mpIdentityEff(code){
+  return (code==="siblingElder"||code==="siblingYounger")?"sibling":code;
+}
+/* 主身分代碼：家庭看每位選的身分（沒選／清除輩份＝family 不論輩份），其他方向就是方向本身 */
+function mpPrimaryCode(mode,entry){
+  if(mode==="family"){
+    var g=entry?mpNormGen(entry.gen):"";
+    return (MP_GENS.indexOf(g)>=0||g==="relative")?g:"family";
+  }
+  return mode;
+}
+function mpPrimaryLabel(mode,entry){
+  var code=mpPrimaryCode(mode,entry);
+  return mpIdentityLabel(code)||mpLabelsFor(mode).modeLabel;
+}
+/* 第二身分：沒選、代碼不認得、或跟主身分一樣，都當沒加（舊紀錄沒 gen2 也照常） */
+function mpSecondOf(mode,entry){
+  var code=mpNormGen2(entry?entry.gen2:"");
+  if(!code||code===mpPrimaryCode(mode,entry))return null;
+  return {code:code,eff:mpIdentityEff(code),label:mpIdentityLabel(code)};
+}
+function mpGen2PickerHTML(){
+  return '<div class="mp-gen2"><span class="lab">第二身分（選填）</span>'
+    +'<select class="mp-gen2-sel" aria-label="第二身分（選填，例夫妻又是同事）">'
+    +'<option value="">不加</option>'
+    +MP_IDENTITIES.filter(function(x){return x[0]!=="sibling";}).map(function(x){
+      return '<option value="'+x[0]+'">'+x[1]+"</option>";}).join("")
+    +'</select><span class="mp-gen2-hint">例：夫妻又是同事，兩種分開看、不混分數</span></div>';
+}
+function mpGen2Of(scopeEl){
+  var sel=scopeEl?scopeEl.querySelector(".mp-gen2-sel"):null;
+  return sel?mpNormGen2(sel.value):"";
+}
+function mpSetGen2(scopeEl,val){
+  if(!scopeEl)return;
+  var sel=scopeEl.querySelector(".mp-gen2-sel");
+  if(sel)sel.value=mpNormGen2(val);
 }
 function mpGenPickerHTML(){
   return '<div class="mp-gen"><span class="lab">家庭身分（選填；自己父母／公婆是夫家父母／岳父母是妻家父母；兄弟姐妹請分長幼；按清除輩份就不論輩份；親戚請在方向選「親戚」）</span><br>'
@@ -6977,12 +7050,18 @@ function mpApplyGenVisibility(){
   });
 }
 function mpLetter(i){return String.fromCharCode(65+i);} /*最多20位，A到T*/
+var MP_ZODIAC_HINT="國曆或民國年次都可以打，自動換生肖；農曆新年前出生算前一年，可自己改下拉。";
 function mpZodiacPickerHTML(id){
-  return '<div class="mp-zodiac"><span class="lab">生肖（選填，再點一次取消）</span><br>'
-    +'<span class="seg seg-wrap mp-zodiac-seg"'+(id?' id="'+id+'"':"")+'>'
-    +SHENGXIAO.map(function(z){return '<button type="button" data-v="'+z+'">'+z+"</button>";}).join("")
-    +"</span>"
-    +'<details class="mp-age-fold"><summary>年歲查生肖 ▾</summary>'
+  var yearId=id?id.replace(/zodiac$/,"year"):"";
+  return '<div class="mp-zodiac"><div class="mp-zodiac-row"><span class="lab">農曆年次</span>'
+    +'<input type="number" class="mp-year-input"'+(yearId?' id="'+yearId+'"':"")
+    +' inputmode="numeric" min="1" placeholder="例：1990／79" aria-label="農曆年次，國曆或民國都可以打，自動換生肖">'
+    +'<select class="mp-zodiac-sel"'+(id?' id="'+id+'"':"")+' aria-label="生肖（可自己改，可選不填）">'
+    +'<option value="">不填</option>'
+    +SHENGXIAO.map(function(z){return '<option value="'+z+'">屬'+z+"</option>";}).join("")
+    +"</select></div>"
+    +'<div class="mp-zodiac-hint" role="status">'+MP_ZODIAC_HINT+"</div>"
+    +'<details class="mp-age-fold"><summary>歲數／月日精確查生肖 ▾</summary>'
     +'<div class="mp-age-lookup">'
     +'<span class="mp-age-kind"><button type="button" data-kind="year" class="on">出生年</button>'
     +'<button type="button" data-kind="age">歲數</button></span>'
@@ -6994,6 +7073,41 @@ function mpZodiacPickerHTML(id){
     +'<span class="mp-age-result" role="status"></span></div></details></div>';
 }
 function mpZodiacOfYear(y){return SHENGXIAO[((y-4)%12+12)%12];}
+/* 年次小格：國曆（如1990）／民國（如79，150以下當民國）自動判斷換生肖，帶入下拉；
+   下拉可自己改、可選不填，改下拉不會被年次蓋掉（只有再打年次才重新換）。 */
+function mpYearInfo(v){
+  if(!v||v<1)return null;
+  var year=v<=150?v+1911:v;
+  if(year<1900||year>2100)return null;
+  return {year:year,zodiac:mpZodiacOfYear(year),prev:mpZodiacOfYear(year-1),
+    label:v<=150?"民國"+v+"年（"+year+"）":year+"年"};
+}
+function mpYearHint(input){
+  var box=input.closest(".mp-zodiac"),hint=box?box.querySelector(".mp-zodiac-hint"):null;
+  var raw=(input.value||"").trim();
+  if(!raw){if(hint)hint.textContent=MP_ZODIAC_HINT;return null;}
+  if(raw.length<2)return null; /* 還在打，先不換 */
+  var info=mpYearInfo(parseInt(raw,10));
+  if(!info){
+    if(raw.length>=4&&hint)hint.textContent="年次請輸入國曆（如1990）或民國（如79）。";
+    return null;
+  }
+  if(hint)hint.textContent=info.label+"屬"+info.zodiac+"；農曆新年前出生算前一年、屬"+info.prev+"，可自己改下拉。";
+  return info;
+}
+function mpYearInputRun(input){
+  var info=mpYearHint(input);if(!info)return;
+  var box=input.closest(".mp-zodiac"),sel=box?box.querySelector(".mp-zodiac-sel"):null;
+  if(sel)sel.value=info.zodiac;
+}
+/* 載入舊紀錄／草稿：生肖正確帶入下拉，年次有存才帶（沒有就空白，不蓋生肖） */
+function mpSetZodiacField(scope,zodiac,yearVal){
+  if(!scope)return;
+  var sel=scope.querySelector(".mp-zodiac-sel");if(sel)sel.value=zodiac||"";
+  var yi=scope.querySelector(".mp-year-input");if(yi)yi.value=yearVal||"";
+  var hint=scope.querySelector(".mp-zodiac-hint");if(hint)hint.textContent=MP_ZODIAC_HINT;
+  if(yi&&yi.value)mpYearHint(yi);
+}
 /* 年歲查生肖：出生年（西元或民國）或歲數（虛歲）→ 查到直接帶入上方生肖。
    生肖以農曆新年（正月初一）換年：1、2月出生填月日，用農曆年精確判定
    （例：民國59年1月19日還在農曆1969年，屬雞不是狗）。 */
@@ -7027,7 +7141,7 @@ function mpAgeLookupRun(box){
       var dim=new Date(year,mo,0).getDate();
       if(dy<1||dy>dim){fail(label+mo+"月沒有"+dy+"日，請檢查日期",dayInp);return;}
       var lunar=solarToLunar(year,mo,dy);
-      if(!lunar){fail("農曆換算失敗，請改直接點選生肖");return;}
+      if(!lunar){fail("農曆換算失敗，請改用下拉選生肖");return;}
       var cny=lunarToSolar(year,1,1,false);
       var cnyTxt=cny?"（"+year+"年農曆新年"+cny.m+"月"+cny.d+"日）":"";
       if(lunar.y<year){
@@ -7044,14 +7158,13 @@ function mpAgeLookupRun(box){
     }
   }
   var z=mpZodiacOfYear(year);
-  box.querySelectorAll(".mp-zodiac-seg button").forEach(function(b){
-    b.classList.toggle("on",b.getAttribute("data-v")===z);
-  });
+  var sel=box.querySelector(".mp-zodiac-sel");if(sel)sel.value=z;
+  if(kind==="year"){var yi=box.querySelector(".mp-year-input");if(yi){yi.value=input.value;mpYearHint(yi);}}
   result.textContent=msg;result.classList.remove("err");
 }
 function mpZodiacOf(scopeEl){
-  var on=scopeEl?scopeEl.querySelector(".mp-zodiac-seg button.on"):null;
-  return on?on.getAttribute("data-v"):"";
+  var sel=scopeEl?scopeEl.querySelector(".mp-zodiac-sel"):null;
+  return sel?sel.value||"":"";
 }
 function mpFormHTML(){
   return '<form id="form-mp-inner" autocomplete="off">'
@@ -7068,10 +7181,9 @@ function mpFormHTML(){
     +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
     +'<div class="mp-cols">'
     +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
-    +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
-    +'<input type="text" id="mp-owner-sur" placeholder="例：陳／歐陽" autocomplete="off"></div>'
-    +'<div class="field"><label for="mp-owner-giv">名字</label>'
-    +'<input type="text" id="mp-owner-giv" placeholder="例：小明" autocomplete="off"></div></div>'
+    +'<div class="mp-name-row"><div class="field mp-fullname"><label for="mp-owner-name">全名（姓＋名同一格）</label>'
+    +'<input type="text" id="mp-owner-name" placeholder="例：朱肉丸" autocomplete="off"></div>'
+    +'<label class="mp-double-chk"><input type="checkbox" id="mp-owner-double">複姓</label></div>'
     +mpZodiacPickerHTML("mp-owner-zodiac")
     +"<details class=\"note-fold\"><summary>說明 ▾</summary><p class=\"note\" id=\"mp-self-note\">家庭每位可選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；親戚在方向選「親戚」。評分依身分用該看的格局與81數理：自己父母人格（性格管教）為主、總格（長遠福氣）為輔；公婆外格（婆媳緣、夫家親友助力）為主、人格為輔；岳父母人格（靠山份量）為主、外格（妻家親友助力）為輔；子女地格（子女宮）為主、人格為輔；哥哥姐姐／弟弟妹妹外格（手足緣）為主、人格為輔；夫妻外格（夫妻宮）為主、地格（子女家庭）為輔。名字本身尾數格局依身分看重主格、輔格（其他兩格也一起看），與命主關係只拆主格輔格比，不用每格都全部比一次。</p></details></div>"
     +'<div class="mp-col"><h3 id="mp-other-title">想問的名字</h3><div id="mp-others"></div>'
@@ -7084,11 +7196,11 @@ function mpFormHTML(){
 function mpOtherRowHTML(){
   return '<div class="mp-emp"><div class="mp-emp-head"><b class="mp-emp-label">想問的名字 A</b>'
     +'<button class="mp-del" type="button">刪除</button></div>'
-    +'<div class="mp-name-row"><div class="field"><label>姓氏</label>'
-    +'<input type="text" class="mp-sur" placeholder="例：林／歐陽" autocomplete="off"></div>'
-    +'<div class="field"><label>名字</label>'
-    +'<input type="text" class="mp-giv" placeholder="例：小華" autocomplete="off"></div></div>'
+    +'<div class="mp-name-row"><div class="field mp-fullname"><label>全名（姓＋名同一格）</label>'
+    +'<input type="text" class="mp-name" placeholder="例：林小華" autocomplete="off"></div>'
+    +'<label class="mp-double-chk"><input type="checkbox" class="mp-double">複姓</label></div>'
     +mpGenPickerHTML()
+    +mpGen2PickerHTML()
     +mpZodiacPickerHTML("")+"</div>";
 }
 function mpRenumber(){
@@ -7134,6 +7246,7 @@ dating:"男女朋友看地格（相處基礎）與外格（感情與人緣）為
 couple:"夫妻看地格（子女宮、家庭基礎）與外格（夫妻宮）為主，生肖填了更好。",
 colleague:"同事看外格（職場人緣、配合）與人格（性格）為主，生肖填了更好。",
 staff:"雇傭以命主（我）是管人／帶人的一方來看（我管他、我帶他），看總格（整體後運）與人格（性格）為主；若你是員工想問老闆，請把命主與對方對調再算。生肖填了更好。"}[mpMode];
+$("mp-self-note").textContent+=" 每位可再加第二身分（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，排序與隊友編號照主身分。";
 mpApplyGenVisibility();
 mpRenumber();
 }
@@ -7148,19 +7261,41 @@ mpApplyModeUI();
     $("mp-err").textContent="已切換成「"+L.modeLabel+"」，按開始分析重新看。";
   }
 }
-function mpCheckName(surEl,givEl,who,zodiac,errEl,gen){
+/* 神豬鑑定姓名一格填全名：預設單姓（第1字姓、其餘名），勾「複姓」前2字姓、其餘名。
+   拆好的 surname/given 跟以前兩格一樣，五格等計算不變；舊存檔姓氏2字載入自動勾複姓。 */
+function mpSetNameField(nameEl,doubleEl,surname,given){
+  if(nameEl)nameEl.value=(surname||"")+(given||"");
+  if(doubleEl)doubleEl.checked=Array.from(surname||"").length>=2;
+}
+function mpFillNameField(nameEl,doubleEl,entry){
+  entry=entry||{};
+  if(entry.name!=null){ /* 新草稿：全名＋複姓勾選原樣帶回 */
+    if(nameEl)nameEl.value=entry.name||"";
+    if(doubleEl)doubleEl.checked=!!entry.double;
+  }else{ /* 舊草稿／舊存檔：姓氏＋名字兩格，複姓自動勾 */
+    mpSetNameField(nameEl,doubleEl,entry.sur!=null?entry.sur:(entry.surname||""),
+      entry.giv!=null?entry.giv:(entry.given||""));
+  }
+}
+function mpCheckName(nameEl,doubleEl,who,zodiac,errEl,gen,gen2){
   errEl=errEl||$("mp-err");
-  var sur=surEl.value.trim(),giv=givEl.value.trim();
-  if(!sur&&!giv)return null;
-  if(!sur){flagField(surEl,who+"還沒填姓氏。",errEl);return false;}
-  if(!giv){flagField(givEl,who+"還沒填名字。",errEl);return false;}
-  if(Array.from(sur).length>2){flagField(surEl,who+"姓氏最多兩個字（單姓或複姓），請檢查。",errEl);return false;}
-  if(Array.from(giv).length>3){flagField(givEl,who+"名字最多三個字，請檢查。",errEl);return false;}
-  return {surname:sur,given:giv,overrides:{},zodiac:zodiac||"",gen:gen||""};
+  var full=(nameEl.value||"").replace(/\s+/g,"");
+  if(!full)return null;
+  var chars=Array.from(full),isDouble=!!(doubleEl&&doubleEl.checked);
+  var surLen=isDouble?2:1;
+  if(chars.length<=surLen){
+    flagField(nameEl,who+(isDouble?"勾了複姓，前2字是姓，後面還要填名字。":"只填了姓，後面還要填名字。"),errEl);
+    return false;
+  }
+  var sur=chars.slice(0,surLen).join(""),giv=chars.slice(surLen).join("");
+  if(Array.from(giv).length>3){flagField(nameEl,who+"名字最多三個字，請檢查"+(isDouble?"（已勾複姓，前2字算姓）。":"（複姓要勾右邊「複姓」，前2字才算姓）。"),errEl);return false;}
+  return {surname:sur,given:giv,overrides:{},zodiac:zodiac||"",gen:gen||"",gen2:mpNormGen2(gen2)};
 }
 function mpUpdateSummary(){
   var L=mpLabels(),owner=mpState.owner,others=mpState.others;
-  function zod(e,isOther){var p=[];var gt=isOther?mpGenTag(mpMode,e):"";if(gt)p.push(gt);if(e.zodiac)p.push("屬"+e.zodiac);
+  function zod(e,isOther){var p=[];var gt=isOther?mpGenTag(mpMode,e):"";if(gt)p.push(gt);
+    var sec=isOther?mpSecondOf(mpMode,e):null;if(sec)p.push("第二身分："+sec.label);
+    if(e.zodiac)p.push("屬"+e.zodiac);
     return p.length?"（"+p.join("，")+"）":"";}
   var summary=L.modeLabel+"："+L.self+" "+owner.surname+owner.given+zod(owner)
     +"｜"+L.rowLabel+" "+others.map(function(o,i){return (mpIsPair(mpMode)?"":mpLetter(i)+" ")+o.surname+o.given+zod(o,true);}).join("、");
@@ -7180,18 +7315,18 @@ function mpSubmit(){
   if(!mpMode){flagField($("mp-mode"),"還沒選方向：先選家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係，再按開始分析。",$("mp-err"));
     var fb=document.querySelector("#mp-mode button");if(fb)try{fb.focus({preventScroll:true});}catch(e){}return;}
   var L=mpLabels();
-  var owner=mpCheckName($("mp-owner-sur"),$("mp-owner-giv"),L.self,segValue("mp-owner-zodiac"));
-  if(owner===false)return; if(!owner){flagField($("mp-owner-sur"),"還沒填"+L.self+"的姓氏，先填"+L.self+"姓名再分析。",$("mp-err"));return;}
-mpApplyDatasetOv($("mp-owner-sur"),owner);
+  var owner=mpCheckName($("mp-owner-name"),$("mp-owner-double"),L.self,segValue("mp-owner-zodiac"));
+  if(owner===false)return; if(!owner){flagField($("mp-owner-name"),"還沒填"+L.self+"姓名，先填"+L.self+"全名再分析（複姓勾右邊）。",$("mp-err"));return;}
+mpApplyDatasetOv($("mp-owner-name"),owner);
   var others=[],rows=document.querySelectorAll("#mp-others .mp-emp");
   for(var i=0;i<rows.length&&(!mpIsPair(mpMode)||i<1);i++){ 
     var gen=mpMode==="family"?mpGenOf(rows[i]):"";
-    var entry=mpCheckName(rows[i].querySelector(".mp-sur"),rows[i].querySelector(".mp-giv"),L.rowLabel+mpOtherTag(mpMode,i),mpZodiacOf(rows[i]),null,gen); if(entry===false)return;
+    var entry=mpCheckName(rows[i].querySelector(".mp-name"),rows[i].querySelector(".mp-double"),L.rowLabel+mpOtherTag(mpMode,i),mpZodiacOf(rows[i]),null,gen,mpGen2Of(rows[i])); if(entry===false)return;
 /* 沒選輩分或清除輩份（none）不擋：不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格家庭基礎為主），選了輩分講法才跟著輩分走；沒填生肖只是少看生肖關係 */
 if(entry){mpApplyDatasetOv(rows[i],entry);others.push(entry);}
   }
   if(!others.length){
-    flagField(rows[0].querySelector(".mp-sur"),"還沒填"+L.fillName+"，至少填一位"+L.fillPerson+"再分析。",$("mp-err"));return;
+    flagField(rows[0].querySelector(".mp-name"),"還沒填"+L.fillName+"，至少填一位"+L.fillPerson+"全名再分析（複姓勾右邊）。",$("mp-err"));return;
   }
   $("mp-err").textContent="";
   mpState={mode:mpMode,owner:owner,others:others};
@@ -9216,7 +9351,7 @@ partner:"合夥人",staff:"雇傭關係"}[effMode]||"朋友";
 不只看人格，也不把人格硬塞回夫妻等原定拆格。生剋照身份算（mpRelScore：
 生我最順、比和次之、我生與合理管教居中、強勢壓人偏低、以下犯上／不服管最低），
 主格為主、輔格為輔，判定校準（prim.score）一起進分數，判定與分數不打架。 */
-function mpCompatReport(ownerRes,res,effMode,prim){
+function mpCompatReport(ownerRes,res,effMode,prim,code){
 function person(r){
 return {name:r.entry.surname+r.entry.given,renElement:r.grids[1].element,
 renNum:r.grids[1].numerologyNum,waiElement:r.grids[3].element,waiNum:r.grids[3].numerologyNum,
@@ -9224,7 +9359,7 @@ zodiac:r.entry.zodiac||"",
 grids:r.grids.slice(1,5).map(function(g){return {name:g.name,num:g.numerologyNum,pts:g.luck.pts};})};
 }
 var a=person(ownerRes),b=person(res);
-mpWithMode(effMode,function(){
+mpWithCode(effMode,code||(res.entry?res.entry.gen:""),function(){
 var idxs=(MP_FOCUS[effMode]||MP_FOCUS.staff).idxs;
 var primaryIdx=(prim&&prim.primaryIdx!=null)?prim.primaryIdx:idxs[0];
 var L=mpLabels(),S=L.selfShort,O=L.otherShort;
@@ -9242,7 +9377,7 @@ a.splitScore=(prim&&typeof prim.score==="number")
 ?55+40*Math.max(0,Math.min(12,prim.score))/12
 :55+10*(weightSum?weighted/weightSum:2);
 a.zodiacHier=mpZodiacDignity().hier;
-},res.entry);
+});
 return analyzeCompatibility(mpCompatRelation(effMode),a,b);
 }
 /* 契合度總分區塊：放「與命主關係」頂部，總分（55～95分）＋定調＋生肖徽章＋本次權重小字 */
@@ -9366,7 +9501,7 @@ function mpApplyZodiacToPrim(prim,zod){
 /* 生肖關係（第二步）＋兩步總評；契合度總分在這裡算一次，
    總覽排序、內頁頂部、已存紀錄共用同一個分數。生肖沒填齊也回傳，
    契合度總分改照拆格五行與靈數算，總評照常顯示。 */
-function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
+function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes,code,hasSecond){
   var L=mpLabels(),friend=(mpMode==="friend"||mpMode==="classmate"||mpMode==="colleague"||mpMode==="relative"||mpMode==="inlawsH"),partner=mpMode==="partner",couple=mpMode==="couple",dating=mpMode==="dating",family=mpMode==="family",parents=mpMode==="parents",inlawsW=mpMode==="inlawsW",child=mpMode==="child",sibling=mpMode==="sibling",parts=[],rel=null;
   if(owner.zodiac&&otherEntry.zodiac){
     rel=mpZodiacRel(owner.zodiac,otherEntry.zodiac);
@@ -9394,8 +9529,8 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
     gridWord="名字整體多層綜合為摩擦（"+res.grids[prim.primaryIdx].name+"單看是"+mpRelShortWord(totalRel)+"，整體照身份算仍是摩擦）";
   /* 唯一分數：契合度總分（拆格兩格生剋＋81靈數格局＋生肖合沖），
      總覽排序與內頁頂部共用這一份，不再另算合計百分比。 */
-  var compatReport=(ownerRes&&ownerRes.grids&&res.grids)?mpCompatReport(ownerRes,res,mpMode,prim):null;
-  var scoreWord=compatReport?("契合度總分 "+compatReport.score+"分（"+compatReport.scoreLabel+"），總覽排序也照這個分數排。"):"";
+  var compatReport=(ownerRes&&ownerRes.grids&&res.grids)?mpCompatReport(ownerRes,res,mpMode,prim,code):null;
+  var scoreWord=compatReport?("契合度總分 "+compatReport.score+"分（"+compatReport.scoreLabel+"）"+(hasSecond?"，這一段照「"+mpIdentityLabel(code)+"」身分算、跟另一段分開看，總覽排序與隊友編號照主身分。":"，總覽排序也照這個分數排。")):"";
   var relEff=rel?(rel.score<0&&rel.hier?rel.score*0.5:rel.score):0; /* 有輩份身分，扣分再從輕 */
   var total="第一步名字本身："+(selfInfo?selfInfo.word+"（"+selfInfo.bearShort+"；"+selfInfo.radShort+"）":"")
     +"。第二步跟"+L.self+"合：五格生剋看"+gridWord
@@ -9418,8 +9553,73 @@ function mpIsTeammateBadge(badge){
 function mpTeammateBadgeHTML(n){
   return '<span class="mp-teammate-badge">隊友'+n+'</span> ';
 }
-function mpTeammateSummaryHTML(count){
-  return '<p class="mp-teammate-summary">'+(count?("隊友共"+count+"位"):"這批沒有隊友")+"</p>";
+function mpTeammateSummaryHTML(count,hasSecond){
+  return '<p class="mp-teammate-summary">'+(count?("隊友共"+count+"位"):"這批沒有隊友")
+    +(hasSecond?"（照主身分編號，第二身分另註是否隊友）":"")+"</p>";
+}
+/* 照一個身分算一段：主身分與第二身分共用同一套既有規則，各算各的、不混分數。
+   單身分走的也是這支，計算跟以前一樣。 */
+function mpComputeIdentity(ownerEntry,ownerRes,res,eff,code,hasSecond){
+  return mpWithCode(eff,code,function(){
+    var prim=mpPrimary(ownerRes,res);
+    var zod=mpZodiacAnalysis(ownerEntry,res.entry,res,prim.totalRel,prim.renRel,prim,ownerRes,code,hasSecond);
+    mpApplyZodiacToPrim(prim,zod);
+    return {prim:prim,zod:zod,score:zod?zod.score:null};
+  });
+}
+function mpSecondSummary(sec,out){
+  if(!sec||!out||!out.prim)return null;
+  return {label:sec.label,eff:sec.eff,badge:out.prim.t.badge,cls:out.prim.t.cls,
+    verdict:out.prim.t.verdict,zodNote:out.zod?out.zod.zodNote:"",
+    score:out.score,scoreLabel:(out.zod&&out.zod.compatReport)?out.zod.compatReport.scoreLabel:"",
+    teammate:mpIsTeammateBadge(out.prim.t.badge)};
+}
+function mpSecondLineHTML(second){
+  if(!second)return "";
+  return '<br><span class="note">第二身分（'+esc(second.label)+'）：<span class="mp-badge '+second.cls+'">'
+    +esc(second.badge)+"</span> "+escXing(second.verdict)
+    +(second.zodNote?' （'+escXing(second.zodNote)+"）":"")
+    +(second.score!=null?' <span class="mp-rank-score">契合度總分 '+second.score+'分'
+      +(second.scoreLabel?'（'+esc(second.scoreLabel)+'）':'')+"</span>":"")
+    +"・第二身分"+(second.teammate?"是隊友":"不是隊友")+"</span>";
+}
+/* 一段「與命主關係」：主身分／第二身分各一段，標題寫清身分；
+   沒加第二身分時標題照舊只寫「與命主關係」，內容跟以前一樣。 */
+function mpIdentitySectionHTML(ownerRes,res,otherRes,i,ident){
+  var prim=ident.prim,t=prim.t;
+  return mpWithCode(ident.eff,ident.code,function(){
+    var compatReport=(ident.zod&&ident.zod.compatReport)?ident.zod.compatReport
+      :mpCompatReport(ownerRes,res,ident.eff,prim,ident.code); /* 與總覽排序同一個分數（主身分） */
+    var title=ident.hasSecond
+      ?("與命主關係（"+(ident.isSecond?"第二身分":"主身分")+"："+ident.label+"）")
+      :"與命主關係";
+    var teamNote=ident.isSecond
+      ?' <span class="mp-second-team'+(mpIsTeammateBadge(t.badge)?"":" no")+'">第二身分'
+        +(mpIsTeammateBadge(t.badge)?"是隊友":"不是隊友")+"</span>":"";
+    var h='<h4 class="mp-step2-h">'+esc(title)+teamNote+"</h4>"
+      +(ident.isSecond?'<p class="note mp-second-note">第二身分分開看：照「'+esc(ident.label)
+        +'」規則、拆格與權重算，不跟主身分混成一個分數。</p>':"")
+      +mpCompatScoreHTML(compatReport)
+      +'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>"
+      +(ident.includeYear?mpYearAdviceHTML(mpState.owner.zodiac,res.entry.zodiac):"");
+    h+=mpCompatCardsHTML(compatReport);
+    h+=mpLayerTableHTML(ownerRes,res);
+    h+=mpGroupTongguanHTML(ownerRes,res,otherRes,i);
+    h+='<details class="mp-detail"><summary>分析解釋：'
+      +(ident.hasSecond?((ident.isSecond?"第二身分":"主身分")+"（"+esc(ident.label)+"）"):"")
+      +'姓名是怎麼算的（點開）</summary>';
+    h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
+    h+='<div class="mp-vs">'+mpVsBox(ident.selfLabel,ownerRes).replace("mp-vs-box","mp-vs-box owner")
+      +'<span class="mp-vs-arrow">對</span>'+mpVsBox(ident.vsLabel,res)+"</div>";
+    h+="<h4>拆格細節（只比命主主要看的兩格，生剋力道與化解）</h4>"+mpLayersHTML(ownerRes,res);
+    h+=mpTongguanHTML(prim.totalRel,res,ownerRes,prim.calibratedSmooth);
+    if(ident.zod)h+=ident.zod.html;
+    if(ident.includeStrokes)
+      h+="<h4>"+esc(ident.detailWho)+"的筆畫修正（五格在名字本身詳細資料裡）</h4>"
+        +mpPersonDetailHTML(res,String(i),true);
+    h+='<button class="btn2" type="button" data-close="details">收合分析解釋</button></details>';
+    return h;
+  });
 }
 function renderMpResults(){
   if(!mpState)return;
@@ -9436,14 +9636,13 @@ var addMoreBtn='<div class="flexbtns">'+(mpIsPair(mpMode)?"":'<button type="butt
   /* 先全部算好，總覽排序放結果上方一眼可見（名字本身吉兇在前、跟命主合在後）；每位第一步先看名字本身吉兇（尾數格局＋生肖姓名學），第二步再跟命主合（判定＋影響＋拆格比較），細節收合在下方 */
 var computed=otherRes.map(function(res,i){
 var eff=mpEffMode(mpState.mode,res.entry);
-if(!ownerRes.grids||!res.grids)return {res:res,i:i,eff:eff,prim:null,zod:null};
-var out=mpWithMode(eff,function(){
-var prim=mpPrimary(ownerRes,res);
-var zod=mpZodiacAnalysis(mpState.owner,res.entry,res,prim.totalRel,prim.renRel,prim,ownerRes);
-mpApplyZodiacToPrim(prim,zod);
-return {prim:prim,zod:zod};},res.entry);
-return {res:res,i:i,eff:eff,prim:out.prim,zod:out.zod,
-score:out.zod?out.zod.score:null}; /* 唯一分數：契合度總分，排序與內頁共用 */
+var sec=mpSecondOf(mpState.mode,res.entry);
+if(!ownerRes.grids||!res.grids)return {res:res,i:i,eff:eff,sec:sec,prim:null,zod:null,second:null};
+var out=mpComputeIdentity(mpState.owner,ownerRes,res,eff,mpPrimaryCode(mpState.mode,res.entry),!!sec);
+var out2=sec?mpComputeIdentity(mpState.owner,ownerRes,res,sec.eff,sec.code,true):null;
+return {res:res,i:i,eff:eff,sec:sec,prim:out.prim,zod:out.zod,
+second:out2?{sec:sec,prim:out2.prim,zod:out2.zod,score:out2.score}:null,
+score:out.score}; /* 主身分契合度總分：排序與隊友編號照它，第二身分分開列、不混分數 */
 });
 var ranked=computed.filter(function(c){return c.prim;}).map(function(c){
 var selfInfo=mpNameSelfInfo(c.res,c.eff);
@@ -9451,6 +9650,7 @@ return {label:L.rowLabel+mpOtherTag(mpState.mode,c.i)+(mpGenTag(mpState.mode,c.r
 selfWord:selfInfo?selfInfo.word:"",selfShort:selfInfo?(selfInfo.bearShort+"；"+selfInfo.radShort+"；名字本身約"+Math.round(selfInfo.selfPct)+"%"):"",
 badge:c.prim.t.badge,cls:c.prim.t.cls,verdict:c.prim.t.verdict,
 zodNote:c.zod?c.zod.zodNote:"",score:c.score,
+second:c.second?mpSecondSummary(c.second.sec,c.second):null,
 scoreLabel:(c.zod&&c.zod.compatReport)?c.zod.compatReport.scoreLabel:""};
 });
 var html="<h3 class=\"key-h\">嫻嫻派分析結果（"+L.modeLabel+"）</h3>"+addMoreBtn;
@@ -9459,15 +9659,16 @@ ranked.sort(function(a,b){return b.score-a.score;});
 var teamNo=0;
 ranked.forEach(function(r){r.teammateNo=mpIsTeammateBadge(r.badge)?++teamNo:0;});
 html+='<div class="mp-person mp-rank-box"><h3>'+esc(L.rankTitle)+"</h3>"
-+mpTeammateSummaryHTML(teamNo)+'<ol class="mp-rank">'
++mpTeammateSummaryHTML(teamNo,ranked.some(function(r){return r.second;}))+'<ol class="mp-rank">'
 +ranked.map(function(r){
 return "<li><b>"+esc(r.label)+'：'+(r.teammateNo?mpTeammateBadgeHTML(r.teammateNo):"")+'<span class="pname">'+esc(r.name)+'</span></b> 名字本身：'+esc(r.selfWord)+' <span class="note">（'+esc(r.selfShort)+'）</span> → 跟'+esc(L.self)+'合：<span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+escXing(r.verdict)
 +(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+"）</span>":"")
-+' <span class="mp-rank-score">契合度總分 '+r.score+'分'+(r.scoreLabel?'（'+esc(r.scoreLabel)+'）':'')+'</span>'+"</li>";
++' <span class="mp-rank-score">契合度總分 '+r.score+'分'+(r.scoreLabel?'（'+esc(r.scoreLabel)+'）':'')+'</span>'
++mpSecondLineHTML(r.second)+"</li>";
 }).join("")+"</ol>";
 if(ranked.length<otherRes.length)
 html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒填好，先填好筆畫才排得進來。</p>";
-html+='<details><summary>排序說明（點開）</summary><p class="note">排序直接照每位「與命主關係」頂部的契合度總分（55～95分）由高到低排，總覽顯示的分數跟點進去看到的是同一個，不再另算合計百分比。契合度總分的五行部分照拆格兩格生剋一起算，不只看人格（朋友／同學／同事／哥哥姐姐／弟弟妹妹／公婆／岳父母是外格＋人格；其他身分照原定主格輔格：自己父母人格＋總格、親戚外格＋地格、子女與不論輩份地格＋人格、夫妻外格＋地格、合夥人與雇傭總格＋人格），再加81靈數格局與生肖合沖照方向配權重（權重小字在每位分數下方）。名字本身百分比是第一步先看清名字吉兇，不另外混進排序分數。第一步先看每位名字本身吉兇（尾數格局（人格、地格、外格、總格；天格只列出不參與、三才不算；家庭身分依選項看重主格輔格，自己父母人格＋總格、公婆外格＋人格、岳父母人格＋外格、親戚外格＋地格、子女地格＋人格、手足外格＋人格、夫妻外格＋地格）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算），第二步再看跟命主合（五格生剋只拆身分主格輔格比＋生肖關係，生肖沒填齊總分先照拆格五行與靈數算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；父母、公婆、岳父母、子女、雇傭有輩份身分，生肖扣分從輕；五格生剋照身份算分：我剋子女員工、父母公婆岳父母剋我是合理管教不重扣，我剋父母公婆岳父母是以下犯上、子女員工剋我是不服管才重扣，親戚夫妻朋友合夥人我剋是強勢壓人）。沒填齊生肖的契合度總分先照拆格五行與靈數算，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不從輕），比較時請留意。細節在每位下方的「分析解釋」。</p>'
+html+='<details><summary>排序說明（點開）</summary><p class="note">排序直接照每位「與命主關係」頂部的契合度總分（55～95分）由高到低排，總覽顯示的分數跟點進去看到的是同一個，不再另算合計百分比。契合度總分的五行部分照拆格兩格生剋一起算，不只看人格（朋友／同學／同事／哥哥姐姐／弟弟妹妹／公婆／岳父母是外格＋人格；其他身分照原定主格輔格：自己父母人格＋總格、親戚外格＋地格、子女與不論輩份地格＋人格、夫妻外格＋地格、合夥人與雇傭總格＋人格），再加81靈數格局與生肖合沖照方向配權重（權重小字在每位分數下方）。名字本身百分比是第一步先看清名字吉兇，不另外混進排序分數。第一步先看每位名字本身吉兇（尾數格局（人格、地格、外格、總格；天格只列出不參與、三才不算；家庭身分依選項看重主格輔格，自己父母人格＋總格、公婆外格＋人格、岳父母人格＋外格、親戚外格＋地格、子女地格＋人格、手足外格＋人格、夫妻外格＋地格）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算），第二步再看跟命主合（五格生剋只拆身分主格輔格比＋生肖關係，生肖沒填齊總分先照拆格五行與靈數算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；父母、公婆、岳父母、子女、雇傭有輩份身分，生肖扣分從輕；五格生剋照身份算分：我剋子女員工、父母公婆岳父母剋我是合理管教不重扣，我剋父母公婆岳父母是以下犯上、子女員工剋我是不服管才重扣，親戚夫妻朋友合夥人我剋是強勢壓人）。沒填齊生肖的契合度總分先照拆格五行與靈數算，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不從輕），比較時請留意。有加第二身分的人，排序與隊友編號照主身分，第二身分在同一列下方分開列判定與分數、另註是否隊友，不混成一個分數。細節在每位下方的「分析解釋」。</p>'
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
@@ -9481,36 +9682,33 @@ html+=mpPersonDetailHTML(ownerRes,"owner");
 html+="</div>";
 computed.forEach(function(c){
 var res=c.res,i=c.i;
-html+='<div class="mp-person" id="mp-person-'+i+'">'+mpPersonHeadHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),mpGenTag(mpState.mode,res.entry));
+var headTag=[mpGenTag(mpState.mode,res.entry),
+  c.sec?"第二身分："+c.sec.label:""].filter(function(x){return x;}).join("，");
+html+='<div class="mp-person" id="mp-person-'+i+'">'+mpPersonHeadHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),headTag);
 if(!c.prim){
-if(res.grids)html+=mpNameSelfHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),"這裡只看名字本身；筆畫填齊後，再看「與命主關係」。",false,c.eff);
+if(res.grids)html+=mpNameSelfHTML(res,L.rowLabel+mpOtherTag(mpState.mode,i),"這裡只看名字本身；筆畫填齊後，再看「與命主關係」"+(c.sec?"（主身分與第二身分分開兩段）":"")+"。",false,c.eff);
 html+=mpPersonDetailHTML(res,String(i),!!res.grids);
 html+='<p class="note">'+esc(L.self)+"或這位"+L.other+"的筆畫還沒填好，填好後馬上看「與命主關係」。</p></div>";
 return;
 }
-var prim=c.prim,totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t;
 var vsLabel=L.other+mpOtherTag(mpState.mode,i)+(mpGenTag(mpState.mode,res.entry)?"（"+mpGenTag(mpState.mode,res.entry)+"）":"");
 var detailWho=mpState.mode==="family"?vsLabel:L.other;
-html+=mpNameSelfHTML(res,vsLabel,"這裡只看名字本身，還沒跟"+L.self+"合；合不合看下面「與命主關係」。",false,c.eff);
-html+=mpWithMode(c.eff,function(){
-var compatReport=(c.zod&&c.zod.compatReport)?c.zod.compatReport:mpCompatReport(ownerRes,res,c.eff,prim); /* 與總覽排序同一個分數 */
-var h='<h4 class="mp-step2-h">與命主關係</h4>' /* 標題就寫「與命主關係」（2026-12-18 朱朱小米定） */
-+mpCompatScoreHTML(compatReport) /* 契合度總分（55～95分）＋本次權重＋生肖徽章，放雙人分析頂部 */
-+'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>"
-+mpYearAdviceHTML(mpState.owner.zodiac,res.entry.zodiac); /* 流年雙人建議：雙方當年太歲狀態一句提醒 */
-h+=mpCompatCardsHTML(compatReport); /* 四塊卡片取代原本影響與注意事項空泛文字 */
-h+=mpLayerTableHTML(ownerRes,res); /* 夫妻／男女朋友也拆地格＋外格比，不用每格全部比 */
-h+=mpGroupTongguanHTML(ownerRes,res,otherRes,i); /* 群組通關貴人：名單中人格五行合通關的人直接顯示 */
-h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
-h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
-h+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
-+'<span class="mp-vs-arrow">對</span>'+mpVsBox(vsLabel,res)+"</div>";
-h+="<h4>拆格細節（只比命主主要看的兩格，生剋力道與化解）</h4>"+mpLayersHTML(ownerRes,res);
-h+=mpTongguanHTML(totalRel,res,ownerRes,prim.calibratedSmooth);
-if(c.zod)h+=c.zod.html;
-h+="<h4>"+esc(detailWho)+"的筆畫修正（五格在名字本身詳細資料裡）</h4>"+mpPersonDetailHTML(res,String(i),true);
-h+='<button class="btn2" type="button" data-close="details">收合分析解釋</button></details>';
-return h;},res.entry);
+html+=mpNameSelfHTML(res,vsLabel,"這裡只看名字本身，還沒跟"+L.self+"合；合不合看下面「與命主關係」"
+  +(c.sec?"，主身分與第二身分分開兩段看、不混分數":"")+"。",false,c.eff);
+html+=mpIdentitySectionHTML(ownerRes,res,otherRes,i,{
+  eff:c.eff,code:mpPrimaryCode(mpState.mode,res.entry),
+  label:mpPrimaryLabel(mpState.mode,res.entry),isSecond:false,hasSecond:!!c.second,
+  prim:c.prim,zod:c.zod,selfLabel:L.self,vsLabel:vsLabel,detailWho:detailWho,
+  includeYear:true,includeStrokes:true});
+if(c.second){
+  var L2=mpLabelsFor(c.second.sec.eff);
+  var vsLabel2=L2.other+mpOtherTag(mpState.mode,i)+"（第二身分："+c.second.sec.label+"）";
+  html+=mpIdentitySectionHTML(ownerRes,res,otherRes,i,{
+    eff:c.second.sec.eff,code:c.second.sec.code,label:c.second.sec.label,
+    isSecond:true,hasSecond:true,prim:c.second.prim,zod:c.second.zod,
+    selfLabel:L2.self,vsLabel:vsLabel2,detailWho:vsLabel2,
+    includeYear:false,includeStrokes:false});
+}
 html+="</div>";
 });
 html+=addMoreBtn;
@@ -9535,6 +9733,7 @@ html+=addMoreBtn;
      +(anyZodiac?"生肖有填的，再加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），第一步名字本身先看（尾數格局＋生肖姓名學字根），第二步跟命主合算出契合度總分（拆格生剋＋81靈數格局＋生肖關係，生肖沒填齊先照拆格五行與靈數算），總覽排序照這個總分排、跟內頁同一個分數；父母、公婆、岳父母、子女、雇傭有輩份身分，扣分從輕、講法婉轉，顧著尊嚴與面子；親戚與兄弟姐妹照實講準不修飾，例：屬狗對屬牛，狗牛<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" data-xing-pair=\"狗牛\" aria-label=\"點開看相刑說明\">相刑</button>就是準，生肖扣分照算）。"
       :"生肖沒填齊，這次字根先算中間、不加不扣，契合度總分先照拆格五行與靈數算（有選輩分仍照輩分講法）；總評照兩步看。")
     +"「與命主關係」頂部的契合度總分（55～95分）是唯一分數，總覽排序與已存紀錄摘要顯示同一個分數、照它由高到低排，不再另算合計百分比。照方向動態配權重：理性合作組（同事、合夥人、雇傭關係）拆格五行互動50%＋81靈數格局30%＋生肖合沖20%，親密長期組（男女朋友、家庭、親戚）40%／20%／40%，輕鬆社交組（朋友、同學）45%／25%／30%；任一方未選生肖自動改拆格五行60%／靈數40%、生肖0%。五行部分照拆格兩格生剋一起算，不只看人格（朋友／同學／同事／哥哥姐姐／弟弟妹妹／公婆／岳父母是外格＋人格，其他身分照原定主格輔格），生剋照身份算：合理管教不重扣、以下犯上與不服管才重扣，有輩份身分生肖扣分從輕。拆格相生加三合六合落在82～95分（默契加成組），拆格平穩70～81分（平穩互補組），拆格相剋加六沖六害55～68分（高磨合挑戰組）。首領數21、23、29、33、39在理性合作組視為加分（獨立、有魄力、扛得住事），男女朋友與家庭只溫和提醒標準較高、重視界線與尊重。"
+    +"有加第二身分的人，主身分與第二身分各照該身分規則、拆格與權重分開判定，兩段都列、匯出兩段都印，不合成一個總分；總覽排序與隊友編號照主身分，第二身分另註是否隊友。"
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
@@ -9553,7 +9752,7 @@ btn.addEventListener("click",function(){mpShowRestart(btn);});
       var v=input.value.trim();
       var entry=person==="owner"?mpState.owner:mpState.others[Number(person)]; entry.overrides[idx]=v===""?null:Number(v);
 var ovData=JSON.stringify({name:entry.surname+entry.given,overrides:entry.overrides});
-if(person==="owner")$("mp-owner-sur").dataset.ov=ovData;
+if(person==="owner")$("mp-owner-name").dataset.ov=ovData;
 else{var rowEl=document.querySelectorAll("#mp-others .mp-emp")[Number(person)];
 if(rowEl)rowEl.dataset.ov=ovData;}
 renderMpResults();
@@ -9588,18 +9787,17 @@ function mpRestart(keepOwner){
   var owner=mpCloneEntry(mpState.owner);
   mpState=null;
   if(keepOwner){
-    $("mp-owner-sur").value=owner.surname;
-    $("mp-owner-giv").value=owner.given;
-    segSet("mp-owner-zodiac",owner.zodiac||"");
-    $("mp-owner-sur").dataset.ov=JSON.stringify(
+    mpSetNameField($("mp-owner-name"),$("mp-owner-double"),owner.surname,owner.given);
+    mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,owner.zodiac||"","");
+    $("mp-owner-name").dataset.ov=JSON.stringify(
       {name:owner.surname+owner.given,overrides:owner.overrides||{}});
   }else{
-    $("mp-owner-sur").value="";$("mp-owner-giv").value="";
-    segSet("mp-owner-zodiac","");
-    delete $("mp-owner-sur").dataset.ov;
+    mpSetNameField($("mp-owner-name"),$("mp-owner-double"),"","");
+    mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,"","");
+    delete $("mp-owner-name").dataset.ov;
     var ownerCol=document.querySelector(".mp-col.owner");
     if(ownerCol){
-      ownerCol.querySelectorAll(".mp-age-input,.mp-age-md").forEach(function(el){el.value="";});
+      ownerCol.querySelectorAll(".mp-age-input,.mp-age-md,.mp-year-input").forEach(function(el){el.value="";});
       var res=ownerCol.querySelector(".mp-age-result");
       if(res){res.textContent="";res.classList.remove("err");}
       ownerCol.querySelectorAll(".mp-age-kind button").forEach(function(b){
@@ -9610,7 +9808,7 @@ function mpRestart(keepOwner){
       if(inp){inp.placeholder="例：1990 或民國79";inp.setAttribute("aria-label","輸入出生年查生肖");}
     }
   }
-  /* 回到輸入時年歲查生肖先收合，要用再點開（我方、對方一樣） */
+  /* 回到輸入時歲數／月日精確查先收合，要用再點開（我方、對方一樣） */
   document.querySelectorAll("#form-mp details.mp-age-fold").forEach(function(d){d.removeAttribute("open");});
   /* 對方回到一位空白，姓名、生肖、輩分、筆畫修正、年歲查詢全部清掉 */
   var othersBox=$("mp-others");
@@ -9625,7 +9823,7 @@ function mpRestart(keepOwner){
   $("mp-err").textContent="";
   if(typeof draftSave==="function")draftSave(); /* 草稿同步清空，關掉重開舊的那組不會跑回來 */
   $("form-mp").scrollIntoView({block:"start"});
-  var focusEl=keepOwner?document.querySelector("#mp-others .mp-sur"):$("mp-owner-sur");
+  var focusEl=keepOwner?document.querySelector("#mp-others .mp-name"):$("mp-owner-name");
   if(focusEl)focusEl.focus();
 }
 /* 結果出來後隨時再加一個想問的名字：接續編號、併入結果與排序，不用重填 */
@@ -9639,44 +9837,42 @@ function mpShowQuickAdd(){
   var letter=mpLetter(mpState.others.length);
   box.innerHTML='<div class="mp-person"><h3>'+esc(L.addMoreLabel.replace("＋",""))
     +"（"+esc(L.rowLabel)+" "+letter+"）</h3>"
-    +'<div class="mp-name-row"><div class="field"><label for="mp-qa-sur">姓氏</label>'
-    +'<input type="text" id="mp-qa-sur" placeholder="例：林／歐陽" autocomplete="off"></div>'
-    +'<div class="field"><label for="mp-qa-giv">名字</label>'
-    +'<input type="text" id="mp-qa-giv" placeholder="例：小華" autocomplete="off"></div></div>'
+    +'<div class="mp-name-row"><div class="field mp-fullname"><label for="mp-qa-name">全名（姓＋名同一格）</label>'
+    +'<input type="text" id="mp-qa-name" placeholder="例：林小華" autocomplete="off"></div>'
+    +'<label class="mp-double-chk"><input type="checkbox" id="mp-qa-double">複姓</label></div>'
     +(mpState.mode==="family"?mpGenPickerHTML():"")
+    +mpGen2PickerHTML()
     +mpZodiacPickerHTML("mp-qa-zodiac")
     +'<div class="flexbtns"><button type="button" class="btn" id="mp-qa-go">分析這個名字</button>'
     +'<button type="button" class="btn2" id="mp-qa-cancel">取消</button></div>'
     +'<p class="err" id="mp-qa-err" role="alert"></p></div>';
   $("mp-qa-cancel").addEventListener("click",function(){box.innerHTML="";});
   $("mp-qa-go").addEventListener("click",mpQuickAddSubmit);
-  ["mp-qa-sur","mp-qa-giv"].forEach(function(id){
+  ["mp-qa-name"].forEach(function(id){
     $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();mpQuickAddSubmit();}});
   });
   box.scrollIntoView({block:"center"});
-  $("mp-qa-sur").focus();
+  $("mp-qa-name").focus();
 }
 function mpQuickAddSubmit(){
   if(!mpState||mpIsPair(mpState.mode))return; 
   var L=mpLabels(),letter=mpLetter(mpState.others.length);
   var gen=mpState.mode==="family"?mpGenOf($("mp-quick-add")):"";
-  var entry=mpCheckName($("mp-qa-sur"),$("mp-qa-giv"),L.rowLabel+" "+letter,
-    segValue("mp-qa-zodiac"),$("mp-qa-err"),gen);
+  var entry=mpCheckName($("mp-qa-name"),$("mp-qa-double"),L.rowLabel+" "+letter,
+    segValue("mp-qa-zodiac"),$("mp-qa-err"),gen,mpGen2Of($("mp-quick-add")));
   if(entry===false)return;
   if(!entry){
-    flagField($("mp-qa-sur"),"還沒填"+L.fillName+"，填好姓氏名字再按分析。",$("mp-qa-err"));return;
+    flagField($("mp-qa-name"),"還沒填"+L.fillName+"，填好全名再按分析（複姓勾右邊）。",$("mp-qa-err"));return;
   }
   /* 沒選輩分或清除輩份（none）不擋：不論輩份、用不論輩份講法（沒有輩份緩和、照實講） */
   mpState.others.push(entry);
   /* 同步回輸入表單，之後按「更改」也看得到這一位，不用重填 */
   mpAddOther();
   var rows=document.querySelectorAll("#mp-others .mp-emp"),last=rows[rows.length-1];
-  last.querySelector(".mp-sur").value=entry.surname;
-  last.querySelector(".mp-giv").value=entry.given;
-  if(entry.zodiac)last.querySelectorAll(".mp-zodiac-seg button").forEach(function(b){
-    b.classList.toggle("on",b.getAttribute("data-v")===entry.zodiac);
-  });
+  mpSetNameField(last.querySelector(".mp-name"),last.querySelector(".mp-double"),entry.surname,entry.given);
+  mpSetZodiacField(last,entry.zodiac||"",$("mp-qa-year")?$("mp-qa-year").value:"");
   mpSetGen(last,entry.gen);
+  mpSetGen2(last,entry.gen2);
   $("mp-quick-add").innerHTML="";
   mpUpdateSummary();
   renderMpResults();
@@ -9725,6 +9921,7 @@ rec.mode="family";changed=true;
 }
 rec.others.forEach(function(o){
 if(o&&MP_LEGACY_GENS[o.gen]){o.gen=MP_LEGACY_GENS[o.gen];changed=true;}
+if(o&&o.gen2){var g2=mpNormGen2(o.gen2);if(g2!==o.gen2){o.gen2=g2;changed=true;}}
 });
 if(rec.mode==="family"){
 var rels=rec.others.filter(function(o){return o&&o.gen==="relative";});
@@ -9749,7 +9946,7 @@ var keep=(rec.savedAt||0)>=(found.savedAt||0)?rec:found;
 var drop=keep===rec?found:rec;
 var seen={};
 keep.others=keep.others.concat(drop.others).filter(function(o){
-var k=o?(o.surname+"|"+o.given+"|"+(o.gen||"")):"";
+var k=o?(o.surname+"|"+o.given+"|"+(o.gen||"")+"|"+(o.gen2||"")):"";
 if(seen[k])return false;seen[k]=1;return true;
 });
 keep._legacyGen=true;
@@ -9768,7 +9965,7 @@ if(out[i]&&mpRecordKey(out[i])===key){found=out[i];break;}
 if(found){
 var seen={};
 found.others=found.others.concat(rec.others).filter(function(o){
-var k=o?(o.surname+"|"+o.given+"|"+(o.gen||"")):"";
+var k=o?(o.surname+"|"+o.given+"|"+(o.gen||"")+"|"+(o.gen2||"")):"";
 if(seen[k])return false;seen[k]=1;return true;
 });
 }else out.push(rec);
@@ -9785,7 +9982,7 @@ return deduped;
 }catch(e){return [];}
 }
 function mpStoreRecords(list){try{localStorage.setItem(MP_LS_KEY,JSON.stringify(list));return true;}catch(e){return false;}}
-function mpCloneEntry(e){return {surname:e.surname,given:e.given,zodiac:e.zodiac||"",gen:e.gen||"",overrides:Object.assign({},e.overrides||{})};}
+function mpCloneEntry(e){return {surname:e.surname,given:e.given,zodiac:e.zodiac||"",gen:e.gen||"",gen2:mpNormGen2(e.gen2),overrides:Object.assign({},e.overrides||{})};}
 function mpRecordSig(rec){return JSON.stringify({mode:rec.mode,owner:mpCloneEntry(rec.owner),others:rec.others.map(mpCloneEntry)});}
 function mpStateSig(){return mpState?mpRecordSig(mpState):"";}
 /* 筆畫修正跟著輸入欄位走：載入存檔或改過筆畫後，按「更改」重新分析也不會遺失 */
@@ -9811,18 +10008,15 @@ badge:"",cls:"",verdict:"",zodNote:"",score:null,scoreLabel:"",
 zong:res.grids?res.grids[4]:null,ren:res.grids?res.grids[1]:null,
 di:res.grids?res.grids[2]:null,wai:res.grids?res.grids[3]:null,tian:res.grids?res.grids[0]:null};
 if(ownerRes.grids&&res.grids){
-var out=mpWithMode(eff,function(){
-var prim=mpPrimary(ownerRes,res);
-var zod=mpZodiacAnalysis(owner,entry,res,prim.totalRel,prim.renRel,prim,ownerRes);
-mpApplyZodiacToPrim(prim,zod);
-return {prim:prim,zod:zod};},entry);
-var prim=out.prim;
-var totalRel=prim.totalRel,renRel=prim.renRel,t=prim.t,score=prim.score;
-var zod=out.zod;
+var sec0=mpSecondOf(mode,entry);
+var out=mpComputeIdentity(owner,ownerRes,res,eff,mpPrimaryCode(mode,entry),!!sec0);
+var prim=out.prim,t=prim.t,zod=out.zod;
 row.badge=t.badge;row.cls=t.cls;row.verdict=t.verdict;
 row.zodNote=zod?zod.zodNote:"";
-row.score=zod?zod.score:null; /* 唯一分數：契合度總分，與總覽排序、內頁共用 */
+row.score=out.score; /* 主身分契合度總分，與總覽排序、內頁共用 */
 row.scoreLabel=(zod&&zod.compatReport)?zod.compatReport.scoreLabel:"";
+if(sec0)row.second=mpSecondSummary(sec0,
+  mpComputeIdentity(owner,ownerRes,res,sec0.eff,sec0.code,true));
 }
 return row;
 });
@@ -9894,7 +10088,7 @@ var teamNos=sums.map(function(sum){
 var first=sum.ranked[0];
 return (first&&mpIsTeammateBadge(first.badge))?++teamNo:0;
 });
-box.innerHTML=mpTeammateSummaryHTML(teamNo)+list.map(function(rec,i){
+box.innerHTML=mpTeammateSummaryHTML(teamNo,sums.some(function(sum){return sum.rows.some(function(r){return r.second;});}))+list.map(function(rec,i){
 var L=mpLabelsFor(rec.mode);
 var sum=sums[i];
 var o=sum.ownerRes;
@@ -9914,6 +10108,7 @@ return '<li><b>'+esc(r.label)+'：<span class="pname">'+esc(r.name)+'</span></b>
 +(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+'）</span>':"")
   +(r.score!=null?' <span class="mp-rank-score">契合度總分 '+r.score+'分'+(r.scoreLabel?'（'+esc(r.scoreLabel)+'）':'')+'</span>':"")
  +(r.zong?' <span class="note">'+mpSavedGridNote(r.eff||rec.mode,[r.tian,r.ren,r.di,r.wai,r.zong])+"</span>":"")
++mpSecondLineHTML(r.second)
 :' <span class="note">筆畫未填齊，載入後填好筆畫再看。</span>')
 +'</li>';
 }).join("")+'</ol>';
@@ -9942,21 +10137,18 @@ function mpLoadRecord(idx){
 var rec=mpLoadRecords()[idx];if(!rec)return;
 var recGen=MP_GENS.indexOf(rec.mode)>=0?rec.mode:(MP_LEGACY_GENS[rec.mode]||"");
 mpMode=recGen?"family":(["friend","classmate","family","relative","dating","colleague","partner"].indexOf(rec.mode)>=0?rec.mode:"staff");
-$("mp-owner-sur").value=rec.owner.surname;
-$("mp-owner-giv").value=rec.owner.given;
-segSet("mp-owner-zodiac",rec.owner.zodiac||"");
-$("mp-owner-sur").dataset.ov=JSON.stringify(
+mpSetNameField($("mp-owner-name"),$("mp-owner-double"),rec.owner.surname,rec.owner.given);
+mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,rec.owner.zodiac||"","");
+$("mp-owner-name").dataset.ov=JSON.stringify(
 {name:rec.owner.surname+rec.owner.given,overrides:rec.owner.overrides||{}});
 var box=$("mp-others");box.innerHTML="";
 rec.others.forEach(function(entry){
 box.insertAdjacentHTML("beforeend",mpOtherRowHTML());
 var row=box.lastElementChild;
-row.querySelector(".mp-sur").value=entry.surname;
-row.querySelector(".mp-giv").value=entry.given;
-row.querySelectorAll(".mp-zodiac-seg button").forEach(function(b){
-b.classList.toggle("on",b.getAttribute("data-v")===(entry.zodiac||""));
-});
+mpSetNameField(row.querySelector(".mp-name"),row.querySelector(".mp-double"),entry.surname,entry.given);
+mpSetZodiacField(row,entry.zodiac||"","");
 mpSetGen(row,mpNormGen(entry.gen)||recGen);
+mpSetGen2(row,entry.gen2||"");
 row.dataset.ov=JSON.stringify(
 {name:entry.surname+entry.given,overrides:entry.overrides||{}});
 });
@@ -9982,10 +10174,10 @@ function mpClearAllResetBtn(){
 }
 function mpClearAll(){
   mpState=null;mpMode="friend"; /* 方向回預設朋友，身分隨空白列一起清掉 */
-  $("mp-owner-sur").value="";$("mp-owner-giv").value="";
-  segSet("mp-owner-zodiac","");
-  delete $("mp-owner-sur").dataset.ov;
-  document.querySelectorAll("#form-mp .mp-age-input,#form-mp .mp-age-md").forEach(function(el){el.value="";});
+  mpSetNameField($("mp-owner-name"),$("mp-owner-double"),"","");
+  mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,"","");
+  delete $("mp-owner-name").dataset.ov;
+  document.querySelectorAll("#form-mp .mp-age-input,#form-mp .mp-age-md,#form-mp .mp-year-input").forEach(function(el){el.value="";});
   document.querySelectorAll("#form-mp .mp-age-result").forEach(function(el){el.textContent="";el.classList.remove("err");});
   document.querySelectorAll("#form-mp details.mp-age-fold").forEach(function(d){d.removeAttribute("open");});
   var othersBox=$("mp-others");othersBox.innerHTML="";
@@ -9998,7 +10190,7 @@ function mpClearAll(){
   mpClearAllResetBtn();
   if(typeof draftSave==="function")draftSave(); /* 草稿同步成空白，重開舊名單不會跑回來 */
   var msg=$("mp-clear-msg");if(msg)msg.textContent="已清除全部，回到空白一組。";
-  $("mp-owner-sur").focus();
+  $("mp-owner-name").focus();
 }
 function initMp(){
   $("form-mp").innerHTML=mpFormHTML();
@@ -10025,7 +10217,7 @@ function initMp(){
     mpRenumber();
   });
   $("form-mp-inner").addEventListener("submit",function(e){e.preventDefault();mpSubmit();});
-  /* 生肖選填：點選、再點一次取消（輸入表單與結果區快速加名字都適用） */ renderMpSaved();
+  /* 生肖選填：打年次自動換下拉，也可自己改下拉或選不填（輸入表單與結果區快速加名字都適用） */ renderMpSaved();
 ["form-mp","mp-quick-add"].forEach(function(id){
     $(id).addEventListener("click",function(e){
       if(!e.target.closest)return;
@@ -10056,15 +10248,14 @@ function initMp(){
       }
       var goBtn=e.target.closest(".mp-age-go");
       if(goBtn){mpAgeLookupRun(goBtn.closest(".mp-zodiac"));return;}
-      var btn=e.target.closest(".mp-zodiac-seg button");
-      if(!btn)return;
-      var group=btn.closest(".mp-zodiac-seg"),wasOn=btn.classList.contains("on");
-      group.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});
-      if(!wasOn)btn.classList.add("on");
+    });
+    $(id).addEventListener("input",function(e){
+      if(e.target.classList&&e.target.classList.contains("mp-year-input"))mpYearInputRun(e.target);
     });
     $(id).addEventListener("keydown",function(e){
-      if(e.key!=="Enter"||!e.target.classList||!(e.target.classList.contains("mp-age-input")||e.target.classList.contains("mp-age-md")))return;
+      if(e.key!=="Enter"||!e.target.classList||!(e.target.classList.contains("mp-age-input")||e.target.classList.contains("mp-age-md")||e.target.classList.contains("mp-year-input")))return;
       e.preventDefault();
+      if(e.target.classList.contains("mp-year-input")){mpYearInputRun(e.target);return;}
       mpAgeLookupRun(e.target.closest(".mp-zodiac"));
     });
   });
@@ -10131,24 +10322,28 @@ function exportSlimNameSelf(person){
   detail.remove();
 }
 function exportSlimLayer(person){
-  var title=person.querySelector(".mp-layer-title");
-  if(title)title.textContent="拆格比較（主旨）";
-  var detail=person.querySelector("details.mp-layer-detail");
-  if(!detail)return;
-  var ke=null;
-  detail.querySelectorAll("p.note").forEach(function(p){
-    if(exportTxt(p).indexOf("相剋")>=0&&exportTxt(p).indexOf("通關化解")>=0)ke=p;
+  /* 主身分、第二身分兩段拆格都精簡保留，標題帶身分才分得清哪段是哪段 */
+  person.querySelectorAll(".mp-layer-title").forEach(function(title){
+    var who=(title.textContent||"").split("×")[1];
+    title.textContent="拆格比較（主旨"+(who?"・"+who.trim():"")+"）";
   });
-  if(ke){
-    var line=document.createElement("p");line.className="export-ke-line";
-    /* 精簡版下方分析解釋已隱藏，指向下方的話拿掉（網頁原畫面保留） */
-    line.textContent=exportFirstSentences(exportTxt(ke),1)
-      .replace(/[；，、]?生活上怎麼做在下方分析解釋/g,"");
-    var outline=person.querySelector(".mp-layer-outline");
-    if(outline&&outline.parentNode)outline.parentNode.insertBefore(line,outline.nextSibling);
-    else detail.parentNode.insertBefore(line,detail);
-  }
-  detail.remove();
+  person.querySelectorAll("details.mp-layer-detail").forEach(function(detail){
+    var ke=null;
+    detail.querySelectorAll("p.note").forEach(function(p){
+      if(exportTxt(p).indexOf("相剋")>=0&&exportTxt(p).indexOf("通關化解")>=0)ke=p;
+    });
+    if(ke){
+      var line=document.createElement("p");line.className="export-ke-line";
+      /* 精簡版下方分析解釋已隱藏，指向下方的話拿掉（網頁原畫面保留） */
+      line.textContent=exportFirstSentences(exportTxt(ke),1)
+        .replace(/[；，、]?生活上怎麼做在下方分析解釋/g,"");
+      var outline=detail.previousElementSibling;
+      if(outline&&outline.classList.contains("mp-layer-outline"))
+        outline.parentNode.insertBefore(line,outline.nextSibling);
+      else detail.parentNode.insertBefore(line,detail);
+    }
+    detail.remove();
+  });
 }
 function exportSlimMp(clone){
   var rank=clone.querySelector(".mp-rank-box");
@@ -10164,7 +10359,7 @@ function exportSlimMp(clone){
   });
   /* 最後「分析依據與來源」長文只留分析依據一行；免責聲明與匯出頁尾合併成一行，不重複兩行 */
   var basis=document.createElement("p");basis.className="export-basis";
-  basis.textContent="分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖，契合度總分55～95分）；天格只列出不參與、三才不算。";
+  basis.textContent="分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖，契合度總分55～95分）；天格只列出不參與、三才不算。有第二身分時主身分、第二身分兩段分開印、不混分數，排序與隊友編號照主身分。";
   var tailDetails=clone.querySelectorAll(":scope > details");
   if(tailDetails.length){
     tailDetails[0].parentNode.insertBefore(basis,tailDetails[0]);
@@ -10741,7 +10936,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone85</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone86</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
