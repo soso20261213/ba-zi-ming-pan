@@ -280,6 +280,15 @@ tr.nm-main td{background:#fbe3c2}
 .mp-clear-all{color:var(--red);border-color:#e0a08a;white-space:nowrap}
 .mp-clear-all.armed{background:var(--red);color:#fff;border-color:var(--red)}
 .mp-clear-msg{font-weight:700;color:var(--green)}
+.mp-clear-msg:empty{display:none}
+/* 方向那排：清除全部跟方向按鈕同排（寬螢幕）；手機方向按鈕維持整寬換行，
+   清除全部改放「方向選擇」標籤那排右邊，不擠方向按鈕、也不溢出 */
+.mp-mode-row{display:grid;grid-template-areas:"lab lab" "seg clear" "msg msg";grid-template-columns:minmax(0,1fr) auto;gap:3px 9px;align-items:center;margin-bottom:10px}
+.mp-mode-lab{grid-area:lab}
+#mp-mode{grid-area:seg;justify-self:start;align-self:center;max-width:100%}
+.mp-mode-row .mp-clear-all{grid-area:clear;justify-self:end;align-self:center;padding:3px 11px;font-size:.86em;min-height:2.2rem}
+.mp-mode-row .mp-clear-msg{grid-area:msg}
+@media(max-width:640px){.mp-mode-row{grid-template-areas:"lab clear" "seg seg" "msg msg"}}
 .mp-person{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0;background:#fffdf7}
 .mp-person.owner{background:#fdeeda;border-color:#e8b877}
 .mp-person h3{margin:.05em 0 .4em}
@@ -6673,7 +6682,7 @@ function mpZodiacOf(scopeEl){
 }
 function mpFormHTML(){
   return '<form id="form-mp-inner" autocomplete="off">'
-    +'<div class="row"><div class="field"><span class="lab">方向選擇</span>'
+    +'<div class="mp-mode-row"><span class="lab mp-mode-lab">方向選擇</span>'
     +'<span class="seg seg-wrap" id="mp-mode" role="group" aria-label="方向選擇（預設朋友）"><button type="button" data-v="family">家庭</button>'
     +'<button type="button" data-v="relative">親戚</button>'
     +'<button type="button" data-v="friend">朋友</button>'
@@ -6681,7 +6690,9 @@ function mpFormHTML(){
     +'<button type="button" data-v="dating">男女朋友</button>'
     +'<button type="button" data-v="colleague">同事</button>'
     +'<button type="button" data-v="partner">合夥人</button>'
-    +'<button type="button" data-v="staff">雇傭關係</button></span></div></div>'
+    +'<button type="button" data-v="staff">雇傭關係</button></span>'
+    +'<button class="btn2 mp-clear-all" type="button" id="mp-clear-all">清除全部</button>'
+    +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
     +'<div class="mp-cols">'
     +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
     +'<div class="mp-name-row"><div class="field"><label for="mp-owner-sur">姓氏</label>'
@@ -6694,9 +6705,7 @@ function mpFormHTML(){
     +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div>'
 +'<details class="note-fold"><summary>說明 ▾</summary><p class="note" id="mp-max-note">想問的名字最多 20 人（A–T），目前 1 人。</p></details></div>'
     +"</div>"
-    +'<div class="flexbtns" style="align-items:center;margin-top:6px"><button class="btn" type="submit">開始分析</button>'
-    +'<button class="btn2 mp-clear-all" type="button" id="mp-clear-all">清除全部</button>'
-    +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
+    +'<div class="flexbtns" style="align-items:center;margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
     +'<p class="err" id="mp-err" role="alert"></p></form>';
 }
 function mpOtherRowHTML(){
@@ -10344,7 +10353,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone78</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone79</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
