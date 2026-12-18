@@ -558,7 +558,7 @@ details.note-fold>summary{list-style:none;display:inline-block;cursor:pointer;bo
 details.note-fold>summary::-webkit-details-marker{display:none}
 details.note-fold[open]>summary{margin-bottom:2px}
 details.note-fold>p.note{margin:4px 2px}
-/* 全部匯出：預覽後下載 PDF */
+/* 全部匯出：預覽後用瀏覽器原生列印存 PDF（不用截圖排版，罕見字照畫面原樣印） */
 .export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
 .export-bar .btn{background:#b83a26;box-shadow:0 2px 6px rgba(184,58,38,.35)}
 .export-hint{color:var(--mut);font-size:.9em}
@@ -581,8 +581,6 @@ details.note-fold>p.note{margin:4px 2px}
 .export-head .d{color:var(--mut);font-size:.92em;margin-top:2px}
 .export-sec-h{background:#b83a26;color:#fff;border-radius:11px;padding:11px 16px;margin:20px 0 10px;font-size:1.3rem;font-weight:900;line-height:1.35}
 .export-foot{color:var(--mut);font-size:.9em;text-align:center;margin-top:22px}
-.export-offscreen{position:absolute;left:-10000px;top:0;width:760px;background:#fffaf0;padding:26px 28px;font-size:15px;line-height:1.6;color:var(--txt)}
-.export-offscreen #export-doc,.export-offscreen .export-doc-in{max-width:none;margin:0;padding:0}
 /* 精簡匯出版面（2026-12-18 朱朱小米定）：總覽佔1頁、每位成員約1頁；
    只套在匯出預覽／PDF／列印，網頁畫面照舊完整展開。預覽看到的就是印出來的。 */
 #export-doc .mp-person{padding:10px 13px;margin:8px 0;font-size:.96em;line-height:1.55}
@@ -608,8 +606,23 @@ details.note-fold>p.note{margin:4px 2px}
 #export-doc .mp-layer-outline li{margin:.22em 0;line-height:1.55}
 .export-ke-line{margin:.3em 0 .1em;font-weight:700;color:#8f3410}
 .export-basis{color:var(--mut);font-size:.92em;line-height:1.65;margin:14px 2px 0}
-@media print{.tabs,.flexbtns,form,.zw-modal-back,.export-toolbar,.export-bar,.nm-combo-filter{display:none}body{background:#fff;color:#000}
+@page{size:A4;margin:12mm 10mm}
+@media print{
+/* 原生列印存 PDF：瀏覽器自己排版、自己嵌字型，姷、荺等罕見字跟網頁畫面用同一套字型，不會缺字 */
+*{ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tabs,.flexbtns,form,.zw-modal-back,.export-toolbar,.export-bar,.nm-combo-filter{display:none!important}
+body{background:#fff;color:#000;font-size:11pt;line-height:1.55;padding:0;
+font-family:"Noto Sans TC","Noto Sans SC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans CJK SC",system-ui,sans-serif}
+/* 匯出預覽開著（或按了列印／存成 PDF）時，只印預覽裡勾選的段落，不印原頁面 */
+body.export-printing .wrap,body:has(#export-back:not([hidden])) .wrap{display:none!important}
 #export-back{position:static;overflow:visible;background:#fff}
+#export-doc{max-width:none;margin:0;padding:0}
+.export-sec-h{break-after:avoid}
+.export-page-start{break-before:page}
+h2,h3,h4{break-after:avoid}
+tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
+.card{box-shadow:none}
+a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
 .mp-fortune-years,.mp-fortune-src,.mp-fortune-remedy,details.mp-tail-detail,details.mp-detail,.mp-strokes,.mp-tail-score,.mp-root-visible{display:none!important}
 .mp-fortune-card h4:not(.mp-fortune-title),.mp-fortune-card ol,.mp-fortune-card p.note{display:none!important}
@@ -621,7 +634,8 @@ details.mp-self-detail>.mp-self-outline{display:block!important}
 details.mp-layer-detail>*{display:none!important}
 details.mp-layer-detail>p.note~p.note{display:block!important}
 body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖）；天格只列出不參與、三才不算。僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。";display:block;color:#666;font-size:.85em;line-height:1.65;margin-top:18px}
-body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
+body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7ead9">
@@ -630,7 +644,7 @@ body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{conten
 <div class="wrap">
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再下載 PDF 檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>本站說明（點開）</summary><p class="note">嫻嫻派・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">嫻嫻派</button>
 <button data-tab="bazi">八字排盤</button>
@@ -640,8 +654,8 @@ body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{conten
 <button data-tab="saved" class="tab-saved">★ 已存命盤 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
 </nav>
 <div class="export-bar">
-<button class="btn" type="button" id="export-all-btn">匯出全部分析（預覽後下載 PDF）</button>
-<span class="export-hint">精簡版面：總覽一頁、每位成員約一頁，長篇說明不印；先預覽，確認後再下載 PDF 檔。</span>
+<button class="btn" type="button" id="export-all-btn">匯出全部分析（預覽後列印／存 PDF）</button>
+<span class="export-hint">精簡版面：總覽一頁、每位成員約一頁，長篇說明不印；先預覽，確認後按列印，在系統畫面選「另存為 PDF」。</span>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 </div>
 
@@ -797,13 +811,12 @@ body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{conten
 <div class="export-hint" id="export-found"></div>
 <div class="export-checks" id="export-checks"></div>
 <div class="export-actions">
-<button class="btn" type="button" id="export-pdf-btn">下載 PDF 檔</button>
+<button class="btn" type="button" id="export-pdf-btn">列印／存成 PDF</button>
+<button class="btn2" type="button" id="export-html-btn">下載預覽檔（HTML）</button>
 <button class="btn2" type="button" id="export-close-btn">關閉，回原文</button>
 <span class="export-msg" id="export-msg" role="status"></span>
 </div>
-<div class="export-actions" id="export-fallback" hidden>
-<button class="btn2" type="button" id="export-html-btn">改下載預覽檔（HTML）</button>
-</div>
+<div class="export-hint">按「列印／存成 PDF」會跳出系統列印畫面，選「另存為 PDF」就是 PDF 檔；罕見字會照網頁畫面原樣印出。若沒跳出列印畫面，改按「下載預覽檔（HTML）」。</div>
 </div></div>
 <div id="export-doc" data-no-term="1"></div>
 </div>
@@ -5657,6 +5670,7 @@ function nmSectionsHTML(res,ctx,nameIdx){
   return numbered(items);
 }
 var nmComboXiOnly=false; /* 吉祥筆畫組合勾選狀態：只顯示人格或總格符合姓名取向喜用的組合，重新計算時保留 */
+var nmComboXiInfo=null; /* 畫面上吉祥筆畫組合實際對照的喜用＋姓氏筆畫，匯出時照這組重新套過濾，不抓未過濾清單 */
 function nmComboXiOf(ctx){
   /* 篩選對照上方算出的姓名取向喜用（依方向制定）；沒有就退回八字喜用／點選喜用 */
   var px=ctx?ctx.purposeXi:null;
@@ -5735,6 +5749,7 @@ function nmComboListsHTML(surStrokes,xiInfo,filtered){
 }
 function nmComboHTML(surStrokes,surname,ctx){
   var xiInfo=nmComboXiOf(ctx);
+  nmComboXiInfo={xi:xiInfo.xi.slice(),first:xiInfo.first,surStrokes:surStrokes.slice(),surname:surname};
   var hasXi=xiInfo.xi.length>0;
   var filtered=hasXi&&nmComboXiOnly;
   var filterRow='<label class="chk nm-combo-filter" for="nm-combo-xi"><input type="checkbox" id="nm-combo-xi"'
@@ -5919,6 +5934,7 @@ function renderNameResults(){
     if(comboXiCb)comboXiCb.addEventListener("change",function(){
       nmComboXiOnly=comboXiCb.checked;
       var xiInfo=nmComboXiOf(nmContext());
+      nmComboXiInfo={xi:xiInfo.xi.slice(),first:xiInfo.first,surStrokes:comboSur.slice(),surname:nmState&&nmState.names[0]?nmState.names[0].surname:""};
       $("nm-combo-lists").innerHTML=nmComboListsHTML(comboSur,xiInfo,nmComboXiOnly&&xiInfo.xi.length>0);
       $("nm-trial").innerHTML="";
       wireNmCombos(comboSur);
@@ -9143,7 +9159,7 @@ function initMp(){
     });
   });
 }
-/* ============ 全部匯出：收集各分頁已算出的分析，預覽後下載 PDF ============ */
+/* ============ 全部匯出：收集各分頁已算出的分析，預覽後原生列印存 PDF ============ */
 var EXPORT_SECTIONS=[
   {id:"out-mp",label:"嫻嫻派"},
   {id:"out-bz",label:"八字排盤"},
@@ -9151,7 +9167,6 @@ var EXPORT_SECTIONS=[
   {id:"out-zw",label:"紫微斗數"},
   {id:"out-nm",label:"姓名分析"}
 ];
-var exportLibsPromise=null;
 /* 精簡匯出（2026-12-18 朱朱小米定，5位同事印了41頁太長）：匯出預覽／PDF／列印改精簡版面，
    總覽佔1頁、每位成員約佔1頁；網頁畫面照舊完整展開，只在匯出複本上刪減。
    每位保留：當年流年運勢（標題＋1～2句整年重點）、名字本身摘要（分數、五格卡、拆字生肖喜忌結論）、
@@ -9246,9 +9261,50 @@ function exportSlimMp(clone){
     tailDetails.forEach(function(d){d.remove();});
   }else clone.appendChild(basis);
 }
+function exportFilteredCombo(){
+  /* 匯出用的吉祥筆畫組合：一律照畫面上那組喜用重新套「八字喜用過濾」再印，
+     不直接複製畫面清單——畫面沒勾過濾、或清單是舊的，未過濾的忌神組合（如金、土）
+     都不會被印出來。沒有喜用可對照時回 null，匯出維持畫面原樣。 */
+  try{
+    var info=nmComboXiInfo;
+    if(!info||!info.xi||!info.xi.length||!info.surStrokes||!info.surStrokes.length){
+      if(!nmState||!nmState.names||!nmState.names.length)return null;
+      var res=nmAnalyzeName(nmState.names[0]);
+      if(res.missing.length)return null;
+      var xiInfo=nmComboXiOf(nmContext());
+      if(!xiInfo.xi.length)return null;
+      info={xi:xiInfo.xi,first:xiInfo.first,
+        surStrokes:res.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;})};
+    }
+    return {html:nmComboListsHTML(info.surStrokes,{xi:info.xi,first:info.first},true),
+      surStrokes:info.surStrokes.slice()};
+  }catch(e){return null;}
+}
+function exportApplyComboFilter(clone){
+  var lists=clone.querySelector("#nm-combo-lists");
+  if(!lists)return;
+  var filtered=exportFilteredCombo();
+  var label=clone.querySelector(".nm-combo-filter");
+  if(filtered){
+    lists.innerHTML=filtered.html;
+    /* 過濾勾選列與「勾選後…」說明是操作用文字，匯出不印；清單上方已有「已篩選」說明 */
+    if(label){
+      var note=label.nextElementSibling;
+      if(note&&note.classList.contains("note"))note.remove();
+      label.remove();
+    }
+    /* 試算區可能是點了未過濾組合算出來的，匯出不帶，避免忌神組合混進來 */
+    var trial=clone.querySelector("#nm-trial");
+    if(trial)trial.remove();
+  }else if(label){
+    label.remove(); /* 沒有喜用可過濾：勾選列本身不印，清單維持畫面原樣 */
+  }
+}
 function exportCleanClone(src,secId){
   var clone=src.cloneNode(true);
   clone.querySelectorAll("script,style,iframe").forEach(function(el){el.remove();});
+  /* 吉祥筆畫組合先換成套過八字喜用過濾的清單，預覽看到的就是印出來的 */
+  if(secId==="out-nm")exportApplyComboFilter(clone);
   /* 表單只留內容：輸入框換成填好的值，下拉換成選好的字 */
   clone.querySelectorAll("input,select,textarea").forEach(function(el){
     var v="";
@@ -9364,10 +9420,9 @@ function exportOpenPreview(){
     lab.appendChild(cb);lab.appendChild(document.createTextNode(s.label));
     checks.appendChild(lab);
   });
-  $("export-found").textContent="找到 "+found.length+" 段已算出的分析，已排成精簡版面（總覽一頁、每位成員約一頁，長篇說明不印）。確認內容後按「下載 PDF 檔」；不想匯出的段落可以先取消勾選。";
+  $("export-found").textContent="找到 "+found.length+" 段已算出的分析，已排成精簡版面（總覽一頁、每位成員約一頁，長篇說明不印）。確認內容後按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」；不想匯出的段落可以先取消勾選。";
   $("export-msg").textContent="";
-  $("export-fallback").hidden=true;
-  var pdfBtn=$("export-pdf-btn");pdfBtn.disabled=false;pdfBtn.textContent="下載 PDF 檔";
+  var pdfBtn=$("export-pdf-btn");pdfBtn.disabled=false;pdfBtn.textContent="列印／存成 PDF";
   exportUpdateCount();
   var back=$("export-back");back.hidden=false;back.scrollTop=0;
   document.body.style.overflow="hidden";
@@ -9377,21 +9432,14 @@ function exportUpdateCount(){
   var boxes=$("export-checks").querySelectorAll("input[type=checkbox]");
   var on=0;boxes.forEach(function(b){if(b.checked)on++;});
   $("export-pdf-btn").disabled=!on;
-  if(!on)$("export-msg").textContent="至少勾選一段分析才能下載。";
+  if(!on)$("export-msg").textContent="至少勾選一段分析才能列印。";
   else if($("export-msg").textContent.indexOf("至少勾選")===0)$("export-msg").textContent="";
 }
 function exportClosePreview(){
+  document.body.classList.remove("export-printing");
   $("export-back").hidden=true;
   document.body.style.overflow="";
   $("export-all-btn").focus({preventScroll:true});
-}
-function exportLoadScript(src){
-  return new Promise(function(resolve,reject){
-    var s=document.createElement("script");s.src=src;
-    s.onload=function(){resolve();};
-    s.onerror=function(){reject(new Error("load fail"));};
-    document.head.appendChild(s);
-  });
 }
 function exportFontSample(text){
   /* 只留不重複的字，拿去觸發字型子集下載；固定範例字保證姷、荺、筠、婧、旆
@@ -9412,9 +9460,8 @@ function exportLoadFontsIn(doc,text){
   return Promise.all(jobs).then(function(){return doc.fonts.ready;}).catch(function(){});
 }
 function exportFontFacesReady(doc){
-  /* 截圖用的複本文件是新開的：外部字型 CSS 還沒載入時，@font-face 尚未註冊，
-     這時呼叫 fonts.load 會直接當作沒這個字型而結束，截圖就退回裝置字型，
-     姷、荺等罕見字因此變空白。先確認字型規則真的註冊了，才開始等子集。 */
+  /* 外部字型 CSS 還沒載入時，@font-face 尚未註冊，這時呼叫 fonts.load
+     會直接當作沒這個字型而結束。先確認字型規則真的註冊了，才開始等子集。 */
   try{
     var n=0;
     doc.fonts.forEach(function(f){if(/Noto Sans (TC|SC)/.test(f.family||""))n++;});
@@ -9445,9 +9492,9 @@ function exportWaitFontsIn(doc,text,timeoutMs){
 var exportFontCssPromise=null;
 function exportInjectFontCss(){
   /* 把 Noto Sans TC（思源黑體繁體）＋ Noto Sans SC 的 @font-face 規則抓回來
-     內嵌成 <style>：截圖複本複製 <style> 是同步的，字型規則立刻註冊，
-     不必等外部 CSS 連結慢慢載，fonts.load 才等得到姷、荺所在的子集。
-     抓不到（沒網路）就維持原本的連結載法，不擋匯出。 */
+     內嵌成 <style>：字型規則立刻註冊，fonts.load 才等得到姷、荺所在的子集，
+     列印前先把子集載好，印出來跟畫面同一套字。抓不到（沒網路）就維持
+     原本的連結載法，退回裝置字型，不擋匯出。 */
   if(exportFontCssPromise)return exportFontCssPromise;
   if(!window.fetch)return Promise.resolve();
   exportFontCssPromise=fetch("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap")
@@ -9462,131 +9509,48 @@ function exportInjectFontCss(){
   return exportFontCssPromise;
 }
 function exportEnsureFonts(){
-  /* PDF 是把畫面截圖排版：先內嵌字型規則，再照這次匯出的全文把
-     Noto Sans TC 與補字用的 Noto Sans SC 子集載好，姷、荺等罕見字才不會
-     因裝置字型缺字變空白或亂碼。等太久（沒網路）就先匯出，退回裝置字型。 */
+  /* 列印前先內嵌字型規則，再照這次匯出的全文把 Noto Sans TC 與補字用的
+     Noto Sans SC 子集載好，姷、荺等罕見字印出來跟畫面原樣，不缺字。
+     等太久（沒網路）就先列印，退回裝置字型，跟畫面看到的一致。 */
   var doc=$("export-doc");
   var text=doc?doc.textContent:"";
   var wait=exportInjectFontCss().then(function(){
-    return exportWaitFontsIn(document,text,9000);
+    return exportWaitFontsIn(document,text,4000);
   });
-  var timeout=new Promise(function(r){setTimeout(r,12000);});
+  var timeout=new Promise(function(r){setTimeout(r,5000);});
   return Promise.race([wait,timeout]);
 }
-function exportEnsureLibs(){
-  if(window.html2canvas&&window.jspdf&&window.jspdf.jsPDF)return exportEnsureFonts();
-  if(exportLibsPromise)return exportLibsPromise;
-  exportLibsPromise=exportLoadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js")
-    .then(function(){return exportLoadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");})
-    .then(function(){return exportEnsureFonts();})
-    .catch(function(e){exportLibsPromise=null;throw e;});
-  return exportLibsPromise;
-}
-function exportFileStamp(){
-  var n=new Date();
-  function p(x){return ("0"+x).slice(-2);}
-  return n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+"_"+p(n.getHours())+p(n.getMinutes());
-}
-function exportDownloadPDF(){
+function exportPrintPDF(){
+  /* 原生列印存 PDF：不再用截圖排版（截圖複本載不到罕見字子集，姷、荺會變空白）。
+     瀏覽器自己排版、自己嵌字型，印出來跟網頁畫面同一套字；@media print 只印
+     預覽裡勾選的段落。系統列印畫面選「另存為 PDF」就是 PDF 檔。 */
   var btn=$("export-pdf-btn"),msg=$("export-msg");
-  btn.disabled=true;btn.textContent="製作 PDF 中…";msg.textContent="正在把預覽內容排成 PDF，段落多時要等一下，不要關閉。";
-  $("export-fallback").hidden=true;
-  exportEnsureLibs().then(function(){
-    /* 在畫面外用固定寬度重排一份，PDF 版面才穩定 */
-    var off=document.createElement("div");off.className="export-offscreen";
-    var inner=document.createElement("div");inner.className="export-doc-in";
-    inner.innerHTML=$("export-doc").innerHTML;
-    inner.setAttribute("data-no-term","1");
-    inner.querySelectorAll("details").forEach(function(d){d.setAttribute("open","");});
-    inner.querySelectorAll(".export-sec").forEach(function(sec){
-      if(sec.style.display==="none")sec.remove();
-    });
-    off.appendChild(inner);document.body.appendChild(off);
-    return exportWaitFontsIn(document,inner.textContent,9000).then(function(){
-      return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});
-    }).then(function(){
-    /* 切成一塊一塊排進 A4，避免整份一次截圖太大、也少切到字 */
-    var blocks=[];
-    function gather(el,brk){
-      var h=el.offsetHeight;if(!h)return;
-      if(el.classList&&el.classList.contains("export-page-start"))brk=true;
-      var kids=Array.prototype.filter.call(el.children,function(c){return c.offsetHeight>0;});
-      if(h<=1040||!kids.length){blocks.push({el:el,brk:!!brk});return;}
-      kids.forEach(function(c,i){gather(c,i===0&&brk);});
+  btn.disabled=true;btn.textContent="準備列印中…";
+  msg.textContent="正在準備列印版面，馬上跳出系統列印畫面，請選「另存為 PDF」存檔。";
+  exportEnsureFonts().then(function(){
+    document.body.classList.add("export-printing");
+    var oldTitle=document.title;
+    document.title="嫻嫻算算分析_"+exportFileStamp(); /* 系統存 PDF 時的預設檔名 */
+    var restored=false;
+    function restore(){
+      if(restored)return;restored=true;
+      document.body.classList.remove("export-printing");
+      document.title=oldTitle;
+      btn.disabled=false;btn.textContent="列印／存成 PDF";
+      window.removeEventListener("afterprint",restore);
     }
-    Array.prototype.forEach.call(inner.children,function(c){gather(c,false);});
-    var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
-    var pageW=210,pageH=297,margin=10,contentW=pageW-margin*2,contentH=pageH-margin*2,gap=3;
-    var y=margin,firstPage=true;
-    function newPage(){pdf.addPage();y=margin;}
-    function placeCanvas(canvas,widthMm,xMm){
-      var hMm=canvas.height/canvas.width*widthMm;
-      if(hMm<=pageH-margin-y){
-        pdf.addImage(canvas.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,hMm);
-        y+=hMm+gap;return;
-      }
-      if(hMm<=contentH){
-        newPage();
-        pdf.addImage(canvas.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,hMm);
-        y+=hMm+gap;return;
-      }
-      /* 比一頁還高的大塊：照頁高切開接續 */
-      var doneMm=0;
-      while(doneMm<hMm-0.5){
-        var room=pageH-margin-y;
-        if(room<35){newPage();room=contentH;}
-        var sliceMm=Math.min(room,hMm-doneMm);
-        var srcY=Math.floor(canvas.height*doneMm/hMm);
-        var srcH=Math.max(1,Math.floor(canvas.height*sliceMm/hMm));
-        var c=document.createElement("canvas");c.width=canvas.width;c.height=srcH;
-        c.getContext("2d").drawImage(canvas,0,srcY,canvas.width,srcH,0,0,canvas.width,srcH);
-        pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",xMm,y,widthMm,sliceMm);
-        doneMm+=sliceMm;y+=sliceMm+gap;
-        if(doneMm<hMm-0.5)newPage();
-      }
+    window.addEventListener("afterprint",restore);
+    setTimeout(restore,120000); /* afterprint 沒觸發時的保險，不讓按鈕一直鎖著 */
+    try{
+      window.print();
+      msg.textContent="已開啟系統列印畫面：選「另存為 PDF」就能存檔。若沒跳出畫面，改按「下載預覽檔（HTML）」。";
+    }catch(e){
+      restore();
+      msg.textContent="這個畫面開不了系統列印。改按「下載預覽檔（HTML）」，點開後再用瀏覽器列印存 PDF。";
     }
-    var nodeRect=off.getBoundingClientRect();
-    var chain=Promise.resolve();
-    blocks.forEach(function(item,idx){
-      var block=item.el;
-      chain=chain.then(function(){
-        btn.textContent="製作 PDF 中…（"+(idx+1)+"/"+blocks.length+"）";
-        if(item.brk&&y>margin+1)newPage(); /* 每位成員從新的一頁開始，約佔1頁 */
-        var rect=block.getBoundingClientRect();
-        var widthMm=Math.max(30,contentW*(block.offsetWidth/760));
-        var xMm=margin+contentW*((rect.left-nodeRect.left)/760);
-        if(xMm<margin)xMm=margin;
-        if(xMm+widthMm>pageW-margin)widthMm=pageW-margin-xMm;
-        var isHeading=/^(H2|H3)$/.test(block.tagName)||/export-sec-h/.test(block.className||"");
-        return window.html2canvas(block,{scale:2,backgroundColor:"#fffaf0",logging:false,useCORS:true,
-          onclone:function(clonedDoc,clonedEl){
-            /* 複製文件是新的：先等 @font-face 註冊，再等這一塊文字（含姷、荺
-               等罕見字）的子集載好才截圖，否則會退回裝置字型變空白 */
-            return exportWaitFontsIn(clonedDoc,clonedEl?clonedEl.textContent:"",8000);
-          }})
-          .then(function(canvas){
-            var hMm=canvas.height/canvas.width*widthMm;
-            if(isHeading&&y>margin&&pageH-margin-y<hMm+30)newPage();
-            placeCanvas(canvas,widthMm,xMm);
-          });
-      });
-    });
-    return chain.then(function(){
-      var total=pdf.getNumberOfPages();
-      for(var i=1;i<=total;i++){
-        pdf.setPage(i);pdf.setFontSize(9);pdf.setTextColor(125,100,68);
-        pdf.text(i+" / "+total,pageW/2,pageH-5,{align:"center"});
-      }
-      pdf.save("嫻嫻算算分析_"+exportFileStamp()+".pdf");
-      off.remove();
-      btn.disabled=false;btn.textContent="下載 PDF 檔";
-      msg.textContent="PDF 已下載（共 "+total+" 頁）。若手機沒跳出下載，請到瀏覽器的下載紀錄找。";
-    }).catch(function(e){off.remove();throw e;});
-    });
   }).catch(function(){
-    btn.disabled=false;btn.textContent="下載 PDF 檔";
-    msg.textContent="PDF 製作工具載入失敗（可能是沒網路）。可以先改下載預覽檔（HTML），有網路時再回來下載 PDF。";
-    $("export-fallback").hidden=false;
+    btn.disabled=false;btn.textContent="列印／存成 PDF";
+    msg.textContent="列印準備失敗。改按「下載預覽檔（HTML）」，點開後再用瀏覽器列印存 PDF。";
   });
 }
 function exportDownloadHTML(){
@@ -9608,8 +9572,25 @@ function exportDownloadHTML(){
   $("export-msg").textContent="預覽檔（HTML）已下載，點開就能看全部分析。";
 }
 var printKeFix=[];
+var printComboFix=null;
 if(typeof window!=="undefined"){
   window.addEventListener("beforeprint",function(){
+    /* 直接列印原頁面（沒開匯出預覽）時，吉祥筆畫組合也先換成套過八字喜用
+       過濾的清單再印，未過濾的忌神組合不印；印完還原畫面原清單。
+       匯出預覽開著時預覽內容已是過濾版，不動原頁面。 */
+    printComboFix=null;
+    var back=$("export-back");
+    if(!back||back.hidden){
+      var lists=$("nm-combo-lists");
+      var filtered=lists?exportFilteredCombo():null;
+      if(lists&&filtered){
+        var trial=$("nm-trial");
+        printComboFix={lists:lists,orig:lists.innerHTML,
+          trial:trial,trialOrig:trial?trial.innerHTML:"",surStrokes:filtered.surStrokes};
+        lists.innerHTML=filtered.html;
+        if(trial)trial.innerHTML="";
+      }
+    }
     printKeFix=[];
     document.querySelectorAll("details.mp-layer-detail p.note").forEach(function(p){
       var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;
@@ -9623,12 +9604,18 @@ if(typeof window!=="undefined"){
   });
   window.addEventListener("afterprint",function(){
     printKeFix.forEach(function(x){x.node.nodeValue=x.orig;});printKeFix=[];
+    if(printComboFix){
+      printComboFix.lists.innerHTML=printComboFix.orig;
+      if(printComboFix.trial)printComboFix.trial.innerHTML=printComboFix.trialOrig;
+      wireNmCombos(printComboFix.surStrokes); /* 還原的按鈕要重新綁試算 */
+      printComboFix=null;
+    }
   });
 }
 if(typeof document!=="undefined"&&$("export-all-btn")){
   $("export-all-btn").addEventListener("click",exportOpenPreview);
   $("export-close-btn").addEventListener("click",exportClosePreview);
-  $("export-pdf-btn").addEventListener("click",exportDownloadPDF);
+  $("export-pdf-btn").addEventListener("click",exportPrintPDF);
   $("export-html-btn").addEventListener("click",exportDownloadHTML);
   $("export-doc").addEventListener("click",function(e){
     if(e.target.closest&&e.target.closest("summary"))e.preventDefault();
@@ -9725,7 +9712,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone69</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone70</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
