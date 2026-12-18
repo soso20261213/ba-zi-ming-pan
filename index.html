@@ -277,6 +277,9 @@ tr.nm-main td{background:#fbe3c2}
 .mp-emp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 .mp-emp-head b{color:#a63d17}
 .mp-del{background:#fffdf7;color:var(--red);border:1.5px solid #e0a08a;border-radius:999px;padding:4px 14px;font-size:.92em;font-weight:700;cursor:pointer;min-height:2.2rem}
+.mp-clear-all{color:var(--red);border-color:#e0a08a;white-space:nowrap}
+.mp-clear-all.armed{background:var(--red);color:#fff;border-color:var(--red)}
+.mp-clear-msg{font-weight:700;color:var(--green)}
 .mp-person{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0;background:#fffdf7}
 .mp-person.owner{background:#fdeeda;border-color:#e8b877}
 .mp-person h3{margin:.05em 0 .4em}
@@ -806,7 +809,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 
 <section class="panel" id="panel-saved">
 <div class="card saved-card"><h2 class="saved-h2"><span>★ 命主資料</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。每個分頁輸入區都能選命主直接帶入排盤，也能把填好的存為命主；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（嫻嫻派下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。每個分頁輸入區都能選命主直接帶入排盤，八字／合盤／紫微／姓名分析填好的也能存為命主；嫻嫻派只選命主帶入，沒有八字生辰的分析按「存檔這次分析」就留在嫻嫻派「已存紀錄」，不進這裡；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（嫻嫻派下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -3673,11 +3676,12 @@ function personTitle(p){
   return (p.name||"（未填姓名）")+"｜"+parts.join("｜");
 }
 function peopleBarHTML(target){
+  /* 嫻嫻派只選命主帶入（姓名＋生肖）；沒有八字生辰就存嫻嫻派已存紀錄，不存進命主資料 */
   return '<div class="people-bar" data-people-bar="'+target+'">'
     +'<span class="people-lab">★ 命主資料</span>'
     +'<select class="people-sel" data-people-target="'+target+'" aria-label="選命主直接帶入排盤">'
     +'<option value="">選命主…</option></select>'
-    +'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>'
+    +(target==="mp"?"":'<button type="button" class="btn2 people-save" data-people-save="'+target+'">存為命主</button>')
     +'<span class="people-msg" role="status"></span></div>';
 }
 function refreshPeopleUI(){
@@ -3717,14 +3721,8 @@ function collectPersonFromName(){
     y:y,m:m,d:d,hh:num("nm-hh"),mm:num("nm-mm"),unknownTime:$("nm-unknown").checked,
     zodiac:segValue("nm-zodiac")}};
 }
-function collectPersonFromMp(){
-  var sur=$("mp-owner-sur").value.trim(),giv=$("mp-owner-giv").value.trim();
-  if(!sur||!giv)return {error:"先填命主（我）的姓氏與名字再存為命主。",focus:"mp-owner-sur"};
-  return {person:{surname:sur,given:giv,zodiac:segValue("mp-owner-zodiac")}};
-}
 function savePersonFromTarget(target){
-  var r=target==="nm"?collectPersonFromName()
-    :target==="mp"?collectPersonFromMp():collectPersonFromForm(target);
+  var r=target==="nm"?collectPersonFromName():collectPersonFromForm(target);
   if(r.error){
     peopleMsg(target,r.error);
     var f=$(r.focus);if(f)f.focus();
@@ -3904,7 +3902,7 @@ function renderPeople(){
     +'<span class="note">點一位選要去哪個盤，直接帶入排；編輯可補生辰、性別、生肖。</span></div>';
   if(peopleAdding)html+=personEditHTML(null);
   if(!list.length&&!peopleAdding)
-    html+='<p class="note">還沒有命主資料。在任一分頁填好姓名生辰按「存為命主」，'
+    html+='<p class="note">還沒有命主資料。在八字／合盤／紫微／姓名分析填好姓名生辰按「存為命主」，'
       +'或按上方「＋新增命主」；之後每個分頁都能選命主直接排盤。</p>';
   html+=list.map(function(p){
     var shownName=p.name||"（未填姓名）";
@@ -6696,7 +6694,9 @@ function mpFormHTML(){
     +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div>'
 +'<details class="note-fold"><summary>說明 ▾</summary><p class="note" id="mp-max-note">想問的名字最多 20 人（A–T），目前 1 人。</p></details></div>'
     +"</div>"
-    +'<div class="row" style="margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
+    +'<div class="flexbtns" style="align-items:center;margin-top:6px"><button class="btn" type="submit">開始分析</button>'
+    +'<button class="btn2 mp-clear-all" type="button" id="mp-clear-all">清除全部</button>'
+    +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
     +'<p class="err" id="mp-err" role="alert"></p></form>';
 }
 function mpOtherRowHTML(){
@@ -9519,19 +9519,11 @@ if(sum.ranked.length>1)
 html+='<p class="note">總覽排序（照契合度總分由高到低）：'
 +sum.ranked.map(function(r){return esc(r.label)+' <span class="pname">'+esc(r.name)+"</span>（"+r.score+"分）";}).join(" ＞ ")+'</p>';
 html+='<div class="flexbtns"><button type="button" class="btn2" data-mp-load="'+i+'">載入重新分析</button>'
-+'<button type="button" class="btn2" data-mp-people="'+i+'">命主存入命主資料</button>'
 +'<button type="button" class="btn2" data-mp-del="'+i+'">刪除這筆</button></div></details>';
 return html;
 }).join("");
 box.querySelectorAll("[data-mp-load]").forEach(function(btn){
 btn.addEventListener("click",function(){mpLoadRecord(Number(btn.getAttribute("data-mp-load")));});
-});
-box.querySelectorAll("[data-mp-people]").forEach(function(btn){
-btn.addEventListener("click",function(){
-var rec=mpLoadRecords()[Number(btn.getAttribute("data-mp-people"))];if(!rec)return;
-var saved=savePerson({surname:rec.owner.surname,given:rec.owner.given,zodiac:rec.owner.zodiac||""});
-btn.textContent=saved?"已存入命主資料 ✓":"存檔失敗";
-});
 });
 box.querySelectorAll("[data-mp-del]").forEach(function(btn){
 btn.addEventListener("click",function(){
@@ -9578,12 +9570,52 @@ $("mp-intro").style.display="none";
 $("mp-about").style.display="none";
 $("out-mp").scrollIntoView({block:"start"});
 }
+/* 清除全部：命主＋全部想問的名字（含生肖、方向/身分、結果、草稿記憶）一鍵回空白一組；
+   已存紀錄與命主資料不動。兩段確認防誤按。 */
+var mpClearTimer=null;
+function mpClearAllResetBtn(){
+  var btn=$("mp-clear-all");if(!btn)return;
+  btn.classList.remove("armed");btn.textContent="清除全部";
+  if(mpClearTimer){clearTimeout(mpClearTimer);mpClearTimer=null;}
+}
+function mpClearAll(){
+  mpState=null;mpMode="friend"; /* 方向回預設朋友，身分隨空白列一起清掉 */
+  $("mp-owner-sur").value="";$("mp-owner-giv").value="";
+  segSet("mp-owner-zodiac","");
+  delete $("mp-owner-sur").dataset.ov;
+  document.querySelectorAll("#form-mp .mp-age-input,#form-mp .mp-age-md").forEach(function(el){el.value="";});
+  document.querySelectorAll("#form-mp .mp-age-result").forEach(function(el){el.textContent="";el.classList.remove("err");});
+  document.querySelectorAll("#form-mp details.mp-age-fold").forEach(function(d){d.removeAttribute("open");});
+  var othersBox=$("mp-others");othersBox.innerHTML="";
+  othersBox.insertAdjacentHTML("beforeend",mpOtherRowHTML());
+  mpApplyModeUI();
+  $("out-mp").innerHTML="";$("mp-quick-add").innerHTML="";
+  $("mp-summary").style.display="none";$("mp-summary").innerHTML="";
+  $("form-mp").style.display="";$("mp-intro").style.display="";$("mp-about").style.display="";
+  $("mp-err").textContent="";peopleMsg("mp","");
+  document.querySelectorAll('.people-sel[data-people-target="mp"]').forEach(function(sel){sel.value="";});
+  mpClearAllResetBtn();
+  if(typeof draftSave==="function")draftSave(); /* 草稿同步成空白，重開舊名單不會跑回來 */
+  var msg=$("mp-clear-msg");if(msg)msg.textContent="已清除全部，回到空白一組。";
+  $("mp-owner-sur").focus();
+}
 function initMp(){
   $("form-mp").innerHTML=mpFormHTML();
   mpAddOther();
   mpApplyModeUI();
   wireSeg("mp-mode",mpSetMode);
   $("mp-add").addEventListener("click",mpAddOther);
+  $("mp-clear-all").addEventListener("click",function(){
+    var btn=$("mp-clear-all"),msg=$("mp-clear-msg");
+    if(!btn.classList.contains("armed")){
+      btn.classList.add("armed");btn.textContent="確定清除全部？";
+      if(msg)msg.textContent="再按一次才清（已存紀錄、命主資料不刪）。";
+      if(mpClearTimer)clearTimeout(mpClearTimer);
+      mpClearTimer=setTimeout(function(){mpClearAllResetBtn();var m=$("mp-clear-msg");if(m)m.textContent="";},5000);
+      return;
+    }
+    mpClearAll();
+  });
   $("mp-others").addEventListener("click",function(e){
     if(!e.target.classList.contains("mp-del"))return;
     var rows=document.querySelectorAll("#mp-others .mp-emp");
@@ -10315,7 +10347,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone75</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone76</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
