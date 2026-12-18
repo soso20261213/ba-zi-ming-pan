@@ -62,8 +62,8 @@ ol.num li,ul.num li{margin:.34em 0}
 .basis-toggle{margin-top:2px}
 .big{font-size:1.18em;font-weight:800;line-height:1.5}
 .gold{color:var(--gold2)} .mut{color:var(--mut)} .red{color:var(--red)} .green{color:var(--green)}
-/* 人名一律深綠，絕不用紅字（紅字寫名字不吉利）；深底條上維持白字 */
-.pname{color:#1e6b34}
+/* 人名一律深綠粗體，絕不用紅字（紅字寫名字不吉利）；深底條上維持白字 */
+.pname{color:#1e6b34;font-weight:800}
 .nm-summary-bar .pname,.btn .pname,.key-h .pname{color:inherit}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .pillar{background:linear-gradient(180deg,#fdf3df,#f8ead2);border:1px solid var(--line);border-radius:14px;text-align:center;padding:11px 3px}
@@ -373,20 +373,23 @@ tr.nm-main td{background:#fbe3c2}
 .mp-sk-tag{display:inline-block;border-radius:999px;padding:2px 12px;color:#fff;font-weight:800;white-space:nowrap;font-size:.96em;line-height:1.55}
 .mp-sk-tag.shengwo{background:#2e7d32}.mp-sk-tag.tong{background:#5b8c5a}.mp-sk-tag.wosheng{background:#b8860b}
 .mp-sk-tag.woke{background:#d2691e}.mp-sk-tag.kewo{background:#b83a26}
-/* 總覽排序／已存紀錄列表顏色層級（2026-12-18 朱朱小米定「顏色都混在一起」）：
-   只留三色——內文深褐黑、人名深綠、契合度分數磚紅；判定徽章改淺底深字小標籤，
-   隊友徽章保留深綠當唯一醒目色。只套列表（.mp-rank，總覽與已存紀錄共用），
+/* 總覽排序／已存紀錄列表顏色層級（2026-12-18 朱朱小米定）：
+   內文深褐黑、人名一律深綠粗體、契合度分數磚紅；
+   判定徽章深綠底白字醒目（淺底沒識別度），隊友徽章金黃底深褐字跟判定分開，
+   兩個都看得清不混。只套列表（.mp-rank，總覽與已存紀錄共用），
    每位內頁判定徽章照舊不動。 */
 .mp-rank{margin:.4em 0 .6em;padding-left:1.6em;color:#2b2118}
 .mp-rank li{margin:.42em 0;line-height:1.6;color:#2b2118}
-.mp-rank .pname{color:#1e6b34}
+.mp-rank .pname{color:#1e6b34!important;font-weight:900}
+.mp-rank .pname *{color:inherit!important;font-weight:inherit}
 .mp-rank .note{color:#2b2118}
 .mp-rank .term,.mp-rank .term-auto{color:inherit;border-bottom-color:rgba(43,33,24,.45)}
-.mp-rank .mp-badge,.mp-rank .mp-badge.shengwo,.mp-rank .mp-badge.tong,.mp-rank .mp-badge.wosheng,.mp-rank .mp-badge.woke,.mp-rank .mp-badge.kewo{background:#f7ecd6;color:#2b2118;border:1px solid #dcc7a3;padding:1px 10px;font-size:.88em;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.mp-rank .mp-badge .term-auto{border-bottom-color:rgba(43,33,24,.45)}
+.mp-rank .mp-badge,.mp-rank .mp-badge.shengwo,.mp-rank .mp-badge.tong,.mp-rank .mp-badge.wosheng,.mp-rank .mp-badge.woke,.mp-rank .mp-badge.kewo{background:#1e6b34;color:#fff;border:1px solid #1e6b34;padding:1px 12px;font-size:.92em;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.85)}
 .mp-rank-score{font-weight:900;color:#b83a26;white-space:nowrap}
-/* 隊友編號：照既有判定（合得來／比和默契／整體順／配合度高）標在名字前，匯出照印 */
-.mp-teammate-badge{display:inline-block;background:#1e6b34;color:#fff;border-radius:999px;padding:1px 12px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 隊友編號：照既有判定（合得來／比和默契／整體順／配合度高）標在名字前，匯出照印；
+   金黃底深褐字，跟深綠判定徽章一眼分開 */
+.mp-teammate-badge{display:inline-block;background:#f2c230;color:#3a2a08;border:1px solid #d9a05b;border-radius:999px;padding:1px 12px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .mp-teammate-summary{font-weight:900;color:#2b2118;margin:.35em 0 .5em}
 .mp-gen{margin-top:9px}
 .mp-gen .lab{font-weight:800;color:#a63d17}
@@ -397,8 +400,8 @@ tr.nm-main td{background:#fbe3c2}
 .mp-gen2 .lab{font-weight:800;color:#a63d17}
 .mp-gen2-sel{width:auto;min-width:8.6em;font-weight:800;color:#a63d17}
 .mp-gen2-hint{font-size:.84em;color:#8a5a2b;font-weight:700;line-height:1.45}
-.mp-second-team{display:inline-block;vertical-align:middle;font-size:.68em;background:#fffdf7;color:#1e6b34;border:1.5px solid #1e6b34;border-radius:999px;padding:1px 11px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.mp-second-team.no{color:#8a5a2b;border-color:#d9a05b}
+.mp-second-team{display:inline-block;vertical-align:middle;font-size:.68em;background:#fdf0c8;color:#6b4a08;border:1.5px solid #d9a05b;border-radius:999px;padding:1px 11px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mp-second-team.no{background:#fffdf7;color:#8a5a2b;border-color:#d9a05b}
 .mp-second-note{font-weight:700}
 .mp-zodiac{margin-top:9px}
 .mp-zodiac-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
@@ -406,6 +409,7 @@ tr.nm-main td{background:#fbe3c2}
 input.mp-year-input{flex:0 1 8.5em;width:8.5em;text-align:center}
 .mp-zodiac-sel{width:auto;min-width:6.4em;font-weight:800;color:#a63d17}
 .mp-zodiac-hint{font-size:.84em;color:#8a5a2b;font-weight:700;margin-top:3px;line-height:1.45}
+.mp-zodiac-hint:empty{display:none}
 .mp-age-lookup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
 .mp-age-lookup .lab{font-weight:800;color:#a63d17}
 .mp-age-kind{display:inline-flex;border:1.5px solid #d9a05b;border-radius:999px;overflow:hidden;background:var(--input)}
@@ -7060,7 +7064,7 @@ function mpApplyGenVisibility(){
   });
 }
 function mpLetter(i){return String.fromCharCode(65+i);} /*最多20位，A到T*/
-var MP_ZODIAC_HINT="國曆或民國年次都可以打，自動換生肖；農曆新年前出生算前一年，可自己改下拉。";
+var MP_ZODIAC_HINT=""; /* 預設不顯示提示，當使用者會打；不會打自己展開「歲數／月日精確查生肖」。打了年次才顯示換算結果。 */
 function mpZodiacPickerHTML(id){
   var yearId=id?id.replace(/zodiac$/,"year"):"";
   return '<div class="mp-zodiac"><div class="mp-zodiac-row"><span class="lab">農曆年次</span>'
@@ -10946,7 +10950,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone87</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone88</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
