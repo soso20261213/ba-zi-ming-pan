@@ -418,6 +418,13 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .card button.fold-h2{display:block;width:100%;text-align:left;font-family:inherit;font-size:1.38rem;font-weight:900;color:#8f3410;background:#f6e3c2;border:1.5px solid #dfb877;border-radius:12px;padding:9px 14px;margin:.05em 0 .7em;line-height:1.35;cursor:pointer;-webkit-appearance:none;appearance:none}
 .fold-hint{font-size:.66em;font-weight:700;color:#8a5a2b;white-space:nowrap}
 @media(max-width:560px){.card button.fold-h2{font-size:1.26rem}}
+/* 姓名分析簡單重點：三條條列，一眼看懂，細節在下方表格與收合裡 */
+.nm-simple{background:#fff8ec;border:1.5px solid #eccfa0;border-radius:12px;padding:12px 16px 12px 14px;margin:10px 0}
+.nm-simple ul{list-style:none;margin:0;padding:0}
+.nm-simple li{font-size:1.09em;line-height:1.75;margin:.55em 0;padding-left:1.35em;position:relative}
+.nm-simple li::before{content:"○";position:absolute;left:0;color:#b83a26;font-weight:900}
+.nm-simple li b{color:#8f3410}
+.nm-simple .nm-warn{color:#b83a26;font-weight:900}
 /* 剖析結果 */
 .nm-verdict{background:#fff3df;border:2px solid #dfb877;border-radius:12px;padding:11px 15px;font-size:1.2em;font-weight:700}
 .nm-verdict b{color:#8f3410}
@@ -546,7 +553,7 @@ details.note-fold>p.note{margin:4px 2px}
 
 <section class="panel" id="panel-name">
 <div class="card"><h2>姓名分析（四派一起看）</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">先看熊崎五格剖象圖，接著八字姓名學逐字字典表（字典直接顯示、不用點開）；生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：81靈數格局、性格與運勢底色、拆字亮點與提醒，三條看完就懂；下面是五格剖象圖與八字姓名學逐字字典表（字典直接顯示、不用點開），生肖、紫微等其餘分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
@@ -2492,6 +2499,8 @@ var GLOSSARY={
 "康熙筆畫":"依康熙字典算的筆畫，跟現代寫法可能不同，姓名學用這套。",
 "數理":"用筆畫數字看吉凶的姓名學方法，八十一數最常用。",
 "81數":"姓名學把筆畫數對照八十一個數看吉凶。",
+"81靈數":"姓名學把筆畫數對照八十一個數看吉凶，跟81數、81靈動數是同一件事。",
+"葷素同字":"同一個字裡同時有心、肉（葷）與豆、禾、米、草（素）字根，如愷有忄與豆；拆字派認為容易外在開朗、內心操心內耗，有反差。",
 "吉數":"數理上比較順的數字，助力較強。",
 "凶數":"數理上比較不順的數字，不是影響小，而是要多經營。",
 "剖象圖":"把姓名五格畫成圖，一眼看天、人、地、外、總格與吉凶。",
@@ -4675,7 +4684,7 @@ var NM_ROOT_DETECT={
 "艸":["艸（草）","艸","艸草花芳芬芙芝苓苔苗若苦英苑茄茅茉茗茜茫茶荊荒荷莉莊莎莖莫莽菁菊菌菜菠菩華菱菲萃萊萌萍萎萱落葉著葛葡董葵蒂蒙蒜蒲蒸蓄蓉蓋蓮蔓蔡蔣蔥蔬蔭蔽蕭蕉蕙蕩蕾薄薇薑薔薛薦薩薪薯薰藉藍藏藕藝藤藥藩藪蘭蘿"],
 "禾":["禾","禾","禾和香秋科秦程稱種積穎穩秀私秉租秩移稀稅稚稜稟稠稻稼稿穀穆穗穠穡穫禿秀私秅秈秉秋种秎秏科秒秕秖秘秜秝秞租秠秣秤秦秧秩秪秫秬秭秮秶秷秸秺移稀稂稃稄稅稈稊程稌稍稐稑稒稓稔稕稗稘稙稚稛稜稞稟稠稢稦稨稫種稯稰稱稷稹稻稼稽稿穀穄穆穇穈穊穋穌積穎穔穖穗穘穚穛穜穟穠穡穢穧穨穩穫穬穭穮穰穱"],
 "米":["米","米","米迷類粉粒粗粘粟粥粱粹精糊糕糖糙糜糟糠糧糯籵籸籹籺籽籿粀粁粄粅粈粉粊粌粍粑粒粔粕粖粗粘粞粟粡粢粣粥粨粯粱粲粳粴粵粹粺粻粼粽精粿糅糈糊糋糌糎糐糑糒糔糕糖糗糙糜糝糞糟糠糢糧糨糪糬糮糯糰糱糲糴糶糷"],
-"豆":["豆","豆","豆登豐艷豈豎豇豈豉豊豋豌豍豎豏豐豔"],
+"豆":["豆","豆","豆登豐艷豈豎豇豉豊豋豌豍豏豐豔愷凱短"],
 "麥":["麥","麥","麥麩麵麧麩麭麮麰麴麵麶麷"],
 "宀":["宀","宀","宀寧寶寬寵家安字守宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實審寫寮宇宋完宅宏宗官宙定宛宜客宣室容宿寂寄密富寒寓察寡實寧寨審寫寬寮寶"],
 "木":["木","木","木相林森本杰東樂榮樑樹權李杏材村杜杞束松板析枕林枚果枝枯架柯柱柳柴校核根格栽桂桃桐桑桔梁梅梓梔梗條梟梢梧梨梯械梳棄棉棋棍棒棕棗棘棚棟棠棣森棵椅植椎椒椿楊楓楚楠業極楷概榆榕榜榮榴槁構槍槐槓槽樁樂樑樓標樞樟模樣樹樺樽橄橋機橡橫檀檔檢檸櫃櫻欄權未末本札朮朱朳朴朵朸朹机朻朼朽朾朿杅杆杇杈杉杋杌杍李杏材村杓杕杖杗杙杚杜杝杞束杠杪杬杭杯杰東杲杳杴杵杶杷杸杹杺杻杼杽松板极枃构枅枆枇枉枋枌枍枎析枑枒枓枔枕林枘枙枚果枝枟枮枯枰枲枳枴枵架枷枸枹枺枻柀柁柂柃柄柅柆柈柉柊柋柌柍柎柏某柑柒染柔柘柙柚柛柜柝柞柟柢柣柤查柦柧柩柪柫柬柭柮柯柰柱柲柳柴柵柶柷柸柺柼柿栒栓栔栖栗栘栚栜栝栟栠校栥栦栨栩株栫栭栮栯栱栲栳栴栵核根栺栻格栽桀桁桂桃桄桅框案桉桋桌桍桎桏桐桑桓桔桫桭桮桯桱桲桴桵桶桷桸桹桻桼桽桾桿梀梁梂梃梅梆梇梉梊梋梌梏梐梑梒梓梔梖梗梛梜條梟梠梡梢梣梤梧梨梩梪梫梬梭梮梯械梱梲梳梴梵棄棆棇棈棉棋棌棍棎棐棑棒棓棔棕棖棗棘棚棜棝棞棟棠棡棣棤棦棧棨棩棪棫棬森棯棰棱棲棳棴棵棶棷棸棹棺棻棼棽椄椅椆椇椈椊椋椌植椎椏椐椑椒椓椔椕椗椥椪椯椰椲椳椴椵椷椸椹椻椼椽椿楀楁楂楄楅楈楉楊楋楌楎楏楑楒楓楔楖楗楘楙楚楛楜楝楞楟楠楢楣楥楦楨楩楪楫楬業楮楯楰楱楴極楶楷楸楹楺楻概榃榆榍榎榐榑榓榔榕榖榗榙榚榛榜榞榠榡榣榤榥榦榧榨榩榪榫榬榭榮榯榰榱榳榴榵榶榷榹榻榼榽榾榿槁槂槃槄槆槉槊構槌槍槎槏槐槓槔槙槢槤槥槦槧槨槫槬槭槮槱槲槳槴槶槷槸槻槼槽槾槿樀樁樂樄樅樆樇樈樉樊樍樏樑樓樔樕樖樗樘標樛樝樞樟樠模樣樥樦樧樨樲樴樵樸樹樺樻樼樽樾樿橀橁橄橆橇橈橉橋橍橎橏橐橑橔橕橖橘橙橚橛橝橞機橠橡橢橤橦橧橨橩橪橫橭橯橶橾橿檀檁檃檄檅檇檉檌檍檎檐檑檒檓檔檕檖檗檚檛檜檞檟檠檡檢檣檤檥檦檨檬檭檮檯檳檴檶檷檸檹檺檻檽櫂櫃櫅櫆櫇櫋櫌櫍櫏櫐櫑櫓櫙櫚櫛櫜櫝櫞櫟櫠櫡櫥櫧櫨櫪櫫櫬櫮櫯櫰櫱櫳櫸櫹櫺櫻櫼欀欂欃欄欈欉權欋欏欐欑欒欓欖欗欘欙欚欞"],
@@ -5050,9 +5059,9 @@ function nmBaziVerdictHTML(res,ctx){
   p+="名字能幫的是方向與提醒，日子還是自己過出來的：肯努力、把長處用在對的地方，助力才會變成成果；"
     +"若只靠名字不行動，再合的五行也使不上力。";
   return '<p class="nm-verdict"><b>剖析結果（八字姓名學單項，不含五格）：</b><span class="word" style="color:'+color+'">'+word+"</span></p>"
-    +"<p>"+esc(p)+"</p>"
-    +'<details><summary>剖析依據（點開）</summary><p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
-    +"」制定的姓名取向喜用；這是八字姓名學單項總評分大吉／吉大於凶／吉凶參半／凶大於吉（只看名字用字有沒有補喜用，不看五格，與上方重點格結論分開看），首選五行加權；字義五行判定來源標在上表。</p>"
+    +'<details><summary>剖析說明與依據（點開）</summary><p>'+esc(p)+"</p>"
+    +'<p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
+    +"」制定的姓名取向喜用；這是八字姓名學單項總評分大吉／吉大於凶／吉凶參半／凶大於吉（只看名字用字有沒有補喜用，不看五格，與上方簡單重點分開看），首選五行加權；字義五行判定來源標在上表。</p>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
 }
 function nmVerdict(res,ctx){
@@ -5067,6 +5076,109 @@ function nmVerdict(res,ctx){
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
   if(sw)head+="另外"+sw.tag+"（"+sw.names+"同屬"+sw.wx+"），"+sw.wx+"的優點缺點都放大，優缺點細節看下方「五格短解」。";
   return head;
+}
+/* 簡單重點（2026-12-18 朱朱小米定：姓名分析照截圖那樣簡單明瞭條列）：
+   ○ 81靈數格局 ○ 性格與運勢底色 ○ 拆字亮點與提醒，填了喜用再加一條八字喜用對照。
+   天格只列不參與、三才不算（截圖的三才不照抄，只講四格五行）；外格為凶特別註明影響婚姻。 */
+function nmGridPhrase(g){
+  var t=g.text.split("；")[0].split("，");
+  return t.slice(0,2).join("，");
+}
+function nmSimpleSummaryHTML(res,ctx){
+  if(!res.grids){
+    return '<div class="nm-simple"><ul><li><b>簡單重點：</b>有字查不到筆畫，先在下方剖象圖把筆畫填好，81靈數格局、性格底色與拆字提醒馬上算給你看。</li></ul></div>';
+  }
+  var ren=res.grids[1],di=res.grids[2],wai=res.grids[3],zong=res.grids[4];
+  var four=[ren,di,wai,zong];
+  var ji=four.filter(function(g){return g.luck.pts===2;}).length;
+  var ban=four.filter(function(g){return g.luck.pts===1;}).length;
+  var xiong=four.filter(function(g){return g.luck.pts===0;}).length;
+  var lead1=ji===4?"81靈數格局極佳":ji===3?"81靈數格局很好"
+    :(ji===2&&!xiong)?"81靈數格局中上":ji===2?"81靈數格局吉凶參半"
+    :ji===1?"81靈數格局普通":"81靈數格局要多留意";
+  var count=ji===4?"四格全為吉數"
+    :[ji?ji+"格吉數":"",ban?ban+"格半吉":"",xiong?xiong+"格凶數":""].filter(Boolean).join("、");
+  var rel=nmWxRel(di.wx,ren.wx);
+  var relText=rel==="相生"?"地格"+di.wx+"生人格"+ren.wx+"，基礎滋養自己，是順生的配置"
+    :rel==="比和"?"地格與人格同屬"+ren.wx+"，同氣相扶、底子一致"
+    :rel==="相剋"?"地格"+di.wx+"剋人格"+ren.wx+"，前半生與家庭較磨，要靠自己調整"
+    :rel==="被剋"?"人格"+ren.wx+"剋地格"+di.wx+"，主見強、容易壓過基礎與家人意見"
+    :"人格"+ren.wx+"生地格"+di.wx+"，自己反過來滋養家庭與基礎";
+  var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(four):null;
+  var body1="以康熙筆畫計算，"
+    +four.map(function(g){return g.name+g.value+"「"+g.numName+"」"+g.luck.label;}).join("、")
+    +"，"+count+"；四格五行是人格"+ren.wx+"、地格"+di.wx+"、外格"+wai.wx+"、總格"+zong.wx
+    +"，"+relText+"。"
+    +(sw?"另外"+(sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"），優點缺點都放大，細節在下方「五格短解」。":"");
+  var warn1=wai.luck.pts===0?"外格格局為"+wai.luck.label+"，外格也是夫妻宮，會影響婚姻，要特別留意經營。":"";
+  var base=(ren.luck.pts===2&&zong.luck.pts===2&&wai.luck.pts===2)
+      ?"外在有人緣、有貴人，內在與後運也有支撐，整體底色順"
+    :(ren.luck.pts===2&&zong.luck.pts===2)
+      ?"自己與後運有支撐，屬於能靠自己打拼的實力派，人際與婚姻多經營就好"
+    :(ren.luck.pts===2||zong.luck.pts===2)
+      ?"有支撐也有要留意的地方，把強項用在對的地方就順"
+      :"傳統數理上較需留意；這是民俗參考，名字用了多年、自己與家裡人喜歡，比數字重要";
+  var body2=base+"——外在看人格"+ren.value+"："+nmGridPhrase(ren)
+    +"，外格"+wai.value+"："+nmGridPhrase(wai)
+    +"；內在與後運看地格"+di.value+"："+nmGridPhrase(di)
+    +"，總格"+zong.value+"："+nmGridPhrase(zong)+"。";
+  /* 拆字：逐字字根＋葷素同字／門／雙口等亮點，生肖填了再加喜忌一句 */
+  var giv=res.infos.filter(function(x){return !x.isSurname;});
+  var posNames=["名一","名二","名三"];
+  var rootLabel=function(t){
+    return {"心肉":"心（忄）","豆":"豆（五穀）","禾":"禾（五穀）","米":"米（五穀）",
+      "麥":"麥（五穀）","艸":"艸（草）","王":"王（玉）","雙口":"雙口","門":"門"}[t]||nmRootLabel(t);
+  };
+  var charParts=[],extra=[];
+  giv.forEach(function(x,i){
+    var tokens=nmRootTokensOf(x.ch,x.radical);
+    var show=tokens.slice(0,4);
+    charParts.push(posNames[i]+"「"+x.ch+"」"+(x.wx?"屬"+x.wx:"")
+      +(show.length?"，有「"+show.map(rootLabel).join("、")+"」字根":"，沒有明顯高敏感字根"));
+    var hasMeat=tokens.indexOf("心肉")>=0;
+    var grain=tokens.filter(function(t){return ["豆","禾","米","艸","麥"].indexOf(t)>=0;});
+    if(hasMeat&&grain.length)
+      extra.push(posNames[i]+"「"+x.ch+"」是典型的葷素同字，容易有外在開朗、內心操心內耗的反差，情緒不要悶著");
+    if(tokens.indexOf("門")>=0)
+      extra.push(posNames[i]+"「"+x.ch+"」有門守庫，守得住、藏得住");
+    if(tokens.indexOf("雙口")>=0)
+      extra.push(posNames[i]+"「"+x.ch+"」雙口多口，要留意口舌是非");
+    if(tokens.indexOf("日")>=0||tokens.indexOf("光")>=0)
+      extra.push(posNames[i]+"「"+x.ch+"」見日光，曝光度高，也容易被檢視放大");
+    if(tokens.indexOf("刀")>=0||tokens.indexOf("力")>=0)
+      extra.push(posNames[i]+"「"+x.ch+"」帶刀力字根，果斷有衝勁，留意不要太硬");
+    NM_FEMALE_IMG.forEach(function(g){
+      if(g.chars.indexOf(x.ch)>=0&&(ctx.gender==="女"||ctx.gender!=="男"))
+        extra.push("「"+x.ch+"」屬"+g.name+"，"+g.text);
+    });
+  });
+  var body3=charParts.join("；")+"。"
+    +(extra.length?extra.join("；")+"。":"")
+    +(ctx.zodiac&&NM_ZODIAC[ctx.zodiac]
+      ?"屬"+ctx.zodiac+"看字根："+nmZodiacCheck(res,ctx.zodiac,ctx.gender||"").verdict+"逐字位置在下方「生肖與紫微分項」。"
+      :"選了生肖或填生日，這裡會再對照屬你的喜忌字根。");
+  var items=[
+    {lead:lead1,body:body1,warn:warn1},
+    {lead:"性格與運勢底色",body:body2},
+    {lead:"拆字亮點與提醒",body:body3}
+  ];
+  /* 八字喜用對照：有喜用才列一條，長說明收合在下方剖析 */
+  var px=ctx.purposeXi||null;
+  var xi=px&&px.xi.length?px.xi:(ctx.xiWx||[]);
+  if(xi.length){
+    var jiWx=px?px.ji:(ctx.jiWx||[]);
+    var bu=giv.filter(function(x){return xi.indexOf(x.wx)>=0;});
+    var chong=giv.filter(function(x){return jiWx.indexOf(x.wx)>=0;});
+    items.push({lead:"八字喜用對照",body:"名字五行是「"+giv.map(function(x){return x.wx||"？";}).join("")
+      +"」，姓名取向喜用是"+xi.join("、")
+      +(bu.length?"，"+bu.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"正好補到喜用":"，沒有字補到喜用")
+      +(chong.length?"；"+chong.map(function(x){return x.ch+"屬"+x.wx;}).join("、")+"落在忌神，多留意就好":"")
+      +"。剖析結果與說明在下方八字姓名學。"});
+  }
+  return '<div class="nm-simple"><ul>'+items.map(function(it){
+    return "<li><b>"+esc(it.lead)+"：</b>"+esc(it.body)
+      +(it.warn?' <span class="nm-warn">'+esc(it.warn)+"</span>":"")+"</li>";
+  }).join("")+"</ul></div>";
 }
 function nmSectionsHTML(res,ctx,nameIdx){
   var items=[];
@@ -5206,16 +5318,16 @@ function renderNameResults(){
   results.forEach(function(res,i){
     var full=res.entry.surname+res.entry.given;
     html+='<div class="card"><h2><span class="pname">'+esc(full)+'</span>'+(results.length>1?' <span class="note">（第 '+(i+1)+" 組）</span>":"")+"</h2>";
-    html+='<p class="lunshu-conclusion">一句話結論：'+esc(nmVerdict(res,ctx))+"</p>";
-    html+='<p class="note">影響重點先看上面結論；下面兩張表是依據：五格剖象圖看筆畫數理的吉凶，八字姓名學逐字表看每個字的五行與字義。術語都有白話，看不懂表先看結論就好。</p>';
+    /* 簡單重點先行：81靈數格局、性格底色、拆字提醒條列，細節在下方 */
+    html+=nmSimpleSummaryHTML(res,ctx);
     /* 熊崎剖象圖展開 */
     html+="<h3>熊崎式姓名學（五格剖象法）</h3>"
-      +'<p class="note">這張圖在看：姓名筆畫算出天格（祖上，由姓氏決定，只列出不參與）、人格（自己與主運，最重要）、地格（前半生與家庭）、外格（人際與助力）、總格（後半生總運，最重要）五個數；判讀看人格、地格、外格、總格四格，天格只列數字供算外格，三才不算。</p>'
+      +'<p class="note">判讀看人格、地格、外格、總格四格；天格只列出不參與、三才不算。筆畫可點改，改了即時重算。</p>'
       +nmPouxingHTML(res,i);
     html+='<details class="sec-details"><summary>五格短解（天格只列不參與，點開）</summary>'+nmGridsShortHTML(res)+collapseBtn+"</details>";
     /* 八字姓名學展開：逐字字典表＋喜用修正＋剖析結果 */
     html+="<h3>八字姓名學</h3>"
-      +'<p class="note">這張表在看：名字每個字的五行、部首、筆畫與字義（字典直接顯示、不用點開），再對照你的八字喜用，看名字有沒有幫到你。</p>'
+      +'<p class="note">逐字五行、部首、筆畫、字義直接顯示、不用點開，再對照八字喜用。</p>'
       +nmBaziTableHTML(res,i);
     if(i===0){
       html+='<div class="xi-box">'+xiSummaryHTML(ctx.eff,ctx.bazi?ctx.bazi.xiDetail:null,"八字喜用神（不動，僅供對照）")
@@ -5254,7 +5366,7 @@ function renderNameResults(){
       html+="<tr><td><b>"+row[0]+"</b></td>"+results.map(function(r){return "<td>"+esc(row[1](r))+"</td>";}).join("")+"</tr>";
     });
     html+="</table>"
-      +'<p class="lunshu-conclusion">比較論述：先比<b>人格</b>（自己與主運）和<b>總格</b>（後半生總運），這兩格吉凶最重要；再看地格、外格。天格只列出不參與、三才不算。數字只是傳統數理參考，名字叫得順口、自己與家裡人喜歡，同樣重要。</p>'
+      +'<p class="lunshu-conclusion">先比人格、總格，再看地格、外格；天格只列不參與、三才不算。叫得順口、自己喜歡同樣重要。</p>'
       +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，再看地格、外格；天格只列出不參與、三才不算。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
   }
   var first=results[0];
@@ -5398,6 +5510,7 @@ function nmRulesHTML(){
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
     +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；天格只列出不參與、三才不算）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「嫻嫻派」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位的影響與注意事項；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：成員名字本身吉兇佔60分（尾數格局40分＋生肖姓名學字根20分，字根看自己名字合不合自己生肖、含在這60分裡，不再兩邊交叉另算）、跟命主合佔40分（五格生剋20分＋生肖關係20分）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
+    +"<li>結果先給簡單重點，條列三條：81靈數格局（以康熙筆畫算人格、地格、外格、總格四格的數理與吉凶，再講四格五行與地格、人格的生剋）、性格與運勢底色（外在看人格、外格，內在與後運看地格、總格）、拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在簡單重點裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。天格只列出不參與，所以不講三才配置，只講四格五行；細節在下方剖象圖、逐字字典表與收合分項裡。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才不算：天格是祖上、由姓氏決定，只列出數字不參與分析與算分，所以天、人、地三才組合也不列入判讀；判讀只看人格、地格、外格、總格四格，五行由格數尾數定（1,2木 3,4火 5,6土 7,8金 9,0水）。</li>"
@@ -8457,7 +8570,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone60</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone61</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
