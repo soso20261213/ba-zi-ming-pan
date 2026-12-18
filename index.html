@@ -10422,9 +10422,7 @@ function exportDownloadHTML(){
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+
       '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">'+
       "<style>"+style+"</style></head><body>"+
-      "<div id=\"export-doc\">"+docClone.innerHTML+"</div><div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone80</div>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-</body></html>";
+      "<div id=\"export-doc\">"+docClone.innerHTML+"</div></body></html>";
     var blob=new Blob([html],{type:"text/html;charset=utf-8"});
     url=URL.createObjectURL(blob);
     var a=document.createElement("a");
@@ -10599,5 +10597,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone81</div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
