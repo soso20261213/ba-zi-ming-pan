@@ -2551,71 +2551,334 @@ function ssLunshuHTML(c){
   return html;
 }
 
-/* ============ 合盤分析 ============ */
+/* ============ 合盤分析 ============
+   計分（55～95 區間，基礎 68 分起算，明細收在結果下方說明）：
+   日主天干五合優先於一般相剋；五行互補改看雙方喜用神在對方盤中是否旺相，
+   不只比最旺的那一個五行；同一對地支的合沖刑害破合併成一條、只計一次
+   （多種摩擦同柱時最重者全額、其餘半額，避免重複扣分）。 */
 function buildHepan(a,b,rel){
-  var items=[],support=[],friction=[];
+  var items=[],support=[],friction=[],scoreParts=[],notes=[];
   var A=(a.birth&&a.birth.name)?a.birth.name:"第一個人",B=(b.birth&&b.birth.name)?b.birth.name:"第二個人";
+  var isMarried=(rel==="夫妻"),isCouple=isMarried||rel==="戀人";
+  function addScore(label,pts){
+    pts=Math.round(pts*2)/2;
+    if(pts)scoreParts.push({label:label,pts:pts});
+    return pts;
+  }
+  function sup(title,scene,fix){support.push({title:title,scene:scene,fix:fix});}
+  function fri(title,scene,fix){friction.push({title:title,scene:scene,fix:fix});}
+  function pct(x){return Math.round(x*100)+"%";}
+
+  /* ---- 1. 日主關係：天干五合優先於一般相剋 ---- */
+  var hePair=null;
+  GAN_HE.forEach(function(p){
+    if((p[0]===a.dayP.g&&p[1]===b.dayP.g)||(p[0]===b.dayP.g&&p[1]===a.dayP.g))hePair=p;
+  });
   var aWx=WX.indexOf(a.dayWx),bWx=WX.indexOf(b.dayWx);
   var relAB=(bWx-aWx+5)%5;
   var dayMasterText;
-  if(relAB===0){dayMasterText="兩人日主同屬"+a.dayWx+"，想法頻率接近，像同類人；好處是懂彼此，摩擦點是誰也不讓誰。";support.push("日主同五行，價值觀接近");}
-  else if(relAB===1){dayMasterText=""+A+"的日主"+a.dayWx+"生"+B+"的日主"+b.dayWx+"，"+A+"自然想照顧、支持"+B+"；"+B+"要記得回應，關係才平衡。";support.push("日主相生，有扶持感");}
-  else if(relAB===4){dayMasterText=""+B+"的日主"+b.dayWx+"生"+A+"的日主"+a.dayWx+"，"+B+"自然想照顧、支持"+A+"；"+A+"要記得回應，關係才平衡。";support.push("日主相生，有扶持感");}
-  else if(relAB===2){dayMasterText=""+A+"的日主"+a.dayWx+"剋"+B+"的日主"+b.dayWx+"，"+A+"容易主導、"+B+"容易被管；把主導權講清楚、分工明確，反而有效率。";friction.push("日主相剋，容易一方主導");}
-  else{dayMasterText=""+B+"的日主"+b.dayWx+"剋"+A+"的日主"+a.dayWx+"，"+B+"容易主導、"+A+"容易被管；把主導權講清楚、分工明確，反而有效率。";friction.push("日主相剋，容易一方主導");}
-  items.push({t:"日主關係："+dayMasterText,b:""+A+"日主"+GAN[a.dayP.g]+a.dayWx+"，"+B+"日主"+GAN[b.dayP.g]+b.dayWx});
-  /* 五行互補 */
-  var aQue=WX.filter(function(w){return a.score[w]===0;}),bQue=WX.filter(function(w){return b.score[w]===0;});
-  var aWang=WX.slice().sort(function(x,y){return a.score[y]-a.score[x];})[0];
-  var bWang=WX.slice().sort(function(x,y){return b.score[y]-b.score[x];})[0];
-  var comp=[],compGood=0;
-  aQue.forEach(function(w){if(b.score[w]>1.5){if(a.jiWx.indexOf(w)>=0)comp.push(A+"缺"+w+"、"+B+w+"不弱，但"+w+"是"+A+"的忌神，補了未必好、要拿捏份量");else{comp.push(A+"缺"+w+"、"+B+w+"不弱，"+B+"能補"+A);compGood++;}}});
-  bQue.forEach(function(w){if(a.score[w]>1.5){if(b.jiWx.indexOf(w)>=0)comp.push(B+"缺"+w+"、"+A+w+"不弱，但"+w+"是"+B+"的忌神，補了未必好、要拿捏份量");else{comp.push(B+"缺"+w+"、"+A+w+"不弱，"+A+"能補"+B);compGood++;}}});
-  if(comp.length){items.push({t:"五行互補："+comp.join("；")+"。"+(compGood?"這是很好的互補結構。":"這只是五行分布互補，補的正好是忌神，未必是好事。"),b:"雙方五行計分與喜忌"});if(compGood)support.push("五行能互補對方的缺");}
-  else items.push({t:"五行互補：雙方缺的五行對方也未必旺（"+A+"旺"+aWang+"、"+B+"旺"+bWang+"），互補要靠生活習慣與環境補，不必強求。",b:"雙方五行計分"});
-  /* 日支與年支 */
-  var dayRel=branchRelations(a.dayP.z,b.dayP.z);
-  var yearRel=branchRelations(a.yearP.z,b.yearP.z);
-  function halfHe(x,y){return x!==y&&ZHI_SANHE.some(function(g){return g.indexOf(x)>=0&&g.indexOf(y)>=0;});}
-  if(halfHe(a.dayP.z,b.dayP.z))dayRel.push("三合半合");
-  if(halfHe(a.yearP.z,b.yearP.z))yearRel.push("三合半合");
-  function relText(rels,label){
-    if(!rels.length)return label+"沒有明顯合沖刑害破，相處平穩，靠日常經營。";
-    var s=label+"："+rels.join("、")+"。";
-    if(rels.indexOf("三合半合")>=0){s+="三合半合是同一隊的默契，目標一致時互相加分；";support.push(label+"三合半合");}
-    else if(rels.join("").indexOf("合")>=0){s+="有合，代表有牽引力、容易黏在一起；";support.push(label+"有合");}
-    if(rels.join("").indexOf("沖")>=0){s+="有沖，代表容易有意見衝突或生活變動，需要留空間；";friction.push(label+"有沖");}
-    if(rels.join("").indexOf("刑")>=0||rels.join("").indexOf("害")>=0){s+="有刑害，代表小摩擦與誤會較多，話要說清楚；";friction.push(label+"有刑害");}
-    if(rels.join("").indexOf("破")>=0){s+="有相破，小地方容易沒接好、計畫被打折，細節先確認就好；";friction.push(label+"有相破");}
-    return s;
+  if(hePair){
+    addScore("日主天干五合（"+hePair[2]+"）",12);
+    dayMasterText="兩人日主"+GAN[a.dayP.g]+"與"+GAN[b.dayP.g]+"構成天干五合（"+hePair[2]+"），這是合盤最核心的牽引：表面五行相剋，實際是互相吸引、磁場契合，天生有緣，不是誰壓誰。相處情境上，常是第一次見面就聊得來、一方強勢時另一方自然接得住，吵架也容易先心軟、捨不得真的翻臉。";
+    sup("核心支撐：日主天干五合（"+hePair[2]+"），天生有緣、磁場契合",
+      "兩人容易互相吸引、一拍即合；一方情緒上來時，另一方往往接得住，關係有「合」的黏著力，不容易說散就散。",
+      "合得緊也要留空間：各自保留朋友、興趣與一筆自己能決定的錢，重要決定兩人一起確認，不要因為太有默契就替對方作主。");
+    notes.push("天干五合只取兩人互相牽引之意；合化成"+hePair[2].charAt(3)+"是否成立要看月令與全局，本報告不斷言化氣成功。");
   }
-  var dayLabel=(rel==="夫妻"||rel==="戀人")?"日支（配偶宮）":"日支（相處位置）";
-  items.push({t:relText(dayRel,dayLabel+ZHI[a.dayP.z]+"與"+ZHI[b.dayP.z]),b:"地支合沖刑害破與三合半合表"});
-  items.push({t:relText(yearRel,"年支（年柱生肖，立春換年；與嫻嫻派農曆生肖可能不同）"+ZHI[a.yearP.z]+"（"+a.shengxiao+"）與"+ZHI[b.yearP.z]+"（"+b.shengxiao+"）"),b:"地支合沖刑害破與三合半合表"});
-  /* 十神互動 */
+  else if(relAB===0){
+    addScore("日主同五行",4);
+    dayMasterText="兩人日主同屬"+a.dayWx+"，想法頻率接近，像同類人；相處情境上很容易懂彼此在想什麼，旅行、吃飯、做事節奏都合拍，摩擦多半出在誰也不讓誰。";
+    sup("日主同五行，價值觀接近",
+      "不用解釋太多就懂對方，日常相處省力，遇到外人或外事時容易站在同一邊。",
+      "意見不同時先講好誰拍板、或輪流作主，避免兩個人都堅持到底變成僵局。");
+  }
+  else if(relAB===1||relAB===4){
+    addScore("日主相生",6);
+    var giver=relAB===1?A:B,receiver=relAB===1?B:A;
+    var giverWx=relAB===1?a.dayWx:b.dayWx,receiverWx=relAB===1?b.dayWx:a.dayWx;
+    dayMasterText=giver+"的日主"+giverWx+"生"+receiver+"的日主"+receiverWx+"，"+giver+"自然想照顧、支持"+receiver+"；相處情境上常是"+giver+"主動付出、安排，"+receiver+"被照顧得很安心，但久了要留意付出與回應是否平衡。";
+    sup("日主相生，有扶持感",
+      giver+"天生願意扶"+receiver+"一把，"+receiver+"在這段關係裡容易感到被支持、被照顧。",
+      receiver+"要主動回應與分擔（情緒、家事或費用都可以），不要讓"+giver+"一直單向付出，關係才走得久。");
+  }
+  else{
+    addScore("日主相剋（無五合）",-4);
+    var ruler=relAB===2?A:B,ruled=relAB===2?B:A;
+    var rulerWx=relAB===2?a.dayWx:b.dayWx,ruledWx=relAB===2?b.dayWx:a.dayWx;
+    dayMasterText=ruler+"的日主"+rulerWx+"剋"+ruled+"的日主"+ruledWx+"，而且沒有構成天干五合，"+ruler+"容易主導、"+ruled+"容易覺得被管；相處情境上常是"+ruler+"先決定、"+ruled+"事後才表達不滿，累積久了才爆發。";
+    fri("日主相剋，容易一方主導",
+      ruler+"習慣主導節奏與決定，"+ruled+"表面配合、心裡可能覺得不被尊重，久了容易冷戰或突然反彈。",
+      "把主導權講清楚、分工明確：哪些事"+ruler+"拍板、哪些事"+ruled+"作主、哪些事一定要一起決定，寫下來照做，反而有效率也不傷感情。");
+  }
+  items.push({t:"日主關係："+dayMasterText,b:A+"日主"+GAN[a.dayP.g]+a.dayWx+"，"+B+"日主"+GAN[b.dayP.g]+b.dayWx+(hePair?"，天干五合":"")});
+
+  /* ---- 2. 五行互補：看喜用神在對方盤中是否旺相，不只比最旺五行 ---- */
+  function xiGroupLabel(c){
+    var names={0:"比劫",1:"食傷",2:"財",3:"官殺",4:"印"};
+    var groups=[];
+    (c.xiWx||[]).forEach(function(w){
+      var g=names[(WX.indexOf(w)-WX.indexOf(c.dayWx)+5)%5];
+      if(groups.indexOf(g)<0)groups.push(g);
+    });
+    return groups.join("、");
+  }
+  function complement(x,y,xName,yName){
+    if(!x.xiWx||!x.xiWx.length)
+      return {level:0,known:false,text:xName+"的喜用神判定不明顯，這個方向先不下結論，建議在八字排盤人工確認喜用後再看互補"};
+    var wSum=0,shareSum=0,firstShare=0,details=[];
+    x.xiWx.forEach(function(w){
+      var share=y.total?y.score[w]/y.total:0;
+      var weight=(w===x.xiFirst)?2:1;
+      wSum+=weight;shareSum+=share*weight;
+      if(w===x.xiFirst)firstShare=share;
+      var levelWord=share>=0.25?"旺相":(share>=0.18?"不弱":(share>=0.12?"有一點":"偏弱"));
+      var ownShare=x.total?x.score[w]/x.total:0;
+      details.push(w+(w===x.xiFirst?"（首選★）":"")+"在"+yName+"盤中佔約"+pct(share)+"、"+levelWord
+        +(ownShare<0.10?"（"+xName+"自己盤中"+w+(ownShare===0?"缺":"偏弱")+"，正需要外補）":"")
+        +(y.dayWx===w?"，而且"+yName+"日主正屬"+w+"，本人就是這股力量":""));
+    });
+    var avg=wSum?shareSum/wSum:0;
+    if(x.xiWx.indexOf(y.dayWx)>=0)avg+=0.02;
+    var level=(avg>=0.24||firstShare>=0.26)?2:((avg>=0.18||firstShare>=0.20)?1:0);
+    return {level:level,known:true,avg:avg,
+      text:xName+"（"+x.strength+"，喜用"+x.xiWx.join("、")+(xiGroupLabel(x)?"，屬"+xiGroupLabel(x):"")+"）需要的五行，"+details.join("；")};
+  }
+  var compAB=complement(a,b,A,B),compBA=complement(b,a,B,A);
+  var xiPts=0,xiTitle="",xiScene="",xiFix="";
+  if(compAB.level===2&&compBA.level===2){
+    xiPts=10;xiTitle="五行高度互補：雙方喜用神在對方盤中都旺相";
+    xiScene="兩人正好補齊對方最需要的力量：跟對方在一起時比較容易順、比較有底氣，像彼此的充電站，低潮時對方的存在本身就有幫助。";
+    xiFix="把這份互補用在日常：低潮、做重大決定前先跟對方商量；也不要把對方當唯一的靠山，各自的生活圈與專業還是要維持。";
+  }else if((compAB.level===2&&compBA.level===1)||(compAB.level===1&&compBA.level===2)||(compAB.level===1&&compBA.level===1)){
+    xiPts=compAB.level+compBA.level>=3?8:6;
+    xiTitle="五行互補：雙方喜用神都能從對方身上得到補充";
+    xiScene="兩人需要的力量對方身上都有一些，相處時容易互相幫忙、互相穩住對方，不是單向消耗。";
+    xiFix="誰狀態不好時就讓另一方多扛一點，輪流當靠山；補不到的部分用環境、習慣與專業人士補，不必強求對方全包。";
+  }else if(compAB.level>0||compBA.level>0){
+    xiPts=4;
+    var helped=compAB.level>0?A:B,helper=compAB.level>0?B:A;
+    xiTitle="五行單向互補："+helper+"較能補"+helped+"的喜用神";
+    xiScene=helped+"跟"+helper+"在一起比較容易順、比較安心；但"+helper+"需要的力量，"+helped+"未必補得回來，久了容易一邊付出、一邊被照顧。";
+    xiFix=helper+"的需要要另外安排出口（朋友、家人、興趣、專業），"+helped+"也要用行動回應，不要把照顧當理所當然。";
+  }else if(compAB.known&&compBA.known){
+    xiPts=-3;
+    xiTitle="喜用神互補不足：雙方需要的五行對方都不旺";
+    xiScene="兩人在一起不一定不合，但彼此比較補不到對方最需要的力量，低潮時容易一起低潮、互相等對方先振作。";
+    xiFix="各自建立外部支持系統（家人、朋友、專業、運動與作息），不要把「讓我變好」全壓在對方身上；相處重心放在陪伴與分工。";
+  }
+  if(xiPts)addScore(xiTitle.split("：")[0],xiPts);
+  if(xiTitle&&xiPts>0)sup(xiTitle,xiScene,xiFix);
+  else if(xiTitle&&xiPts<0)fri(xiTitle,xiScene,xiFix);
+  items.push({t:"喜用神互補："+compAB.text+"。"+compBA.text+"。"+(xiTitle?"結論是「"+xiTitle+"」。相處情境："+xiScene+"解法："+xiFix:"喜用判定未明，這項先保留，不硬湊結論。"),
+    b:"雙方喜用神與五行計分佔比（天干2分、藏干本氣2／中氣1／餘氣0.5、月支加倍）"});
+
+  /* 忌神偏旺：對方最自然的力量正好踩到自己的忌神 */
+  function jiClash(x,y,xName,yName){
+    if(!x.jiWx||!x.jiWx.length)return "";
+    var wang=WX.slice().sort(function(p,q){return y.score[q]-y.score[p];})[0];
+    var wangShare=y.total?y.score[wang]/y.total:0;
+    if(x.jiWx.indexOf(y.dayWx)>=0&&(y.total?y.score[y.dayWx]/y.total:0)>=0.20)
+      return yName+"日主屬"+y.dayWx+"，正是"+xName+"的忌神";
+    if(x.jiWx.indexOf(wang)>=0&&wangShare>=0.28)
+      return yName+"盤中最旺的"+wang+"（佔約"+pct(wangShare)+"）正是"+xName+"的忌神";
+    return "";
+  }
+  var jiTexts=[jiClash(a,b,A,B),jiClash(b,a,B,A)].filter(function(s){return s;});
+  if(jiTexts.length){
+    addScore("對方力量帶忌神",-2*jiTexts.length);
+    fri("對方最自然的做事方式帶忌神，份量要拿捏",
+      jiTexts.join("；")+"。相處情境上，對方覺得理所當然的節奏與做法，另一方卻容易覺得累、覺得被拖著走，久了會累積怨氣。",
+      "分工時避開硬碰：忌神相關的事情（節奏、環境、決定方式）由另一方主導或找第三方協助；也要講明是「方式不合我的盤」，不是對方這個人不好。");
+    items.push({t:"忌神提醒："+jiTexts.join("；")+"。這不代表不能在一起，代表相處份量與分工要拿捏，對方的好意用錯方式，另一方反而受累。",b:"雙方忌神與對方日主、最旺五行"});
+  }
+
+  /* ---- 3. 地支關係：同一對地支合併一條、只計一次 ---- */
+  function branchKinds(x,y){
+    var raw=branchRelations(x,y),kinds=[];
+    function push(k){if(kinds.indexOf(k)<0)kinds.push(k);}
+    raw.forEach(function(s){
+      if(s.indexOf("自刑")>=0)push("自刑");
+      else if(s.indexOf("合")>=0)push("六合");
+      else if(s.indexOf("沖")>=0)push("相沖");
+      else if(s.indexOf("刑")>=0)push("相刑");
+      else if(s.indexOf("害")>=0)push("相害");
+      else if(s.indexOf("破")>=0)push("相破");
+    });
+    if(x!==y&&ZHI_SANHE.some(function(g){return g.indexOf(x)>=0&&g.indexOf(y)>=0;}))push("三合半合");
+    var order=["六合","三合半合","相沖","相刑","自刑","相害","相破"];
+    return kinds.sort(function(p,q){return order.indexOf(p)-order.indexOf(q);});
+  }
+  function branchScore(kinds,scale){
+    var good={"六合":6,"三合半合":5},bad={"相沖":-6,"相刑":-4,"自刑":-4,"相害":-4,"相破":-2};
+    var pts=0,badPts=[];
+    kinds.forEach(function(k){
+      if(good[k])pts+=good[k]*scale;
+      else if(bad[k])badPts.push(bad[k]*scale);
+    });
+    badPts.sort(function(p,q){return p-q;}); /* 最重者在前 */
+    badPts.forEach(function(p,i){pts+=i===0?p:p/2;}); /* 同柱多種摩擦只計一次為主，其餘半額 */
+    return pts;
+  }
+  var KIND_SCENE={
+    "六合":"有六合，代表有牽引力、容易黏在一起、互相配合",
+    "三合半合":"有三合半合，是同一隊的默契，目標一致時互相加分",
+    "相沖":"有相沖，想法與節奏容易正面對上，生活也容易有變動",
+    "相刑":"有相刑，講話方式與做事節奏容易互相磨、互不服氣",
+    "自刑":"有自刑，兩人脾氣太像，都容易鑽牛角尖、自己跟自己過不去",
+    "相害":"有相害，表面沒事、暗地裡容易誤會與心結，話悶著不講最傷",
+    "相破":"有相破，小地方容易沒接好、計畫被打折、細節容易漏"};
+  var KIND_FIX={
+    "相沖":"意見不同時先分開冷靜、不要當場逼表態，重大決定留一晚再談；各自保留空間與朋友圈",
+    "相刑":"換個說法慢慢講，先講感受再講道理；約定吵架不翻舊帳、不人身攻擊",
+    "自刑":"有人先給台階就下，不要兩個人一起鑽牛角尖；想不通時先去做別的事，晚點再談",
+    "相害":"誤會當天講開，不要悶著猜；重要訊息直接問本人，不透過第三人傳話",
+    "相破":"細節與分工先確認、白紙黑字寫下來，計畫留備案，小破才不會變大仇"};
+  function branchEntry(label,x,y,scale,context,contextFix){
+    var kinds=branchKinds(x,y);
+    var title=label+ZHI[x]+"與"+ZHI[y]+(kinds.length?"有"+kinds.join("、"):"無明顯合沖刑害破");
+    if(!kinds.length){
+      items.push({t:title+"："+context+"沒有明顯合沖刑害破，相處平穩，靠日常經營累積默契。",b:"地支合沖刑害破與三合半合表"});
+      return kinds;
+    }
+    var pts=addScore(label+"地支關係（"+kinds.join("、")+"）",branchScore(kinds,scale));
+    var scene=context+kinds.map(function(k){return KIND_SCENE[k];}).join("；")+"。";
+    var fixes=kinds.filter(function(k){return KIND_FIX[k];}).map(function(k){return KIND_FIX[k];});
+    var fix=fixes.length?fixes.join("；")+"。"+(contextFix||""):"合不代表不用溝通：把欣賞說出口、把需求講明白，默契才不會被理所當然磨掉。"+(contextFix||"");
+    if(pts>=0)sup(title,scene,fix);else fri(title,scene,fix);
+    items.push({t:title+"："+scene+"解法："+fix,b:"地支合沖刑害破與三合半合表（同一對地支合併計算）"});
+    return kinds;
+  }
+  var dayLabel=isCouple?"日支（配偶宮）":"日支（相處位置）";
+  var dayContext=isMarried?"配偶宮看的是住在一起的日常與親密相處："
+    :(isCouple?"配偶宮看的是親密相處與住在一起後的日常：":"日支看的是日常相處位置：");
+  var dayFix=isMarried?"婚姻生活上先講好三件事：錢誰管、家事誰做、吵架怎麼收尾，講好比算分數重要。":"";
+  var dayKinds=branchEntry(dayLabel,a.dayP.z,b.dayP.z,isMarried?1.15:1,dayContext,dayFix);
+  branchEntry("年支",a.yearP.z,b.yearP.z,0.65,
+    "年支看的是家庭背景、長輩緣與價值觀的起點（"+A+"屬"+a.shengxiao+"、"+B+"屬"+b.shengxiao+"）：",
+    isMarried?"牽涉雙方家庭時，先由各自跟自己爸媽溝通，不要讓配偶去擋第一線。":"");
+  notes.push("年支以立春換年，與嫻嫻派用農曆新年換的生肖可能不同；本報告年支只看一次，不重複計算。");
+
+  /* ---- 4. 十神互動：良性組合加分，傷人組合提醒 ---- */
   var ssAB=shiShen(a.dayP.g,b.dayP.g),ssBA=shiShen(b.dayP.g,a.dayP.g);
-  items.push({t:"十神互動：在"+A+"眼中，"+B+"像「"+ssAB+"」，相處模式偏向："+SS_LOVE[ssAB]+"；在"+B+"眼中，"+A+"像「"+ssBA+"」，相處模式偏向："+SS_LOVE[ssBA]+"。看懂彼此的角色，溝通就順。",b:"以各自日主看對方日干"});
-  /* 大運節奏 */
+  var pairKey=[ssAB,ssBA].sort().join("+");
+  var SS_COMBO={
+    "正官+正財":{pts:5,good:true,title:"十神良性互動：正官配正財",
+      scene:"一方重名分、責任與規矩，另一方務實、重承諾、想把日子過穩；相處情境上像一個定方向、一個落地執行，適合一起規劃長期目標"+(isMarried?"，婚姻裡就是一個扛責任、一個管好家計":"")+"。",
+      fix:"責任與務實都好，但不要只剩責任與帳目：定期安排只屬於兩人的時間，浪漫與感謝要主動表示。"},
+    "傷官+正印":{pts:4,good:true,title:"十神良性互動：傷官配正印",
+      scene:"一方聰明有才華、反應快話也多，另一方溫暖包容、像家人一樣接得住；相處情境上是才華被理解、銳氣被柔化，吵架也容易有人先軟下來。",
+      fix:"包容不是無限退讓：話說太重時要道歉，包容的一方也要講出自己的底線，不要悶著累積。"},
+    "七殺+偏財":{pts:-2,good:false,title:"十神互動偏硬：偏財配七殺",
+      scene:"一方浪漫大方、人緣好、機會多，另一方強勢有魄力、保護欲也強；相處情境上容易一個想往外跑、一個想管住，管束與自由的拉扯是主要摩擦。",
+      fix:"先講好界線：社交與花費的尺度、報備的程度，講好就信任，不要用查勤代替安全感。"},
+    "偏印+食神":{pts:-3,good:false,title:"十神互動要留意：偏印配食神（偏印奪食）",
+      scene:"一方溫和體貼、懂享受生活，另一方細膩敏感、想得多；相處情境上容易一方想開心過日子，另一方卻潑冷水或悶著不講，久了享受的那方覺得掃興、敏感的那方覺得不被懂。",
+      fix:"想太多時直接講，不要讓對方猜；享受生活的一方也要留時間聽對方講心事，不要只用吃喝玩樂帶過。"},
+    "比肩+比肩":{pts:2,good:true,title:"十神互動：比肩配比肩，平等相處",
+      scene:"兩人像朋友也像戰友，平等、不喜歡被管；相處情境上好溝通、好商量，摩擦多半是誰也不讓誰。",
+      fix:"重大決定先約定拍板方式（輪流、或看誰專業），各自保留空間反而長久。"},
+    "劫財+劫財":{pts:-2,good:false,title:"十神互動要留意：劫財配劫財，容易較勁",
+      scene:"兩人都熱情直接、敢爭取，也都容易吃醋或跟對方較勁；相處情境上火花多、衝突也多，錢與面子最容易引爆。",
+      fix:"錢與界線先講清楚：共同支出怎麼分、各自的錢怎麼管，寫下來；吵架不比輸贏，先處理事情再處理情緒。"}};
+  var combo=SS_COMBO[pairKey];
+  var ssText="在"+A+"眼中，"+B+"像「"+ssAB+"」，相處模式偏向："+SS_LOVE[ssAB]+"；在"+B+"眼中，"+A+"像「"+ssBA+"」，相處模式偏向："+SS_LOVE[ssBA]+"。";
+  if(combo){
+    addScore(combo.title.split("：")[1]||combo.title,combo.pts);
+    ssText+="兩人合起來是「"+combo.title+"」。相處情境："+combo.scene+"解法："+combo.fix;
+    if(combo.good)sup(combo.title,combo.scene,combo.fix);
+    else fri(combo.title,combo.scene,combo.fix);
+  }else{
+    ssText+="看懂彼此的角色，溝通就順：一方需要的是被肯定，另一方需要的是被理解，先給對方要的，再談自己要的。";
+  }
+  items.push({t:"十神互動："+ssText,b:"以各自日主看對方日干"});
+
+  /* ---- 5. 夫妻／戀人加強：配偶宮與配偶星 ---- */
+  if(isCouple){
+    var aPalaceSS=shiShen(a.dayP.g,CANG_MAP[a.dayP.z][0][0]);
+    var bPalaceSS=shiShen(b.dayP.g,CANG_MAP[b.dayP.z][0][0]);
+    function spouseMatch(c,ss){
+      if(!c.birth||!c.birth.gender)return null;
+      return SS_GROUP[ss]===(c.birth.gender==="男"?"財":"官殺");
+    }
+    var mA=spouseMatch(a,ssAB),mB=spouseMatch(b,ssBA);
+    var matchCount=(mA?1:0)+(mB?1:0);
+    var spouseText="配偶宮細看："+A+"日支"+ZHI[a.dayP.z]+"本氣十神是"+aPalaceSS+"，在親密關係裡偏向："+SS_LOVE[aPalaceSS]
+      +"；"+B+"日支"+ZHI[b.dayP.z]+"本氣十神是"+bPalaceSS+"，偏向："+SS_LOVE[bPalaceSS]+"。";
+    if(mA!==null&&mB!==null){
+      if(matchCount===2){
+        addScore("配偶星對位",isMarried?3:2);
+        spouseText+="而且雙方看對方都正好是配偶星（男命看財星、女命看官星），對方在自己眼中就是伴侶的角色，名分感與歸屬感都強。";
+        sup("配偶星對位：看對方就是伴侶的角色",
+          "兩人容易把對方當自己人，願意為關係負責、為共同生活打算"+(isMarried?"，婚姻裡就是想把日子過穩、把家顧好":"")+"。",
+          "把欣賞與感謝說出口，不要只用做事代替表達；責任分工講好，愛才不會被家務與帳目磨掉。");
+      }else if(matchCount===1){
+        addScore("配偶星單方對位",isMarried?1.5:1);
+        spouseText+="其中一方看對方是配偶星，另一方看對方偏向其他角色，投入感可能一邊強、一邊慢熱，要給慢熱的一方時間。";
+      }else{
+        spouseText+="雙方看對方都不是傳統配偶星，不代表無緣，代表相處模式偏向朋友、戰友或照顧者，緣分常在大運流年引動時更明顯；重點是把伴侶的責任與親密感經營出來。";
+      }
+    }
+    var palaceTips=[];
+    [aPalaceSS,bPalaceSS].forEach(function(ss){
+      if(ss==="傷官"||ss==="七殺")palaceTips.push("講話留三分、管束不等於關心，吵架先停三秒");
+      else if(SS_GROUP[ss]==="比劫")palaceTips.push("各自保留朋友與一筆自己能決定的錢，不要什麼都綁在一起");
+      else if(SS_GROUP[ss]==="財")palaceTips.push("共同帳戶與個人零用錢分開，家用比例先講好");
+      else if(SS_GROUP[ss]==="印")palaceTips.push("照顧不要變依賴，家事與情緒都要分擔");
+      else if(SS_GROUP[ss]==="食傷")palaceTips.push("一起吃飯、旅行、培養共同興趣，是這段關係的充電方式");
+      else if(SS_GROUP[ss]==="官殺")palaceTips.push("名分與承諾講清楚，面子問題不要悶著");
+    });
+    palaceTips=uniqList(palaceTips);
+    spouseText+="婚姻生活化建議："+palaceTips.join("；")+"。再加上三件基本功：錢誰管、家事誰做、吵架怎麼收尾，講好照做，比任何分數都重要。";
+    items.push({t:spouseText,b:"雙方日支本氣十神與配偶星（男命看財星、女命看官星）"});
+  }
+
+  /* ---- 6. 目前大運節奏 ---- */
   if(a.dayun&&b.dayun){
     var ca=a.dayun.steps.filter(function(s){return s.cur;})[0];
     var cb=b.dayun.steps.filter(function(s){return s.cur;})[0];
     if(ca&&cb){
-      var r=branchRelations(ca.z,cb.z);
-      items.push({t:"目前大運節奏（大運是每十年一個人生階段）："+A+"走"+pillarText(ca)+"運（"+dayunYearText(ca)+"・"+dayunAgeText(ca)+"）、"+B+"走"+pillarText(cb)+"運（"+dayunYearText(cb)+"・"+dayunAgeText(cb)+"）"+(r.length?"，兩運地支"+r.join("、"):"，兩運地支無明顯合沖")+"。節奏同步時一起衝、不同步時互相體諒對方的階段。",b:"雙方目前大運"});
+      var dyKinds=branchKinds(ca.z,cb.z);
+      var dyText="目前大運節奏（大運是每十年一個人生階段）："+A+"走"+pillarText(ca)+"運（"+dayunYearText(ca)+"・"+dayunAgeText(ca)+"）、"
+        +B+"走"+pillarText(cb)+"運（"+dayunYearText(cb)+"・"+dayunAgeText(cb)+"）"
+        +(dyKinds.length?"，兩運地支"+ZHI[ca.z]+"與"+ZHI[cb.z]+"有"+dyKinds.join("、"):"，兩運地支無明顯合沖")+"。";
+      if(dyKinds.length){
+        var dyPts=addScore("目前大運地支關係",branchScore(dyKinds,0.35));
+        var dyScene="這十年兩人的生活節奏"+(dyPts>=0?"比較同步，適合一起規劃、一起衝":"不完全同步，一方想衝、另一方想穩，容易互相催促或互相拖累")+"。";
+        var dyFix=dyPts>=0?"趁節奏同步把共同目標定下來，分工推進。":"互相體諒對方的階段：想衝的不要硬拉，想穩的不要潑冷水，重大決定分開評估風險。";
+        dyText+=dyScene+"解法："+dyFix;
+        if(dyPts>0)sup("目前大運節奏同步",dyScene,dyFix);
+        else if(dyPts<0)fri("目前大運節奏不同步",dyScene,dyFix);
+      }else dyText+="節奏沒有明顯衝突，同步時一起衝、不同步時互相體諒對方的階段。";
+      items.push({t:dyText,b:"雙方目前大運地支關係（合併計算）"});
     }
   }
-  var relAdvice={"夫妻":"夫妻合盤重點不在分數，而在分工與溝通：錢誰管、家事誰做、吵架怎麼收尾，講好比什麼都重要。",
+
+  /* ---- 綜合分數：基礎 68，55～95 區間 ---- */
+  var raw=68+scoreParts.reduce(function(s,p){return s+p.pts;},0);
+  var scoreRef=Math.max(55,Math.min(95,Math.round(raw)));
+  var mode;
+  if(hePair&&compAB.level===2&&compBA.level===2)
+    mode="相處模式：核心契合型。日主天干五合加上喜用神高度互補，是合盤裡少見的強支撐；把空間與分工講好，這段關係底子很穩。";
+  else if(scoreRef>=85)
+    mode="相處模式：扶持型。兩人天生有牽引、支撐點明顯，適合一起規劃長期目標；要留意的是別因為太合就忘了說出各自的需求。";
+  else if(scoreRef>=75)
+    mode="相處模式：互補型。有支撐也有小摩擦，整體互補大於消耗；把支撐用好、把摩擦講開，關係會越走越穩。";
+  else if(scoreRef>=65)
+    mode="相處模式：互補磨合型。支撐與摩擦並存，這是最常見也最真實的組合；關鍵在溝通規則與分工，磨合過了反而互補。";
+  else
+    mode="相處模式：磨合型。兩人個性與節奏差異明顯，容易有火花也有衝突；分數低不代表不能在一起，代表需要更明確的溝通規則與界線，願意經營一樣走得長久。";
+  var relAdvice={"夫妻":"夫妻合盤重點不在分數，而在分工與溝通：錢誰管、家事誰做、吵架怎麼收尾、雙方家庭怎麼應對，講好比什麼都重要。",
   "戀人":"戀人合盤看的是相處舒不舒服：有摩擦不代表不合，願意溝通、給彼此空間，關係就能長久。",
   "家庭":"家庭合盤看的是理解：個性不同是天生的，少一點「你應該」、多一點「原來你是這樣想的」。",
   "朋友":"朋友合盤看的是互補與分寸：能互相幫忙又不互相消耗，就是好朋友。",
   "合夥":"合夥合盤看的是權責：出資、分工、退場機制白紙黑字寫清楚，感情才不會被錢傷到。"}[rel];
-  var mode;
-  if(support.length>=2&&friction.length===0)mode="相處模式：扶持型。兩人天生有牽引、少衝突，適合一起規劃長期目標；要留意的是別因為太合就忘了說出各自的需求。";
-  else if(friction.length>=2&&support.length===0)mode="相處模式：磨合型。兩人個性差異明顯，容易有火花也有衝突；關鍵是建立溝通規則，磨合過了反而互補。";
-  else mode="相處模式：互補磨合型。有支撐也有摩擦，這是最常見也最真實的組合；把支撐用好、把摩擦講開，關係會越走越穩。";
-  var scoreRef=50+support.length*12-friction.length*10;
-  scoreRef=Math.max(15,Math.min(95,scoreRef));
-  return {mode:mode,items:items,support:support,friction:friction,advice:relAdvice,scoreRef:scoreRef};
+  var adviceItems=[{t:relAdvice}];
+  if(friction.length)adviceItems.push({t:"先處理最上面那個摩擦點（"+friction[0].title+"）：照它的解法約定一個具體做法，做兩週再看效果，比一次談完所有問題有用。"});
+  if(support.length)adviceItems.push({t:"把最強的支撐點用好（"+support[0].title+"）：低潮或吵架時想起這一點，先回到支撐再談摩擦。"});
+  adviceItems.push({t:"每人說出自己最在意的一件事，約定一個具體做法；分數只是參考，日常經營才是真的。"});
+  return {mode:mode,items:items,support:support,friction:friction,advice:relAdvice,
+    adviceItems:adviceItems,scoreRef:scoreRef,scoreRaw:Math.round(raw*2)/2,
+    scoreParts:scoreParts,notes:notes,fiveHe:!!hePair};
 }
 /* ============ UI ============ */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -2719,6 +2982,11 @@ var GLOSSARY={
 "納音":"干支組合的另一個五行名稱，如甲子海中金。",
 "月令":"出生月份那個字，在八字裡力量最強。",
 "配偶宮":"出生日那個字的位置，看感情與配偶相處模式。",
+"天干五合":"甲己、乙庚、丙辛、丁壬、戊癸五組天干互相牽引合在一起；合盤看兩人日主有五合，天生有緣、磁場契合，不當一般相剋看。",
+"五合":"甲己、乙庚、丙辛、丁壬、戊癸五組天干互相牽引合在一起，天生有緣、磁場契合。",
+"化氣":"天干合了之後化成另一種五行，要看月令與全局才成立，不能只看兩個字就斷言。",
+"印比":"印星加比劫：生我與同類的力量，身弱的人靠它扶身補底氣。",
+"旺相":"五行在命盤裡佔比高、力量明顯，不是只有一點點。",
 "十二長生":"五行力量從出生、旺盛到衰弱的十二個階段。",
 "衰":"十二長生之一：力量開始走下坡，要收斂保存。",
 "病":"十二長生之一：力量弱下來，適合休養調整。",
@@ -4413,7 +4681,7 @@ function renderHepan(){
   var html='<div class="card"><h2>合盤結果（'+esc(rel)+"）</h2>";
   /* 第一眼先結論與影響，論述與命盤表收合在後 */
   html+='<p class="lunshu-conclusion">一句話結論：'+esc(r.mode)+"</p>";
-  html+='<p class="note">影響重點：'+(r.support.length?"支撐點有"+esc(r.support.join("、"))+"；":"")+(r.friction.length?"摩擦點有"+esc(r.friction.join("、"))+"。":"沒有特別突出的摩擦點。")+"下面逐項講，術語都有白話：日主是代表自己那個字，日支是相處位置（夫妻、戀人看配偶宮），十神是兩人互相看對方的角色。</p>";
+  html+='<p class="note">影響重點：'+(r.support.length?"支撐點有"+esc(r.support.map(function(x){return x.title;}).join("；"))+"。":"")+(r.friction.length?"摩擦點有"+esc(r.friction.map(function(x){return x.title;}).join("；"))+"。":"沒有特別突出的摩擦點。")+"下面逐項講，術語都有白話：日主是代表自己那個字，日支是相處位置（夫妻、戀人看配偶宮），十神是兩人互相看對方的角色。</p>";
   if(A.birth.unknownTime||B.birth.unknownTime)
     html+='<p class="red"><b>有人不知道時辰：以三柱合盤，結論較不完整，時柱相關（晚年、子女）無法判斷。</b></p>';
   html+=lunshuDetailsHTML("合盤論述（逐項講）",r.items);
@@ -4421,11 +4689,17 @@ function renderHepan(){
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
     +wxLegendHTML()+miniPillars(A.bazi,nameA)+miniPillars(B.bazi,nameB)
     +'<button class="btn2" type="button" data-close="details">收合命盤表</button></details>';
-  html+="<h3>支撐點</h3>"+(r.support.length?numbered(r.support.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的支撐點，靠日常經營累積。</p>');
-  html+="<h3>摩擦點</h3>"+(r.friction.length?numbered(r.friction.map(function(t){return {t:t};})):'<p class="note">沒有特別突出的摩擦點。</p>');
-  html+="<h3>下一步建議</h3>"+numbered([{t:r.advice},{t:"把上面摩擦點逐項講開：每人說出自己最在意的一件事，約定一個具體做法，比算分數有用。"}]);
-  html+='<div class="bar-row"><span>參考</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100</span></div>";
-  html+='<details><summary>綜合條說明（點開）</summary><p class="note">綜合條只是把支撐與摩擦粗略量化，僅供參考，不要只看分數判斷關係。</p>'+'<button class="btn2" type="button" data-close="details">收合</button></details>';
+  function pointItem(x){return {t:x.title+"。相處情境："+x.scene+"解法："+x.fix};}
+  html+="<h3>支撐點</h3>"+(r.support.length?numbered(r.support.map(pointItem)):'<p class="note">沒有特別突出的支撐點，靠日常經營累積。</p>');
+  html+="<h3>摩擦點</h3>"+(r.friction.length?numbered(r.friction.map(pointItem)):'<p class="note">沒有特別突出的摩擦點。</p>');
+  html+="<h3>下一步建議</h3>"+numbered(r.adviceItems);
+  html+='<div class="bar-row" style="grid-template-columns:4.2em 1fr 8.2em"><span>綜合契合</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100（55～95）</span></div>";
+  html+='<details><summary>分數怎麼算（點開）</summary><p class="note">基礎 68 分起算：'
+    +esc(r.scoreParts.map(function(p){return p.label+" "+(p.pts>0?"+":"")+p.pts;}).join("、"))
+    +"，合計 "+r.scoreRaw+" 分，再收進 55～95 區間（比照嫻嫻派，不給極端低分），得 "+r.scoreRef
+    +' 分。日主天干五合、喜用神互補、十神良性互動（如正官配正財）都有效加分；同一對地支的刑、破等關係合併只計一次，不重複扣分。分數只是把支撐與摩擦量化參考，不要只看分數判斷關係。</p>'
+    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
+  if(r.notes&&r.notes.length)html+='<p class="note">備註：'+esc(r.notes.join(" "))+"</p>";
   html+='<div class="flexbtns export-hide"><button class="people-save" type="button" id="hp-save-a">★ 存第一人為命主</button>'
     +'<button class="people-save" type="button" id="hp-save-b">★ 存第二人為命主</button>'
     +'<span class="people-msg" id="hp-save-msg" role="status"></span></div></div>';
@@ -10955,7 +11229,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone89</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone90</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
