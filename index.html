@@ -360,6 +360,9 @@ tr.nm-main td{background:#fbe3c2}
 .mp-rank{margin:.4em 0 .6em;padding-left:1.6em}
 .mp-rank li{margin:.42em 0;line-height:1.6}
 .mp-rank-score{font-weight:900;color:#b83a26;white-space:nowrap}
+/* 隊友編號：照既有判定（合得來／比和默契／整體順／配合度高）標在名字前，匯出照印 */
+.mp-teammate-badge{display:inline-block;background:#1e6b34;color:#fff;border-radius:999px;padding:1px 12px;font-weight:900;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mp-teammate-summary{font-weight:900;color:#1e6b34;margin:.35em 0 .5em}
 .mp-gen{margin-top:9px}
 .mp-gen .lab{font-weight:800;color:#a63d17}
 .mp-gen .seg{margin-top:3px;max-width:100%}
@@ -753,7 +756,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 </section>
 
 <section class="panel" id="panel-name">
-<div class="card"><h2>姓名分析（四派一起看）</h2>
+<div class="card"><h2>姓名分析（八字・熊崎・生肖・紫微）</h2>
 <details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：81靈數格局、性格與運勢底色、拆字亮點與提醒（有喜用再加一條八字喜用對照），條列看完就懂，這是唯一的重點摘要；接著是實務派綜合報告（81靈數與三才解析、生肖拆字與位置對應、實務綜合建議，點開看三段；拆字只看名一、名二，不看姓氏）；下面是五格剖象圖與八字姓名學逐字字典表（字典直接顯示、不用點開），紫微分項先收合。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
@@ -9327,6 +9330,18 @@ function mpZodiacAnalysis(owner,otherEntry,res,totalRel,renRel,prim,ownerRes){
     /* 判定句已講生肖關係時，句尾不再重複貼括號註記；只有生肖平平（判定句沒講）時才顯示 */
     zodNote:cz.clause?"":(rel?("生肖"+rel.label.replace(/^生肖/,"")):"")};
 }
+/* 隊友標記（2026-12-18 朱朱小米定）：照本站既有判定徽章，不另建規則——
+   判定是「合得來…」「比和…（默契）」「有合有磨・整體順」「管得住・配合度高」的就是隊友，
+   在配對列表名字前依列表順序編號「隊友1、隊友2…」，列表上方加小結；匯出照印。 */
+function mpIsTeammateBadge(badge){
+  return /^(合得來|比和)/.test(badge||"")||badge==="有合有磨・整體順"||badge==="管得住・配合度高";
+}
+function mpTeammateBadgeHTML(n){
+  return '<span class="mp-teammate-badge">隊友'+n+'</span> ';
+}
+function mpTeammateSummaryHTML(count){
+  return '<p class="mp-teammate-summary">'+(count?("隊友共"+count+"位"):"這批沒有隊友")+"</p>";
+}
 function renderMpResults(){
   if(!mpState)return;
   mpMode=mpState.mode;
@@ -9362,9 +9377,12 @@ scoreLabel:(c.zod&&c.zod.compatReport)?c.zod.compatReport.scoreLabel:""};
 var html="<h3 class=\"key-h\">嫻嫻派分析結果（"+L.modeLabel+"）</h3>"+addMoreBtn;
 if(otherRes.length>1&&ranked.length){
 ranked.sort(function(a,b){return b.score-a.score;});
-html+='<div class="mp-person mp-rank-box"><h3>'+esc(L.rankTitle)+"</h3><ol class=\"mp-rank\">"
+var teamNo=0;
+ranked.forEach(function(r){r.teammateNo=mpIsTeammateBadge(r.badge)?++teamNo:0;});
+html+='<div class="mp-person mp-rank-box"><h3>'+esc(L.rankTitle)+"</h3>"
++mpTeammateSummaryHTML(teamNo)+'<ol class="mp-rank">'
 +ranked.map(function(r){
-return "<li><b>"+esc(r.label)+'：<span class="pname">'+esc(r.name)+'</span></b> 名字本身：'+esc(r.selfWord)+' <span class="note">（'+esc(r.selfShort)+'）</span> → 跟'+esc(L.self)+'合：<span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+escXing(r.verdict)
+return "<li><b>"+esc(r.label)+'：'+(r.teammateNo?mpTeammateBadgeHTML(r.teammateNo):"")+'<span class="pname">'+esc(r.name)+'</span></b> 名字本身：'+esc(r.selfWord)+' <span class="note">（'+esc(r.selfShort)+'）</span> → 跟'+esc(L.self)+'合：<span class="mp-badge '+r.cls+'">'+esc(r.badge)+"</span> "+escXing(r.verdict)
 +(r.zodNote?' <span class="note">（'+escXing(r.zodNote)+"）</span>":"")
 +' <span class="mp-rank-score">契合度總分 '+r.score+'分'+(r.scoreLabel?'（'+esc(r.scoreLabel)+'）':'')+'</span>'+"</li>";
 }).join("")+"</ol>";
@@ -9791,11 +9809,18 @@ if(!list.length){
 box.innerHTML='<p class="note">還沒有存檔。分析後按結果區的「存檔這次分析」，問過的就會存在這裡。</p>';
 return;
 }
-box.innerHTML=list.map(function(rec,i){
+var sums=list.map(function(rec){return mpComputeSummary(rec.mode,rec.owner,rec.others);});
+var teamNo=0;
+var teamNos=sums.map(function(sum){
+var first=sum.ranked[0];
+return (first&&mpIsTeammateBadge(first.badge))?++teamNo:0;
+});
+box.innerHTML=mpTeammateSummaryHTML(teamNo)+list.map(function(rec,i){
 var L=mpLabelsFor(rec.mode);
-var sum=mpComputeSummary(rec.mode,rec.owner,rec.others);
+var sum=sums[i];
 var o=sum.ownerRes;
-var html='<details class="mp-saved-item"><summary>'+mpRecordTitleHTML(rec,sum)+'</summary>';
+var html='<details class="mp-saved-item"><summary>'
++(teamNos[i]?mpTeammateBadgeHTML(teamNos[i]):"")+mpRecordTitleHTML(rec,sum)+'</summary>';
 html+='<p class="note">存檔：'+esc(mpRecordDate(rec))+'｜方向：'+esc(L.modeLabel)+'｜'+esc(L.self)+' '
 +'<span class="pname">'+esc(rec.owner.surname+rec.owner.given)+"</span>"
 +(rec.owner.zodiac?"（屬"+esc(rec.owner.zodiac)+"）":"")
@@ -10637,7 +10662,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone82</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone83</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
