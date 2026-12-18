@@ -218,7 +218,18 @@ tr.nm-main td{background:#fbe3c2}
 .nm-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .nm-pick-char{border:1.5px solid var(--line);border-radius:12px;background:var(--cream);cursor:pointer;min-height:3.6rem;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit}
 .nm-pick-char .c{font-size:1.35em;font-weight:800;line-height:1.15;color:#1e6b34}
-.nm-pick-char .meta{font-size:.68em;color:var(--mut);line-height:1.35;text-align:center;white-space:nowrap}
+.nm-pick-char .meta{font-size:.68em;color:var(--mut);line-height:1.35;text-align:center}
+.nm-pick-tip{margin:6px 0 2px;font-weight:700;color:#8a5a2b}
+.nm-pick-char.ke{opacity:.45}
+.nm-pick-char.ke.sel{opacity:1}
+.nm-pick-char .rel-sheng{color:#2c662e;font-weight:800}
+.nm-pick-char .rel-bi{color:#2f7f6f;font-weight:800}
+.nm-pick-char .rel-ke{color:#b83a26;font-weight:800}
+.nm-pick-char .rel-chain{color:#a63d17;font-weight:800}
+.nm-pick-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:1.05em;font-weight:700}
+.nm-pick-flow .arrow{color:var(--mut);font-weight:800}
+.nm-pick-chain-badge{background:#2c662e;color:#fff7ea;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.92em}
+.nm-pick-warn{width:100%;margin:0;background:#fdeeda;border:1px solid #e8b07d;border-radius:10px;padding:8px 12px;color:#8a4a12;font-weight:700;line-height:1.6}
 .btn:disabled{opacity:.45;box-shadow:none;cursor:default}
 .nm-pick-char.sel{background:var(--gold);border-color:var(--gold)}
 .nm-pick-char.sel .c,.nm-pick-char.sel .meta{color:#fff7ea}
@@ -6377,7 +6388,21 @@ function nmPickRootJudge(item,zodiac){
   return {yiT:tokens.filter(function(t){return rule.yi.indexOf(t)>=0;}),
           jiT:tokens.filter(function(t){return rule.ji.indexOf(t)>=0;})};
 }
-function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter){
+/* 名一↔名二核心連動：五行一律用本站既有字義五行判定（nmCharInfo），生剋用既有 nmWxRel。
+   相生不分方向（名一生名二、或名二生名一都算相生），相剋同理。 */
+function nmPickRelLabel(aWx,bWx){
+  if(!aWx||!bWx)return "";
+  var r=nmWxRel(aWx,bWx);
+  if(r==="比和")return "比和";
+  if(r==="相生"||r==="被生")return "相生";
+  return "相剋";
+}
+function nmPickCharWx(ch){return ch?nmCharInfo(ch).wx:null;}
+function nmPickSurnameChars(){
+  var st=nmPickState;
+  return st&&st.surname?st.surname.split(""):[];
+}
+function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter,link){
   var list=nmPickCandidates(strokes).filter(function(it){
     if(genderFilter==="女")return it.gender==="女"||it.gender==="中";
     if(genderFilter==="男")return it.gender==="男"||it.gender==="中";
@@ -6392,6 +6417,14 @@ function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter){
     else if(xiInfo.xi.indexOf(it.wx)>=0)score+=60;
     score+=Math.min(j.yiT.length,2)*12;
     if(j.jiT.length)score-=avoidJi?1000:30;
+    /* 連動重排：另一欄已選字時，相生／比和（再疊喜用分）排最前、相剋沉底；
+       進階連環相生開啟時，名一優先推姓氏所生的五行。 */
+    it.rel=link&&link.otherWx?nmPickRelLabel(it.wx,link.otherWx):"";
+    if(it.rel==="相生")score+=400;
+    else if(it.rel==="比和")score+=350;
+    else if(it.rel==="相剋")score-=400;
+    it.chain=!!(link&&link.chainFromWx&&it.wx&&nmWxRel(link.chainFromWx,it.wx)==="相生");
+    if(it.chain)score+=300;
     it.score=score;
   });
   list.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
@@ -6404,17 +6437,30 @@ function nmPickCharHTML(it,zone,xiInfo,zodiac,selected){
   else if(xiInfo.xi.indexOf(it.wx)>=0)badges+='<b style="color:#2c662e">喜用</b>';
   if(it.yiT.length)badges+=' <b style="color:#2c662e" title="生肖喜用字根">＋</b>';
   if(it.jiT.length)badges+=' <b style="color:#b83a26">避忌</b>';
+  if(it.rel==="相生")badges+=' <span class="rel-sheng">相生</span>';
+  else if(it.rel==="比和")badges+=' <span class="rel-bi">比和</span>';
+  else if(it.rel==="相剋")badges+=' <span class="rel-ke">相剋</span>';
+  if(it.chain)badges+=' <span class="rel-chain">姓生</span>';
+  var otherLabel=zone===0?"名二":"名一";
   var title=it.ch+"（"+(it.wx?it.wx+"行":"五行未定")+"，"+(it.gender==="中"?"中性":("偏"+it.gender+"名"))+"）"
+    +(it.rel?"；與已選"+otherLabel+"五行"+it.rel+(it.rel==="相剋"?"，排最後提醒，多留意就好、不是不能選":""):"")
+    +(it.chain?"；姓氏五行生這個字，連環相生加分":"")
     +(it.yiT.length?"；屬"+zodiac+"喜用字根 "+it.yiT.map(nmRootLabel).join("、"):"")
     +(it.jiT.length?"；屬"+zodiac+"避忌字根 "+it.jiT.map(nmRootLabel).join("、")+"，多留意就好，不是不能用":"");
-  return '<button type="button" class="nm-pick-char'+(it.jiT.length?" ji":"")+(selected?" sel":"")
+  return '<button type="button" class="nm-pick-char'+(it.jiT.length?" ji":"")+(it.rel==="相剋"?" ke":"")+(selected?" sel":"")
     +'" data-zone="'+zone+'" data-ch="'+esc(it.ch)+'" title="'+esc(title)+'" aria-pressed="'+(selected?"true":"false")+'">'
     +'<span class="c">'+esc(it.ch)+'</span><span class="meta">'+badges+"</span></button>";
 }
 function nmPickZoneHTML(zone,strokes,xiInfo,zodiac){
   var st=nmPickState;
   var label=st.giv.length===1?"名字":(zone===0?"名一":"名二");
-  var list=nmPickSorted(strokes,xiInfo,zodiac,st.avoidJi,st.gender);
+  var link={otherWx:null,chainFromWx:null};
+  if(st.giv.length>1&&st.sel[1-zone])link.otherWx=nmPickCharWx(st.sel[1-zone]);
+  if(zone===0&&st.chainAdv){
+    var surChars=nmPickSurnameChars();
+    if(surChars.length)link.chainFromWx=nmPickCharWx(surChars[surChars.length-1]);
+  }
+  var list=nmPickSorted(strokes,xiInfo,zodiac,st.avoidJi,st.gender,link);
   var h='<div class="nm-pick-zone"><h4>'+label+"（"+strokes+"畫）候選字"
     +'<span class="note">　共 '+list.length+" 字</span></h4>";
   if(!list.length){
@@ -6432,11 +6478,38 @@ function nmPickPreviewHTML(){
     return c?esc(c):'<span class="blank">〇</span>';
   }).join("");
   var done=st.sel.every(function(c){return !!c;});
+  /* 三字五行流向：姓【五行】→名一【五行】→名二【五行】（複姓逐字列）；
+     一路順生（前字生後字）或一路相生回補（後字生前字、回補到姓氏）亮連環相生徽章。 */
+  var seq=nmPickSurnameChars().map(function(c){return {ch:c,wx:nmPickCharWx(c)};})
+    .concat(st.sel.map(function(c){return {ch:c,wx:nmPickCharWx(c)};}));
+  var flow=seq.map(function(p){
+    if(!p.ch)return '<span class="blank">〇</span>';
+    return '<span class="pname">'+esc(p.ch)+"</span>"+(p.wx?"\u3010"+wxSpan(p.wx,p.wx)+"\u3011":"");
+  }).join('<span class="arrow">→</span>');
+  var chain=false;
+  if(done&&seq.length>=3&&seq.every(function(p){return !!p.wx;})){
+    var fwd=true,back=true;
+    for(var i=0;i<seq.length-1;i++){
+      if(nmWxRel(seq[i].wx,seq[i+1].wx)!=="相生")fwd=false;
+      if(nmWxRel(seq[i+1].wx,seq[i].wx)!=="相生")back=false;
+    }
+    chain=fwd||back;
+  }
+  var warn="";
+  if(st.giv.length>1&&st.sel[0]&&st.sel[1]
+    &&nmPickRelLabel(nmPickCharWx(st.sel[0]),nmPickCharWx(st.sel[1]))==="相剋"){
+    warn='<p class="nm-pick-warn">⚠️ 提醒：名一（'+esc(st.sel[0])+'）與名二（'+esc(st.sel[1])
+      +'）用字五行相剋，建議改選相生或比和的五行會更順暢。</p>';
+  }
   return '<div class="nm-pick-preview"><span class="note">預覽</span>'
     +'<span class="nm-pick-name">'+name+"</span>"
     +'<button type="button" class="btn" id="nm-pick-apply"'+(done?"":" disabled")+'>套用此名重新分析</button>'
     +'<button type="button" class="btn2" id="nm-pick-clear">清除重選</button>'
     +(done?"":'<span class="note">選好'+(st.giv.length===1?"名字":"名一、名二")+"的字就能套用。</span>")
+    +'<div class="nm-pick-flow"><span class="note">五行流向</span>'+flow
+    +(chain?'<span class="nm-pick-chain-badge">✨ 三字連環相生（氣場流通極佳）</span>':"")
+    +"</div>"
+    +warn
     +"</div>";
 }
 function nmPickRender(){
@@ -6458,14 +6531,19 @@ function nmPickRender(){
   box.innerHTML='<div class="nm-pick-panel">'
     +'<div class="nm-pick-head"><h3>選字試算：'+title+'（姓「<span class="pname">'+esc(st.surname)+"</span>」）</h3>"
     +'<button type="button" class="btn2" id="nm-pick-close">收起選字</button></div>'
+    +(st.giv.length>1?'<p class="nm-pick-tip">日常多直呼其名，名一與名二五行相生最關鍵</p>':"")
     +'<p class="note">'+sortNote+zodiacNote+"點字選入下方預覽。</p>"
     +'<details><summary>選字說明（點開）</summary><p class="note">字庫是精選常用、寓意好的取名吉字，筆畫用本站康熙筆畫資料庫核對，字下色點是本站既有判定的字義五行（木綠、火紅、土黃褐、金深灰、水藍），跟上方逐字表同一套。性別篩選「偏女名」「偏男名」含中性字，「中性」只看中性字。'
     +(zodiac?"屬"+zodiac+"的"+termBtn("宜用字根")+"標「＋」加分；"+termBtn("避忌字根")+"標「避忌」，「自動避開生肖忌字」開著時排到最後，還是可以選，多留意就好、不是不能用。":"填生日或點選生肖後，這裡會對照生肖喜用／避忌字根排序標示。")
+    +"名一、名二會互相連動：選完一邊，另一欄立刻重排，與已選字"+termBtn("相生")+"或"+termBtn("比和")+"、又合喜用的排最前並標「相生／比和」，"+termBtn("相剋")+"的沉到最後淡化標「相剋」；兩字真的相剋，預覽區會提醒，但不阻擋套用。預覽區有三字五行箭頭，一路順生或相生回補會亮「三字連環相生」徽章；進階開關勾選後，名一優先推姓氏所生的五行（標「姓生」）。"
     +"格局筆畫都在5～20畫，字庫每一畫都有足夠候選字。選好按「套用此名重新分析」，會填回上方姓名欄並立刻重算整份分析（最推薦12組格局也會重新產生）。</p>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>'
     +'<div class="nm-pick-controls"><span class="seg seg-wrap" id="nm-pick-gender">'+genderBtns+"</span>"
     +'<label class="chk"><input type="checkbox" id="nm-pick-avoid"'+(st.avoidJi?" checked":"")+(zodiac?"":" disabled")
-    +"><span>自動避開生肖忌字（排最後）</span></label></div>"
+    +"><span>自動避開生肖忌字（排最後）</span></label>"
+    +(st.giv.length>1?'<label class="chk"><input type="checkbox" id="nm-pick-chain"'+(st.chainAdv?" checked":"")
+      +"><span>進階：優先推薦『姓 → 名一 → 名二』連環相生</span></label>":"")
+    +"</div>"
     +'<div class="nm-pick-zones'+(st.giv.length>1?" two":"")+'">'
     +st.giv.map(function(strokes,zone){return nmPickZoneHTML(zone,strokes,xiInfo,zodiac);}).join("")
     +"</div>"
@@ -6476,6 +6554,8 @@ function nmPickRender(){
   });
   var avoid=$("nm-pick-avoid");
   if(avoid)avoid.addEventListener("change",function(){st.avoidJi=avoid.checked;nmPickRender();});
+  var chainBox=$("nm-pick-chain");
+  if(chainBox)chainBox.addEventListener("change",function(){st.chainAdv=chainBox.checked;nmPickRender();});
   $("nm-pick-close").addEventListener("click",function(){
     box.innerHTML="";nmPickState=null;
     document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false");});
@@ -6484,12 +6564,10 @@ function nmPickRender(){
     b.addEventListener("click",function(){
       var zone=Number(b.getAttribute("data-zone")),ch=b.getAttribute("data-ch");
       st.sel[zone]=st.sel[zone]===ch?null:ch;
-      box.querySelectorAll('.nm-pick-char[data-zone="'+zone+'"]').forEach(function(x){
-        var on=x.getAttribute("data-ch")===st.sel[zone];
-        x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on?"true":"false");
-      });
-      $("nm-pick-preview").innerHTML=nmPickPreviewHTML();
-      wireNmPickPreview();
+      /* 整個面板重畫：另一欄依已選字五行立刻重排（相生／比和最前、相剋沉底），預覽同步更新 */
+      nmPickRender();
+      var again=box.querySelector('.nm-pick-char[data-zone="'+zone+'"][data-ch="'+ch+'"]');
+      if(again&&again.focus)again.focus({preventScroll:true});
     });
   });
   wireNmPickPreview();
@@ -6533,7 +6611,7 @@ function nmPickApply(){
 function nmPickOpen(giv,surStrokes){
   var surname=nmState&&nmState.names[0]?nmState.names[0].surname:"";
   nmPickState={giv:giv.slice(),surStrokes:surStrokes.slice(),surname:surname,
-    gender:"all",avoidJi:true,sel:giv.map(function(){return null;})};
+    gender:"all",avoidJi:true,chainAdv:false,sel:giv.map(function(){return null;})};
   nmPickRender();
 }
 function wireNmCombos(surStrokes){
@@ -6817,7 +6895,7 @@ function nmRulesHTML(){
     +"<li><b>名一（中間字）：</b>21～40歲、內在情緒、平輩人際、感情與婚姻態度；身體對應胸腔、心臟、肺部、支氣管、肝膽與腸胃，情緒壓力最容易先卡在這裡。</li>"
     +"<li><b>名二（尾字）：</b>41歲以後、事業執行力、財庫結果、晚年與子女緣；身體對應腰部以下、腎臟、婦科、泌尿系統、生殖系統、筋骨與雙腿。女生名二（或陰邊）帶過剛、受剋或寒涼字根，除了容易漏財操勞，身體上最常提醒留意婦科與下肢循環。</li>"
     +"<li><b>陰陽邊（橫向拆字）：</b>左右結構看右陽左陰、上下結構看上陽下陰、包圍結構看外陽內陰。陽邊是外顯面，看外人眼中的樣子、工作表現、人際互動與表面風光；陰邊是內在面，看私底下的內心世界、抗壓性、真實財庫與先天體質。陽邊好、陰邊破是外面光鮮、私底下累、存不到錢或身體暗疾多；陽邊破、陰邊好是初期慢熱不被看好，越走越穩、裡子厚實。</li></ol>"
-    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。匯出與列印只保留最推薦12組格局清單，選字面板與篩選按鈕完全不印。</li>"
+    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。面板附小提醒「日常多直呼其名，名一與名二五行相生最關鍵」；名一、名二互相連動，選完一邊另一欄立刻重排，相生／比和且合喜用排最前標「相生／比和」，相剋沉底淡化標「相剋」，兩字相剋預覽區會提醒（不阻擋套用）；預覽顯示姓→名一→名二三字五行箭頭，一路順生或相生回補亮「✨ 三字連環相生（氣場流通極佳）」徽章，進階開關（預設關）勾選後名一優先推姓氏所生的五行。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。匯出與列印只保留最推薦12組格局清單，選字面板與篩選按鈕完全不印。</li>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81靈動數數理名稱與含義已補齊（熊崎81數理台灣通行名目，例：32數「寶馬金鞍」財帛豐裕、33數「旭日升天」鸞鳳相會桃花旺要自制），每一格都顯示數理名稱與含義；吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），含義白話為本站整理；本站計分大吉與吉同為2分、凶與大凶同為0分，差別只在標籤強弱。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
 }
@@ -10662,7 +10740,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone83</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone84</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
