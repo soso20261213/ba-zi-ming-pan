@@ -536,6 +536,13 @@ h4.mp-step2-h{background:#b83a26;color:#fff;border:1.5px solid #b83a26;font-size
 .mp-compat-zbadge.mixed{border-color:#d9a441;background:#fff8ec;color:#8a5a2b}
 .mp-compat-weights{margin:.45em 0 0;font-size:.92em;font-weight:700;color:#8a5a2b;line-height:1.6}
 .mp-compat-leader{margin:.45em 0 0;font-weight:700;color:#7a3410;line-height:1.65}
+/* 流年雙人建議：與命主關係判定句下方一句今年太歲相處提醒 */
+.mp-year-advice{border:1.5px solid #d9a441;background:#fff8ec;border-radius:10px;padding:8px 13px;margin:8px 0;line-height:1.65}
+.mp-year-advice b{color:#8f3410}
+/* 群組通關貴人：拆格比較下方直接顯示，不用點開分析解釋 */
+.mp-group-tongguan{border:1.5px solid #7fae6d;background:#eef6e6;border-radius:10px;padding:8px 13px;margin:8px 0;line-height:1.65}
+.mp-group-tongguan>b{color:#245c2a}
+.mp-group-tongguan p{margin:.25em 0}
 @media(max-width:720px){.mp-compat-grid{grid-template-columns:1fr}}
 /* 說明段收合成小按鈕，不佔手機版面 */
 details.note-fold{border:none;background:transparent;padding:0;margin:2px 0 8px}
@@ -606,6 +613,7 @@ details.mp-self-detail>.mp-self-outline{display:block!important}
 details.mp-layer-detail>*{display:none!important}
 details.mp-layer-detail>p.note~p.note{display:block!important}
 body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖）；天格只列出不參與、三才不算。僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。";display:block;color:#666;font-size:.85em;line-height:1.65;margin-top:18px}
+body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7ead9">
@@ -694,7 +702,7 @@ body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數�
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），不知道生肖可點「年歲查生肖」展開，輸入出生年（西元或民國）或歲數（虛歲）查詢、直接帶入；1、2月出生請加填月日，以農曆新年精確判定（農曆新年前屬前一年生肖）。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -2595,6 +2603,7 @@ var GLOSSARY={
 "刑太歲":"你的生肖跟今年太歲互相磨，防口舌與規定問題。",
 "害太歲":"你的生肖跟今年太歲暗地裡消耗，防誤會傳話與小人。",
 "破太歲":"你的生肖跟今年太歲小地方沒接好，計畫留備案。",
+"合太歲":"你的生肖跟今年太歲相合（六合或三合半合），這一年助力較順、比較有人幫。",
 "歲破":"跟太歲正好相對的位置，變動與破耗提醒，低調保守。",
 "安太歲":"去廟裡點燈祈福，求一年平安的習俗。",
 "光明燈":"廟裡點的燈，祈求平安、光明、順利。",
@@ -6942,6 +6951,98 @@ return '<div class="mp-zodiac-box"><h4>通關化解（相剋時怎麼緩和）</
 +label+"相剋（"+mpRelShortWord(totalRel)+"），中間加"+tg+"就一路相生。"+MP_TONGGUAN_LIFE[tg]+"。"+idWay)+"</p>"
 +"<p>"+esc(mpKindnessText(tg,true))+"</p></div>";
 }
+/* 群組通關貴人自動配對（多人名單）：我與這位成員拆格相剋需要某個五行通關時，
+   自動掃描本次名單其他成員，人格五行剛好是通關五行的，直接在拆格比較下方
+   顯示他是天然潤滑劑，不用點開分析解釋才看得到。 */
+function mpGroupTongguanHTML(ownerRes,res,othersRes,selfIdx){
+if(!othersRes||othersRes.length<2||!ownerRes.grids||!res.grids)return "";
+var needs=[];
+mpLayerIdxs().forEach(function(idx){
+var sg=ownerRes.grids[idx],og=res.grids[idx],rel=mpRel(sg.wx,og.wx);
+if(rel!=="woke"&&rel!=="kewo")return;
+var tg=MP_TONGGUAN[(rel==="woke"?sg.wx:og.wx)+(rel==="woke"?og.wx:sg.wx)];
+var found=null;
+needs.forEach(function(n){if(n.tg===tg)found=n;});
+if(found)found.grids.push(sg.name);else needs.push({tg:tg,grids:[sg.name]});
+});
+if(!needs.length)return "";
+var baseL=mpLabelsFor(mpState.mode);
+var work=(mpMode==="colleague"||mpMode==="partner"||mpMode==="staff"||mpMode==="classmate");
+var act=work?"協調或合作":"商量事情或相處";
+var lines=[];
+needs.forEach(function(n){
+var helpers=[];
+othersRes.forEach(function(o,j){
+if(j===selfIdx||!o.grids)return;
+if(o.grids[1].wx===n.tg)helpers.push({j:j,entry:o.entry,name:o.entry.surname+o.entry.given});
+});
+if(!helpers.length)return;
+var who=helpers.map(function(h){
+var gt=mpGenTag(mpState.mode,h.entry);
+if(gt==="不論輩份")gt="";
+return "【"+esc(baseL.rowLabel+mpOtherTag(mpState.mode,h.j)+(gt?"（"+gt+"）":""))
++' <span class="pname">'+esc(h.name)+"</span>】";
+}).join("、");
+lines.push("<p>你們"+esc(n.grids.join("、"))+"相剋需要"+n.tg+"通關，名單中的"+who
++"人格屬"+n.tg+"，是你們之間的天然潤滑劑，"+act+"時找他一起會順暢很多。</p>");
+});
+if(!lines.length)return "";
+return '<div class="mp-group-tongguan"><b>群組通關貴人：</b>'+lines.join("")+"</div>";
+}
+/* 流年運勢串聯雙人建議：照雙方當年太歲狀態（值／沖／刑／害／破＝犯太歲，
+   六合／半合＝合太歲，其餘平順），在「與命主關係」補一句年度相處提醒。
+   太歲狀態照地支關係算，跟運勢卡同一套年份（當年依今天年份）。 */
+function mpTaiSuiStatus(zodiac){
+var year=mpFortuneCurrentYear();
+var yi=SHENGXIAO.indexOf(mpZodiacOfYear(year)),i=SHENGXIAO.indexOf(zodiac);
+if(i<0||yi<0)return null;
+function inPair(list){for(var k=0;k<list.length;k++){var q=list[k];
+if((q[0]===i&&q[1]===yi)||(q[0]===yi&&q[1]===i))return true;}return false;}
+var fan=[],he=[];
+if(i===yi){fan.push("值太歲");if(ZHI_ZIXING.indexOf(i)>=0)fan.push("刑太歲");}
+else{
+if(inPair(ZHI_CHONG))fan.push("沖太歲");
+if(inPair(ZHI_HAI))fan.push("害太歲");
+if(inPair(ZHI_XING))fan.push("刑太歲");
+if(inPair(ZHI_PO))fan.push("破太歲");
+if(inPair(ZHI_LIUHE))he.push("六合太歲");
+else if(ZHI_SANHE.some(function(g){return g.indexOf(i)>=0&&g.indexOf(yi)>=0;}))he.push("半合太歲");
+}
+var tier=fan.length?"fan":(he.length?"he":"ping");
+var short=fan.length?(fan.join("＋")+(he.length?"（兼"+he.join("＋")+"）":""))
+:(he.length?"合太歲":"平順");
+return {year:year,tier:tier,short:short};
+}
+function mpYearAdviceHTML(ownerZodiac,otherZodiac){
+if(!ownerZodiac||!otherZodiac)return "";
+var a=mpTaiSuiStatus(ownerZodiac),b=mpTaiSuiStatus(otherZodiac);
+if(!a||!b)return "";
+var work=(mpMode==="colleague"||mpMode==="partner"||mpMode==="staff"||mpMode==="classmate");
+var scene=work?"合作":"相處",meet=work?"協調":"商量事情";
+var head="今年你"+a.short+"、對方"+b.short+"，",advice="";
+if(a.tier==="fan"&&b.tier==="he")
+advice=scene+"時建議由對方多出面"+meet+"，你專注把關細節、少衝第一線，重要決定放慢一點。";
+else if(a.tier==="he"&&b.tier==="fan")
+advice=scene+"時建議由你多出面"+meet+"帶著談，對方專注把關細節、少衝第一線，你也多給對方台階。";
+else if(a.tier==="fan"&&b.tier==="fan")
+advice="兩邊都容易有變動，重要決定放慢、多留備案，不要在情緒上來時拍板，話講開別悶著。";
+else if(a.tier==="he"&&b.tier==="he")
+advice="兩邊助力都順，適合一起推進重要"+(work?"合作":"事情")+"，趁順把大事定下來，錢與分工照樣先講明。";
+else if(a.tier==="fan")
+advice="你今年節奏放慢一點，重要事多跟對方確認；對方今年平順，"+meet+"的事可以多交給對方，你把關細節就好。";
+else if(b.tier==="fan")
+advice="對方今年容易有變動，你今年平順，"+meet+"時你多出面、給對方台階，重要事你幫忙把關。";
+else if(a.tier==="he")
+advice="你今年助力順，"+scene+"時你多出面推進，對方把關細節，配合起來會順很多。";
+else if(b.tier==="he")
+advice="對方今年助力順，"+scene+"時由對方多出面推進，你把關細節，配合起來會順很多。";
+else{
+head="今年兩邊都平順（沒犯也沒合太歲），";
+advice="照平常節奏"+scene+"就好，重要事照樣先講明。";
+}
+return '<p class="mp-year-advice"><b>今年相處提醒（'+a.year+"年・"+esc(mpFortuneMeta(a.year).label)+"）：</b>"
++escXing(head+advice)+"</p>";
+}
 /* 各方向主格：回傳 {totalRel:主格關係,renRel:輔格關係,t:判定,score,primaryIdx} */
 function mpPrimaryRaw(ownerRes,res){
   if(mpMode==="couple"||mpMode==="dating"){
@@ -8449,9 +8550,11 @@ html+=mpWithMode(c.eff,function(){
 var compatReport=(c.zod&&c.zod.compatReport)?c.zod.compatReport:mpCompatReport(ownerRes,res,c.eff,prim); /* 與總覽排序同一個分數 */
 var h='<h4 class="mp-step2-h">與命主關係</h4>' /* 標題就寫「與命主關係」（2026-12-18 朱朱小米定） */
 +mpCompatScoreHTML(compatReport) /* 契合度總分（55～95分）＋本次權重＋生肖徽章，放雙人分析頂部 */
-+'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>";
++'<p class="mp-verdict"><span class="mp-badge '+t.cls+'">'+esc(t.badge)+"</span> "+escXing(t.verdict)+"</p>"
++mpYearAdviceHTML(mpState.owner.zodiac,res.entry.zodiac); /* 流年雙人建議：雙方當年太歲狀態一句提醒 */
 h+=mpCompatCardsHTML(compatReport); /* 四塊卡片取代原本影響與注意事項空泛文字 */
 h+=mpLayerTableHTML(ownerRes,res); /* 夫妻／男女朋友也拆地格＋外格比，不用每格全部比 */
+h+=mpGroupTongguanHTML(ownerRes,res,otherRes,i); /* 群組通關貴人：名單中人格五行合通關的人直接顯示 */
 h+='<details class="mp-detail"><summary>分析解釋：姓名是怎麼算的（點開）</summary>';
 h+='<p><b>判定依據：</b>'+esc(t.techBadge)+"——"+esc(t.techVerdict)+"</p>";
 h+='<div class="mp-vs">'+mpVsBox(L.self,ownerRes).replace("mp-vs-box","mp-vs-box owner")
@@ -8991,7 +9094,7 @@ var exportLibsPromise=null;
    隱藏：太歲解釋、資料來源與年份範圍、排序說明、尾數說明、尾數深度解析、81數理逐格長文、
    進階重點未命中項目（整段尾數解析不印，未命中的「沒有重複／沒有三格同五行／中性無命中」自然不出現）、
    拆格數字與逐格解讀、分析解釋長文、生活化善事、年份切換按鈕、筆畫修正欄位；
-   最後「分析依據與來源」精簡為2行免責聲明。 */
+   最後「分析依據與來源」只留分析依據一行，免責聲明與匯出頁尾合併成一行。 */
 function exportTxt(el){return ((el&&el.textContent)||"").replace(/\s+/g," ").trim();}
 function exportFirstSentences(s,n){
   var parts=String(s||"").match(/[^。！？]+[。！？]?/g)||[];
@@ -9047,7 +9150,9 @@ function exportSlimLayer(person){
   });
   if(ke){
     var line=document.createElement("p");line.className="export-ke-line";
-    line.textContent=exportFirstSentences(exportTxt(ke),1);
+    /* 精簡版下方分析解釋已隱藏，指向下方的話拿掉（網頁原畫面保留） */
+    line.textContent=exportFirstSentences(exportTxt(ke),1)
+      .replace(/[；，、]?生活上怎麼做在下方分析解釋/g,"");
     var outline=person.querySelector(".mp-layer-outline");
     if(outline&&outline.parentNode)outline.parentNode.insertBefore(line,outline.nextSibling);
     else detail.parentNode.insertBefore(line,detail);
@@ -9066,9 +9171,9 @@ function exportSlimMp(clone){
     person.querySelectorAll("details.mp-detail,.mp-strokes").forEach(function(el){el.remove();});
     if(!person.classList.contains("owner"))person.classList.add("export-page-start");
   });
-  /* 最後「分析依據與來源」長文精簡為2行免責聲明 */
+  /* 最後「分析依據與來源」長文只留分析依據一行；免責聲明與匯出頁尾合併成一行，不重複兩行 */
   var basis=document.createElement("p");basis.className="export-basis";
-  basis.innerHTML="分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖，契合度總分55～95分）；天格只列出不參與、三才不算。<br>僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。";
+  basis.textContent="分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖，契合度總分55～95分）；天格只列出不參與、三才不算。";
   var tailDetails=clone.querySelectorAll(":scope > details");
   if(tailDetails.length){
     tailDetails[0].parentNode.insertBefore(basis,tailDetails[0]);
@@ -9174,7 +9279,10 @@ function exportOpenPreview(){
     doc.appendChild(sec);
   });
   var foot=document.createElement("p");foot.className="export-foot";
-  foot.textContent="以上為傳統命理白話參考，僅供參考；重要決定請聽專業人士意見。";
+  /* 免責聲明只留這一行：有嫻嫻派時把「人合不合看實際相處」併進來 */
+  foot.textContent=found.some(function(s){return s.id==="out-mp";})
+    ?"以上為傳統命理白話參考，僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。"
+    :"以上為傳統命理白話參考，僅供參考；重要決定請聽專業人士意見。";
   doc.appendChild(foot);
   /* 勾選要匯出的段落，預設全部 */
   var checks=$("export-checks");checks.innerHTML="";
@@ -9339,6 +9447,24 @@ function exportDownloadHTML(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   $("export-msg").textContent="預覽檔（HTML）已下載，點開就能看全部分析。";
 }
+var printKeFix=[];
+if(typeof window!=="undefined"){
+  window.addEventListener("beforeprint",function(){
+    printKeFix=[];
+    document.querySelectorAll("details.mp-layer-detail p.note").forEach(function(p){
+      var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;
+      while((n=walker.nextNode())){
+        if(n.nodeValue.indexOf("生活上怎麼做在下方分析解釋")>=0){
+          printKeFix.push({node:n,orig:n.nodeValue});
+          n.nodeValue=n.nodeValue.replace(/[；，、]?生活上怎麼做在下方分析解釋/g,"");
+        }
+      }
+    });
+  });
+  window.addEventListener("afterprint",function(){
+    printKeFix.forEach(function(x){x.node.nodeValue=x.orig;});printKeFix=[];
+  });
+}
 if(typeof document!=="undefined"&&$("export-all-btn")){
   $("export-all-btn").addEventListener("click",exportOpenPreview);
   $("export-close-btn").addEventListener("click",exportClosePreview);
@@ -9439,7 +9565,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone67</div>
+<div style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone68</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
