@@ -394,18 +394,26 @@ button.nm-zw-rel:focus-visible{outline:2px solid #2f6f9f;outline-offset:2px}
 .nm-rpt-advice li{background:#fff;border:1px solid #e3d5bd;border-radius:14px;padding:9px 13px 9px 34px;position:relative;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-rpt-advice li::before{content:"○";position:absolute;left:12px;color:#b83a26;font-weight:900}
 .nm-rpt-advice b{color:#8f3410}
-/* 五格短解橫向小卡（2026-12-19 再壓）：格名・數・名稱・吉凶・算式五行全橫排一行標頭，
-   白話說明緊接下一行；不再左欄直疊四層拉高列距，卡高以兩行文字為準、不留白 */
-.nm-short-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
-.nm-short-card{background:#fffdf6;border:1px solid #e3d5bd;border-radius:12px;padding:6px 12px 7px;line-height:1.5;color:#333333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-short-head{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;line-height:1.45}
-.nm-short-head .g{font-weight:900;color:#4a3520}
-.nm-short-head .num{font-weight:800;color:#8f3410;white-space:nowrap}
-.nm-short-head .num small{margin-left:3px;color:#8a7a63;font-weight:700;font-size:.88em}
-.nm-short-head .luck,.nm-short-head .nm-judge{padding:0 9px;font-size:.85em;line-height:1.55}
-.nm-short-head .basis2{color:#999999;font-size:.86em;white-space:nowrap}
-.nm-short-body{line-height:1.55}
-@media(max-width:560px){.nm-short-card{padding:5px 10px 6px}.nm-short-head{gap:1px 5px;font-size:.88em}.nm-short-head .luck,.nm-short-head .nm-judge{padding:0 7px}}
+/* 五格短解（2026-12-19 依範例圖）：天格滿版一條，人格/地格、外格/總格左右並排兩欄卡，
+   吉凶徽章在卡片右上角；手機窄螢幕改單欄直排 */
+.nm-short-sub{margin:-2px 0 8px;color:#8a7a63;font-size:.92em;line-height:1.5}
+.nm-short-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.nm-short-tian{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;background:#fdf6ea;border:1px solid #e3d5bd;border-radius:12px;padding:8px 14px;line-height:1.55;color:#333333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-short-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nm-short-card{background:#fffdf6;border:1px solid #e3d5bd;border-radius:12px;padding:10px 14px 11px;line-height:1.55;color:#333333;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-short-wrap .g{font-weight:900;color:#4a3520;font-size:1.05em}
+.nm-short-wrap .num{font-weight:800;color:#8f3410;white-space:nowrap}
+.nm-short-wrap .num small{margin-left:3px;color:#8a7a63;font-weight:700;font-size:.88em}
+.nm-short-wrap .luck,.nm-short-wrap .nm-judge{padding:0 10px;font-size:.88em;line-height:1.6;flex:none}
+.nm-short-wrap .basis2{color:#999999;font-size:.9em;line-height:1.55}
+.nm-short-tian .role{color:#8a7a63;font-size:.92em}
+.nm-short-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;line-height:1.45}
+.nm-short-head .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px}
+.nm-short-head .luck{margin-top:2px}
+.nm-short-body{line-height:1.65;margin-top:3px}
+.nm-short-role{color:#8a7a63;font-size:.92em;line-height:1.55;margin-top:auto;padding-top:5px}
+@media(max-width:700px){.nm-short-grid{grid-template-columns:1fr}.nm-short-card{padding:9px 12px 10px}.nm-short-tian{padding:8px 12px}}
+@media print{.nm-short-grid{grid-template-columns:1fr 1fr}.nm-short-tian{break-inside:avoid}}
 /* 剖析說明與依據條列卡 */
 .nm-analysis-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .nm-analysis-list li{background:#fffdf6;border:1px solid #ead9bd;border-radius:14px;padding:10px 14px;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -521,27 +529,27 @@ button.nm-zw-rel:focus-visible{outline:2px solid #2f6f9f;outline-offset:2px}
 .cat-btn .cat-big{display:block;font-size:1.7em;line-height:1.15}
 .cat-btn .cat-sub{display:block;font-size:.78em;font-weight:700;color:var(--mut)}
 .cat-btn.open{background:#fdeeda;border-color:var(--gold)}
-.cat-btn.on{background:var(--gold);color:#fff7ea;border-color:var(--gold);box-shadow:0 2px 6px rgba(194,81,31,.35)}
-.cat-btn.on .cat-sub{color:#ffe9d2}
+.cat-btn.on{background:#35703a;color:#ffffff;border-color:#35703a;box-shadow:0 2px 6px rgba(53,112,58,.35)}
+.cat-btn.on .cat-sub{color:#dff0dd}
 .purpose-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
 .purpose-head .lab{margin:0;font-size:1.08em;color:#a63d17;line-height:1.45}
-.tap-hint{display:inline-block;background:#b83a26;color:#fff;font-size:.82em;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
+.tap-hint{display:inline-block;background:#35703a;color:#fff;font-size:.82em;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
 .cat-btn{border-width:2px;box-shadow:0 3px 0 #d9a05b;transition:transform .08s,box-shadow .08s}
 .cat-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a05b}
 .cat-btn .cat-pick{display:block;margin-top:3px;font-size:.78em;font-weight:800;color:#b3541e}
-.cat-btn.open{border-color:#b83a26;box-shadow:0 3px 0 #b83a26}
-.cat-btn.on{box-shadow:0 3px 0 #8f3410,0 4px 10px rgba(194,81,31,.4);outline:2px solid #8f3410;outline-offset:1px}
+.cat-btn.open{border-color:#35703a;box-shadow:0 3px 0 #35703a}
+.cat-btn.on{box-shadow:0 3px 0 #245c2a,0 4px 10px rgba(53,112,58,.4);outline:2px solid #245c2a;outline-offset:1px}
 .cat-btn.on .cat-pick{color:#fff}
 /* 子選項直接接在所選大按鈕正下方（同一欄），箭頭朝上指回大按鈕，不再靠最左 */
-.subrow{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 6px 7px;background:#fff3df;border:2px solid #b83a26;border-radius:12px;box-shadow:0 3px 8px rgba(184,58,38,.18)}
-.subrow::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #b83a26}
-.sub-hint{display:block;text-align:center;font-size:.86em;font-weight:800;color:#b83a26;line-height:1.45}
+.subrow{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 6px 7px;background:#f2f7ec;border:2px solid #35703a;border-radius:12px;box-shadow:0 3px 8px rgba(53,112,58,.18)}
+.subrow::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #35703a}
+.sub-hint{display:block;text-align:center;font-size:.86em;font-weight:800;color:#2e7d32;line-height:1.45}
 .sub-btn{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;background:#fff;color:#8a4a12;border:2px solid #d9a05b;border-radius:11px;padding:7px 2px;font:inherit;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:0 3px 0 #d9a05b}
 .sub-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a05b}
 .sub-btn .sub-pick{font-size:.76em;font-weight:800;color:#b3541e}
-.sub-btn.on{background:var(--gold);color:#fff7ea;border-color:#8f3410;box-shadow:0 3px 0 #8f3410;outline:2px solid #8f3410;outline-offset:1px}
+.sub-btn.on{background:#35703a;color:#ffffff;border-color:#245c2a;box-shadow:0 3px 0 #245c2a;outline:2px solid #245c2a;outline-offset:1px}
 .sub-btn.on .sub-pick{color:#fff}
-.sub-auto{text-align:center;background:var(--gold);color:#fff7ea;border:2px solid #8f3410;border-radius:11px;padding:7px 2px;font-weight:800;line-height:1.4}
+.sub-auto{text-align:center;background:#35703a;color:#ffffff;border:2px solid #245c2a;border-radius:11px;padding:7px 2px;font-weight:800;line-height:1.4}
 .purpose-now{margin:.1em 0 .35em;font-size:1.02em}
 .purpose-now b{color:#a63d17}
 .xi-table{font-size:.93em}
@@ -7958,19 +7966,26 @@ function nmPouxingHTML(res,nameIdx){
 
 function nmGridsShortHTML(res){
   if(!res.grids)return '<p class="note">筆畫填好後，這裡會顯示五格短解。</p>';
-  var cards=res.grids.map(function(g){
-    var isTian=g.name==="天格";
-    var badge=isTian?'<span class="nm-judge judge-none">只列不算分</span>'
-      :'<span class="luck '+nmLuckClass(g.luck.label)+'">'+esc(g.luck.label)+"</span>";
-    var body=isTian
-      ?"只列出、不另外算分（祖上、由姓氏筆畫決定，不能改；數字供算外格，三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說）。"
-      :esc(g.text)+"（"+esc(g.role)+"）";
-    return '<div class="nm-short-card"><div class="nm-short-head">'
-      +'<span class="g">'+esc(g.name)+'</span>'
-      +'<span class="num">'+g.value+'數<small>「'+esc(g.numName)+"」"+(g.value>81?"減80查"+g.luck.n+"數":"")+"</small></span>"
-      +badge
-      +'<span class="basis2">算式 '+esc(g.formula)+"・五行"+wxSpan(g.wx,g.wx)+"</span></div>"
-      +'<div class="nm-short-body">'+body+"</div></div>";
+  function numHTML(g){
+    return '<span class="num">'+g.value+'數<small>「'+esc(g.numName)+"」"+(g.value>81?"減80查"+g.luck.n+"數":"")+"</small></span>";
+  }
+  function basisHTML(g){
+    return "算式 "+esc(g.formula)+"・五行"+wxSpan(g.wx,g.wx);
+  }
+  /* 天格滿版一條：只列不算分（本站規則，不標吉凶） */
+  var tian=res.grids[0];
+  var tianHTML='<div class="nm-short-tian"><span class="g">天格</span>'+numHTML(tian)
+    +'<span class="nm-judge judge-none">只列不算分</span>'
+    +'<span class="basis2">'+basisHTML(tian)+"</span>"
+    +'<span class="role">（祖上與家族，由姓氏筆畫決定、不能改；數字供算外格，三才配置看最下方81靈數解析）</span></div>';
+  /* 人格/地格、外格/總格左右並排：格名數名稱、右上吉凶徽章、白話、運程小字、算式五行 */
+  var cards=res.grids.slice(1).map(function(g){
+    return '<div class="nm-short-card"><div class="nm-short-head"><span class="ttl">'
+      +'<span class="g">'+esc(g.name)+'</span>'+numHTML(g)+"</span>"
+      +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+esc(g.luck.label)+"</span></div>"
+      +'<div class="nm-short-body">'+esc(g.text)+"</div>"
+      +'<div class="nm-short-role">（'+esc(g.role)+"）</div>"
+      +'<div class="basis2">'+basisHTML(g)+"</div></div>";
   }).join("");
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
   var sameBar=sw?'<div class="nm-rpt-bar b-purple"><span class="lab">'
@@ -7979,7 +7994,8 @@ function nmGridsShortHTML(res){
     +"。（天格只列不參與，只看人格、地格、外格、總格；嫻嫻派名字本身也照這個優缺點核算）"
     +'<span class="basis2" style="display:block;color:#999999;font-size:.86em">四格五行分布：'
     +esc(res.grids.slice(1).map(function(g){return g.name+g.wx;}).join("、"))+"</span></div>":"";
-  return "<h3>五格白話短解</h3>"+'<div class="nm-short-list">'+cards+"</div>"+sameBar;
+  return "<h3>五格短解</h3>"+'<p class="nm-short-sub">熊崎氏五格配置</p>'
+    +'<div class="nm-short-wrap">'+tianHTML+'<div class="nm-short-grid">'+cards+"</div></div>"+sameBar;
 }
 /* 五格五行生剋對照卡：天、地、外、總四格分別對人格，一句白話生活影響（天格只解說、不另外算分） */
 var NM_RENREL_TEXT={
@@ -14011,6 +14027,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone115 -->
+<!-- standalone116 -->
 </body>
 </html>
