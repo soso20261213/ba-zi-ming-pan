@@ -224,29 +224,39 @@ tr.nm-main td{background:#fbe3c2}
 .nm-combo-match{color:#2c662e;font-weight:800}
 .nm-combo.on{background:#f3e3c2;border-color:var(--gold)}
 /* 最推薦12組格局卡片（兩段式：先看格局，點卡片才展開選字；匯出只留這份清單）
-   卡片加寬不爆框：桌面一排最多3張、手機單欄；五行格局為視覺主角、四格2×2框、特色膠囊、底部對齊 */
-.nm-top12-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px;margin:10px 0}
-@media(min-width:1100px){.nm-top12-grid{grid-template-columns:repeat(3,1fr)}}
-.nm-top12-card{display:flex;flex-direction:column;gap:7px;width:100%;height:100%;padding:14px 16px;background:#fffdf7;cursor:pointer;font:inherit;color:inherit;text-align:left;border-radius:16px;min-width:0}
-.nm-top12-card.on,.nm-combo.nm-top12-card.on{background:#fbe3c2;border:2.5px solid var(--gold);box-shadow:0 4px 14px rgba(194,81,31,.28)}
+   依設計稿：米白底金邊大圓角、推薦大紅膠囊、五行格局磚紅大字＋五行圓圈紅箭頭、
+   四格2×2淡米框、特色淡粉／淡橘／淡綠膠囊、底部分隔線置中點開選字；
+   桌面一排最多3張（≥1200px才3張，避免五行行與四格擠爆）、手機單欄 */
+.nm-top12-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin:12px 0}
+@media(min-width:1200px){.nm-top12-grid{grid-template-columns:repeat(3,1fr)}}
+.nm-top12-card{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;padding:20px 20px 16px;background:#fffdf6;cursor:pointer;font:inherit;color:var(--txt);text-align:left;border:2px solid #dcb877;border-radius:22px;min-width:0;box-shadow:0 3px 12px rgba(160,100,40,.13);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-card:hover{border-color:#cfa14f;box-shadow:0 5px 16px rgba(160,100,40,.20)}
+.nm-top12-card.on,.nm-combo.nm-top12-card.on{background:#fdf0d8;border:2.5px solid var(--gold);box-shadow:0 4px 14px rgba(194,81,31,.28)}
 .nm-top12-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.nm-top12-rank{background:#a31621;color:#fff;font-weight:800;border-radius:999px;padding:2px 12px;font-size:.88em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-strokes{background:#f3e3c2;color:#7a4a21;border:1px solid #e6cda6;border-radius:999px;padding:2px 11px;font-size:.85em;font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-sur{color:var(--mut);font-size:.86em;font-weight:600;line-height:1.45}
-.nm-top12-wx{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:1.12em;font-weight:900;color:#7a3b12;line-height:1.4}
-.nm-wx-circle{display:inline-flex;align-items:center;justify-content:center;width:1.65em;height:1.65em;border-radius:999px;color:#fff;font-weight:900;font-size:1em;line-height:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-arrow{color:var(--mut);font-weight:900}
-.nm-top12-sancai{color:#2c662e;font-weight:800;font-size:.92em;line-height:1.45}
-.nm-top12-cells{display:grid;grid-template-columns:1fr 1fr;background:#fdf6ea;border:1px solid #e6cda6;border-radius:12px;overflow:hidden;font-size:.86em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-cell{display:flex;align-items:center;gap:3px;padding:7px 8px;white-space:nowrap;min-width:0}
+.nm-top12-rank{background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:5px 20px;font-size:1.06em;line-height:1.35;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-strokes{background:#f7ead2;color:#7a4a21;border-radius:999px;padding:5px 15px;font-size:.88em;font-weight:700;line-height:1.35;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-sur{color:#7d6444;font-size:.9em;font-weight:500;line-height:1.5}
+.nm-top12-wx{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;font-size:1.22em;font-weight:900;color:var(--red);line-height:1.35}
+.nm-top12-wx-label{white-space:nowrap}
+.nm-wx-circle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.92em;height:1.92em;border-radius:999px;color:#fff;font-weight:900;font-size:.98em;line-height:1;text-shadow:0 1px 2px rgba(90,50,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-arrow{color:var(--red);font-weight:900;font-size:.85em}
+.nm-top12-sancai{color:#2c662e;font-weight:700;font-size:.98em;line-height:1.45;margin-top:-4px}
+.nm-top12-cells{display:grid;grid-template-columns:1fr 1fr;background:#fdf6ea;border:1px solid #e8d2ac;border-radius:14px;overflow:hidden;font-size:.9em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-cell{display:flex;align-items:center;gap:3px;padding:10px 11px;white-space:nowrap;min-width:0;color:#4a3520}
 .nm-top12-cell:nth-child(odd){border-right:1px solid #ecd9ba}
 .nm-top12-cell:nth-child(-n+2){border-bottom:1px solid #ecd9ba}
-.nm-top12-cell .luck{padding:0 7px;font-size:.82em;margin-left:auto}
-.nm-top12-tags{display:flex;flex-wrap:wrap;gap:6px}
-.nm-top12-tag{background:#e6f2da;color:#245c2a;border:1px solid #b9d6ae;border-radius:999px;padding:2px 11px;font-size:.86em;font-weight:800;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-cta{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;text-align:center;color:var(--gold2);font-size:.95em;font-weight:800}
+.nm-top12-cell .luck{padding:1px 10px;font-size:.8em;line-height:1.5;margin-left:auto}
+.nm-top12-cell .luck-daji{background:#c93a22}
+.nm-top12-tags{display:flex;flex-wrap:wrap;gap:8px}
+.nm-top12-tag{border-radius:999px;padding:4px 15px;font-size:.9em;font-weight:700;line-height:1.45;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-tag.t0{background:#f9e2da;color:#b23a24}
+.nm-top12-tag.t1{background:#f9ecd4;color:#9a5a14}
+.nm-top12-tag.t2{background:#e2f0dd;color:#2c662e}
+.nm-top12-tag.t3{background:#efe7da;color:#7d6444}
+.nm-top12-cta{margin:auto -20px 0;border-top:1px solid #ecd9ba;padding:13px 20px 3px;text-align:center;color:var(--red);font-size:1.06em;font-weight:900}
 .nm-top12-card.on .nm-top12-cta{color:#a31621}
-@media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}.nm-top12-card{padding:13px 14px}.nm-top12-cell{padding:7px 8px;font-size:.94em}}
+@media(min-width:900px){.nm-top12-wx{font-size:1.04em;gap:5px}.nm-top12-sur{font-size:.88em}.nm-top12-cells{font-size:.83em}.nm-top12-cell{padding:10px 7px}.nm-top12-cell .luck{padding:1px 7px}.nm-top12-tag{font-size:.86em;padding:4px 13px}}
+@media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}.nm-top12-card{padding:18px 15px 14px}.nm-top12-cta{margin:auto -15px 0;padding:12px 15px 2px}.nm-top12-cell{padding:9px 6px;gap:2px}.nm-top12-cells{font-size:.81em}.nm-top12-cell .luck{padding:1px 6px}.nm-top12-wx{font-size:1.14em}.nm-top12-tag{padding:4px 12px;font-size:.86em}.nm-top12-rank{padding:4px 15px;font-size:1em}.nm-top12-strokes{padding:4px 11px;font-size:.82em}}
 #nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:168px}
 @media(min-width:900px){#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:96px}}
 .nm-pick-more{display:block;width:100%;margin:10px 0 2px;padding:10px}
@@ -7435,17 +7445,20 @@ var cells=c.four.map(function(g){
 return '<span class="nm-top12-cell">'+g.name+" "+g.value+"\u3010"+wxSpan(g.wx,g.wx)+"\u3011"
 +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></span>";
 }).join("");
+/* 設計稿五行圓圈配色（只用在推薦卡片，不動全站WX_COLOR）：金淺金、土棕、木綠、火紅、水藍，白字 */
+var NM_TOP12_WX_BG={"木":"#3e8e4f","火":"#d63a22","土":"#c07a2e","金":"#d9a83c","水":"#2f7fb8"};
 var wxFlow=c.grids.slice(0,3).map(function(g){
-return '<span class="nm-wx-circle" style="background:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>";
+return '<span class="nm-wx-circle" style="background:'+NM_TOP12_WX_BG[g.wx]+'">'+g.wx+"</span>";
 }).join('<span class="nm-top12-arrow">→</span>');
 var tags=nmTop12Tags(c).map(function(t){
-return '<span class="nm-top12-tag">'+esc(t)+"</span>";
+var tc=t.indexOf("補")===0?"t1":t.indexOf("三才")===0?"t2":t.indexOf("留意")===0?"t3":"t0";
+return '<span class="nm-top12-tag '+tc+'">'+esc(t)+"</span>";
 }).join("");
 return '<button type="button" class="btn2 nm-combo nm-top12-card" data-giv="'+c.giv.join(",")+'" aria-pressed="false" title="'+esc(nmTop12Highlight(c))+'">'
 +'<span class="nm-top12-head"><span class="nm-top12-rank">推薦 '+(i+1)+'</span>'
 +'<span class="nm-top12-strokes">筆畫組合 '+c.giv[0]+" ＋ "+c.giv[1]+" 畫</span></span>"
 +'<span class="nm-top12-sur">'+surLine+"</span>"
-+'<span class="nm-top12-wx">五行格局：'+wxFlow+"</span>"
++'<span class="nm-top12-wx"><span class="nm-top12-wx-label">五行格局：</span>'+wxFlow+"</span>"
 +'<span class="nm-top12-sancai">'+esc(nmTop12SanCaiText(c))+"</span>"
 +'<span class="nm-top12-cells">'+cells+"</span>"
 +'<span class="nm-top12-tags">'+tags+"</span>"
@@ -12356,7 +12369,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone100</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone101</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
