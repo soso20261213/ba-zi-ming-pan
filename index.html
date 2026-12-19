@@ -736,6 +736,57 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-read-card ul{margin:.2em 0 10px;padding-left:1.25em}
 .bz-read-card li{margin:.32em 0}
 .bz-caution{margin-top:auto;background:#fdf3d8;border:1.5px solid #ecd29a;border-radius:10px;padding:8px 12px;font-weight:700;color:#7a4a10}
+/* ===== 紫微斗數卡片化（比照雙人合盤／八字）：全盤總覽主卡、影響分類標籤、總論主題卡、十二宮卡 ===== */
+.zw-overview{border:2.5px solid #a9c9de;background:linear-gradient(180deg,#eef5fa,#fdf6e9);border-radius:16px;padding:12px 15px;margin:10px 0 14px}
+.zw-ov-title{font-size:1.18rem;font-weight:900;color:#1d4e6e;margin:0 0 8px;line-height:1.4}
+.zw-ov-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0;line-height:1.6}
+.zw-ov-lab{font-weight:900;white-space:nowrap;margin-right:2px;color:#5d3410}
+.zw-chip{display:inline-block;border-radius:999px;padding:2px 13px;font-weight:800;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-chip.good{background:#e3f0e0;border:1.5px solid #7fae7a;color:#245c2a}
+.zw-chip.bad{background:#fdeadd;border:1.5px solid #e0a06a;color:#9c3410}
+.zw-chip.ji{background:#fbe3d8;border:1.5px solid #d98a6a;color:#8f1d10}
+.zw-chip.blue{background:#2f6f9f;border:1.5px solid #2f6f9f;color:#fff}
+.zw-chip.blue .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.zw-chip.void{background:#efe9f5;border:1.5px solid #b39ddb;color:#4a3570}
+.zw-ov-note{color:#555555;font-weight:700}
+.zw-impact-list{display:grid;gap:7px;margin-top:8px}
+.zw-impact-item{background:#fffdf7;border:1.5px solid #eccfa0;border-radius:11px;padding:8px 12px;line-height:1.75}
+.zw-impact-item.alt{background:#fdf3df}
+.zw-cat{display:inline-block;color:#fff;font-weight:900;border-radius:999px;padding:0 11px;margin-right:7px;font-size:.9em;line-height:1.6;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-cat.c-all{background:#2f6f9f}.zw-cat.c-money{background:#a86a12}.zw-cat.c-love{background:#b04a6a}
+.zw-cat.c-work{background:#6c4a8c}.zw-cat.c-health{background:#2e7d32}.zw-cat.c-warn{background:#c2511f}
+.zw-cat.c-sihua{background:#35703a}.zw-cat.c-now{background:#1d4e6e}
+.zw-cat .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.zw-topic-list{margin:.3em 0;padding-left:1.3em}
+.zw-topic-list li{margin:.34em 0;line-height:1.75}
+.zw-pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.zw-pal-card{border:1.5px solid #a9c9de;background:#fffdf7;border-radius:13px;padding:11px 14px;line-height:1.7;min-width:0;display:flex;flex-direction:column}
+.zw-pal-card.alt{background:#f4f8fb}
+.zw-pal-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:2px}
+.zw-pal-name{font-size:1.16em;font-weight:900;color:#1d4e6e}
+.zw-lv{display:inline-block;color:#fff;font-weight:900;border-radius:999px;padding:0 12px;font-size:.9em;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-lv.lv-strong{background:#2e7d32}.zw-lv.lv-mid{background:#2f6f9f}.zw-lv.lv-weak{background:#c2511f}
+.zw-shen{display:inline-block;background:#fdf0da;border:1.5px solid #dfb877;color:#8a5a2b;font-weight:900;border-radius:999px;padding:0 11px;font-size:.88em;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-pal-age{margin-left:auto;font-size:.85em;color:#767676;font-weight:700;white-space:nowrap}
+.zw-pal-plain{color:#555555;font-weight:700;margin:0 0 6px}
+.zw-star-row,.zw-rel-row{margin:.34em 0}
+.zw-row-lab{display:inline-block;font-weight:900;border-radius:999px;padding:0 10px;margin-right:6px;font-size:.9em;line-height:1.6;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-row-lab.r-main{background:#e2edf6;border:1.5px solid #a9c9de;color:#1d4e6e}
+.zw-row-lab.r-aux{background:#e3f0e0;border:1.5px solid #7fae7a;color:#245c2a}
+.zw-row-lab.r-sha{background:#fbe3d8;border:1.5px solid #d98a6a;color:#8f1d10}
+.zw-row-lab.r-void{background:#efe9f5;border:1.5px solid #b39ddb;color:#4a3570}
+.zw-row-lab.r-plus{background:#eef6e6;border:1.5px solid #b9d6ae;color:#245c2a}
+.zw-row-lab.r-minus{background:#fdf3d8;border:1.5px solid #ecd29a;color:#7a4a10}
+.zw-row-lab.r-rel{background:#fdf0da;border:1.5px solid #dfb877;color:#8a5a2b}
+.zw-pal-card .zwstar{border-radius:999px;padding:0 9px;margin:1px 3px 1px 0;font-weight:700;background:#fff}
+.zw-pal-tip{margin-top:auto;background:#fdf3d8;border:1.5px solid #ecd29a;border-radius:10px;padding:8px 12px;color:#5d3410}
+.zw-pal-tip.good{background:#eef6e6;border-color:#b9d6ae}
+.zw-pal-tip .zw-tip-lab{font-weight:900;color:#7a4a10}
+.zw-pal-tip.good .zw-tip-lab{color:#245c2a}
+.zw-pal-foot{font-size:.85em;color:#8a8a8a;line-height:1.65;margin:.6em 0 0;border-top:1px dashed #d7e3ec;padding-top:5px}
+.zw-pal-foot .zwstar{font-size:.95em;color:#8a8a8a;background:transparent;border-color:#e3ddd2}
+@media(max-width:720px){.zw-pal-grid{grid-template-columns:1fr}}
+@media print{.zw-pal-card,.zw-overview,.zw-impact-item{break-inside:avoid}}
 @media(max-width:720px){.bz-cards{grid-template-columns:1fr}}
 @media print{.bz-card{break-inside:avoid}}
 .dayun-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
@@ -823,6 +874,11 @@ details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)[open],details.exp
 details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top) .btn2[data-close],details.export-hide .btn2[data-close]{min-height:30px;padding:4px 12px;font-size:13px}
 @media(max-width:768px){details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)>summary,details.export-hide>summary,details.note-fold>summary,details.mp-age-fold>summary,details.mp-fortune-src>summary{min-height:30px;padding:4px 10px;font-size:12.5px}}
 /* 全部匯出：預覽後用瀏覽器原生列印存 PDF（不用截圖排版，罕見字照畫面原樣印） */
+.has-export-btn{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.export-page-btn{margin-left:auto;flex:0 0 auto;background:#1e5c3f;color:#fff;border:1.5px solid #1e5c3f;border-radius:999px;padding:4px 13px;font:inherit;font-size:13px;font-weight:800;line-height:1.5;cursor:pointer;box-shadow:0 2px 6px rgba(30,92,63,.3);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.export-page-btn:active{transform:translateY(1px)}
+@media(max-width:560px){.export-page-btn{font-size:12.5px;padding:3px 10px}}
+@media print{.export-page-btn{display:none!important}}
 .export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
 .export-bar .btn{background:#1e5c3f;color:#fff;box-shadow:0 2px 6px rgba(30,92,63,.35)}
 .export-hint{color:var(--mut);font-size:.9em}
@@ -923,7 +979,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <div class="head-tools">
 <button class="head-btn" type="button" id="site-info-btn" aria-label="本站說明"><span class="hb-long">ⓘ 說明</span><span class="hb-short" aria-hidden="true">ⓘ</span></button>
 <button class="head-btn tab-saved" type="button" id="saved-tab-btn" data-tab="saved" aria-label="已算紀錄">📋 紀錄 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
-<button class="head-btn head-export" type="button" id="export-all-btn" aria-label="匯出全部分析，預覽後列印／存 PDF"><span class="hb-long">🖨️ 匯出 / 存 PDF</span><span class="hb-short" aria-hidden="true">🖨️ PDF</span></button>
+<button class="head-btn head-export" type="button" id="export-all-btn" aria-label="匯出分析，預覽後列印／存 PDF（預設只勾目前分頁）"><span class="hb-long">🖨️ 匯出 / 存 PDF</span><span class="hb-short" aria-hidden="true">🖨️ PDF</span></button>
 </div>
 </header>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
@@ -3154,7 +3210,26 @@ function buildHepan(a,b,rel){
     var kinds=branchKinds(x,y);
     var title=label+ZHI[x]+"與"+ZHI[y]+(kinds.length?"有"+kinds.join("、"):"無明顯合沖刑害破");
     if(!kinds.length){
-      items.push({t:title+"："+context+"沒有明顯合沖刑害破，相處平穩，靠日常經營累積默契。",b:"地支合沖刑害破與三合半合表"});
+      /* 無合沖刑害破不只講平穩：再看兩邊地支本氣五行生剋補一句白話，
+         相生微調 +1 分，比和／相剋分數不變 */
+      var wxA=ZHI_WX[x],wxB=ZHI_WX[y];
+      var relWx=(WX.indexOf(wxB)-WX.indexOf(wxA)+5)%5,wxText;
+      if(relWx===0){
+        wxText="雖無合沖刑害破，但兩邊本氣同屬"+wxA+"（五行同氣、比和），步調相近、想法容易同頻，相處平穩，靠日常經營累積默契。";
+      }else if(relWx===1||relWx===4){
+        var giverZ=relWx===1?x:y,receiverZ=relWx===1?y:x;
+        wxText="雖無合沖刑害破，但五行呈「"+ZHI[giverZ]+ZHI_WX[giverZ]
+          +"生"+ZHI[receiverZ]+ZHI_WX[receiverZ]
+          +"（相生）」，底層互動帶有溫和的支持與照顧感，相處平穩，靠日常經營累積默契。";
+        addScore(label+"地支本氣五行相生",1);
+      }else{
+        var rulerZ=relWx===2?x:y,ruledZ=relWx===2?y:x;
+        wxText="雖無合沖刑害破，但五行略帶相剋（"+ZHI[rulerZ]+ZHI_WX[rulerZ]
+          +"剋"+ZHI[ruledZ]+ZHI_WX[ruledZ]
+          +"），偶爾看法不同但力道溫和，講開就好，相處大致平穩，靠日常經營累積默契。";
+      }
+      items.push({t:title+"："+context+wxText,
+        b:"地支合沖刑害破與三合半合表＋地支本氣五行生剋"});
       return kinds;
     }
     var pts=addScore(label+"地支關係（"+kinds.join("、")+"）",branchScore(kinds,scale));
@@ -5734,11 +5809,15 @@ items.push({t:"\u3010五行局與目前大限\u3011你是"+z.bureauWx+z.bureau+"
 b:"五行局由命宮干支納音決定；大限宮位三方四正"});
 }
 /* 逐宮互相影響 */
+var topicCount=items.length;
 z.palaces.forEach(function(p){
-items.push({h:zwPalaceLinesHTML(z,p),
+items.push({h:zwPalaceLinesHTML(z,p),kind:"palace",palace:p.name,
 b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮，三方四正＋夾宮＋四化飛入＋小星增減＋空亡打折"});
 });
-items=items.map(function(it){return it.h?it:{h:zwItemLinesHTML(it.t),b:it.b};});
+items=items.map(function(it,i){
+if(it.h)return it;
+return {h:zwItemLinesHTML(it.t),t:it.t,b:it.b,kind:i<topicCount?"topic":"palace"};
+});
 return {conclusion:conclusion,items:items};
 }
 function ziweiImpactItems(z){
@@ -5781,6 +5860,138 @@ items.push("注意事項：不要看到一顆星就下結論——同宮吉煞�
 return items;
 }
 
+/* ===== 紫微卡片化呈現（只改版面，計算與文案沿用 ziweiLunshu／ziweiImpactItems／zwPalaceLines） ===== */
+function zwOverviewHTML(z){
+var byName=zwByName(z),ming=byName["命宮"],mingNet=zwNet(z,ming);
+var nets=z.palaces.map(function(p){return zwNet(z,p);});
+var sorted=nets.slice().sort(function(a,b){return b.total-a.total;});
+var luStar=z.sihua[0],luPal=zwStarPalace(z,luStar);
+var jiStar=z.sihua[3],jiPal=zwStarPalace(z,jiStar);
+var xuAge=currentLunarYear()-(z.lunar?z.lunar.y:z.birth.solar.y)+1;
+var curPal=z.palaces.filter(function(p){return xuAge>=p.ageFrom&&xuAge<=p.ageTo;})[0];
+var voidPals=z.palaces.map(function(p){
+var v=p.stars.map(function(x){return x.name;}).filter(function(n){return ZW_VOID_DISCOUNT[n];});
+return v.length?{p:p,voids:v}:null;
+}).filter(Boolean);
+function palChip(n,cls){return '<span class="zw-chip '+cls+'">'+esc(n.p.name)+"（"+esc(n.level)+"）</span>";}
+var rows="";
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🧭 命宮主軸</span>'
++'<span class="zw-chip blue">命宮（'+esc(mingNet.level)+'）</span>'
++'<span class="zw-ov-note">本宮'+esc(mingNet.base.main.join("、")||"無主星借對宮")
++'，再加遷移對沖、財帛官祿三方會照、左右夾宮、四化與空亡增減後</span></div>';
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">💪 最強本錢</span>'
++palChip(sorted[0],"good")+palChip(sorted[1],"good")
++'<span class="zw-ov-note">是你的本錢，順著用省力</span></div>';
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⚠️ 弱點課題</span>'
++palChip(sorted[sorted.length-1],"bad")+palChip(sorted[sorted.length-2],"bad")
++'<span class="zw-ov-note">最容易卡，這兩方面不要硬衝，借強宮來幫</span></div>';
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">✨ 四化重點</span>'
++(luPal?'<span class="zw-chip good">化祿・'+esc(luStar)+"在"+esc(luPal.name)+'</span>'
++'<span class="zw-ov-note">好處緣分集中在那裡</span>':"")
++(jiPal?'<span class="zw-chip ji">化忌・'+esc(jiStar)+"在"+esc(jiPal.name)
++"（沖照"+esc(zwRelated(z,jiPal).opp.name)+"）</span>"
++'<span class="zw-ov-note">牽掛卡點在那裡，兩邊要一起處理</span>':"")
++"</div>";
+if(voidPals.length)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌫️ 空亡打折</span>'
++voidPals.map(function(x){return '<span class="zw-chip void">'+esc(x.p.name)
++"（"+esc(x.voids.join("、"))+"）</span>";}).join("")
++'<span class="zw-ov-note">這些宮主星力量打折，好事落實才算數</span></div>';
+if(curPal)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⏳ 目前大限</span>'
++'<span class="zw-chip blue">'+esc(curPal.name)+"大限（"+esc(ziweiPalaceYears(z,curPal))
++"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲）</span>"
++'<span class="zw-ov-note">這十年主題是'+esc(ZW_PALACE_PLAIN[curPal.name])
++"，連它的三方四正一起看</span></div>";
+return '<div class="zw-overview"><p class="zw-ov-title">全盤總覽（先看整盤互相影響，不單看一顆星）</p>'
++rows+"</div>";
+}
+var ZW_IMPACT_CAT=[["全盤影響","全盤","c-all"],["錢財影響","錢財","c-money"],
+["感情影響","感情","c-love"],["事業影響","事業","c-work"],
+["健康作息影響","健康","c-health"],["目前階段影響","目前大限","c-now"],
+["注意事項","注意","c-warn"],["影響","四化","c-sihua"]];
+function zwImpactHTML(items){
+return '<div class="mp-impact zw-impact"><h4>全盤影響與注意事項（先看這個）</h4>'
++'<div class="zw-impact-list">'
++items.map(function(t,i){
+var cat=["全盤","c-all"],body=t;
+for(var j=0;j<ZW_IMPACT_CAT.length;j++){
+var pre=ZW_IMPACT_CAT[j][0]+"：";
+if(t.indexOf(pre)===0){cat=[ZW_IMPACT_CAT[j][1],ZW_IMPACT_CAT[j][2]];body=t.slice(pre.length);break;}
+}
+return '<div class="zw-impact-item'+(i%2?" alt":"")+'"><span class="zw-cat '+cat[1]+'">'
++cat[0]+"</span>"+esc(body)+"</div>";
+}).join("")+"</div></div>";
+}
+function zwTopicParasHTML(text){
+var parts=[];
+(String(text).match(/[^。]+。?/g)||[]).forEach(function(sent){
+sent=sent.trim();
+if(!sent)return;
+var semis=(sent.match(/；/g)||[]).length;
+if(semis>=2&&sent.length>60){
+sent.split("；").forEach(function(x,i,arr){
+x=x.trim();if(x)parts.push(x+(i<arr.length-1?"；":""));
+});
+}else parts.push(sent);
+});
+if(parts.length<=2)return "<p>"+esc(parts.join(""))+"</p>";
+return '<ul class="zw-topic-list">'
++parts.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
+}
+function zwTopicCardsHTML(items){
+return '<div class="bz-lunshu-cards">'+items.map(function(it,i){
+var m=String(it.t||"").match(/^【([^】]+)】([\s\S]*)$/);
+var title=m?m[1]:"重點",body=m?m[2]:(it.t||"");
+var segs=body.split(/【([^】]+)】/);
+var html='<div class="bz-card'+(i%2?" alt":"")+'"><div class="bz-card-top">'
++'<span class="bz-tag t'+(i%4)+'">'+esc(title)+"</span></div>";
+if(segs[0].trim())html+=zwTopicParasHTML(segs[0].trim());
+for(var j=1;j<segs.length;j+=2){
+html+='<div><span class="bz-sub">'+esc(segs[j])+"</span></div>"
++zwTopicParasHTML((segs[j+1]||"").trim());
+}
+return html+bzBasisHTML(it.b)+"</div>";
+}).join("")+"</div>";
+}
+function zwPalaceCardsHTML(z,items){
+var basis={};
+(items||[]).forEach(function(it){if(it.palace)basis[it.palace]=it.b;});
+return '<div class="zw-pal-grid">'+z.palaces.map(function(p,i){
+var n=zwNet(z,p),byLabel={};
+zwPalaceLines(z,p).forEach(function(l){byLabel[l.label]=l.html;});
+var lvCls=n.level==="強"?"lv-strong"
+:(n.level==="中上"||n.level==="中等")?"lv-mid":"lv-weak";
+var html='<div class="zw-pal-card'+(i%2?" alt":"")+'">'
++'<div class="zw-pal-head"><span class="zw-pal-name">'+esc(p.name)+"</span>"
++'<span class="zw-lv '+lvCls+'">'+esc(n.level)+"</span>"
++(p.isShen?'<span class="zw-shen">身宮在這</span>':"")
++'<span class="zw-pal-age">大限虛歲'+p.ageFrom+"–"+p.ageTo+"歲</span></div>"
++'<p class="zw-pal-plain">'+esc(ZW_PALACE_PLAIN[p.name])+"</p>";
+/* 星曜膠囊區：「無」的項目直接省略，不佔版面（主星無主星借對宮是重點，照留） */
+[["主星","r-main"],["吉星","r-aux"],["煞星","r-sha"],["空亡打折","r-void"],
+["加分小星","r-plus"],["扣分小星","r-minus"],["性情小星","r-plus"]].forEach(function(r){
+var v=byLabel[r[0]];
+if(!v)return;
+if(r[0]!=="主星"&&/^無/.test(v))return;
+html+='<p class="zw-star-row"><span class="zw-row-lab '+r[1]+'">'+r[0]+"</span>"+v+"</p>";
+});
+[["三方四正"],["對宮"],["夾宮"],["四化飛入"],["身宮"]].forEach(function(r){
+var v=byLabel[r[0]];
+if(!v)return;
+if(r[0]==="四化飛入"&&/^無/.test(v))return;
+html+='<p class="zw-rel-row"><span class="zw-row-lab r-rel">'+r[0]+"</span>"+v+"</p>";
+});
+html+='<p class="zw-rel-row"><span class="zw-row-lab r-rel">大限</span>'
++esc(ziweiPalaceYears(z,p))+"，這十年主題放大，連三方一起看</p>";
+var tip=byLabel["注意"]||"";
+if(byLabel["注意（天馬）"])tip+=(tip?"<br>":"")+byLabel["注意（天馬）"];
+if(tip)html+='<p class="zw-pal-tip'+(n.total>=9.5?" good":"")
++'"><span class="zw-tip-lab">💡 注意／白話建議：</span>'+tip+"</p>";
+html+='<p class="zw-pal-foot">十二神：'+(byLabel["十二神"]||"")
++(basis[p.name]?"<br>（依據："+esc(basis[p.name])+"）":"")+"</p>";
+return html+"</div>";
+}).join("")+"</div>";
+}
+
 var lastZiwei=null;
 function renderZiwei(z){
   lastZiwei=z;
@@ -5791,9 +6002,14 @@ function renderZiwei(z){
   if(z.leapNote)html+='<p class="note">'+esc(z.leapNote)+"</p>";
   /* 第一眼先結論與影響，十二宮大表收合在後 */
   var zwL=ziweiLunshu(z);
-  html+='<p class="lunshu-conclusion">'+zwL.conclusion.replace(/。/g,"。<br>").replace(/<br>$/,"")+"</p>";
-  html+=impactBoxHTML("全盤影響與注意事項（先看這個）",ziweiImpactItems(z));
-  html+=lunshuDetailsHTML("紫微全盤論述（全盤結論・命遷財官連動・四化飛入・空亡打折・逐宮互相影響）",zwL.items,true,"sec-blue");
+  html+=zwOverviewHTML(z);
+  html+=zwImpactHTML(ziweiImpactItems(z));
+  var zwTopics=zwL.items.filter(function(it){return it.kind==="topic";});
+  var zwPals=zwL.items.filter(function(it){return it.kind==="palace";});
+  html+='<details class="lunshu sec-blue" open><summary>紫微全盤論述（全盤結論・命遷財官連動・四化飛入・空亡打折・逐宮互相影響） <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>'
+    +'<div class="ss-subhead sec-blue">全盤總論（先看整盤）</div>'+zwTopicCardsHTML(zwTopics)
+    +'<div class="ss-subhead sec-blue">十二宮逐宮論述</div>'+zwPalaceCardsHTML(z,zwPals)
+    +'<button class="btn2" type="button" data-close="details">收合論述</button></details>';
   html+='<div class="chips">'
     +'<span class="chip">'+termBtn("命宮")+' <b>'+ZHI[z.mingZhi]+"宮</b></span>"
     +'<span class="chip">'+termBtn("身宮")+' <b>'+ZHI[z.shenZhi]+"宮"+(z.shenZhi===z.mingZhi?"（與命宮同宮）":"")+"</b></span>"
@@ -11281,7 +11497,7 @@ function exportCleanClone(src,secId){
     form.remove();
   }
   /* 按鈕：術語與星名留文字、組合名字留成標籤，操作按鈕拿掉 */
-  var actionRe=/存檔|儲存|新增紀錄|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
+  var actionRe=/匯出|列印本頁|存檔|儲存|新增紀錄|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
   clone.querySelectorAll("button").forEach(function(btn){
     var cls=btn.className||"",txt=(btn.textContent||"").trim();
     if(/nm-combo/.test(cls)){
@@ -11341,13 +11557,31 @@ function exportFoundSections(){
     return el&&(el.textContent||"").trim().length>10;
   });
 }
-function exportOpenPreview(){
-  var found=exportFoundSections();
+var EXPORT_PANEL_SEC={"panel-xianxian":"out-mp","panel-bazi":"out-bz",
+"panel-hepan":"out-hp","panel-ziwei":"out-zw","panel-name":"out-nm"};
+function exportCurrentSecId(){
+  var cur=document.querySelector(".panel.on");
+  return cur?(EXPORT_PANEL_SEC[cur.id]||""):"";
+}
+function exportPersonLabel(secId){
+  var person=exportPersonId(secId);
+  return person?person.split("x").join(" × "):"未填姓名";
+}
+/* onlySecId 有值＝按該分頁結果標題列的「匯出／列印本頁」，只匯出那一段，
+   絕不把其他分頁不同人的資料拉進來；沒值＝右上角全局匯出，
+   預設只勾目前正在看的分頁，不自動全選，避免不同人混在一起。 */
+function exportOpenPreview(onlySecId){
+  var allFound=exportFoundSections();
+  var found=onlySecId?allFound.filter(function(x){return x.id===onlySecId;}):allFound;
   var barMsg=$("export-bar-msg");
   if(!found.length){
-    barMsg.textContent="還沒有分析結果：先在任一分頁算一次，再按匯出。";
+    barMsg.textContent=onlySecId?"這個分頁還沒有分析結果，先算一次再按匯出本頁。"
+      :"還沒有分析結果：先在任一分頁算一次，再按匯出。";
     return;
   }
+  var currentId=exportCurrentSecId();
+  var defaultChecked=onlySecId?onlySecId
+    :(found.some(function(x){return x.id===currentId;})?currentId:"");
   barMsg.textContent="";
   var now=new Date();
   var dateText=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate()+" "+
@@ -11356,8 +11590,8 @@ function exportOpenPreview(){
   doc.innerHTML="";
   var head=document.createElement("div");head.className="export-head";
   head.innerHTML='<div class="t"><span class="green">嫻嫻</span><span class="red">算算</span> 分析匯出</div>'+
-    '<div class="d">匯出時間：'+esc(dateText)+'｜共 '+found.length+' 段分析：'+
-    esc(found.map(function(s){return s.label;}).join("、"))+'</div>';
+    '<div class="d" id="export-head-d"></div>';
+  head.querySelector("#export-head-d").setAttribute("data-date",dateText);
   doc.appendChild(head);
   found.forEach(function(s){
     var sec=document.createElement("section");
@@ -11367,27 +11601,39 @@ function exportOpenPreview(){
     sec.appendChild(exportCleanClone($(s.id),s.id));
     doc.appendChild(sec);
   });
-  var foot=document.createElement("p");foot.className="export-foot";
+  var foot=document.createElement("p");foot.className="export-foot";foot.id="export-foot";
   /* 免責聲明只留這一行：有嫻嫻派時把「人合不合看實際相處」併進來 */
   foot.textContent=found.some(function(s){return s.id==="out-mp";})
     ?"以上為傳統命理白話參考，僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。"
     :"以上為傳統命理白話參考，僅供參考；重要決定請聽專業人士意見。";
   doc.appendChild(foot);
-  /* 勾選要匯出的段落，預設全部 */
+  /* 勾選要匯出的段落：預設只勾目前分頁（或本頁匯出的那一段），
+     每個勾選框都標人名，確認沒混到不同人再印 */
+  found.forEach(function(s){
+    var sec=doc.querySelector('[data-sec="'+s.id+'"]');
+    if(sec)sec.style.display=(s.id===defaultChecked)?"":"none";
+  });
   var checks=$("export-checks");checks.innerHTML="";
   found.forEach(function(s){
     var lab=document.createElement("label");
-    var cb=document.createElement("input");cb.type="checkbox";cb.checked=true;
-    cb.setAttribute("data-sec",s.id);cb.setAttribute("aria-label","匯出"+s.label);
+    var cb=document.createElement("input");cb.type="checkbox";
+    cb.checked=(s.id===defaultChecked);
+    cb.setAttribute("data-sec",s.id);
+    cb.setAttribute("aria-label","匯出"+s.label+"（"+exportPersonLabel(s.id)+"）");
     cb.addEventListener("change",function(){
       var sec=doc.querySelector('[data-sec="'+s.id+'"]');
       if(sec)sec.style.display=cb.checked?"":"none";
       exportUpdateCount();
     });
-    lab.appendChild(cb);lab.appendChild(document.createTextNode(s.label));
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(s.label+"（"+exportPersonLabel(s.id)+"）"));
     checks.appendChild(lab);
   });
-  $("export-found").textContent="找到 "+found.length+" 段（精簡版面），勾選要匯出的段落；列印時選「另存為 PDF」。";
+  $("export-found").textContent=onlySecId
+    ?"只匯出本頁這一段（"+found[0].label+"・"+exportPersonLabel(found[0].id)
+      +"），不會混到其他分頁；列印時選「另存為 PDF」。"
+    :"找到 "+found.length+" 段（精簡版面），預設只勾目前分頁；要多印別段再自己勾，"
+      +"勾之前先看人名，別把不同人混在一起。列印時選「另存為 PDF」。";
   $("export-msg").textContent="";
   var pdfBtn=$("export-pdf-btn");pdfBtn.disabled=false;pdfBtn.textContent="列印／存成 PDF";
   var htmlBtn=$("export-html-btn");htmlBtn.disabled=false;htmlBtn.textContent="下載預覽檔（HTML）";
@@ -11402,8 +11648,23 @@ function exportUpdateCount(){
   var boxes=$("export-checks").querySelectorAll("input[type=checkbox]");
   var on=0;boxes.forEach(function(b){if(b.checked)on++;});
   $("export-pdf-btn").disabled=!on;
+  $("export-html-btn").disabled=!on;
+  var ids=exportCheckedIds();
   var fnEl=$("export-filename");
-  if(fnEl)fnEl.textContent=on?"檔名："+exportBaseName(exportCheckedIds())+"（PDF／HTML 共用）":"";
+  if(fnEl)fnEl.textContent=on?"檔名："+exportBaseName(ids)+"（PDF／HTML 共用）":"";
+  /* 預覽標題與頁尾只講勾選的段落，印出來不會寫著沒印的人 */
+  var headD=$("export-head-d");
+  if(headD){
+    var secs=EXPORT_SECTIONS.filter(function(x){return ids.indexOf(x.id)>=0;});
+    headD.textContent="匯出時間："+(headD.getAttribute("data-date")||"")
+      +(secs.length?"｜共 "+secs.length+" 段分析："
+        +secs.map(function(x){return x.label+"（"+exportPersonLabel(x.id)+"）";}).join("、")
+        :"｜尚未勾選段落");
+  }
+  var foot=$("export-foot");
+  if(foot)foot.textContent=ids.indexOf("out-mp")>=0
+    ?"以上為傳統命理白話參考，僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。"
+    :"以上為傳統命理白話參考，僅供參考；重要決定請聽專業人士意見。";
   if(!on)$("export-msg").textContent="至少勾選一段分析才能列印。";
   else if($("export-msg").textContent.indexOf("至少勾選")===0)$("export-msg").textContent="";
 }
@@ -11464,7 +11725,7 @@ function exportCheckedIds(){
   if(boxes.length){
     var ids=[];
     boxes.forEach(function(b){if(b.checked)ids.push(b.getAttribute("data-sec"));});
-    if(ids.length)return ids;
+    return ids;
   }
   return exportFoundSections().map(function(s){return s.id;});
 }
@@ -11706,12 +11967,40 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"&&$("site-info-btn")){
   $("site-info-btn").addEventListener("click",function(){
     openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
-      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有藍色虛線底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。任一分頁分析成功，姓名生辰就自動存進「已算紀錄」（右上角「📋 紀錄」），八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤，不用重填，也不用按存檔；神豬鑑定整組分析自動存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。輸入會自動保留在這台裝置，關掉重開還在。分析算好後，按右上角「🖨️ 匯出 / 存 PDF」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有藍色虛線底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。任一分頁分析成功，姓名生辰就自動存進「已算紀錄」（右上角「📋 紀錄」），八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤，不用重填，也不用按存檔；神豬鑑定整組分析自動存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。輸入會自動保留在這台裝置，關掉重開還在。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
       +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
   });
 }
 if(typeof document!=="undefined"&&$("export-all-btn")){
-  $("export-all-btn").addEventListener("click",exportOpenPreview);
+  $("export-all-btn").addEventListener("click",function(){exportOpenPreview();});
+  /* 每個分頁結果標題列右側一顆「匯出／列印本頁」：結果一算出來就掛上，
+     只匯出該分頁那一段，檔名用該分頁當事人姓名 */
+  function ensureExportPageBtn(sec){
+    var el=$(sec.id);
+    if(!el||(el.textContent||"").trim().length<=10)return;
+    if(el.querySelector(".export-page-btn"))return;
+    var head=el.querySelector("h2,h3.key-h");
+    if(!head)return;
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="export-page-btn export-hide";
+    btn.setAttribute("data-export-sec",sec.id);
+    btn.setAttribute("aria-label","只匯出／列印本頁（"+sec.label+"）");
+    btn.textContent="🖨️ 匯出 / 列印本頁";
+    head.classList.add("has-export-btn");
+    head.appendChild(btn);
+  }
+  EXPORT_SECTIONS.forEach(function(sec){
+    ensureExportPageBtn(sec);
+    var el=$(sec.id);
+    if(el&&window.MutationObserver){
+      new MutationObserver(function(){ensureExportPageBtn(sec);})
+        .observe(el,{childList:true,subtree:true});
+    }
+  });
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest&&e.target.closest("[data-export-sec]");
+    if(btn)exportOpenPreview(btn.getAttribute("data-export-sec"));
+  });
   $("export-close-btn").addEventListener("click",exportClosePreview);
   $("export-pdf-btn").addEventListener("click",exportPrintPDF);
   $("export-html-btn").addEventListener("click",exportDownloadHTML);
@@ -11811,7 +12100,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone95</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone96</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
