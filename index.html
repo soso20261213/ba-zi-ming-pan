@@ -115,12 +115,14 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{background:#fdf0da;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.93em}
 .chip b{color:#a63d17}
-.term{background:none;border:0;border-bottom:1.5px dashed #2f6f9f;color:inherit;font:inherit;padding:2px 1px;cursor:pointer;min-height:2rem}
-.term-xing{border-bottom:1.5px dashed #c23b22;padding:0 1px;min-height:0;font-weight:inherit}
-/* 內文術語自動標記：柔和藍色虛線底線（降噪，不用粗重咖啡實線），點了跳一句白話說明，關閉回原文 */
-.term-auto{background:none;border:0;border-bottom:1.5px dashed #2f6f9f;color:inherit;font:inherit;padding:0 1px;cursor:pointer;min-height:0}
+.term{background:none;border:0;border-bottom:none;color:#1d5d8f;font:inherit;font-weight:600;padding:2px 1px;cursor:pointer;min-height:2rem}
+.term-xing{border-bottom:none;color:#b83a26;padding:0 1px;min-height:0;font-weight:700;cursor:pointer}
+/* 內文術語自動標記：只換藍色字、不加底線，點了跳一句白話說明，關閉回原文 */
+.term-auto{background:none;border:0;border-bottom:none;color:#1d5d8f;font:inherit;font-weight:600;padding:0 1px;cursor:pointer;min-height:0}
+.term:hover,.term-auto:hover,.term:focus-visible,.term-auto:focus-visible{color:#0f3f66}
+.term-xing:hover,.term-xing:focus-visible{color:#8f2a1a}
 .term-auto:focus-visible,.term:focus-visible{outline:2px solid #2f6f9f;outline-offset:1px}
-.mp-badge .term-auto{border-bottom-color:rgba(255,255,255,.92)}
+.mp-badge .term,.mp-badge .term-auto{border-bottom:none;color:#fff}
 .zwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
 .zwcell{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:6px;min-height:158px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;width:100%;overflow-wrap:anywhere}
 .zwcell .pn{font-weight:900;color:#a63d17;font-size:.95em;line-height:1.3}
@@ -279,10 +281,10 @@ tr.nm-main td{background:#fbe3c2}
 .nm-top12-contrast>.nm-top12-reason{grid-column:2;grid-row:4/span 3;align-self:start}
 .nm-top12-contrast>.nm-top12-cta{grid-column:1/-1;text-align:center;margin:0 -20px}
 }
-/* 紫微分項三層卡片：底子摘要條／生剋對照小卡／加分與調和白話框；術語底線調淡、只標第一次 */
+/* 紫微分項三層卡片：底子摘要條／生剋對照小卡／加分與調和白話框；術語只換字色、重複詞只標第一次（生剋詞每次可點） */
 .nm-zw{display:flex;flex-direction:column;gap:12px;margin:10px 0 4px}
-.nm-zw .term-auto{border-bottom:1px dashed rgba(47,111,159,.30)}
-.nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom-color:rgba(47,111,159,.9)}
+.nm-zw .term-auto{border-bottom:none;color:#1d5d8f}
+.nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom:none;color:#0f3f66}
 .nm-zw-sum{display:flex;flex-wrap:wrap;gap:8px}
 .nm-zw-chip{flex:1 1 140px;min-width:0;border-radius:14px;padding:8px 13px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-zw-chip .k{display:block;font-size:.78em;font-weight:800;letter-spacing:.05em}
@@ -329,6 +331,64 @@ tr.nm-main td{background:#fbe3c2}
 .nm-renrel-wx .arrow{color:#b3541e;font-weight:900}
 .nm-renrel-card .s{line-height:1.65;color:#333}
 .nm-zw-rel.rel-wosheng{background:#d7e9f5;color:#1d4e6b}
+/* 生剋關係膠囊可點：點開白話說明對話框，關閉回原位；ⓘ 是小提示，列印不印 */
+button.nm-zw-rel{border:0;cursor:pointer;font:inherit;min-height:2rem;display:inline-flex;align-items:center;gap:3px}
+button.nm-zw-rel:hover{filter:brightness(1.07)}
+button.nm-zw-rel:focus-visible{outline:2px solid #2f6f9f;outline-offset:2px}
+.nm-rel-info{font-size:.8em;opacity:.85;font-weight:700}
+@media print{.nm-rel-info{display:none}}
+/* 實務派綜合報告卡片化：四格重點小卡＋色塊提示條／名一・名二小卡／最需要注意框＋建議條列 */
+.nm-rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
+.nm-rpt-card{background:#fff;border:1px solid #e3d5bd;border-radius:16px;padding:11px 13px;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-rpt-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.nm-rpt-head .g{font-weight:900;color:#4a3520;font-size:1.05em}
+.nm-rpt-head .num{color:#8f3410;font-weight:800}
+.nm-rpt-head .luck,.nm-rpt-head .nm-judge{margin-left:auto}
+.nm-rpt-meta{color:#7a5a33;font-size:.9em;font-weight:700;margin:3px 0}
+.nm-rpt-card .body{color:#333333}
+.nm-rpt-bars{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+.nm-rpt-bar{border-radius:14px;padding:9px 13px;line-height:1.7;color:#333333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-rpt-bar .lab{font-weight:900;margin-right:6px}
+.nm-rpt-bar.b-all{background:#fdf0da;border:1px solid #eccfa0}.nm-rpt-bar.b-all .lab{color:#8f3410}
+.nm-rpt-bar.b-good{background:#eef7ec;border:1px solid #bcd8b4}.nm-rpt-bar.b-good .lab{color:#1e6b34}
+.nm-rpt-bar.b-warn{background:#fdf1e7;border:1px solid #ecc9a8}.nm-rpt-bar.b-warn .lab{color:#b3541e}
+.nm-rpt-bar.b-blue{background:#eef4fb;border:1px solid #b9d2ea}.nm-rpt-bar.b-blue .lab{color:#2f6f9f}
+.nm-rpt-bar.b-purple{background:#f3eefb;border:1px solid #d3c4ec}.nm-rpt-bar.b-purple .lab{color:#6a4a9e}
+.nm-rpt-bar .nm-zw-rel{padding:1px 12px;font-size:.9em;min-height:1.7rem;vertical-align:middle}
+.nm-rpt-bar .rel-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 4px;font-weight:800;color:#4a3520}
+.nm-rpt-char-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
+@media(max-width:700px){.nm-rpt-char-grid{grid-template-columns:1fr}.nm-rpt-grid{gap:8px}.nm-rpt-card{padding:9px 10px}}
+.nm-rpt-char{background:#fff;border:1px solid #e3d5bd;border-radius:16px;padding:11px 13px;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-rpt-char .age{color:#8a7a63;font-size:.9em;font-weight:700;margin:2px 0 4px}
+.nm-rpt-char p{margin:.35em 0}
+.nm-root-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.nm-root-chip{border-radius:999px;padding:2px 12px;font-weight:800;font-size:.92em;background:#fdf0da;border:1px solid #e6cda6;color:#7a4a21;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-root-chip.yi{background:#e3f0e0;border-color:#7fae7a;color:#245c2a}
+.nm-root-chip.ji{background:#fdeadd;border-color:#e0a06a;color:#9c3410}
+.nm-judge{border-radius:999px;padding:2px 12px;font-weight:900;font-size:.9em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-judge.judge-good{background:#1e6b34;color:#fff}.nm-judge.judge-bad{background:#b83a26;color:#fff}
+.nm-judge.judge-mid{background:#f2c14e;color:#5c3d05}.nm-judge.judge-none{background:#eeeeee;color:#666666}
+.nm-rpt-warn{background:#fdeadd;border:2px solid #e0a06a;border-radius:16px;padding:12px 15px;line-height:1.75;color:#5c2a10;margin:8px 0 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-rpt-warn .lab{font-weight:900;color:#b83a26;font-size:1.05em}
+.nm-rpt-advice{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nm-rpt-advice li{background:#fff;border:1px solid #e3d5bd;border-radius:14px;padding:9px 13px 9px 34px;position:relative;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-rpt-advice li::before{content:"○";position:absolute;left:12px;color:#b83a26;font-weight:900}
+.nm-rpt-advice b{color:#8f3410}
+/* 五格短解橫向小卡：左格名・數理・吉凶徽章，右白話短解＋淡灰算式 */
+.nm-short-list{display:flex;flex-direction:column;gap:9px;margin:8px 0}
+.nm-short-card{display:grid;grid-template-columns:112px 1fr;background:#fffdf6;border:1px solid #e3d5bd;border-radius:16px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-short-left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;background:#fdf0da;border-right:1px dashed #e0c491;text-align:center}
+.nm-short-left .g{font-weight:900;color:#4a3520;font-size:1.05em}
+.nm-short-left .num{font-weight:800;color:#8f3410;line-height:1.4}
+.nm-short-left .num small{display:block;color:#8a7a63;font-weight:700}
+.nm-short-right{padding:10px 14px;line-height:1.7;color:#333333;min-width:0}
+.nm-short-right .basis2{display:block;color:#999999;font-size:.86em;margin-top:3px}
+@media(max-width:560px){.nm-short-card{grid-template-columns:92px 1fr}.nm-short-right{padding:9px 11px}}
+/* 剖析說明與依據條列卡 */
+.nm-analysis-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.nm-analysis-list li{background:#fffdf6;border:1px solid #ead9bd;border-radius:14px;padding:10px 14px;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-analysis-list .lead{display:block;font-weight:900;color:#8f3410;margin-bottom:2px}
+@media print{.nm-rpt-card,.nm-rpt-char,.nm-short-card,.nm-rpt-bar,.nm-rpt-warn,.nm-analysis-list li{break-inside:avoid}}
 @media(max-width:560px){.nm-top12-current-badge{padding:4px 12px;font-size:.85em}.nm-top12-rank-contrast{padding:4px 13px;font-size:.92em}}
 @media(min-width:900px){.nm-top12-wx{font-size:1.04em;gap:5px}.nm-top12-sur{font-size:.88em}.nm-top12-cells{font-size:.83em}.nm-top12-cell{padding:10px 7px}.nm-top12-cell .luck{padding:1px 7px}.nm-top12-tag{font-size:.86em;padding:4px 13px}}
 @media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}.nm-top12-card{padding:18px 15px 14px}.nm-top12-cta{margin:auto -15px 0;padding:12px 15px 2px}.nm-top12-cell{padding:9px 6px;gap:2px}.nm-top12-cells{font-size:.81em}.nm-top12-cell .luck{padding:1px 6px}.nm-top12-wx{font-size:1.14em}.nm-top12-tag{padding:4px 12px;font-size:.86em}.nm-top12-rank{padding:4px 15px;font-size:1em}.nm-top12-strokes{padding:4px 11px;font-size:.82em}}
@@ -521,9 +581,9 @@ tr.nm-main td{background:#fbe3c2}
 .mp-rank .pname{color:#1e6b34!important;font-weight:900}
 .mp-rank .pname *{color:inherit!important;font-weight:inherit}
 .mp-rank .note{color:#2b2118}
-.mp-rank .term,.mp-rank .term-auto{color:inherit;border-bottom-color:rgba(47,111,159,.65)}
+.mp-rank .term,.mp-rank .term-auto{border-bottom:none;color:#1d5d8f}
 .mp-rank .mp-badge,.mp-rank .mp-badge.shengwo,.mp-rank .mp-badge.tong,.mp-rank .mp-badge.wosheng,.mp-rank .mp-badge.woke,.mp-rank .mp-badge.kewo{background:#1e6b34;color:#fff;border:1px solid #1e6b34;padding:1px 12px;font-size:.92em;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.85)}
+.mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{border-bottom:none;color:#fff}
 .mp-rank-score{font-weight:900;color:#b83a26;white-space:nowrap}
 /* 隊友編號：照既有判定（合得來／比和默契／整體順／配合度高）標在名字前，匯出照印；
    金黃底深褐字，跟深綠判定徽章一眼分開 */
@@ -768,7 +828,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-badge.b-day{background:#b83a26}.hp-badge.b-xi{background:#35703a}.hp-badge.b-ji{background:#c2511f}
 .hp-badge.b-branch{background:#a66a1f}.hp-badge.b-ss{background:#7a4a8c}.hp-badge.b-palace{background:#b04a6a}
 .hp-badge.b-dayun{background:#2f6f9f}.hp-badge.b-other{background:#8a5a2b}
-.hp-badge .term-auto,.hp-tag.fix .term-auto,.hp-mode-type .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.hp-badge .term-auto,.hp-tag.fix .term-auto,.hp-mode-type .term-auto{border-bottom:none;color:#fff}
 .hp-item-lead{font-size:1.06em;font-weight:900;color:#5d3410;margin:.1em 0 .3em;line-height:1.65}
 .hp-item p{margin:.35em 0}
 .hp-item .hp-concl{font-weight:900;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:10px;padding:7px 12px}
@@ -809,7 +869,7 @@ details.lunshu.sec-purple>summary .lunshu-hint{color:#eadff7}
 .card button.fold-h2.sec-blue .fold-hint,.card button.fold-h2.sec-green .fold-hint{color:#e3f2fd}
 .card h2.sec-blue{background:#2f6f9f;border-color:#2f6f9f;color:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .card h2.sec-purple{background:#6c4a8c;border-color:#6c4a8c;color:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.card h2.sec-blue .term,.card h2.sec-blue .term-auto,.card h2.sec-purple .term,.card h2.sec-purple .term-auto{color:#ffffff;border-bottom-color:rgba(255,255,255,.9)}
+.card h2.sec-blue .term,.card h2.sec-blue .term-auto,.card h2.sec-purple .term,.card h2.sec-purple .term-auto{border-bottom:none;color:#fff}
 .card h3.sec-blue{background:#e2edf6;border-color:#a9c9de;color:#1d4e6e}
 .ss-box.sec-blue{border-color:#2f6f9f}
 .ss-box.sec-blue .ss-title,.ss-box.sec-blue button.ss-title{background:#2f6f9f}
@@ -831,7 +891,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-badge.ss-bg-比劫{background:#2f6f9f}.bz-badge.ss-bg-食傷{background:#35703a}
 .bz-badge.ss-bg-財{background:#a86a12}.bz-badge.ss-bg-官殺{background:#b83a26}.bz-badge.ss-bg-印{background:#7a4a8c}
 .bz-tag.t0{background:#b83a26}.bz-tag.t1{background:#2f6f9f}.bz-tag.t2{background:#2e7d32}.bz-tag.t3{background:#6c4a8c}
-.bz-badge .term-auto,.bz-tag .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.bz-badge .term-auto,.bz-tag .term-auto{border-bottom:none;color:#fff}
 .bz-lv{display:inline-block;border-radius:999px;padding:0 11px;font-weight:800;font-size:.88em;line-height:1.6;border:1.5px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bz-lv.lv-wang{background:#fdeadd;border-color:#e0a06a;color:#9c3410}
 .bz-lv.lv-you{background:#e3f0e0;border-color:#7fae7a;color:#245c2a}
@@ -858,7 +918,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-chip.bad{background:#fdeadd;border:1.5px solid #e0a06a;color:#9c3410}
 .zw-chip.ji{background:#fbe3d8;border:1.5px solid #d98a6a;color:#8f1d10}
 .zw-chip.blue{background:#2f6f9f;border:1.5px solid #2f6f9f;color:#fff}
-.zw-chip.blue .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.zw-chip.blue .term-auto{border-bottom:none;color:#fff}
 .zw-chip.void{background:#efe9f5;border:1.5px solid #b39ddb;color:#4a3570}
 .zw-ov-note{color:#555555;font-weight:700}
 .zw-impact-list{display:grid;gap:7px;margin-top:8px}
@@ -868,7 +928,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-cat.c-all{background:#2f6f9f}.zw-cat.c-money{background:#a86a12}.zw-cat.c-love{background:#b04a6a}
 .zw-cat.c-work{background:#6c4a8c}.zw-cat.c-health{background:#2e7d32}.zw-cat.c-warn{background:#c2511f}
 .zw-cat.c-sihua{background:#35703a}.zw-cat.c-now{background:#1d4e6e}
-.zw-cat .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.zw-cat .term-auto{border-bottom:none;color:#fff}
 /* 八字／四字「影響與注意事項」：比照紫微白底分類小卡，內文深炭黑高對比 */
 .zw-cat.c-brick{background:#b83a26}
 .mp-impact.bz-impact{background:#fdf6e9}
@@ -1004,6 +1064,14 @@ details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top) .btn2[data-close]
 #export-back{position:fixed;inset:0;z-index:70;background:#faf1e0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #export-back[hidden]{display:none}
 /* 匯出工具欄精簡一小列、不框住鎖定：捲動預覽時跟著捲走，不佔版面（2026-12-18 朱朱小米定） */
+/* 全站術語連結：只換字色、不要任何底線（虛線實線都拿掉），點了跳白話說明、關閉回原文 */
+.term,.term-auto{border-bottom:none;color:#1d5d8f;font-weight:600;cursor:pointer}
+.term:hover,.term-auto:hover,.term:focus-visible,.term-auto:focus-visible{color:#0f3f66}
+.term-xing{border-bottom:none;color:#b83a26;font-weight:700;cursor:pointer}
+.term-xing:hover,.term-xing:focus-visible{color:#8f2a1a}
+.nm-zw .term-auto{border-bottom:none;color:#1d5d8f}
+.nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom:none;color:#0f3f66}
+.mp-badge .term,.mp-badge .term-auto,.hp-badge .term-auto,.hp-tag.fix .term-auto,.hp-mode-type .term-auto,.bz-badge .term-auto,.bz-tag .term-auto,.zw-cat .term-auto,.zw-chip.blue .term-auto,.card h2.sec-blue .term,.card h2.sec-blue .term-auto,.card h2.sec-purple .term,.card h2.sec-purple .term-auto,.mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{border-bottom:none;color:#fff}
 .export-toolbar{background:transparent;border-bottom:1px solid var(--line);padding:8px 14px 6px}
 .export-toolbar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .export-toolbar h2{margin:0;color:#a63d17;font-size:1rem}
@@ -3538,13 +3606,15 @@ var GLOSSARY={
 "印星":"正印與偏印的合稱：學習、靠山與滋養。",
 "五行":"木、火、土、金、水五種力量，互相生、互相剋。",
 "生剋":"五行互相幫助（生）或互相制衡（剋）的關係。",
-"相生":"一個幫另一個長大：木生火、火生土、土生金、金生水、水生木。",
-"相剋":"一個管住另一個：木剋土、土剋水、水剋火、火剋金、金剋木。",
-"我生":"我付出照顧對方，身份不同意思不同：我生子女是陪教付出，我生父母、公婆、岳父母是反哺照顧，我生親戚、夫妻、朋友是照顧收尾、久了易不平衡，我生員工是栽培。",
-"我剋":"我佔上風，身份不同意思不同：我剋子女、員工是合理管教、管得住；我剋父母、公婆、岳父母是以下犯上、壓到他們；我剋弟弟妹妹是長兄長姊管得住，我剋哥哥姐姐是弟妹頂撞；我剋親戚、夫妻、朋友、同事沒有誰管誰的道理，是強勢壓人、對方心裡不服。",
-"生我":"對方付出幫我，身份不同意思不同：父母、公婆、岳父母生我是疼愛護佑、靠山；子女生我是貼心孝順、回報；親戚、夫妻、朋友生我是挺你；員工生我是得力幫手。",
-"剋我":"對方佔上風，身份不同意思不同：父母、公婆、岳父母剋我是長輩管教、權威，講話有份量；子女、員工剋我是不服管、容易頂撞；弟弟妹妹剋我是有主見、偶爾頂嘴，哥哥姐姐剋我是兄姊威嚴；親戚、夫妻、朋友、同事剋我是強勢摩擦、互不相讓。",
-"比和":"兩邊同一種五行，身份不同意思不同：上對下是亦師亦友（像朋友但少一點威嚴、管教易僵持），平對平是默契十足（好懂彼此但硬碰硬誰也不讓），下對上是平起平坐（對父母公婆岳父母自信、不畏懼，互動像朋友、偶爾不夠客氣）。",
+"相生":"能量流通、互相滋養，順暢加分：木生火、火生土、土生金、金生水、水生木。例：水生木，水滋養木長大。",
+"相剋":"能量互相磨合牽制，需設界線或後天調和：木剋土、土剋水、水剋火、火剋金、金剋木。例：木剋土，木壓住土。",
+"生我":"對方滋養自己，代表順暢助力、有人挺。例：對方屬水、自己屬木，水生木，就是生我。身份不同意思不同：父母、公婆、岳父母生我是疼愛護佑、靠山；子女生我是貼心孝順、回報；親戚、夫妻、朋友生我是挺你；員工生我是得力幫手。",
+"我生":"自己去生對方，代表主動付出、消耗心力照顧對方。例：自己屬木、對方屬火，木生火，就是我生。身份不同意思不同：我生子女是陪教付出，我生父母、公婆、岳父母是反哺照顧，我生親戚、夫妻、朋友是照顧收尾、久了易不平衡，我生員工是栽培。",
+"被生":"受底子或對方滋養托舉，有靠山、好發揮。例：底子屬水、名字屬木，水生木，名字就是被生，底子托著名字走。",
+"比和":"五行相同，氣場一致、默契順暢。例：兩邊都屬木，就是比和。身份不同意思不同：上對下是亦師亦友（像朋友但少一點威嚴、管教易僵持），平對平是默契十足（好懂彼此但硬碰硬誰也不讓），下對上是平起平坐（對父母公婆岳父母自信、不畏懼，互動像朋友、偶爾不夠客氣）。",
+"我剋":"自己主導壓制對方，代表管得住，但容易變單向操心付出。例：自己屬木、對方屬土，木剋土，就是我剋。身份不同意思不同：我剋子女、員工是合理管教、管得住；我剋父母、公婆、岳父母是以下犯上、壓到他們；我剋弟弟妹妹是長兄長姊管得住，我剋哥哥姐姐是弟妹頂撞；我剋親戚、夫妻、朋友、同事沒有誰管誰的道理，是強勢壓人、對方心裡不服。",
+"剋我":"對方來壓制自己，代表外在壓力大、容易被推著走。例：對方屬金、自己屬木，金剋木，就是剋我。身份不同意思不同：父母、公婆、岳父母剋我是長輩管教、權威，講話有份量；子女、員工剋我是不服管、容易頂撞；弟弟妹妹剋我是有主見、偶爾頂嘴，哥哥姐姐剋我是兄姊威嚴；親戚、夫妻、朋友、同事剋我是強勢摩擦、互不相讓。",
+"被剋":"受底子或環境壓制，想法較難施展、需後天調和。例：底子屬金、名字屬木，金剋木，名字就是被剋，特質容易被壓住，要慢慢養出來。",
 "通關":"兩邊僵住時，找一個中間的五行來牽線，讓力量流通。",
 "制化":"剋得恰到好處：管束反而成就對方，不是壓垮。",
 "相乘":"剋得太過：強的一邊把弱的一邊壓到受傷。",
@@ -4017,7 +4087,7 @@ document.addEventListener("click",function(e){
     +(tailBody||'<p class="modal-text" data-no-term="1">'+esc(text)+'</p>')
     +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',t,title);
 });
-/* 全站術語自動標記：內文裡的術語每一處都加藍色虛線底線，點了跳一句白話說明。
+/* 全站術語自動標記：內文裡的術語每一處都換藍色字（不加底線），點了跳一句白話說明。
    按鈕、連結、收合標題、表單欄位、人名不標（那些本身可點或不是術語）；
    太陽／天空／格局／人格等日常詞加守門，只在命理脈絡才標。 */
 var TERM_AUTO_SKIP={"天才":1,"天使":1};
@@ -5392,7 +5462,7 @@ function renderBazi(c,inp,keepXi){
   html+="</div>";
   /* 命理結構解說：只講格局、喜用生活運用、十神重點、空亡明細，不重講白話解讀與大運區 */
   html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-blue" aria-expanded="false" data-hint-closed="點開看結構 ▾" data-hint-open="點一下收合 ▴">命理結構解說 <span class="fold-hint">點開看結構 ▾</span></button>';
-  html+='<p class="note">只講結構：月令格局、喜用與忌神怎麼用在生活、十神重點、空亡落哪柱與大運流年明細。性格、事業、財運、感情、健康在下方白話解讀。<span class="op-hint">有藍色虛線底線的術語，每一處都能點開看一句白話。</span></p>';
+  html+='<p class="note">只講結構：月令格局、喜用與忌神怎麼用在生活、十神重點、空亡落哪柱與大運流年明細。性格、事業、財運、感情、健康在下方白話解讀。<span class="op-hint">藍色字的術語，每一處都能點開看一句白話。</span></p>';
   html+='<div class="fold-body" hidden><div class="bz-lunshu-cards">'+lunshuCardsHTML(buildLunshu(c))+"</div>"
     +'<button class="btn2" type="button" data-fold-close="1">收合命理結構解說</button></div>';
   html+='<p class="note">結構解說是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
@@ -6836,6 +6906,13 @@ if(r==="被生")return {key:"wosheng",label:"我生",cls:"rel-wosheng",tier:1};
 if(r==="相剋")return {key:"kewo",label:"剋我",cls:"rel-ke",tier:0};
 return {key:"woke",label:"我剋",cls:"rel-beike",tier:0};
 }
+/* 生剋關係膠囊按鈕：點了跳全站說明對話框（.zw-modal-back）看白話解釋，關閉回原位 */
+function nmRelBtn(label,cls){
+if(!label)return '<span class="nm-zw-rel rel-none">五行未定</span>';
+return '<button type="button" class="nm-zw-rel '+(cls||"rel-none")+'" data-term="'+esc(label)
++'" aria-label="點開看'+esc(label)+'說明" title="點開看說明">'+esc(label)
++'<span class="nm-rel-info" aria-hidden="true">ⓘ</span></button>';
+}
 function nmRenRelShort(x,ren,role){
 var k=nmRenRel(x,ren).key;
 if(k==="shengwo")return x.name+"生人格，"+role+"有助力";
@@ -7155,14 +7232,28 @@ function nmPouxingHTML(res,nameIdx){
 
 function nmGridsShortHTML(res){
   if(!res.grids)return '<p class="note">筆畫填好後，這裡會顯示五格短解。</p>';
-  var items=res.grids.map(function(g){
-      if(g.name==="天格")return {t:"天格 "+g.value+"：只列出、不另外算分（祖上、由姓氏筆畫決定，不能改；數字供算外格，三才配置在綜合報告解說）。",b:"算式 "+g.formula};
-      return {t:g.name+" "+nmNumLabel(g)+"（"+g.wx+"，"+g.luck.label+"）："+g.text+"（"+g.role+"）",b:"算式 "+g.formula};
-    });
+  var cards=res.grids.map(function(g){
+    var isTian=g.name==="天格";
+    var badge=isTian?'<span class="nm-judge judge-none">只列不算分</span>'
+      :'<span class="luck '+nmLuckClass(g.luck.label)+'">'+esc(g.luck.label)+"</span>";
+    var body=isTian
+      ?"只列出、不另外算分（祖上、由姓氏筆畫決定，不能改；數字供算外格，三才配置在綜合報告解說）。"
+      :esc(g.text)+"（"+esc(g.role)+"）";
+    return '<div class="nm-short-card"><div class="nm-short-left">'
+      +'<span class="g">'+esc(g.name)+'</span>'
+      +'<span class="num">'+g.value+'數<small>「'+esc(g.numName)+"」"+(g.value>81?"減80查"+g.luck.n+"數":"")+"</small></span>"
+      +badge+"</div>"
+      +'<div class="nm-short-right">'+body
+      +'<span class="basis2">算式 '+esc(g.formula)+"・五行"+wxSpan(g.wx,g.wx)+"</span></div></div>";
+  }).join("");
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
-  if(sw)items.push({t:(sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"）：優點："+sw.good+"。缺點："+sw.bad+"。"+sw.judge+"。"+sw.fix+"。（天格只列不參與，只看人格、地格、外格、總格；嫻嫻派名字本身也照這個優缺點核算）",
-    b:"四格五行分布："+res.grids.slice(1).map(function(g){return g.name+g.wx;}).join("、")});
-  return "<h3>五格白話短解</h3>"+numbered(items);
+  var sameBar=sw?'<div class="nm-rpt-bar b-purple"><span class="lab">'
+    +(sw.count===4?"四格全同五行":"三格同五行")+"</span>"
+    +esc(sw.names+"同屬"+sw.wx)+"：優點是"+esc(sw.good)+"；缺點是"+esc(sw.bad)+"。"+esc(sw.judge)+"。"+esc(sw.fix)
+    +"。（天格只列不參與，只看人格、地格、外格、總格；嫻嫻派名字本身也照這個優缺點核算）"
+    +'<span class="basis2" style="display:block;color:#999999;font-size:.86em">四格五行分布：'
+    +esc(res.grids.slice(1).map(function(g){return g.name+g.wx;}).join("、"))+"</span></div>":"";
+  return "<h3>五格白話短解</h3>"+'<div class="nm-short-list">'+cards+"</div>"+sameBar;
 }
 /* 五格五行生剋對照卡：天、地、外、總四格分別對人格，一句白話生活影響（天格只解說、不另外算分） */
 var NM_RENREL_TEXT={
@@ -7195,7 +7286,7 @@ var cards=defs.map(function(d){
 var rel=nmRenRel(d.g,ren);
 return '<div class="nm-renrel-card"><div class="nm-renrel-head"><span class="t">'+d.g.name+" ↔ 人格</span>"
 +'<span class="role">'+d.role+"</span>"
-+'<span class="nm-zw-rel '+rel.cls+'">'+rel.label+"</span></div>"
++nmRelBtn(rel.label,rel.cls)+"</div>"
 +'<div class="nm-renrel-wx">'+d.g.name+d.g.value+"【"+wxSpan(d.g.wx,d.g.wx)+"】"
 +'<span class="arrow">↔</span>人格'+ren.value+"【"+wxSpan(ren.wx,ren.wx)+"】</div>"
 +'<div class="s">'+esc(NM_RENREL_TEXT[d.g.name][rel.key])+"</div></div>";
@@ -7281,65 +7372,72 @@ function nmBaziVerdictHTML(res,ctx){
   else if(pts<0){word="凶大於吉";color="#4c5b4e";}
   else if(bu.length&&chong.length){word="吉凶參半";color="#a86a12";}
   else{word="平平";color="#7d6444";}
-  var p="";
+  /* 剖析說明拆 4 點條列卡：喜用對照／用字五行拆解／補字順序／生活心態，關鍵五行與結論加粗標色 */
+  function wxB(w){return '<b style="color:'+(WX_COLOR[w]||"#8f3410")+'">'+esc(w)+"</b>";}
+  function wxListB(arr){return arr.map(wxB).join("、");}
+  var items=[];
+  var p1="";
   if(ctx.xiManual){
-    p+="依你手動設定的喜用五行：喜"+xi.join("、")+(ji.length?"、忌"+ji.join("、"):"、無明顯忌神")
-      +(xi.length>1?"，其中以"+first+"為先":"")
-      +"。手動設定優先於自動制定，你選的方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」只作提醒，剖析照手動喜用算。";
+    p1="依你手動設定的喜用五行：喜"+wxListB(xi)+(ji.length?"、忌"+wxListB(ji):"、無明顯忌神")
+      +(xi.length>1?"，其中以"+wxB(first)+"為先":"")
+      +"。手動設定優先於自動制定，你選的方向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))+"」只作提醒，剖析照手動喜用算。";
   }else if(ctx.bazi){
-    p+="你的八字喜用神是"+ctx.xiWx.join("、")+((ctx.jiWx||[]).length?"、忌"+ctx.jiWx.join("、"):"、無明顯忌神")+"（固定不動，僅供對照）"
-      +"；姓名學可以依目的取捨，你選的方向是「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」，依這個方向制定的姓名取向喜用是"+xi.join("、")
-      +(xi.length>1?"，其中以"+first+"為首選★":"")+"，以下剖析以姓名取向喜用為準。"
+    p1="你的八字喜用神是"+wxListB(ctx.xiWx)+((ctx.jiWx||[]).length?"、忌"+wxListB(ctx.jiWx):"、無明顯忌神")+"（固定不動，僅供對照）"
+      +"；姓名學可以依目的取捨，你選的方向是「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))+"」，依這個方向制定的姓名取向喜用是"+wxListB(xi)
+      +(xi.length>1?"，其中以"+wxB(first)+"為首選★":"")+"，以下剖析以姓名取向喜用為準。"
       +(ctx.bazi.xiDetail&&ctx.bazi.xiDetail.lowConfidence
         ?"本站八字喜用神這次判定信心較低（喜用需人工確認）；若你記得別的版本，可在上方按鈕修正，剖析會即時重算。":"");
   }else{
-    p+="你點選的喜用五行是"+xi.join("、")+(ji.length?"、忌"+ji.join("、"):"、無明顯忌神")
-      +(xi.length>1?"，其中以"+first+"為先":"")
-      +"。還沒填生辰，方向「"+purposeLabel(ctx.purpose||"圓滿均衡")+"」無法依命盤細分，先照點選喜用剖析；填生辰後會依方向重新制定姓名取向喜用。";
+    p1="你點選的喜用五行是"+wxListB(xi)+(ji.length?"、忌"+wxListB(ji):"、無明顯忌神")
+      +(xi.length>1?"，其中以"+wxB(first)+"為先":"")
+      +"。還沒填生辰，方向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))+"」無法依命盤細分，先照點選喜用剖析；填生辰後會依方向重新制定姓名取向喜用。";
   }
-  if(px&&px.warn)p+=px.warn;
-  p+="名字用字的五行組合是「"+combo+"」";
+  if(px&&px.warn)p1+=esc(px.warn);
+  items.push({lead:"八字與姓名喜用對照",body:p1});
   var parts=[];
-  if(bu.length)parts.push(uniqList(bu.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，正好補到姓名取向喜用");
-  if(chong.length)parts.push(uniqList(chong.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，落在忌的五行");
-  if(neutral.length)parts.push(uniqList(neutral.map(function(x){return x.ch+"屬"+x.wx;})).join("、")+"，不補喜也不沖忌，算中性");
-  p+="："+(parts.length?parts.join("；"):"名字用字五行還沒定，先看五格與字義")+"。";
-  if(bu.some(function(x){return x.wx===first;}))p+="其中補到首選五行"+first+"，加分更明顯。";
-  if(word==="大吉"){
-    p+="名字用字全部補到姓名取向喜用，傳統上認為是很好的助力。";
-  }else if(bu.length&&chong.length){
-    p+="有喜也有忌，代表這個名字同時帶著助力與牽絆：補喜的部分推你一把，帶忌的部分提醒你多留意，"
-      +"兩邊拉扯之下，結果更看自己怎麼用力。";
-  }else if(bu.length){
-    p+="名字五行往你選的方向補，傳統上認為是加分的助力。";
-  }else if(chong.length){
-    p+="名字五行多落在忌的方向，傳統上認為比較費力；但這是民俗參考，不是定論，"
-      +"名字叫了多年、自己和家裡人喜歡，份量比五行重。";
-  }else{
-    p+="名字五行和命局喜忌沒有直接關係，好壞主要看字義、讀音和你自己的喜歡。";
-  }
+  if(bu.length)parts.push(esc(uniqList(bu.map(function(x){return x.ch+"屬"+x.wx;})).join("、"))+"，正好補到姓名取向喜用");
+  if(chong.length)parts.push(esc(uniqList(chong.map(function(x){return x.ch+"屬"+x.wx;})).join("、"))+"，落在忌的五行");
+  if(neutral.length)parts.push(esc(uniqList(neutral.map(function(x){return x.ch+"屬"+x.wx;})).join("、"))+"，不補喜也不沖忌，算中性");
+  var p2="名字用字的五行組合是「<b>"+esc(combo)+"</b>」："
+    +(parts.length?parts.join("；"):"名字用字五行還沒定，先看五格與字義")+"。";
+  if(bu.some(function(x){return x.wx===first;}))p2+="其中補到首選五行"+wxB(first)+"，加分更明顯。";
+  if(word==="大吉")p2+="名字用字全部補到姓名取向喜用，傳統上認為是很好的助力。";
+  else if(bu.length&&chong.length)p2+="有喜也有忌，代表這個名字同時帶著助力與牽絆：補喜的部分推你一把，帶忌的部分提醒你多留意，兩邊拉扯之下，結果更看自己怎麼用力。";
+  else if(bu.length)p2+="名字五行往你選的方向補，傳統上認為是加分的助力。";
+  else if(chong.length)p2+="名字五行多落在忌的方向，傳統上認為比較費力；但這是民俗參考，不是定論，名字叫了多年、自己和家裡人喜歡，份量比五行重。";
+  else p2+="名字五行和命局喜忌沒有直接關係，好壞主要看字義、讀音和你自己的喜歡。";
+  p2+='結論是<b style="color:'+color+'">「'+esc(word)+"」</b>。";
   if(px&&px.purpose==="出名"&&res.grids){
-    p+="出名取向也看五格：你這組人格"+res.grids[1].value+"（"+res.grids[1].luck.label+"）、總格"+res.grids[4].value+"（"+res.grids[4].luck.label+"）"
+    p2+="出名取向也看五格：你這組人格"+res.grids[1].value+"（"+esc(res.grids[1].luck.label)+"）、總格"+res.grids[4].value+"（"+esc(res.grids[4].luck.label)+"）"
       +((res.grids[1].luck.pts===2&&res.grids[4].luck.pts===2)?"，人格總格都是吉數，對名氣發展是加分。"
         :"，人格總格若能落在吉數（大吉／吉）對名氣較有幫助，取筆畫可參考下方吉祥筆畫組合。");
   }
   if(px&&px.purpose==="人緣"&&res.grids){
-    p+="人緣取向也看五格：你這組人格"+res.grids[1].value+"（"+res.grids[1].luck.label+"）、外格"+res.grids[3].value+"（"+res.grids[3].luck.label+"）"
+    p2+="人緣取向也看五格：你這組人格"+res.grids[1].value+"（"+esc(res.grids[1].luck.label)+"）、外格"+res.grids[3].value+"（"+esc(res.grids[3].luck.label)+"）"
       +((res.grids[1].luck.pts===2&&res.grids[3].luck.pts===2)?"，人格、外格都是吉數，對人緣是加分。"
         :"，人格、外格落在吉數對人緣較有幫助，取筆畫可參考下方吉祥筆畫組合。");
   }
+  items.push({lead:"名字用字五行拆解",body:p2});
+  var p3;
   if(px&&px.order.length){
-    p+="依「"+purposeLabel(px.purpose)+"」方向，建議補字優先順序是"+px.order.slice(0,3).join(" ＞ ")
-      +"（"+first+"為首選★"+(px.aux.length?"，"+px.aux.join("、")+"為輔助":"")+"）"
-      +(ji.length?"，避開"+ji.join("、"):"")+"；取名或改名參考時先看這個順序，再看字義與讀音。";
+    p3="依「"+esc(purposeLabel(px.purpose))+"」方向，建議補字優先順序是"+px.order.slice(0,3).map(wxB).join(" ＞ ")
+      +"（"+wxB(first)+"為首選★"+(px.aux.length?"，"+wxListB(px.aux)+"為輔助":"")+"）"
+      +(ji.length?"，避開"+wxListB(ji):"")+"；取名或改名參考時先看這個順序，再看字義與讀音。";
+  }else{
+    p3="取名或改名參考時，先補首選五行"+wxB(first)
+      +(xi.length>1?"，其次"+wxListB(xi.filter(function(w){return w!==first;})):"")
+      +(ji.length?"，避開"+wxListB(ji):"")+"；再看字義與讀音，叫得順口、自己喜歡同樣重要。";
   }
-  p+="名字能幫的是方向與提醒，日子還是自己過出來的：肯努力、把長處用在對的地方，助力才會變成成果；"
-    +"若只靠名字不行動，再合的五行也使不上力。";
+  items.push({lead:"建議補字順序",body:p3});
+  items.push({lead:"生活心態提醒",
+    body:"名字能幫的是方向與提醒，日子還是自己過出來的：<b>肯努力、把長處用在對的地方</b>，助力才會變成成果；若只靠名字不行動，再合的五行也使不上力。"});
   return '<p class="nm-verdict"><b>剖析結果（八字姓名學單項，不含五格）：</b><span class="word" style="color:'+color+'">'+word+"</span></p>"
-    +'<details><summary>剖析說明與依據（點開）</summary><p>'+esc(p)+"</p>"
+    +'<details><summary>剖析說明與依據（點開）</summary>'
+    +'<ul class="nm-analysis-list">'+items.map(function(it){
+        return '<li><span class="lead">'+esc(it.lead)+"</span>"+it.body+"</li>";}).join("")+"</ul>"
     +'<p class="basis">依據：八字喜用神（'+esc(ctx.xiSource||"喜用五行對照")+"，不動、僅供對照）＋姓名學運用取向「"+esc(purposeLabel(ctx.purpose||"圓滿均衡"))
     +"」制定的姓名取向喜用；這是八字姓名學單項總評分大吉／吉大於凶／吉凶參半／凶大於吉（只看名字用字有沒有補喜用，不看五格，與上方簡單重點分開看），首選五行加權；字義五行判定來源標在上表。</p>"
-    +'<button class="btn2" type="button" data-close="details">收合</button></details>';
++'<button class="btn2" type="button" data-close="details">收合</button></details>';
 }
 function nmVerdict(res,ctx){
   if(!res.grids)return "有字查不到筆畫，填好筆畫後馬上算給你看。";
@@ -7579,60 +7677,93 @@ function nmReportHTML(res,ctx){
   else if(jiName1)warn=jiName1.pos+"「"+jiName1.x.ch+"」有避忌字根"+jiName1.judge.jiT.map(rootLabel).join("、")+"，21～40歲情緒、感情與心肺腸胃不要悶著累積";
   else if(xiong)warn="四格裡有"+xiong+"格凶數（"+four.filter(function(g){return g.luck.pts===0;}).map(function(g){return g.name+g.value;}).join("、")+"），那幾面多經營就好，不必因此否定這個名字";
   else warn="格局本身順，最需要注意的是順的時候不要擴張太快，守成累積比衝刺更重要";
-  /* 1. 81靈數與三才解析（重點摘要只留上方簡單重點，報告不重複） */
-  function gridLine(g,roleText){
+  /* 1. 81靈數與三才解析：四格重點小卡（2×2）＋色塊提示條，不再編號課文（重點摘要只留上方簡單重點，報告不重複） */
+  var roleOf={};roleOf[ren.name]="核心性格";roleOf[di.name]="基礎與感情";
+  roleOf[wai.name]="人際與外在助力";roleOf[zong.name]="中晚年與整體結果";
+  var sec1Cards='<div class="nm-rpt-grid">'+four.map(function(g){
     var info=nmTailInfoOf(g);
-    return g.name+g.value+"「"+g.numName+"」"+g.luck.label+"（尾數"+info.tail+"・"+info.title+(info.img?"・"+info.img:"")+"，"+roleText+"）："
-      +nmGridPhrase(g)+(info.short?"；尾數看是"+info.short:"")+"。";
-  }
-  var sec2=[gridLine(ren,"核心性格"),gridLine(di,"基礎與感情"),gridLine(wai,"人際與外在助力"),gridLine(zong,"中晚年與整體結果")];
+    return '<div class="nm-rpt-card"><div class="nm-rpt-head">'
+      +'<span class="g">'+esc(g.name)+'</span><span class="num">'+g.value+"「"+esc(g.numName)+"」</span>"
+      +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+esc(g.luck.label)+"</span></div>"
+      +'<div class="nm-rpt-meta">尾數'+info.tail+"・"+wxSpan(g.wx,info.title)
+      +(info.img?"（"+esc(info.img)+"）":"")+"・"+esc(roleOf[g.name])+"</div>"
+      +'<div class="body">'+esc(nmGridPhrase(g))+(info.short?"；尾數看是"+esc(info.short):"")+"。</div></div>";
+  }).join("")+"</div>";
   var outerGood=wai.luck.pts===2,innerGood=ren.luck.pts===2,lateGood=zong.luck.pts===2;
-  sec2.push("串起來看：外在人際"+(outerGood?"有人緣、有貴人助力":"要多經營、留台階")
+  var bars=[];
+  bars.push({cls:"b-all",lab:"整體串聯",text:"外在人際"+(outerGood?"有人緣、有貴人助力":"要多經營、留台階")
     +"，核心性格"+(innerGood?"有主見、站得住":"容易受環境影響、要先定方向")
     +"，基礎與感情"+(di.luck.pts===2?"底子穩、家庭晚輩緣有支撐":(di.luck.pts===1?"吉凶參半、靠自己調整":"較磨、要靠自己打拼調整"))
     +"，中晚年"+(lateGood?"有收成、越走越穩":"要守成累積、不要投機擴張")
-    +"，整體是"+(ji>=3?"外圓內剛、能靠自己打拼出局面的實力派":(ji===2?"有支撐也有要留意的地方，把強項用在對的地方就順":"傳統數理上較需留意，名字用了多年、自己與家裡人喜歡，比數字重要"))+"。");
+    +"，整體是"+(ji>=3?"外圓內剛、能靠自己打拼出局面的實力派":(ji===2?"有支撐也有要留意的地方，把強項用在對的地方就順":"傳統數理上較需留意，名字用了多年、自己與家裡人喜歡，比數字重要"))+"。"});
+  if(sc)bars.push({cls:sc.ke===0?"b-good":"b-warn",
+    lab:"三才配置「"+sc.combo+"」"+sc.verdict,
+    text:"天格"+tian.value+tian.wx+"、人格"+ren.value+ren.wx+"、地格"+di.value+di.wx
+      +"：天對人是"+sc.tianToRen+"；人對地是"+sc.renToDi+"。"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）"});
+  var waiRel=nmRenRel(wai,ren),zongRel=nmRenRel(zong,ren);
+  bars.push({cls:"b-blue",lab:"外總格互動（以人格為核心）",
+    relRow:"外格 ↔ 人格 "+nmRelBtn(waiRel.label,waiRel.cls)
+      +"　總格 ↔ 人格 "+nmRelBtn(zongRel.label,zongRel.cls),
+    text:nmRenRelLong(wai,ren,"wai")+"；"+nmRenRelLong(zong,ren,"zong")+"。"});
   if(repeats.length)repeats.forEach(function(r){
-    sec2.push("重複尾數：尾數"+r.tail+"（"+r.info.title+"）出現在"+r.names+"，"+r.info.amp+"加倍放大"
-      +(r.anyXiong?"，其中有凶數，缺點也跟著放大，是要優先調整的特質"
-        :(r.allJi?"，這幾格都吉，力量加倍，但特質過頭也要留意":"，吉凶參半，特質加倍但要靠自己調整"))+"。");
+    bars.push({cls:r.anyXiong?"b-warn":"b-blue",lab:"重複尾數提醒",
+      text:"尾數"+r.tail+"（"+r.info.title+"）出現在"+r.names+"，"+r.info.amp+"加倍放大"
+        +(r.anyXiong?"，其中有凶數，缺點也跟著放大，是要優先調整的特質"
+          :(r.allJi?"，這幾格都吉，力量加倍，但特質過頭也要留意":"，吉凶參半，特質加倍但要靠自己調整"))+"。"});
   });
-  else sec2.push("四格尾數沒有重複（尾數"+tails.join("／")+"），特質不加倍，性格面向比較分散、好調整。");
+  else bars.push({cls:"b-blue",lab:"尾數分布",
+    text:"四格尾數沒有重複（尾數"+tails.join("／")+"），特質不加倍，性格面向比較分散、好調整。"});
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(four):null;
-  if(sw)sec2.push((sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"）：優點是"+sw.good+"；缺點是"+sw.bad+"。"+sw.fix+"。");
+  if(sw)bars.push({cls:"b-purple",lab:(sw.count===4?"四格全同五行":"三格同五行"),
+    text:sw.names+"同屬"+sw.wx+"：優點是"+sw.good+"；缺點是"+sw.bad+"。"+sw.fix+"。"});
   if(strongHits.length&&(ctx.gender==="女"||ctx.gender!=="男")){
-    sec2.push((ctx.gender==="女"?"女性強數提醒":"若是女性，強數提醒")+"："
-      +strongHits.map(function(g){return g.name+g.luck.n+"「"+g.numName+"」";}).join("、")
-      +"落在21、23、29、33、39這類事業強數，客觀來說事業心、企圖心與主導權都強，能獨當一面；感情裡也重主導權，容易給伴侶壓力，先講好分工、留台階，關係就穩。");
+    bars.push({cls:"b-purple",lab:(ctx.gender==="女"?"女性強數提醒":"若是女性，強數提醒"),
+      text:strongHits.map(function(g){return g.name+g.luck.n+"「"+g.numName+"」";}).join("、")
+        +"落在21、23、29、33、39這類事業強數，客觀來說事業心、企圖心與主導權都強，能獨當一面；感情裡也重主導權，容易給伴侶壓力，先講好分工、留台階，關係就穩。"});
   }
-  if(sc)sec2.push("三才配置「"+sc.combo+"」（天格"+tian.value+tian.wx+"、人格"+ren.value+ren.wx+"、地格"+di.value+di.wx+"）：天對人是"
-+sc.tianToRen+"；人對地是"+sc.renToDi+"。整體是"+sc.verdict+"——"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）");
-sec2.push("以人格為核心看外格、總格（外格↔人格看人際貴人，總格↔人格看中晚年收成）："
-+nmRenRelLong(wai,ren,"wai")+"；"+nmRenRelLong(zong,ren,"zong")+"。");
-  /* 2. 生肖拆字與位置對應（只看名一、名二，不看姓氏） */
-  var sec3=charRows.map(function(r){
+  var sec1HTML=sec1Cards+'<div class="nm-rpt-bars">'+bars.map(function(b){
+    return '<div class="nm-rpt-bar '+b.cls+'"><span class="lab">'+esc(b.lab)+"</span>"
+      +(b.relRow?'<span class="rel-row">'+b.relRow+"</span>":"")+esc(b.text)+"</div>";
+  }).join("")+"</div>";
+  /* 2. 生肖拆字與位置對應：名一、名二左右小卡（年齡階段／字根膠囊／宜忌判定），陰陽邊反差獨立提醒條 */
+  var sec2Cards='<div class="nm-rpt-char-grid">'+charRows.map(function(r){
     var tokens=r.judge.tokens;
-    var line=r.pos+"「"+r.x.ch+"」（"+r.age+"）："
-      +(r.x.radical?"部首「"+r.x.radical+"」":"部首查不到")
-      +(tokens.length?"，拆出字根"+tokens.map(rootLabel).join("、"):"，沒有拆出明顯高敏感字根")
-      +"。";
+    var judgeCls,judgeLab;
+    if(!zodiac||!NM_ZODIAC[zodiac]){judgeCls="judge-none";judgeLab="未選生肖";}
+    else if(r.judge.yiT.length>r.judge.jiT.length){judgeCls="judge-good";judgeLab="加分";}
+    else if(r.judge.jiT.length>r.judge.yiT.length){judgeCls="judge-bad";judgeLab="扣分・多留意";}
+    else if(r.judge.yiT.length){judgeCls="judge-mid";judgeLab="一宜一忌";}
+    else{judgeCls="judge-mid";judgeLab="中性";}
+    var chips=tokens.length?tokens.map(function(t){
+        var k=r.judge.yiT.indexOf(t)>=0?" yi":(r.judge.jiT.indexOf(t)>=0?" ji":"");
+        return '<span class="nm-root-chip'+k+'">'+esc(rootLabel(t))+"</span>";
+      }).join(""):'<span class="nm-root-chip">無明顯高敏感字根</span>';
+    var lines=[];
     if(zodiac&&NM_ZODIAC[zodiac]){
-      line+=(r.judge.yiT.length?"宜用字根"+r.judge.yiT.map(rootLabel).join("、")+"；":"")
-        +(r.judge.jiT.length?"避忌字根"+r.judge.jiT.map(rootLabel).join("、")+"；":"")
-        +r.judge.judge+"（屬"+zodiac+"："+NM_ZODIAC[zodiac].why+"）。";
-      if(r.judge.jiT.length)line+="忌字根落在"+r.pos+"，"+r.bad+"。";
-      if(r.judge.yiT.length)line+="宜字根落在"+r.pos+"，"+r.good+"。";
-    }else line+=r.judge.judge+"。";
+      lines.push(r.judge.judge+"。");
+      if(r.judge.jiT.length)lines.push("忌字根落在"+r.pos+"，"+r.bad+"。");
+      if(r.judge.yiT.length)lines.push("宜字根落在"+r.pos+"，"+r.good+"。");
+    }else lines.push(r.judge.judge+"。");
     var shorts=tokens.map(function(t){return NM_TOKEN_SHORT[t];}).filter(Boolean).slice(0,2);
-    if(shorts.length)line+="字根意思："+shorts.join("；")+"。";
+    if(shorts.length)lines.push("字根意思："+shorts.join("；")+"。");
     NM_FEMALE_IMG.forEach(function(g){
       if(g.chars.indexOf(r.x.ch)>=0&&(ctx.gender==="女"||ctx.gender!=="男"))
-        line+=(ctx.gender==="女"?"女名意象":"若是女名")+"「"+g.name+"」："+g.text+"。";
+        lines.push((ctx.gender==="女"?"女名意象":"若是女名")+"「"+g.name+"」："+g.text+"。");
     });
-    return line;
-  });
-  if(contrastParts.length)sec3.push("陰陽邊與反差："+contrastParts.join("；")+"。");
-  else sec3.push("陰陽邊與反差：沒有明顯的陽邊好陰邊破或葷素同字，外在表現與內在壓力大致一致，不用特別擔心反差。");
+    return '<div class="nm-rpt-char"><div class="nm-rpt-head">'
+      +'<span class="g">'+esc(r.pos)+"「"+esc(r.x.ch)+"」</span>"
+      +'<span class="nm-judge '+judgeCls+'">'+esc(judgeLab)+"</span></div>"
+      +'<div class="age">'+esc(r.age)+"</div>"
+      +'<div class="nm-rpt-meta">'+(r.x.radical?"部首「"+esc(r.x.radical)+"」":"部首查不到")
+      +(r.x.wx?"・字五行"+wxSpan(r.x.wx,r.x.wx):"")+"</div>"
+      +'<div class="nm-root-chips">'+chips+"</div>"
+      +lines.map(function(t){return "<p>"+esc(t)+"</p>";}).join("")+"</div>";
+  }).join("")+"</div>";
+  var contrastBar='<div class="nm-rpt-bar b-warn"><span class="lab">陰陽邊反差</span>'
+    +(contrastParts.length?esc(contrastParts.join("；")+"。")
+      :"沒有明顯的陽邊好陰邊破或葷素同字，外在表現與內在壓力大致一致，不用特別擔心反差。")
+    +"</div>";
+  var sec2HTML=sec2Cards+contrastBar;
   /* 3. 實務綜合建議（先講最需要注意的一點，再給2~3句具體可執行建議） */
   var advice=[];
   if(wai.luck.pts===0||(ctx.gender==="女"&&strongHits.length))
@@ -7664,14 +7795,27 @@ if(!advice.length)
         +"（"+esc(NM_ZODIAC[zodiac].why)+"）。拆字看字根不只看字典部首，字裡藏的王、大、心、日、口、刀等高敏感字根也拆出來看。"
       :"選了生肖或填生日，會再逐字判加分扣分。")
     +"</p>";
+  function adviceLead(t){
+    if(/^感情與人際/.test(t))return "人際感情";
+    if(/^跟長輩/.test(t))return "溝通分工";
+    if(/^41歲後/.test(t))return "財庫保養";
+    if(/^情緒不要悶著/.test(t))return "情緒作息";
+    if(/^重複尾數/.test(t))return "特質提醒";
+    if(/^凶數/.test(t))return "守成累積";
+    if(/設好界線/.test(t))return "設好界線";
+    if(/^格局順/.test(t))return "穩紮穩打";
+    if(/^名字是參考/.test(t))return "名字心態";
+    return "生活提醒";
+  }
   var html='<details class="nm-report sec-green"><summary>實務派綜合報告'
     +(sc?"・三才「"+esc(sc.combo)+"」"+esc(sc.verdict):"")
     +'（點開看三段）</summary>'
-    +"<h4>1. 81靈數與三才解析</h4><ol class=\"num\">"
-    +sec2.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol>"
-    +"<h4>2. 生肖拆字與位置對應</h4>"+rootBasis+"<ol class=\"num\">"
-    +sec3.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol>"
-    +"<h4>3. 實務綜合建議</h4><p><b>最需要注意：</b>"+esc(warn)+"。</p><p>"+esc(advice.join("。")+"。")+"</p>"
+    +"<h4>1. 81靈數與三才解析</h4>"+sec1HTML
+    +"<h4>2. 生肖拆字與位置對應</h4>"+rootBasis+sec2HTML
+    +"<h4>3. 實務綜合建議</h4>"
+    +'<div class="nm-rpt-warn"><span class="lab">⚠ 最需要注意：</span>'+esc(warn)+"。</div>"
+    +'<ul class="nm-rpt-advice">'+advice.map(function(t){
+        return "<li><b>"+esc(adviceLead(t))+"：</b>"+esc(t)+"。</li>";}).join("")+"</ul>"
     +'<button class="btn2" type="button" data-close="details">收合報告</button></details>';
   return html;
 }
@@ -7699,7 +7843,7 @@ var NM_ZW_WX={
 "金":{gift:"果斷與原則，講效率、守規矩、判斷清楚",watch:"太硬太直接，容易跟人硬碰硬",advice:"話先軟三分，道理一樣站得住"},
 "水":{gift:"彈性與智慧，會變通、重感受、想得深",watch:"想太多、情緒悶著，夜裡容易睡不好",advice:"悶著的事講出來，作息先顧好"}};
 /* 同一段重複術語只標第一次：已出現過的詞包 data-no-term，全站自動標記會跳過 */
-var NM_ZW_TERMS=["五行局","命宮","主星","身宮","四化","相生","被生","比和","相剋","被剋","人格","總格"];
+var NM_ZW_TERMS=["五行局","命宮","主星","身宮","四化","人格","總格"]; /* 生剋詞（相生／被生／比和／相剋／被剋／生我／我生／我剋／剋我）不在去重名單，內文每次出現都可點說明 */
 function nmZwDedup(html,seen){
   var re=new RegExp("("+NM_ZW_TERMS.join("|")+")","g");
   return html.replace(re,function(m){
@@ -7773,13 +7917,18 @@ function nmSectionsHTML(res,ctx,nameIdx){
   var relClass={"相生":"rel-sheng","被生":"rel-beisheng","比和":"rel-bihe","相剋":"rel-ke","被剋":"rel-beike"};
   var WX_BG={"木":"#3e8e4f","火":"#d63a22","土":"#c07a2e","金":"#d9a83c","水":"#2f7fb8"};
   var grid='<div class="nm-zw-grid" data-no-term>'+cards.map(function(c){
-    var starRel=(c.wx&&starWx&&starWx!==z.bureauWx)
-      ?"對主星"+starName+"（"+starWx+"）是"+nmWxRel(c.wx,starWx):"對五行局"+z.bureauWx;
+    var starRelHTML;
+    if(c.wx&&starWx&&starWx!==z.bureauWx){
+      var rel2=nmWxRel(c.wx,starWx);
+      starRelHTML="對主星"+esc(starName)+"（"+esc(starWx)+"）是"
+        +'<button type="button" class="term term-auto" data-term="'+esc(rel2)
+        +'" aria-label="點開看'+esc(rel2)+'說明">'+esc(rel2)+"</button>";
+    }else starRelHTML="對五行局"+esc(z.bureauWx);
     return '<div class="nm-zw-mini"><span class="t">'+esc(c.label)+'</span>'
       +(c.wx?'<span class="nm-wx-circle" style="background:'+WX_BG[c.wx]+'">'+c.wx+'</span>'
         :'<span class="nm-wx-circle" style="background:#b8ab94">？</span>')
-      +'<span class="nm-zw-rel '+(relClass[c.rel]||"rel-none")+'">'+(c.rel||"五行未定")+'</span>'
-      +'<span class="s">'+esc(starRel)+'</span></div>';
+      +nmRelBtn(c.rel,relClass[c.rel]||"rel-none")
+      +'<span class="s">'+starRelHTML+'</span></div>';
   }).join("")+'</div>';
 
   /* 第三層：專屬白話解讀——加分處與調和處分開講，結合主星性格與名字五行 */
@@ -12475,6 +12624,11 @@ if(/zwcell/.test(cls)){
       var div=document.createElement("div");div.className=cls;div.innerHTML=btn.innerHTML;
       btn.parentNode.replaceChild(div,btn);return;
     }
+    if(/nm-zw-rel/.test(cls)){
+      var rsp=document.createElement("span");rsp.className=cls;
+      rsp.textContent=txt.replace(/ⓘ/g,"").trim();
+      btn.parentNode.replaceChild(rsp,btn);return;
+    }
     if(/term|zwstar|pn-btn/.test(cls)){
       var sp=document.createElement("span");sp.className=/zwring/.test(cls)?"zwring":"";sp.innerHTML=btn.innerHTML;
       btn.parentNode.replaceChild(sp,btn);return;
@@ -12934,7 +13088,7 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"&&$("site-info-btn")){
   $("site-info-btn").addEventListener("click",function(){
     openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
-      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有藍色虛線底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。進網頁輸入框空白全新開始，不會自動帶入最後一筆。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；神豬鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；藍色字的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。進網頁輸入框空白全新開始，不會自動帶入最後一筆。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；神豬鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
       +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
   });
 }
@@ -13077,6 +13231,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone104 -->
+<!-- standalone105 -->
 </body>
 </html>
