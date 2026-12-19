@@ -709,7 +709,7 @@ details.sec-details.sec-blue,details.sec-details.sec-green{border-color:#2f6f9f;
 details.sec-details.sec-blue>summary,details.sec-details.sec-green>summary{background:#2f6f9f;color:#ffffff}
 details.nm-report.sec-green{border-color:#2e7d32}
 details.nm-report.sec-green>summary{color:#1e5c2a}
-/* ===== 八字排盤卡片化（比照雙人合盤）：十神小卡、命盤論述主題卡、白話解讀兩欄卡 ===== */
+/* ===== 八字排盤卡片化（比照雙人合盤）：十神小卡、命理結構解說主題卡、白話解讀兩欄卡 ===== */
 .bz-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .bz-lunshu-cards{display:grid;gap:10px;margin:10px 0}
 .bz-card{border:1.5px solid #eccfa0;background:#fffdf7;border-radius:13px;padding:11px 14px;line-height:1.75;min-width:0}
@@ -800,9 +800,6 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 @media print{.zw-pal-card,.zw-overview,.zw-impact-item{break-inside:avoid}}
 @media(max-width:720px){.bz-cards{grid-template-columns:1fr}}
 @media print{.bz-card{break-inside:avoid}}
-.dayun-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.dayun-chip{border:1.5px solid #dfb877;background:#fffdf7;border-radius:11px;padding:6px 11px;font-size:.95em;line-height:1.5}
-.dayun-chip.cur{border:2.5px solid #b83a26;background:#fff3df;font-weight:900;color:#8f3410}
 .cur-badge{background:#b83a26;color:#fff;border-radius:999px;padding:1px 11px;font-size:.85em;font-weight:900;white-space:nowrap}
 @media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary,#mp-saved-box-top>summary{font-size:1rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
 /* 嫻嫻派兩步：「名字本身」（綠）、「與命主關係」（紅）；標題就寫這幾個字，不寫長 */
@@ -961,7 +958,7 @@ tr,.pillar,.zwcell,.mp-grid,.export-fortune,.mp-compat-score{break-inside:avoid}
 /* 紫微十二宮方格整張不跨頁切斷 */
 .zwgrid{break-inside:avoid;page-break-inside:avoid}
 /* 列印／PDF 不印：版本標記、網頁操作提示與互動元件（export-hide／op-hint）、網頁存檔提示（copy-msg）、八字重複的一句話結論（只留最上方第一份）、命盤下方單宮重複條列（全盤論述已列十二宮） */
-.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,.bz-conclusion-dup,#nm-pick,.nm-pick-panel,#nm-trial,.copy-msg{display:none!important}
+.standalone-marker,.lunshu-hint,.fold-hint,.zw-op-hint,.zw-howto,.zw-center-hint,.zw-detail,.export-hide,.op-hint,#nm-pick,.nm-pick-panel,#nm-trial,.copy-msg{display:none!important}
 .card{box-shadow:none}
 a{color:inherit;text-decoration:none}
 .mp-person:not(.mp-rank-box):not(.owner){break-before:page}
@@ -2519,16 +2516,19 @@ function buildReading(c){
   var tg=tenGodCounts(c),g=tg.groups;
   var sortedWx=WX.slice().sort(function(a,b){return c.score[b]-c.score[a];});
   var wang=sortedWx[0],que=sortedWx.filter(function(w){return c.score[w]===0;});
+  var weakWx=sortedWx.filter(function(w){return c.score[w]>0&&c.score[w]/c.total<0.1;});
   var dayGanName=GAN[c.dayP.g];
   function topGroup(){return Object.keys(g).sort(function(a,b){return g[b]-g[a];})[0];}
   var secs=[];
-  /* 性格 */
-  var xg=[{t:DAYMASTER_PLAIN[dayGanName]+"。",b:"日主是"+dayGanName+c.dayWx+"（代表你自己）"},
-    {t:"命盤裡最旺的是"+wang+"（"+WX_PLAIN[wang]+"），這股力量會放大你的這類特質。",b:"五行計分"+wang+"最高（"+c.score[wang].toFixed(1)+"分）"}];
-  if(que.length)xg.push({t:"命盤缺"+que.join("、")+"，不是不好，而是這方面要靠後天環境與習慣補：例如多接觸相關的人事物、培養對應的習慣。",b:"五行計分"+que.join("、")+"為0"});
-  if(c.strong===true)xg.push({t:"你屬於"+c.strength+"，主見強、能扛事，適合主動爭取；要留意的是別什麼都自己來，學會讓別人分擔。",b:"扶助日主的力量佔"+Math.round(c.supportRatio*100)+"%"});
-  else if(c.strong===false)xg.push({t:"你屬於"+c.strength+"，感受力強、需要支持系統；適合靠團隊、長輩或專業合作發揮，不必單打獨鬥。",b:"扶助日主的力量佔"+Math.round(c.supportRatio*100)+"%"});
-  else xg.push({t:"你屬於中和，彈性大，能進能退；方向感要靠自己定目標，定下來之後執行力不差。",b:"扶助日主的力量佔"+Math.round(c.supportRatio*100)+"%"});
+  /* 性格：日主個性與身強身弱只在這裡講完整，其他區塊最多一句帶過 */
+  var pct=Math.round(c.supportRatio*100);
+  var xg=[{t:DAYMASTER_PLAIN[dayGanName]+"。這是你的底子個性，後面的強弱與十神，都是在講這個底子怎麼發揮。",b:"日主是"+dayGanName+c.dayWx+"（"+(c.dayP.g%2?"陰":"陽")+"，代表你自己）"},
+    {t:"命盤裡最旺的是"+wang+"（"+WX_PLAIN[wang]+"），這股力量會放大你的這類特質，過旺時也容易過頭，要留意平衡。",b:"五行計分"+wang+"最高（"+c.score[wang].toFixed(1)+"分）"}];
+  if(que.length)xg.push({t:"命盤缺"+que.join("、")+"，不是不好，也不代表一定要補：這方面天生較少著墨（"+que.map(function(w){return w+"主"+WX_PLAIN[w];}).join("；")+"），靠後天環境、習慣與身邊的人慢慢補即可，不必焦慮。",b:"五行計分"+que.join("、")+"為0"});
+  else if(weakWx.length)xg.push({t:"五行都有，比較弱的是"+weakWx.join("、")+"，這方面平時多留意、多培養即可。",b:"五行計分"+weakWx.join("、")+"佔比不到一成"});
+  if(c.strong===true)xg.push({t:"你屬於"+c.strength+"（扶助你的力量約"+pct+"%），能量足、主見強、能扛事，適合主動爭取、承擔責任。留意別什麼都自己來、也別跟人硬碰硬，把力量用在表達、賺錢經營與擔責任上，學會分工，路會更寬。",b:"扶助日主（同五行＋生我者）佔"+pct+"%"});
+  else if(c.strong===false)xg.push({t:"你屬於"+c.strength+"（扶助你的力量約"+pct+"%），感受力強、比較需要支持，單打獨鬥容易累。"+c.strength+"不是不好，是打法不同：先靠團隊、長輩與專業合作把自己扶穩，再求財求名；學習進修與貴人助力對你特別有用。",b:"扶助日主（同五行＋生我者）佔"+pct+"%"});
+  else xg.push({t:"你屬於中和（扶助你的力量約"+pct+"%），強弱接近平衡，彈性大、能進能退。喜用主要看季節冷熱與五行流通，方向感要靠自己定目標，定下來之後執行力不差。",b:"扶助日主（同五行＋生我者）佔"+pct+"%"});
   secs.push({title:"性格",items:xg});
   /* 事業 */
   var sy=[];
@@ -2538,9 +2538,7 @@ function buildReading(c){
   else if(tgTop==="財")sy.push({t:"適合與錢和市場打交道：業務、經營、投資理財、實業，務實是你最大的本錢。",b:"十神中財最突出"});
   else if(tgTop==="印")sy.push({t:"適合靠學問與專業立足：研究、教育、顧問、文書、證照型工作，越資深越值錢。",b:"十神中印最突出"});
   else sy.push({t:"適合與人合作、靠團隊與人脈發展：合夥、社群、業務開發，朋友就是你的資源。",b:"十神中比劫最突出"});
-  sy.push({t:"月令格局參考是"+c.geju+"。白話說，你做事的「主場風格」偏向"+SS_WORK[c.monthSS]+"這一路。",b:"月令本氣十神為"+c.monthSS});
-  if(c.xiWx.length)sy.push({t:"喜用五行參考："+c.xiWx.map(function(w){return w+(w===c.xiFirst?"（首選）":"");}).join("、")+"。工作環境、行業屬性若帶這些五行，傳統上認為較順；"+(c.jiWx.length?"忌神參考："+c.jiWx.join("、")+"，相關情境宜多留心。":"無明顯忌神，不必特別迴避哪一類情境。"),
-    b:c.xiManual?"手動設定喜用":(c.strength+"，調候優先、扶抑與病藥並看推得"+(c.xiDetail&&c.xiDetail.lowConfidence?"（喜用需人工確認）":""))});
+  if(c.xiWx.length)sy.push({t:"選工作環境與行業時，可對照上方「命理結構解說」的喜用生活運用（顏色、方位、行業）；喜歡、做得久仍是最重要，不必為了五行硬選不喜歡的工作。",b:"喜用生活運用見命理結構解說"});
   else sy.push({t:"喜用五行還沒定下來（判定不明顯、需人工確認），工作環境先以喜歡、做得久為準；"+(c.jiWx.length?"忌神參考："+c.jiWx.join("、")+"，相關情境宜多留心。":"無明顯忌神，不必特別迴避哪一類情境。"),b:"喜用未定"});
   secs.push({title:"事業",items:sy});
   /* 財運 */
@@ -2570,22 +2568,19 @@ function buildReading(c){
   if(que.length)jk.push({t:"缺"+que.join("、")+"，對應"+que.map(function(w){return WX_BODY[w];}).join("；")+"，平時多留意即可。",b:"五行缺"+que.join("、")});
   jk.push({t:"規律睡眠、固定運動、定期健檢，比任何命理建議都重要。身體不舒服請看醫生。",b:"一般保健原則"});
   secs.push({title:"健康作息提醒",items:jk});
-  /* 時機 */
+  /* 時機：只留簡短建議；起運、大運年份歲數與流年明細都在上方大運區講 */
   var sj=[];
+  var nowY=currentGzYearFor(c),ln=liunian(nowY),lnSS=shiShen(c.dayP.g,ln.g);
   if(c.dayun){
     var cur=c.dayun.steps.filter(function(s){return s.cur;})[0];
-    if(cur){
-      var curSS=shiShen(c.dayP.g,cur.g);
-      sj.push({t:"目前走"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"），天干十神是"+curSS+"：這十年主題偏向"+SS_WORK[curSS]+"。",b:"大運順逆與起運計算"});
-    }else sj.push({t:"目前尚未起運或已過第十步大運，以流年為主參考。",b:"起運歲數"+c.dayun.startText});
-    sj.push({t:"起運年齡約"+c.dayun.startText+"（"+c.dayun.startDateText+"前後），之後每十年換一步大運，節奏圖見上方大運區。",b:"出生到"+(c.dayun.forward?"下一個":"上一個")+"節氣"+c.dayun.targetJie.name+"距離換算"});
-  }else sj.push({t:"選了性別後可以看大運與時機。",b:"大運順逆需要性別"});
-  var nowY=currentGzYearFor(c),ln=liunian(nowY);
-  sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln.g)]+"。",b:liunianBasis(c)});
+    if(cur)sj.push({t:"這十年順著目前大運的主題安排就好，不必跟節奏硬拗；想換跑道先小步試，確認站穩再放大。",b:"目前大運主題與明細見上方大運區"});
+    else sj.push({t:"目前尚未起運或已過第十步大運，先以流年為主參考。",b:"明細見上方大運區"});
+  }else sj.push({t:"選了性別重新排盤後，上方會出現大運區，可看十年節奏。",b:"大運順逆需要性別"});
+  sj.push({t:"今年適合把力氣放在"+SS_WORK[lnSS]+"這類事；重大決定先確認資源與退路，再行動。",b:liunianBasis(c)});
   secs.push({title:"時機",items:sj});
   return secs;
 }
-/* ============ 命盤論述（給命主看的白話，先結論、論述收合） ============ */
+/* ============ 命理結構解說＋白話解讀的共用資料（十神、喜用生活運用、格局） ============ */
 var SS_ORDER=["比肩","劫財","食神","傷官","偏財","正財","七殺","正官","偏印","正印"];
 var SS_DETAIL={
 "比肩":{what:"跟自己同類、力量相當的人事物：朋友、同輩、自己的主見與獨立性",strong:"主見強、不服輸，朋友多、靠自己也靠同輩；事業適合團隊與合夥，但要防「誰也不讓誰」；財運上錢容易跟朋友往來有關，借貸合夥先講清楚；感情裡重平等，不喜歡被管",weak:"比較能配合別人、不搶風頭，需要時朋友助力較少，重要決定要自己先站穩"},
@@ -2679,12 +2674,11 @@ t+="\u3010流年要注意年份\u3011流年地支是"+ZHI[c.kong[0]]+"或"+ZHI[c
 return t;
 }
 function kongwangImpact(c){
+/* 頂部總覽只列年份＋一句核心提醒；落哪柱、影響哪方面與完整年份明細在命理結構解說的空亡卡 */
 var info=kongwangInfo(c);
 var near=info.years.slice(0,3).map(function(x){return x.y+"年"+pillarText(x.ln);}).join("、");
-return "空亡影響：你的空亡是"+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]
-+(info.hits.length?"，落"+info.hits.map(function(it){return it.key+"（影響"+KONG_PILLAR_PLAIN[it.key].area+"）";}).join("、")+"，這方面好處打折、要落實，不要只靠別人承諾"
-:"，四柱都沒落空亡，命盤本身影響輕")
-+"。流年落空亡要特別注意的年份："+near+"（之後每12年再輪），空亡年計畫容易落空，投資簽約借錢不要押滿，適合學習整理、把事情做實。";
+return "空亡："+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"，近的空亡年是"+near
++"；空亡年計畫容易打折，重大投資、簽約不要押滿，把事情落實就好。";
 }
 function baziConclusion(c){
   var tg=tenGodCounts(c),g=tg.groups;
@@ -2695,66 +2689,48 @@ function baziConclusion(c){
   return "一句話結論：你是<b>"+GAN[c.dayP.g]+c.dayWx+"日主</b>（日主就是代表你自己的那個字），"+DAYMASTER_PLAIN[GAN[c.dayP.g]].split("：")[1]
     +"。整體"+c.strength+"，人生主軸偏向<b>"+topPlain+"</b>"
     +(c.xiWx.length?"，對你有幫助的五行是<b>"+c.xiWx.join("、")+"</b>":"")
-    +(cur?"。目前走<b>"+pillarText(cur)+"大運（"+dayunYearText(cur)+"・"+dayunAgeText(cur)+"）</b>":"")
+    +(cur?"。目前走<b>"+pillarText(cur)+"大運</b>":"")
     +"，目前流年"+nowY+"年主題偏向"+SS_WORK[lnSS]+"。";
 }
 function baziImpactItems(c){
   var items=[];
-  if(c.strong===true)items.push("影響：你主見強、能扛事，適合主動爭取；提醒自己別什麼都自己來，學會分工，路會更寬。");
-  else if(c.strong===false)items.push("影響：你感受力強、需要支持系統，靠團隊、長輩或專業合作發揮最好，不必單打獨鬥硬撐。");
+  if(c.strong===true)items.push("影響：適合主動爭取與承擔責任，記得學會分工，別什麼都自己來。");
+  else if(c.strong===false)items.push("影響：先把支持系統找好再衝，靠團隊與專業合作發揮最好。");
   else items.push("影響：你彈性大、能進能退；先定目標再行動，執行力不差，怕的是方向一直換。");
   var tg=tenGodCounts(c),g=tg.groups;
-  if((g["財"]||0)>=1.5)items.push("錢財：財星明顯，賺錢機會與金錢意識都不弱，重點在守——固定存錢、避免替人作保。");
-  else if((g["財"]||0)>0)items.push("錢財：收入以穩定累積為主，薪水加副業雙軌，慢慢把雪球滾大。");
-  else items.push("錢財：財多半跟著專業與名聲來，先把本事練好，錢會跟上。");
+  if((g["財"]||0)>=1.5)items.push("錢財：機會不缺，重點在守——固定存錢、不替人作保。");
+  else if((g["財"]||0)>0)items.push("錢財：穩定累積為主，薪水加副業雙軌慢慢滾大。");
+  else items.push("錢財：先把專業練好，錢會跟著本事與名聲來。");
   var spouseSS=c.birth.gender==="男"?"財":"官殺"; /* 下一行有檢查性別，沒選不講配偶星 */
   if(c.birth.gender)items.push("感情：配偶星（"+(c.birth.gender==="男"?"男命看財星":"女命看官星")+"）"+ssLevel(g[spouseSS]||0)
     +((g[spouseSS]||0)>=1.5?"，緣分不缺，認真經營就有結果。":((g[spouseSS]||0)>0?"，感情宜慢不宜急，細水長流最合適。":"，緣分常在大運流年引動時出現，先把自己過好。")));
   if(c.dayun){
     var cur=c.dayun.steps.filter(function(s){return s.cur;})[0];
     if(cur){var curSS=shiShen(c.dayP.g,cur.g);
-      items.push("目前階段影響："+dayunYearText(cur)+"（"+dayunAgeText(cur)+"）走"+pillarText(cur)+"大運，這十年主題偏向"+SS_WORK[curSS]+"，順著這個主題安排事業與生活比較省力，逆著做會特別累。");}
+      items.push("目前階段：這十年主題偏向"+SS_WORK[curSS]+"，順著安排比較省力；年份與歲數明細看下方大運區。");}
   }
-  /* 注意事項：照實講要防什麼，不講好聽話 */
+  /* 注意事項：照實講要防什麼，一句講完；細節在白話解讀與十神論述 */
   var warns=[];
-  if((g["比劫"]||0)>=2.5)warns.push("朋友合夥、借錢、作保最容易出事，錢的事白紙黑字寫清楚，親兄弟明算帳");
-  if((g["官殺"]||0)>=2.5)warns.push("壓力與責任偏重，脾氣急、容易跟上司或規矩硬碰硬，累了先休息，不要在氣頭上做決定");
-  if((g["食傷"]||0)>=2.5)warns.push("才華與嘴巴是本錢也是地雷，話留三分，頂撞人之前先想後果");
-  if((g["印"]||0)>=2.5)warns.push("容易想多做少、靠人等機會，想好了就動，不要一直準備");
-  if(c.strong===false&&(g["財"]||0)>=2)warns.push("機會多但身體與心力跟不上，量力而為，硬撐賺到的錢會用健康還");
-  if(c.jiWx.length)warns.push("忌神是"+c.jiWx.join("、")+"，相關的行業、環境與決定多想一步，不必迷信避開，但不要硬衝");
+  if((g["比劫"]||0)>=2.5)warns.push("合夥、借錢、作保先白紙黑字");
+  if((g["官殺"]||0)>=2.5)warns.push("壓力大、脾氣急時不在氣頭上做決定");
+  if((g["食傷"]||0)>=2.5)warns.push("話留三分，頂撞人之前先想後果");
+  if((g["印"]||0)>=2.5)warns.push("想多做少，想好了就行動");
+  if(c.strong===false&&(g["財"]||0)>=2)warns.push("量力而為，別用健康換錢");
+  if(c.jiWx.length)warns.push("忌神"+c.jiWx.join("、")+"相關的決定多想一步");
   var wangWx=WX.slice().sort(function(a,b){return c.score[b]-c.score[a];})[0];
-  warns.push("身體作息留意"+WX_BODY[wangWx]+"（只是提醒，不舒服看醫生）");
+  warns.push("身體留意"+WX_BODY[wangWx].split("，")[0]+"（細節看白話解讀健康卡）");
   items.push(kongwangImpact(c));
-  items.push("注意事項："+warns.join("；")+"。");
+  items.push("注意事項："+warns.join("、")+"。");
   return items;
 }
 function buildLunshu(c){
-  var items=[],dayGanName=GAN[c.dayP.g];
-  var sortedWx=WX.slice().sort(function(a,b){return c.score[b]-c.score[a];});
-  var wang=sortedWx[0],que=sortedWx.filter(function(w){return c.score[w]===0;});
-  var weak=sortedWx.filter(function(w){return c.score[w]>0&&c.score[w]/c.total<0.1;});
-  /* 1 日主 */
-  items.push({t:"【你是什麼樣的人】日主是命盤裡代表「你自己」的字，你的日主是"+dayGanName+c.dayWx+"（"+(c.dayP.g%2?"陰":"陽")+"）。"+DAYMASTER_PLAIN[dayGanName]+"。這是你的底子個性，後面的強弱、十神都是在講這個底子怎麼發揮。",
-    b:"日柱天干"+dayGanName+"，五行屬"+c.dayWx});
-  /* 2 身強身弱 */
-  var pct=Math.round(c.supportRatio*100),strengthText;
-  if(c.strong===true)strengthText="【身強身弱是什麼意思】你是"+c.strength+"：扶助你（跟你同類、或生你的力量）佔了約"+pct+"%，代表你自己能量足、主見強、能扛事。身強的人適合主動爭取、承擔責任；要留意的是能量太多沒地方去容易固執、跟人硬碰硬，所以喜用會安排「洩、耗、制」的五行幫你把力量用出去（才華表達、賺錢經營、承擔職位都是出口）。";
-  else if(c.strong===false)strengthText="【身強身弱是什麼意思】你是"+c.strength+"：扶助你（跟你同類、或生你的力量）只佔約"+pct+"%，代表你感受力強、比較需要支持，單打獨鬥容易累。身弱不是不好，是打法不同：靠團隊、長輩、專業合作，把自己扶穩再求財求名；喜用會安排「扶、幫」的五行（學習進修、貴人、同輩助力）先補底氣。";
-  else strengthText="【身強身弱是什麼意思】你是中和：扶助你的力量佔約"+pct+"%，強弱接近平衡，代表你彈性大、能進能退，不特別偏哪一邊。喜用主要看季節冷熱（調候）與五行流通，方向感要靠自己定目標。";
-  items.push({t:strengthText,b:"扶助日主力量佔比"+pct+"%（同五行＋生我者）"});
-  /* 3 五行缺旺 */
-  var wxLine=sortedWx.map(function(w){return w+" "+Math.round(c.score[w]/c.total*100)+"%";}).join("、");
-  var wxText="【五行旺缺對你的影響】五行就是木火土金水五種力量，你命盤的分布是："+wxLine+"。最旺的是"+wang+"（"+WX_PLAIN[wang]+"），這股力量會放大你這方面的特質，過旺時也容易過頭，要留意平衡。";
-  if(que.length)wxText+="缺"+que.join("、")+"：缺不代表不好，也不代表一定要補——要看整體強弱與季節；白話說就是這方面天生較少著墨（"+que.map(function(w){return w+"主"+WX_PLAIN[w];}).join("；")+"），可以靠後天環境、習慣與身邊的人慢慢補，不必焦慮。";
-  else if(weak.length)wxText+="五行都有，比較弱的是"+weak.join("、")+"，這方面平時多留意、多培養即可。";
-  else wxText+="五行分布還算齊全，沒有明顯缺口。";
-  wxText+="身體作息上，傳統對應："+wang+"旺留意"+WX_BODY[wang]+(que.length?"；缺"+que.join("、")+"留意"+que.map(function(w){return WX_BODY[w];}).join("；"):"")+"。這只是作息提醒，不是醫療判斷。";
-  items.push({t:wxText,b:"五行計分：天干2分、藏干本氣2／中氣1／餘氣0.5、月支加倍"});
-  /* 4 格局 */
+  /* 命理結構解說：只講月令格局、喜用生活運用、十神重點、空亡明細。
+     日主個性與身強身弱在白話解讀性格卡、五行健康在健康卡、大運流年在大運區，不在這裡重講。 */
+  var items=[];
+  /* 月令格局 */
   items.push({t:"【月令格局參考是什麼】這是用出生月份（月令，力量最強的位置）的本氣十神，來看你做事的「主場風格」，是本站的簡化參考，未看透干、會合與從格。你的月令格局參考是"+c.geju+"。"+GEJU_PLAIN[c.monthSS]+"。",
     b:"月令"+ZHI[c.monthP.z]+"本氣十神為"+c.monthSS});
-  /* 5 喜用忌生活運用 */
+  /* 喜用忌生活運用（顏色／方位／行業只在這裡講完整） */
   if(c.xiWx.length){
     var xiText="【喜用與忌神怎麼用在生活】喜用神是對你命盤有幫助的五行，你的喜用是"+c.xiWx.map(function(w){return w+(w===c.xiFirst?"（首選★）":"");}).join("、")
       +"；忌神是較不利的五行："+(c.jiWx.join("、")||"無明顯忌神")+"。傳統上認為，日常多接觸喜用五行會比較順，僅供參考、不用迷信，喜歡與舒服最重要：";
@@ -2762,36 +2738,17 @@ function buildLunshu(c){
       xiText+="【"+w+(w===c.xiFirst?"★首選":"")+"】顏色可用"+L.color+"；方位偏"+L.dir+"；行業屬性如"+L.job+"；作息習慣："+L.life+"。";});
     if(c.jiWx.length)xiText+="忌神"+c.jiWx.join("、")+"相關的顏色方位行業不必刻意避開到影響生活，重大決定時多留心、多想一步就好。";
     items.push({t:xiText,b:c.xiManual?"手動設定喜用":(c.strength+"，調候優先、扶抑與病藥並看，透明計分推得"+(c.xiDetail&&c.xiDetail.lowConfidence?"（喜用需人工確認）":""))});
+  }else{
+    items.push({t:"【喜用與忌神怎麼用在生活】喜用五行還沒定下來（判定不明顯、需人工確認），先不要為了顏色、方位、行業硬配合；喜歡、舒服、做得久最重要。"+(c.jiWx.length?"忌神參考："+c.jiWx.join("、")+"，相關的決定多想一步就好。":"無明顯忌神，不必特別迴避哪一類情境。"),
+      b:"喜用未定"});
   }
-  /* 6 十神重點 */
+  /* 十神重點 */
   var tg=tenGodCounts(c),g=tg.groups;
   var gSorted=Object.keys(g).sort(function(a,b){return g[b]-g[a];});
   items.push({t:"【十神重點】十神是「其他字跟你的關係名稱」，用來看性格、事業、財運、感情各由什麼力量主導。你命盤最突出的是"+gSorted[0]+"（合計"+g[gSorted[0]].toFixed(1)+"），其次是"+gSorted[1]+"（合計"+g[gSorted[1]].toFixed(1)+"）；最弱的是"+gSorted[gSorted.length-1]+"（合計"+(g[gSorted[gSorted.length-1]]||0).toFixed(1)+"）。每個十神在你命裡有沒有、在哪裡、影響什麼，點上方「十神」標題條，表和論述一起展開逐個講。",
     b:"十神計數：天干1、藏干本氣1／其他0.5"});
-  /* 6b 空亡：落柱項目＋流年年份 */
+  /* 空亡：落哪柱＋大運流年明細只在這裡講完整 */
   items.push({t:kongwangText(c),b:"空亡依日柱所在旬："+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"；"+liunianBasis(c)});
-  /* 7 大運流年 */
-  if(c.dayun){
-    var curIdx=-1;c.dayun.steps.forEach(function(s,i){if(s.cur)curIdx=i;});
-    var dyText="【大運與流年重點】大運是約每十年換一次的人生階段（像十年一個主題），流年是每一年的主題，疊在大運上看。你約"+c.dayun.startText+"起運（"+c.dayun.startDateText+"前後），"+(c.dayun.forward?"順行":"逆行")+"。";
-    if(curIdx>=0){
-      var cur=c.dayun.steps[curIdx],curSS=shiShen(c.dayP.g,cur.g);
-      dyText+="目前走"+pillarText(cur)+"大運："+dayunYearText(cur)+"・"+dayunAgeText(cur)+"，天干十神是"+curSS+"，這十年主題偏向"+SS_WORK[curSS]+"。";
-      if(curIdx+1<c.dayun.steps.length){var nx=c.dayun.steps[curIdx+1],nxSS=shiShen(c.dayP.g,nx.g);
-        dyText+="下一步"+pillarText(nx)+"大運："+dayunYearText(nx)+"・"+dayunAgeText(nx)+"，主題轉向"+SS_WORK[nxSS]+"，可以提前佈局。";}
-    }else dyText+="目前尚未起運或已過第十步大運，以流年為主參考。";
-    var nowY=currentGzYearFor(c);
-    [nowY,nowY+1].forEach(function(y){
-      var ln=liunian(y),ss=shiShen(c.dayP.g,ln.g);
-      dyText+=y+"年（約"+(y-c.birth.solar.y)+"歲）流年"+pillarText(ln)+"，天干十神"+ss+"，該年主題偏向"+SS_WORK[ss]
-        +(c.xiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬忌神，宜穩紮穩打":""))+"。";
-    });
-    items.push({t:dyText,b:"大運順逆與起運計算、"+liunianBasis(c)});
-  }else{
-    var nowY2=currentGzYearFor(c),ln2=liunian(nowY2);
-    items.push({t:"【大運與流年重點】大運需要性別才能排（順逆不同），選了性別後這裡會講目前十年階段。目前流年"+nowY2+"年"+pillarText(ln2)+"，天干十神是"+shiShen(c.dayP.g,ln2.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln2.g)]+"。",
-      b:liunianBasis(c)});
-  }
   return items;
 }
 function lunshuDetailsHTML(title,items,open,cls){
@@ -2836,7 +2793,7 @@ function bzParasHTML(text){
     return "<p>"+esc(p).replace(/、(?=\d{4}年（約)/g,"、<br>")+"</p>";
   }).join("");
 }
-/* 命盤論述主題卡片：開頭彩色膠囊標籤，內部【小標】拆成小標籤分段（空亡、喜用生活應用不再一整塊） */
+/* 命理結構解說主題卡片：開頭彩色膠囊標籤，內部【小標】拆成小標籤分段（空亡、喜用生活應用不再一整塊） */
 function lunshuCardsHTML(items){
   return items.map(function(it,i){
     var m=String(it.t).match(/^【([^】]+)】([\s\S]*)$/);
@@ -4058,7 +4015,7 @@ document.addEventListener("click",function(e){
   box.appendChild(btn);
   openModalLevel(box,sm,title,{parent:d,nodes:nodes});
 });
-/* 一層收合：點標題條直接展開／收合內容（十神、命盤論述、白話解讀共用），不跳位 */
+/* 一層收合：點標題條直接展開／收合內容（十神、命理結構解說、白話解讀共用），不跳位 */
 function toggleFold(btn){
   var box=btn.closest("[data-fold]");if(!box)return;
   var body=box.querySelector(".fold-body");if(!body)return;
@@ -5035,7 +4992,7 @@ function renderBazi(c,inp,keepXi){
   var wxSorted=WX.slice().sort(function(a,b2){return c.score[b2]-c.score[a];});
   var wxQue=WX.filter(function(w){return c.score[w]===0;});
   html+='<p class="lunshu-conclusion">五行結論：最旺的是<b>'+wxSorted[0]+"</b>（"+WX_PLAIN[wxSorted[0]]+"）"
-    +(wxQue.length?"，缺<b>"+wxQue.join("、")+"</b>（缺不代表不好，論述裡有講）":"，五行都有、沒有明顯缺口")+"。</p>";
+    +(wxQue.length?"，缺<b>"+wxQue.join("、")+"</b>（缺不代表不好，白話解讀性格卡有講怎麼補）":"，五行都有、沒有明顯缺口")+"。</p>";
   html+='<details class="lunshu sec-blue"><summary>五行分佈圖 <span class="lunshu-hint">點開看圖 ▾</span></summary>';
   html+='<p class="note">這張圖在看：木火土金水五種力量在你命盤裡各佔多少，用來判斷身強身弱與喜用。</p>';
   WX.forEach(function(w){
@@ -5087,13 +5044,12 @@ function renderBazi(c,inp,keepXi){
     +(c.hourP?"<li>時柱："+pad(b.effWall.getUTCHours())+":"+pad(b.effWall.getUTCMinutes())+" 為"+ZHI[c.hourP.z]+"時，依五鼠遁時干"+GAN[c.hourP.g]+"，時柱 "+pillarText(c.hourP)+"。</li>":"<li>時柱：不知道時辰，不排。</li>")
     +"</ol>"+'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
-  /* 命盤論述：先結論，論述收合 */
-  html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-blue" aria-expanded="false" data-hint-closed="點開看完整版 ▾" data-hint-open="點一下收合 ▴">命盤論述 <span class="fold-hint">點開看完整版 ▾</span></button>';
-  html+='<p class="lunshu-conclusion bz-conclusion-dup">'+baziConclusion(c)+"</p>";
-  html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。<span class="op-hint">有藍色虛線底線的術語，每一處都能點開看一句白話。</span></p>';
+  /* 命理結構解說：只講格局、喜用生活運用、十神重點、空亡明細，不重講白話解讀與大運區 */
+  html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-blue" aria-expanded="false" data-hint-closed="點開看結構 ▾" data-hint-open="點一下收合 ▴">命理結構解說 <span class="fold-hint">點開看結構 ▾</span></button>';
+  html+='<p class="note">只講結構：月令格局、喜用與忌神怎麼用在生活、十神重點、空亡落哪柱與大運流年明細。性格、事業、財運、感情、健康在下方白話解讀。<span class="op-hint">有藍色虛線底線的術語，每一處都能點開看一句白話。</span></p>';
   html+='<div class="fold-body" hidden><div class="bz-lunshu-cards">'+lunshuCardsHTML(buildLunshu(c))+"</div>"
-    +'<button class="btn2" type="button" data-fold-close="1">收合命盤論述</button></div>';
-  html+='<p class="note">論述是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
+    +'<button class="btn2" type="button" data-fold-close="1">收合命理結構解說</button></div>';
+  html+='<p class="note">結構解說是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
   html+=chengguCardHTML(b);
   html+=siziCardHTML(c);
   /* 大運與節奏圖：先結論，表與圖收合，每步標年份與歲數 */
@@ -5110,6 +5066,10 @@ function renderBazi(c,inp,keepXi){
         html+="下一步<b>"+pillarText(nxStep)+"大運</b>："+dayunYearText(nxStep)+"・"+dayunAgeText(nxStep)+"，主題轉向"+SS_WORK[shiShen(c.dayP.g,nxStep.g)]+"。";}
       html+="</p>";
     }else html+='<p class="lunshu-conclusion">目前尚未起運或已過第十步大運，以流年為主參考。</p>';
+    var dyNowY=currentGzYearFor(c),lnNext=liunian(dyNowY+1),lnNextSS=shiShen(c.dayP.g,lnNext.g);
+    html+='<p class="note">明年'+(dyNowY+1)+'年（約'+(dyNowY+1-c.birth.solar.y)+'歲）流年'+pillarText(lnNext)+'，主題偏向'+SS_WORK[lnNextSS]
+      +(c.xiWx.indexOf(GAN_WX[lnNext.g])>=0?"，天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[lnNext.g])>=0?"，天干五行屬忌神，宜穩紮穩打":""))
+      +'；想看某一年細節，用下方流年查詢。</p>';
     html+='<details><summary>起運算法（點開）</summary><ol class="num">'
       +"<li>年干"+GAN[c.yearP.g]+"屬"+(c.yearP.g%2?"陰":"陽")+"，"+b.gender+"命"+(d.forward?"順行":"逆行")+"（陽男陰女順、陰男陽女逆）。</li>"
       +"<li>出生到"+(d.forward?"下一個":"上一個")+"節氣「"+d.targetJie.name+"」約 "+d.diffDays.toFixed(1)+" 天。</li>"
@@ -5149,10 +5109,6 @@ function renderBazi(c,inp,keepXi){
         +(p.cur?'<text x="'+p.x+'" y="224" fill="#b83a26" font-size="12" font-weight="bold" text-anchor="middle">目前</text>':"");
     });
     html+="</svg>";
-    /* 圖下逐歩年份歲數 */
-    html+='<div class="dayun-chips">'+d.steps.map(function(s){
-      return '<span class="dayun-chip'+(s.cur?" cur":"")+'"><b>'+pillarText(s)+"</b> "+dayunYearText(s)+"・"+dayunAgeText(s)+(s.cur?' <span class="cur-badge">目前</span>':"")+"</span>";
-    }).join("")+"</div>";
     html+='<details><summary>節奏圖評分依據（點開）</summary><p>每步大運以 50 分為基準，大運天干、地支五行屬喜用各加 16 分、屬忌神各減 16 分。這是依喜用推算的參考圖，不是命運定論；中和命盤喜用不明時分數會接近持平。</p>'
       +'<button class="btn2" type="button" data-close="details">收合</button></details>';
     html+='<button class="btn2" type="button" data-close="details">收合節奏圖</button></details>';
@@ -5167,7 +5123,6 @@ function renderBazi(c,inp,keepXi){
   }
   /* 解讀：先結論，分項論述收合 */
   html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-green" aria-expanded="false" data-hint-closed="點開看分項逐條 ▾" data-hint-open="點一下收合 ▴">白話解讀（性格・事業・財運・感情・健康・時機） <span class="fold-hint">點開看分項逐條 ▾</span></button>';
-  html+='<p class="lunshu-conclusion bz-conclusion-dup">'+baziConclusion(c)+"</p>";
   html+='<div class="fold-body" hidden>';
   var secCaution={"性格":"注意事項：個性沒有好壞，過頭才是問題；最旺的那股力量用在對的地方是本錢，用錯地方就傷人傷己。",
     "事業":"注意事項：選環境比選頭銜重要；跟自己底子不合的工作，拚再久也累，先確認這條路適不適合再投入。",
@@ -11530,9 +11485,8 @@ var BZ_EXPORT_TEXT_FIXES=[
 ];
 function exportSlimBz(clone){
   /* 八字匯出整理（只動匯出複本，網頁畫面照舊）：
-     一句話結論在命盤、命盤論述、白話解讀重複三次，匯出只留最上方第一份；
-     點擊提示句已由 export-hide／op-hint 拿掉，這裡再把論述裡的操作句改成指向。 */
-  clone.querySelectorAll(".bz-conclusion-dup").forEach(function(el){el.remove();});
+     一句話結論只在命盤頂部出現一次，結構解說與白話解讀不再重複；
+     這裡保險再去重一次，並把操作句改成單純指向。 */
   var seen={};
   clone.querySelectorAll(".lunshu-conclusion").forEach(function(el){
     var t=exportTxt(el);
@@ -12201,7 +12155,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone98</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone99</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
