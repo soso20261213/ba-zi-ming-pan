@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <title>嫻嫻算算</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,12 +258,12 @@ tr.nm-main td{background:#fbe3c2}
 .nm-top12-tag.t1{background:#f9ecd4;color:#9a5a14}
 .nm-top12-tag.t2{background:#e2f0dd;color:#2c662e}
 .nm-top12-tag.t3{background:#efe7da;color:#7d6444}
+.nm-top12-tag.t4{background:#1e6b34;color:#fff}
 .nm-top12-cta{margin:auto -20px 0;border-top:1px solid #ecd9ba;padding:13px 20px 3px;text-align:center;color:var(--red);font-size:1.06em;font-weight:900}
 .nm-top12-card.on .nm-top12-cta{color:#a31621}
 /* 現有名字格局對照：在12組內標深綠徽章；不在12組內，12組最上方獨立一張虛線邊框淺灰米底對照卡 */
 .nm-top12-current-badge{background:#1e6b34;color:#fff;font-weight:900;border-radius:999px;padding:5px 15px;font-size:.9em;line-height:1.35;white-space:nowrap;box-shadow:0 2px 7px rgba(30,107,52,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-contrast-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin:12px 0 2px}
-@media(min-width:1200px){.nm-top12-contrast-wrap{grid-template-columns:repeat(3,1fr)}}
+.nm-top12-contrast-wrap{display:block;margin:12px 0 2px}
 .nm-top12-card.nm-top12-contrast{background:#f5efe3;border:2px dashed #b3a284;box-shadow:none}
 .nm-top12-card.nm-top12-contrast:hover{border-color:#8a7a5c;box-shadow:0 4px 14px rgba(120,95,55,.18)}
 .nm-top12-card.nm-top12-contrast.on{border:2.5px dashed var(--gold)}
@@ -270,6 +271,64 @@ tr.nm-main td{background:#fbe3c2}
 .nm-top12-reason{display:block;background:#fffaf0;border:1px solid #e0d0ae;border-radius:12px;padding:10px 13px;color:#4a3520;font-size:.93em;font-weight:600;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-top12-contrast .nm-top12-cta{color:#1e6b34}
 .nm-top12-contrast.on .nm-top12-cta{color:#14532a}
+/* 對照卡滿版橫向：電腦版內部左右兩欄（左標題/名字/五行格局/三才/膠囊，右四格2×2＋未入選原因），手機單欄直向 */
+@media(min-width:900px){
+.nm-top12-card.nm-top12-contrast{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 20px;align-items:start}
+.nm-top12-contrast>.nm-top12-head,.nm-top12-contrast>.nm-top12-sur,.nm-top12-contrast>.nm-top12-wx,.nm-top12-contrast>.nm-top12-sancai,.nm-top12-contrast>.nm-top12-tags{grid-column:1;min-width:0}
+.nm-top12-contrast>.nm-top12-cells{grid-column:2;grid-row:1/span 3;align-self:start;width:100%}
+.nm-top12-contrast>.nm-top12-reason{grid-column:2;grid-row:4/span 3;align-self:start}
+.nm-top12-contrast>.nm-top12-cta{grid-column:1/-1;text-align:center;margin:0 -20px}
+}
+/* 紫微分項三層卡片：底子摘要條／生剋對照小卡／加分與調和白話框；術語底線調淡、只標第一次 */
+.nm-zw{display:flex;flex-direction:column;gap:12px;margin:10px 0 4px}
+.nm-zw .term-auto{border-bottom:1px dashed rgba(47,111,159,.30)}
+.nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom-color:rgba(47,111,159,.9)}
+.nm-zw-sum{display:flex;flex-wrap:wrap;gap:8px}
+.nm-zw-chip{flex:1 1 140px;min-width:0;border-radius:14px;padding:8px 13px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-zw-chip .k{display:block;font-size:.78em;font-weight:800;letter-spacing:.05em}
+.nm-zw-chip .v{font-weight:900;color:#222;font-size:1.05em}
+.nm-zw-chip .kw{display:block;color:#5c4a33;font-size:.88em}
+.nm-zw-chip.c1{background:#eef4fb;border:1px solid #b9d2ea}.nm-zw-chip.c1 .k{color:#2f6f9f}
+.nm-zw-chip.c2{background:#eef7ec;border:1px solid #bcd8b4}.nm-zw-chip.c2 .k{color:#1e6b34}
+.nm-zw-chip.c3{background:#f3eefb;border:1px solid #d3c4ec}.nm-zw-chip.c3 .k{color:#6a4a9e}
+.nm-zw-chip.c4{background:#fdf1e7;border:1px solid #ecc9a8}.nm-zw-chip.c4 .k{color:#b3541e}
+.nm-zw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.nm-zw-mini{background:#fff;border:1px solid #e3d5bd;border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-zw-mini .t{font-weight:800;color:#7a4a21;font-size:.92em;line-height:1.4}
+.nm-zw-mini .nm-wx-circle{width:2.35em;height:2.35em;font-size:1.18em}
+.nm-zw-rel{border-radius:999px;padding:3px 16px;font-weight:900;font-size:.94em;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-zw-rel.rel-sheng{background:#1e6b34;color:#fff}
+.nm-zw-rel.rel-beisheng{background:#cfe8cf;color:#1e5c2e}
+.nm-zw-rel.rel-bihe{background:#f2c14e;color:#5c3d05}
+.nm-zw-rel.rel-ke{background:#b83a26;color:#fff}
+.nm-zw-rel.rel-beike{background:#6b7f6e;color:#fff}
+.nm-zw-rel.rel-none{background:#eeeeee;color:#777777}
+.nm-zw-mini .s{font-size:.8em;color:#8a7a63;line-height:1.55}
+.nm-zw-read{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.nm-zw-read{grid-template-columns:1fr}}
+.nm-zw-box{border-radius:16px;padding:13px 15px;line-height:1.78;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-zw-box.good{background:#eef7ec;border:1px solid #bcd8b4}
+.nm-zw-box.warn{background:#fdf1e7;border:1px solid #ecc9a8}
+.nm-zw-box h4{margin:0 0 7px;font-size:1.02em}
+.nm-zw-box.good h4{color:#1e6b34}
+.nm-zw-box.warn h4{color:#b3541e}
+.nm-zw-box p{margin:0 0 7px}
+.nm-zw-box p:last-child{margin-bottom:0}
+.nm-zw-basis{color:#8f8f8f;font-size:.82em;line-height:1.65}
+.nm-zw-note{background:#fdf6ea;border:1px solid #e8d2ac;border-radius:14px;padding:11px 14px;line-height:1.75;color:#222}
+/* 五格五行生剋對照卡（以人格為核心）：桌面2×2、手機單欄，膠囊色與紫微分項一致 */
+.nm-renrel-title{margin:14px 0 4px;font-size:1.04em;color:#2f5f7f}
+.nm-renrel-note{margin:0 0 10px}
+.nm-renrel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media(max-width:700px){.nm-renrel-grid{grid-template-columns:1fr}}
+.nm-renrel-card{background:#fffdf6;border:1px solid #e3d5bd;border-radius:16px;padding:12px 15px;display:flex;flex-direction:column;gap:7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-renrel-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.nm-renrel-head .t{font-weight:900;color:#4a3520;font-size:1.02em}
+.nm-renrel-head .role{color:#8a7a63;font-size:.86em;font-weight:700}
+.nm-renrel-wx{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;color:#4a3520}
+.nm-renrel-wx .arrow{color:#b3541e;font-weight:900}
+.nm-renrel-card .s{line-height:1.65;color:#333}
+.nm-zw-rel.rel-wosheng{background:#d7e9f5;color:#1d4e6b}
 @media(max-width:560px){.nm-top12-current-badge{padding:4px 12px;font-size:.85em}.nm-top12-rank-contrast{padding:4px 13px;font-size:.92em}}
 @media(min-width:900px){.nm-top12-wx{font-size:1.04em;gap:5px}.nm-top12-sur{font-size:.88em}.nm-top12-cells{font-size:.83em}.nm-top12-cell{padding:10px 7px}.nm-top12-cell .luck{padding:1px 7px}.nm-top12-tag{font-size:.86em;padding:4px 13px}}
 @media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}.nm-top12-card{padding:18px 15px 14px}.nm-top12-cta{margin:auto -15px 0;padding:12px 15px 2px}.nm-top12-cell{padding:9px 6px;gap:2px}.nm-top12-cells{font-size:.81em}.nm-top12-cell .luck{padding:1px 6px}.nm-top12-wx{font-size:1.14em}.nm-top12-tag{padding:4px 12px;font-size:.86em}.nm-top12-rank{padding:4px 15px;font-size:1em}.nm-top12-strokes{padding:4px 11px;font-size:.82em}}
@@ -1026,7 +1085,6 @@ body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數�
 body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="wrap">
@@ -6759,13 +6817,46 @@ function nmNumLabel(g){
   return g.value+"數「"+g.numName+"」"+(g.value>81?"（減80查"+g.luck.n+"數）":"");
 }
 function nmWxRel(a,b){
-  /* a 對 b：生/比和/剋/被剋 */
-  var ia=WX.indexOf(a),ib=WX.indexOf(b),r=(ib-ia+5)%5;
-  if(r===0)return "比和";
-  if(r===1)return "相生";
-  if(r===2)return "相剋";
-  if(r===3)return "被剋";
-  return "被生";
+/* a 對 b：生/比和/剋/被剋 */
+var ia=WX.indexOf(a),ib=WX.indexOf(b),r=(ib-ia+5)%5;
+if(r===0)return "比和";
+if(r===1)return "相生";
+if(r===2)return "相剋";
+if(r===3)return "被剋";
+return "被生";
+}
+/* 以人格為核心的生剋關係：其他格對人格。生我（該格生人格）最助力，比和／我生（人格生該格）次之，
+相剋（剋我或我剋）需調和。簡單重點、實務派綜合報告、五格生剋對照卡、
+推薦12組同分比序與「外格助人／總格助人」膠囊共用這一套，不另建規則。 */
+function nmRenRel(x,ren){
+var r=nmWxRel(x.wx,ren.wx);
+if(r==="相生")return {key:"shengwo",label:"生我",cls:"rel-sheng",tier:2};
+if(r==="比和")return {key:"bihe",label:"比和",cls:"rel-bihe",tier:1};
+if(r==="被生")return {key:"wosheng",label:"我生",cls:"rel-wosheng",tier:1};
+if(r==="相剋")return {key:"kewo",label:"剋我",cls:"rel-ke",tier:0};
+return {key:"woke",label:"我剋",cls:"rel-beike",tier:0};
+}
+function nmRenRelShort(x,ren,role){
+var k=nmRenRel(x,ren).key;
+if(k==="shengwo")return x.name+"生人格，"+role+"有助力";
+if(k==="bihe")return x.name+"與人格比和，"+role+"同氣相扶";
+if(k==="wosheng")return "人格生"+x.name+"，"+role+"靠自己經營";
+if(k==="kewo")return x.name+"剋人格，"+role+"需調和";
+return "人格剋"+x.name+"，"+role+"需調和、別給自己太大壓力";
+}
+var NM_RENREL_LONG={
+wai:{shengwo:"外格{wx}生人格{ren}，人際與貴人是助力：出外遇到的朋友大多單純和善、願意真心相挺，不容易帶著算計或利用心態接近，開口求助、與人合作，助力出得來",
+bihe:"外格與人格同屬{ren}比和，人際同氣相扶：跟同類型的人合得來，朋友圈穩定，互相幫忙不費力",
+wosheng:"人格{ren}生外格{wx}，人際靠自己付出經營：你對朋友大方、願意先付出，人緣是自己經營出來的，留意不要只付出不回收",
+kewo:"外格{wx}剋人格{ren}，人際與貴人較需調和：外在人際易帶來壓力，或遇到愛消耗你的人，付出前先設好界線、講好分工，避免吃力不討好，不要硬碰硬",
+woke:"人格{ren}剋外格{wx}，人際上講義氣、主導性強：容易變成只有你在幫人的單向付出，也容易壓過朋友意見，記得量力而為、先聽完再講、留台階給對方"},
+zong:{shengwo:"總格{wx}生人格{ren}，中晚年收成有助力：後運越走越順，前半生的累積中晚年會回來滋養自己，守成就能收成",
+bihe:"總格與人格同屬{ren}比和，中晚年與自己同氣：後運跟個性一致、不彆扭，照自己的步調走就穩",
+wosheng:"人格{ren}生總格{wx}，中晚年靠自己付出累積：後運是自己一手經營出來的，留意不要只付出、忘了留一份給自己",
+kewo:"總格{wx}剋人格{ren}，中晚年收成較需調和：後運容易被環境、責任或期限推著走，守成累積、不要被逼著擴張，步調自己抓穩就好",
+woke:"人格{ren}剋總格{wx}，中晚年容易自己給自己壓力：對後運要求高、想掌控一切，學著放手分工，收成反而更穩"}};
+function nmRenRelLong(x,ren,which){
+return NM_RENREL_LONG[which][nmRenRel(x,ren).key].replace("{wx}",x.wx).replace("{ren}",ren.wx);
 }
 /* ===== 拆字生肖姓名學（台灣實務派，2026-12-18 朱朱小米給的整套資料）=====
    三大維度一起看：高敏感字根、十二生肖喜忌字根、名字位置（名一、名二／陰陽邊）。
@@ -7073,6 +7164,46 @@ function nmGridsShortHTML(res){
     b:"四格五行分布："+res.grids.slice(1).map(function(g){return g.name+g.wx;}).join("、")});
   return "<h3>五格白話短解</h3>"+numbered(items);
 }
+/* 五格五行生剋對照卡：天、地、外、總四格分別對人格，一句白話生活影響（天格只解說、不另外算分） */
+var NM_RENREL_TEXT={
+"天格":{shengwo:"長輩與大環境滋養你，遇到事情有人罩、助力強",
+bihe:"跟長輩想法相近、環境同氣，做事比較不費力",
+wosheng:"你反過來照顧長輩與環境，付出多、要留力給自己",
+kewo:"長輩或大環境容易給你壓力，重要事先溝通再做",
+woke:"主見強、容易跟長輩硬碰硬，話先軟三分較順"},
+"地格":{shengwo:"能量流通，家庭大眾基礎穩，觀眾緣人緣曝光，名一二相生更加分",
+bihe:"家庭感情與自己同氣，大眾緣穩、相處不費力",
+wosheng:"能量流通，你滋養家庭大眾，觀眾緣人緣曝光，名一二相生更佳",
+kewo:"家庭感情較磨、大眾緣要經營，前半生靠自己調整",
+woke:"主見強易壓過家人，感情大眾緣多聽少硬碰"},
+"外格":{shengwo:"出外朋友單純和善、真心相挺，不帶算計利用",
+bihe:"朋友同氣相扶，人際圈穩定、互相幫忙不費力",
+wosheng:"人緣靠自己付出經營，留意單向付出、量力而為",
+kewo:"人際易有壓力、遇愛消耗你的人，先設好界線免吃力不討好",
+woke:"講義氣、主導性強，易變單向付出，記得量力而為"},
+"總格":{shengwo:"中晚年有收成，前半生累積會回來滋養自己",
+bihe:"後運與個性一致不彆扭，照自己步調走就穩",
+wosheng:"後運靠自己付出累積，別忘了留一份給自己",
+kewo:"中晚年易被環境推著走，守成累積、步調抓穩",
+woke:"對後運要求高、壓力自己給，放手分工更穩"}};
+function nmRenRelCardsHTML(res){
+if(!res.grids)return "";
+var ren=res.grids[1];
+var defs=[{g:res.grids[0],role:"長輩與大環境"},{g:res.grids[2],role:"家庭、感情與大眾緣"},
+{g:res.grids[3],role:"人際與貴人助力"},{g:res.grids[4],role:"中晚年與整體結果"}];
+var cards=defs.map(function(d){
+var rel=nmRenRel(d.g,ren);
+return '<div class="nm-renrel-card"><div class="nm-renrel-head"><span class="t">'+d.g.name+" ↔ 人格</span>"
++'<span class="role">'+d.role+"</span>"
++'<span class="nm-zw-rel '+rel.cls+'">'+rel.label+"</span></div>"
++'<div class="nm-renrel-wx">'+d.g.name+d.g.value+"【"+wxSpan(d.g.wx,d.g.wx)+"】"
++'<span class="arrow">↔</span>人格'+ren.value+"【"+wxSpan(ren.wx,ren.wx)+"】</div>"
++'<div class="s">'+esc(NM_RENREL_TEXT[d.g.name][rel.key])+"</div></div>";
+}).join("");
+return '<h4 class="nm-renrel-title">五格五行生剋對照（以人格為核心）</h4>'
++'<p class="note nm-renrel-note">人格是自己，天、地、外、總四格分別對人格看助力或需調和；天格只解說長輩與大環境、不另外算分。</p>'
++'<div class="nm-renrel-grid" data-no-term>'+cards+"</div>";
+}
 
 function nmSurnameOrigin(surname){return NM_SURNAME_ORIGIN[surname]||"";}
 function nmDictLinesHTML(info){
@@ -7254,8 +7385,9 @@ function nmSimpleSummaryHTML(res,ctx){
   var body1="以康熙筆畫計算，"
     +four.map(function(g){return g.name+g.value+"「"+g.numName+"」"+g.luck.label;}).join("、")
     +"，"+count+"；四格五行是人格"+ren.wx+"、地格"+di.wx+"、外格"+wai.wx+"、總格"+zong.wx
-    +"，"+relText+"。"
-    +(sw?"另外"+(sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"），優點缺點都放大，細節在下方「五格短解」。":"");
+    +"，"+relText+"。再看外格、總格對人格："+nmRenRelShort(wai,ren,"人際貴人")
++"；"+nmRenRelShort(zong,ren,"中晚年收成")+"。"
++(sw?"另外"+(sw.count===4?"四格全同五行":"三格同五行")+"（"+sw.names+"同屬"+sw.wx+"），優點缺點都放大，細節在下方「五格短解」。":"");
   var warn1=wai.luck.pts===0?"外格格局為"+wai.luck.label+"，外格也是夫妻宮，會影響婚姻，要特別留意經營。":"";
   var base=(ren.luck.pts===2&&zong.luck.pts===2&&wai.luck.pts===2)
       ?"外在有人緣、有貴人，內在與後運也有支撐，整體底色順"
@@ -7474,7 +7606,9 @@ function nmReportHTML(res,ctx){
       +"落在21、23、29、33、39這類事業強數，客觀來說事業心、企圖心與主導權都強，能獨當一面；感情裡也重主導權，容易給伴侶壓力，先講好分工、留台階，關係就穩。");
   }
   if(sc)sec2.push("三才配置「"+sc.combo+"」（天格"+tian.value+tian.wx+"、人格"+ren.value+ren.wx+"、地格"+di.value+di.wx+"）：天對人是"
-    +sc.tianToRen+"；人對地是"+sc.renToDi+"。整體是"+sc.verdict+"——"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）");
++sc.tianToRen+"；人對地是"+sc.renToDi+"。整體是"+sc.verdict+"——"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）");
+sec2.push("以人格為核心看外格、總格（外格↔人格看人際貴人，總格↔人格看中晚年收成）："
++nmRenRelLong(wai,ren,"wai")+"；"+nmRenRelLong(zong,ren,"zong")+"。");
   /* 2. 生肖拆字與位置對應（只看名一、名二，不看姓氏） */
   var sec3=charRows.map(function(r){
     var tokens=r.judge.tokens;
@@ -7512,8 +7646,14 @@ function nmReportHTML(res,ctx){
   if(repeats.length)
     advice.push("重複尾數放大的特質先自我提醒：做決定前停一晚、找一個信任的人聽一句逆耳話再定");
   if(xiong)
-    advice.push("凶數那幾面守成累積、不要投機擴張，把計畫拆小執行、留備案");
-  if(!advice.length)
+advice.push("凶數那幾面守成累積、不要投機擴張，把計畫拆小執行、留備案");
+var renKeAdvice=[],waiRelK=nmRenRel(wai,ren).key,zongRelK=nmRenRel(zong,ren).key;
+if(waiRelK==="kewo")renKeAdvice.push("人際付出前先設好界線，遇到愛消耗你的人不要硬撐，避免吃力不討好");
+else if(waiRelK==="woke")renKeAdvice.push("人際講義氣也要先設好界線、量力而為，別變成只有你在幫人的單向付出");
+if(zongRelK==="kewo")renKeAdvice.push("中晚年先設好界線、步調自己抓穩，守成累積、不要被環境與期限逼著擴張");
+else if(zongRelK==="woke")renKeAdvice.push("對後運先設好界線、不要要求太滿，學著放手分工，收成反而更穩");
+if(renKeAdvice.length)advice.splice(Math.min(1,advice.length),0,renKeAdvice.join("；"));
+if(!advice.length)
     advice.push("格局順就穩紮穩打累積，事業與財都忌一時擴張太快，守住成果比衝刺重要");
   if(advice.length<2)
     advice.push("名字是參考、不是定論，叫得順口、自己與家裡人喜歡，同樣重要");
@@ -7535,42 +7675,201 @@ function nmReportHTML(res,ctx){
     +'<button class="btn2" type="button" data-close="details">收合報告</button></details>';
   return html;
 }
+/* 紫微分項專屬白話：主星性格（core 底子／plus 長處／watch 課題／advice 生活提醒），
+   與名字五行帶來的特質對照，不用萬用罐頭句 */
+var NM_ZW_STAR={
+"紫微":{core:"重面子、有主見、想當家作主",plus:"領導氣勢",watch:"太在意別人怎麼看、拉不下臉求助",advice:"大事自己拍板沒問題，小事放手給別人做，反而更有威望"},
+"天機":{core:"腦筋快、善謀劃、反應靈活",plus:"頭腦靈活",watch:"想太多、計畫改來改去、睡前腦子停不下來",advice:"想法先寫下來排優先順序，一次只做一件"},
+"太陽":{core:"熱心、重名聲、付出型",plus:"熱心付出",watch:"為別人忙到忘了自己、付出沒被看見會心寒",advice:"先顧好自己的體力與時間，再去照顧別人"},
+"武曲":{core:"務實、執行力強、重結果",plus:"執行力",watch:"太講效率、感情表達偏硬、壓力悶著不說",advice:"偶爾放慢，話講軟一點，關係會順很多"},
+"天同":{core:"溫和、知足、重享受",plus:"溫和好相處",watch:"容易安於現狀、遇到壓力先躲",advice:"給自己小目標一步一步來，不要等有壓力才動"},
+"廉貞":{core:"有魅力、重規矩也重感情",plus:"魅力與原則",watch:"情緒與原則打架時容易鑽牛角尖",advice:"先分清楚是原則問題還是情緒問題，再決定"},
+"天府":{core:"穩重、會守成、重安全感",plus:"穩重守成",watch:"太保守、不敢變動、機會來了先想風險",advice:"穩是本錢，但留一小部分勇氣試新東西"},
+"太陰":{core:"細膩、重感情、理財偏保守",plus:"細膩體貼",watch:"想太多、悶著不說、做事偏保守",advice:"心裡的事找信任的人講出來，決定了就先做一小步"},
+"貪狼":{core:"多才多藝、社交強、興趣廣",plus:"社交才藝",watch:"興趣太多、容易分心、什麼都想要",advice:"一次專心一件事，收尾比開頭重要"},
+"巨門":{core:"善表達、觀察力強、講話有份量",plus:"口才與觀察力",watch:"容易有口舌是非、話太直傷人",advice:"重要的話先想三秒，留三分餘地"},
+"天相":{core:"重規矩、樂於助人、做事有條理",plus:"條理與人緣",watch:"太在意公平與面子、容易被別人牽著走",advice:"幫人之前先確認自己的立場與底線"},
+"天梁":{core:"老成、重原則、遇事有人幫",plus:"原則與貴人緣",watch:"愛操心、把別人的事攬在身上",advice:"幫忙要有界線，自己的身體先顧好"},
+"七殺":{core:"果斷、衝勁強、不喜歡被管",plus:"果斷衝勁",watch:"脾氣衝、硬碰硬、容易跟權威對著幹",advice:"衝之前先停三秒，繞個彎常常更快到"},
+"破軍":{core:"敢衝敢改、不怕打掉重來",plus:"開創魄力",watch:"起伏較大、耐性不足、容易半途換方向",advice:"變動前先留好退路與存款，心會比較定"}};
+var NM_ZW_WX={
+"木":{gift:"成長與企圖心，願意往外發展、學新東西",watch:"計畫多、衝太快，落實容易跟不上",advice:"計畫先縮小，先完成一件再開下一件"},
+"火":{gift:"行動力與熱情，敢表現、帶得動氣氛",watch:"性子急、情緒來得快，衝動時容易做決定",advice:"生氣或興奮時先睡一晚再決定"},
+"土":{gift:"務實與穩定，一步一步累積、讓人放心",watch:"責任全往自己身上攬，壓力悶著不說",advice:"責任分出去一點，定期給自己放假"},
+"金":{gift:"果斷與原則，講效率、守規矩、判斷清楚",watch:"太硬太直接，容易跟人硬碰硬",advice:"話先軟三分，道理一樣站得住"},
+"水":{gift:"彈性與智慧，會變通、重感受、想得深",watch:"想太多、情緒悶著，夜裡容易睡不好",advice:"悶著的事講出來，作息先顧好"}};
+/* 同一段重複術語只標第一次：已出現過的詞包 data-no-term，全站自動標記會跳過 */
+var NM_ZW_TERMS=["五行局","命宮","主星","身宮","四化","相生","被生","比和","相剋","被剋","人格","總格"];
+function nmZwDedup(html,seen){
+  var re=new RegExp("("+NM_ZW_TERMS.join("|")+")","g");
+  return html.replace(re,function(m){
+    if(seen[m])return '<span data-no-term>'+m+"</span>";
+    seen[m]=1;return m;
+  });
+}
 function nmSectionsHTML(res,ctx,nameIdx){
-  var items=[];
   if(!res.grids){
-    return numbered([{t:"先把查不到的字筆畫在上方剖象圖填好，五格和紫微對照會即時算出來。",b:"資料庫查不到的字不亂猜"}]);
+    return '<div class="nm-zw"><div class="nm-zw-note">先把查不到的字筆畫在上方剖象圖填好，五格和紫微對照會即時算出來。</div>'
+      +'<div class="nm-zw-basis" data-no-term>依據：資料庫查不到的字不亂猜</div></div>';
   }
   var ren=res.grids[1],zong=res.grids[4];
   /* 拆字生肖姓名學逐字判讀只留上方實務派綜合報告第2段，這裡不重複；分項只放紫微 */
-  /* 紫微 */
   var givInfos=res.infos.filter(function(x){return !x.isSurname;});
-  if(ctx.ziwei){
-    var z=ctx.ziwei;
-    var ming=z.palaces[0];
-    var mainStars=ming.stars.filter(function(s){return s.kind==="main";});
-    var borrowed=false;
-    if(!mainStars.length){
-      var opp=z.palaces.filter(function(p){return p.zhi===(z.mingZhi+6)%12;})[0];
-      if(opp){mainStars=opp.stars.filter(function(s){return s.kind==="main";});borrowed=true;}
-    }
-    var starText=mainStars.length?mainStars.map(function(s){
-      return s.name+"（"+(NM_STAR_WX[s.name]||"")+"，"+ZW_STAR_PLAIN[s.name].split("：")[1]+"）";
-    }).join("、"):"無主星";
-    var echo=givInfos.map(function(x){
-      var rel=nmWxRel(x.wx,z.bureauWx);
-      return x.ch+"屬"+x.wx+"，對五行局"+z.bureauWx+"是"+rel;
-    }).join("；");
-    var renRel=nmWxRel(ren.wx,z.bureauWx),zongRel=nmWxRel(zong.wx,z.bureauWx);
-    items.push({t:"紫微姓名學：命宮"+(borrowed?"無主星，借對宮":"")+"主星 "+starText+"；五行局是"+z.bureauWx+z.bureau+"局。"
-      +"名字用字與五行局對照："+(echo||"名字用字五行未定")+"。人格五行"+ren.wx+"對局是"+renRel+"、總格五行"+zong.wx+"對局是"+zongRel
-      +"。相生或比和代表名字氣勢與天生才華方向呼應；相剋代表需要後天調和，不代表不好。",
-      b:"本站紫微排盤命宮主星與五行局；主星五行為傳統星曜五行對照，非任何一家獨家算法"});
-  }else{
-    items.push({t:"紫微姓名學："+(ctx.ziweiMissing||"沒填出生年月日時，這一派無法完整判斷")+"。填齊年月日時與性別後，會用命宮主星與五行局對照名字。",
-      b:"紫微命宮由出生月與時辰決定"});
+  if(!ctx.ziwei){
+    return '<div class="nm-zw"><div class="nm-zw-note">紫微姓名學：'
+      +esc(ctx.ziweiMissing||"沒填出生年月日時，這一派無法完整判斷")
+      +'。填齊年月日時與性別後，會用命宮主星與五行局對照名字。</div>'
+      +'<div class="nm-zw-basis" data-no-term>依據：紫微命宮由出生月與時辰決定</div></div>';
   }
-  return numbered(items);
+  var z=ctx.ziwei;
+  var ming=z.palaces[0];
+  var mainStars=ming.stars.filter(function(s){return s.kind==="main";});
+  var borrowed=false;
+  if(!mainStars.length){
+    var opp=z.palaces.filter(function(p){return p.zhi===(z.mingZhi+6)%12;})[0];
+    if(opp){mainStars=opp.stars.filter(function(s){return s.kind==="main";});borrowed=true;}
+  }
+  var star0=mainStars[0]||null;
+  var trait=star0?NM_ZW_STAR[star0.name]
+    :{core:"底子比較隨環境與身邊的人走",plus:"適應力",watch:"容易被環境牽著走、方向感要自己定",advice:"先定一個小方向，穩定做三個月再評估"};
+  var starName=star0?star0.name:"命宮";
+  var starWx=star0?(NM_STAR_WX[star0.name]||""):"";
+  var shen=z.palaces.filter(function(p){return p.isShen;})[0];
+  var sihuaNotes=mainStars.filter(function(s){return z.sihuaMap[s.name];})
+    .map(function(s){return {star:s.name,type:z.sihuaMap[s.name]};});
+
+  /* 第一層：紫微底子摘要條 */
+  var starVal=mainStars.length?mainStars.map(function(s){
+      return esc(s.name)+"（"+wxSpan(NM_STAR_WX[s.name],NM_STAR_WX[s.name])+"）";
+    }).join("＋"):"無主星";
+  var starKw=mainStars.length?mainStars.map(function(s){
+      return esc((ZW_STAR_PLAIN[s.name]||"").split("：")[1]||"");
+    }).join("／"):"靠輔星與三方四正一起看";
+  var sum='<div class="nm-zw-sum">'
+    +'<span class="nm-zw-chip c1"><span class="k">'+(borrowed?"命宮無主星・借對宮主星":"命宮主星")+'</span>'
+    +'<span class="v">'+starVal+'</span><span class="kw">'+starKw+'</span></span>'
+    +'<span class="nm-zw-chip c2"><span class="k">五行局</span>'
+    +'<span class="v">'+wxSpan(z.bureauWx,z.bureauWx)+z.bureau+'局</span>'
+    +'<span class="kw">名字五行對照的底子</span></span>'
+    +(shen?'<span class="nm-zw-chip c3"><span class="k">身宮</span>'
+      +'<span class="v">'+esc(shen.name)+(shen.name==="命宮"?"（與命宮同宮）":"")+'</span>'
+      +'<span class="kw">'+(shen.name==="命宮"?"一生主軸一致，不太會中年換跑道"
+        :"中年後重心："+esc((ZW_PALACE_PLAIN[shen.name]||"").replace(/^看/,"")))+'</span></span>':"")
+    +(sihuaNotes.length?'<span class="nm-zw-chip c4"><span class="k">生年四化提醒</span>'
+      +'<span class="v">'+sihuaNotes.map(function(n){return esc(n.star+n.type);}).join("、")+'</span>'
+      +'<span class="kw">'+(sihuaNotes.some(function(n){return n.type==="化忌";})
+        ?"化忌那顆星最牽掛，要多經營":"這方面比較明顯、比較有力")+'</span></span>':"")
+    +'</div>';
+
+  /* 第二層：名字與紫微生剋對照小卡（名一、名二、人格、總格） */
+  var stageOf=["年輕到中年（約21～40歲）的情緒與感情","41歲後的財庫與事業","後段人生"];
+  var cards=givInfos.map(function(x,i){
+    return {label:(givInfos.length===1?"名字":"名"+["一","二","三"][i])+"「"+x.ch+"」",
+      wx:x.wx||"",stage:stageOf[i]||"後段人生",pri:2+i};
+  });
+  cards.push({label:"人格",wx:ren.wx,stage:"中年主運、做事風格與人際",pri:0});
+  cards.push({label:"總格",wx:zong.wx,stage:"中晚年與一生收成",pri:1});
+  cards.forEach(function(c){c.rel=c.wx?nmWxRel(c.wx,z.bureauWx):"";});
+  var relClass={"相生":"rel-sheng","被生":"rel-beisheng","比和":"rel-bihe","相剋":"rel-ke","被剋":"rel-beike"};
+  var WX_BG={"木":"#3e8e4f","火":"#d63a22","土":"#c07a2e","金":"#d9a83c","水":"#2f7fb8"};
+  var grid='<div class="nm-zw-grid" data-no-term>'+cards.map(function(c){
+    var starRel=(c.wx&&starWx&&starWx!==z.bureauWx)
+      ?"對主星"+starName+"（"+starWx+"）是"+nmWxRel(c.wx,starWx):"對五行局"+z.bureauWx;
+    return '<div class="nm-zw-mini"><span class="t">'+esc(c.label)+'</span>'
+      +(c.wx?'<span class="nm-wx-circle" style="background:'+WX_BG[c.wx]+'">'+c.wx+'</span>'
+        :'<span class="nm-wx-circle" style="background:#b8ab94">？</span>')
+      +'<span class="nm-zw-rel '+(relClass[c.rel]||"rel-none")+'">'+(c.rel||"五行未定")+'</span>'
+      +'<span class="s">'+esc(starRel)+'</span></div>';
+  }).join("")+'</div>';
+
+  /* 第三層：專屬白話解讀——加分處與調和處分開講，結合主星性格與名字五行 */
+  var byPri=cards.slice().sort(function(a,b){return a.pri-b.pri;});
+  var good=byPri.filter(function(c){return c.rel==="相生"||c.rel==="被生"||c.rel==="比和";});
+  var bad=byPri.filter(function(c){return c.rel==="相剋"||c.rel==="被剋";});
+  var goodPs=[],warnPs=[];
+  /* 同五行同關係合併成一句講（人格與名一常同氣），不重複貼同一段 */
+  function groupCards(list){
+    var groups=[],byKey={};
+    list.forEach(function(c){
+      var k=c.wx+"|"+c.rel;
+      if(!byKey[k]){byKey[k]={wx:c.wx,rel:c.rel,labels:[],stages:[]};groups.push(byKey[k]);}
+      byKey[k].labels.push(c.label);byKey[k].stages.push(c.stage);
+    });
+    groups.forEach(function(g){
+      g.label=g.labels.join("、")+(g.labels.length>1?"都":"");
+      g.stage=g.stages.join("；");
+    });
+    return groups;
+  }
+  groupCards(good).slice(0,3).forEach(function(c){
+    var g=NM_ZW_WX[c.wx].gift;
+    if(c.rel==="相生")
+      goodPs.push(c.label+"屬"+c.wx+"，對五行局"+z.bureauWx+"是相生，等於名字天天在幫你的底子加油："
+        +c.stage+"這段，"+g+"比較容易被看見，"+starName+"的"+trait.plus+"也比較使上力。");
+    else if(c.rel==="被生")
+      goodPs.push(c.label+"屬"+c.wx+"被五行局"+z.bureauWx+"生，是底子托著名字走："
+        +c.stage+"這方面比較有人幫、比較穩，"+g+"會慢慢累積成年紀越大越明顯的底氣。");
+    else
+      goodPs.push(c.label+"屬"+c.wx+"與五行局"+z.bureauWx+"同氣比和，名字跟底子是同一路人："
+        +c.stage+"這方面做起事來比較順自己的性子，"+trait.plus+"不容易被磨掉。");
+  });
+  /* 名字五行直接生主星／與主星同氣：額外一條呼應才華的加分 */
+  if(starWx&&goodPs.length<3){
+    var echoWx=null;
+    cards.forEach(function(c){
+      if(!echoWx&&c.wx&&(nmWxRel(c.wx,starWx)==="相生"||c.wx===starWx))echoWx=c.wx;
+    });
+    if(echoWx&&!(good.length&&good[0].wx===echoWx&&z.bureauWx===starWx))
+      goodPs.push("名字裡的"+echoWx+"正好"+(echoWx===starWx?"與主星同氣":"生你的主星")
+        +starName+"（"+starWx+"），等於天天有人在旁邊推你一把，"+trait.plus+"更容易被看見、被肯定。");
+  }
+  sihuaNotes.forEach(function(n){
+    if(n.type!=="化忌"&&goodPs.length<4)
+      goodPs.push("命宮主星"+n.star+"帶生年"+n.type+"，這方面本來就比較有力，名字順的時候更容易放大成看得見的成果。");
+  });
+  if(!goodPs.length){
+    var wxList=[];
+    cards.forEach(function(c){if(c.wx&&wxList.indexOf(c.wx)<0)wxList.push(c.wx);});
+    var gifts=wxList.slice(0,2).map(function(w){return w+"帶來"+NM_ZW_WX[w].gift;}).join("；");
+    goodPs.push("加分不在順、而在補：名字帶"+wxList.join("、")+"，"+gifts+"。對"
+      +starName+(starWx?"（"+starWx+"）":"")+"這種"+trait.core+"的底子來說，"
+      +"這正好補上比較缺的那一面，讓你不只是"+trait.plus+"，還多了往前走的力氣。");
+  }
+  groupCards(bad).slice(0,3).forEach(function(c){
+    var w=NM_ZW_WX[c.wx];
+    if(c.rel==="相剋")
+      warnPs.push(c.label+"屬"+c.wx+"剋五行局"+z.bureauWx+"，是名字氣勢壓過底子："
+        +c.stage+"這方面容易用力過猛、跟環境硬碰硬。不過"+c.wx+"也不是白剋——它帶來的"+w.gift
+        +"，正好替"+starName+"補一點力氣；代價是"+w.watch+"。提醒自己："+w.advice+"。");
+    else
+      warnPs.push(c.label+"屬"+c.wx+"被五行局"+z.bureauWx+"剋，是底子壓著名字："
+        +c.stage+"這方面想法容易被現實磨、覺得使不上力，心裡悶。"+w.gift
+        +"這份特質不是沒有，只是容易被壓住，要靠後天環境與習慣慢慢把它養出來；"+w.advice+"。");
+  });
+  sihuaNotes.forEach(function(n){
+    if(n.type==="化忌")
+      warnPs.push("命宮主星"+n.star+"帶生年化忌，這方面本來就比較牽掛、比較容易卡，名字再順也要自己放寬心，不要硬衝也不要逃避。");
+  });
+  if(!bad.length)
+    warnPs.push("四項對五行局都順，沒有明顯相剋要調和。要留意的是順過頭："
+      +starName+"的課題是"+trait.watch+"，名字再順，這一面還是要自己修。");
+  warnPs.push("生活上最實用的一句："+trait.advice+"。");
+
+  var seen={"命宮":1,"主星":1,"五行局":1,"身宮":1};
+  if(sihuaNotes.length)seen["四化"]=1;
+  function box(cls,title,ps){
+    return '<div class="nm-zw-box '+cls+'"><h4>'+title+'</h4>'
+      +ps.map(function(p){return "<p>"+nmZwDedup(esc(p),seen)+"</p>";}).join("")+'</div>';
+  }
+  var read='<div class="nm-zw-read">'
+    +box("good","★ 名字加分處（呼應才華）",goodPs)
+    +box("warn","⚠ 需要調和處（生活提醒）",warnPs)
+    +'</div>';
+
+  return '<div class="nm-zw">'+sum+grid+read
+    +'<div class="nm-zw-basis" data-no-term>依據：本站紫微排盤命宮主星與五行局；主星五行為傳統星曜五行對照，非任何一家獨家算法</div></div>';
 }
+
 var nmComboXiInfo=null; /* 畫面上最推薦12組格局實際對照的喜用＋姓氏筆畫，匯出時照這組重算同一份Top12清單 */
 function nmComboXiOf(ctx){
 /* 排序對照上方算出的姓名取向喜用（依方向制定）；沒有就退回八字喜用／點選喜用 */
@@ -7585,7 +7884,8 @@ return {xi:xi.slice(),first:first};
 1 四格（人格、地格、外格、總格）皆吉優先，其中大吉格數多者優先於吉；
 2 人格或總格尾數五行命中姓名取向喜用（命中首選★分數最高，兩格都命中再加）；
 3 三才相生／助力型加分（只用在這12組推薦排序，不改名字本身算分）；
-4 名一、名二落在常用好取名區間7～16畫微加分，避免全擠冷門大筆畫。
+4 名一、名二落在常用好取名區間7～16畫微加分，避免全擠冷門大筆畫；
+5 主分數相同時，以外格、總格對人格的五行生剋比序（生人格＞比和／我生＞相剋），卡片標「外格助人」「總格助人」。
 姓氏特殊、5～20畫內四格皆吉不足12組時，照吉凶接近程度補滿，卡片亮點照實標明。 */
 /* 單一筆畫組合的格局指標：推薦12組與「目前名字格局對照」共用同一套算法，不另建規則 */
 function nmTop12Candidate(surStrokes,giv,xiInfo){
@@ -7600,7 +7900,8 @@ else if(g.luck.label==="吉")ji++;
 else if(g.luck.label==="半吉")ban++;
 else xiong++;
 });
-var ren=grids[1],zong=grids[4];
+var ren=grids[1],wai=grids[3],zong=grids[4];
+var waiRel=nmRenRel(wai,ren),zongRel=nmRenRel(zong,ren);
 function xiPts(wx){return (first&&wx===first)?18:(xi.indexOf(wx)>=0?10:0);}
 var sc=nmSanCaiInfo({grids:grids});
 var sheng=0;
@@ -7613,6 +7914,7 @@ renFirst:!!first&&ren.wx===first,zongFirst:!!first&&zong.wx===first,
 xiScore:xiPts(ren.wx)+xiPts(zong.wx),
 sanCai:sc,sheng:sheng,ke:ke,
 sancaiScore:sheng*6+(ke===0?4:0)-ke*4,
+waiRel:waiRel,zongRel:zongRel,tieScore:waiRel.tier+zongRel.tier,
 rangeCount:giv.filter(function(s){return s>=7&&s<=16;}).length};
 }
 function nmTop12(surStrokes,xiInfo){
@@ -7627,6 +7929,9 @@ return (y.allJi-x.allJi)
 ||(y.xiScore-x.xiScore)
 ||(y.sancaiScore-x.sancaiScore)
 ||(y.rangeCount-x.rangeCount)
+||(y.tieScore-x.tieScore)
+||(y.waiRel.tier-x.waiRel.tier)
+||(y.zongRel.tier-x.zongRel.tier)
 ||((x.giv[0]+x.giv[1])-(y.giv[0]+y.giv[1]))
 ||(x.giv[0]-y.giv[0]);
 });
@@ -7651,6 +7956,8 @@ if(c.zongMatch)parts.push("總格補"+(c.zongFirst?"首選★":"喜用")+zong.wx
 }
 if(c.sanCai&&c.ke===0)parts.push("三才助力型（"+c.sanCai.combo+"）");
 else if(c.sheng===1&&c.ke===0)parts.push("三才有相生助力");
+if(c.waiRel&&c.waiRel.key==="shengwo")parts.push("外格生人格（人際貴人助力）");
+if(c.zongRel&&c.zongRel.key==="shengwo")parts.push("總格生人格（中晚年收成助力）");
 return parts.join("・");
 }
 function nmComboXiText(xiInfo){
@@ -7668,12 +7975,17 @@ else{
 if(c.renMatch)tags.push("補"+(c.renFirst?"首選":"喜用")+ren.wx+(c.renFirst?" ★":""));
 if(c.zongMatch&&tags.length<3)tags.push("補"+(c.zongFirst?"首選":"喜用")+zong.wx+(c.zongFirst?" ★":""));
 }
-if(c.sanCai&&c.ke===0&&tags.length<3)tags.push("三才助力");
-if(!c.allJi&&tags.length<3){
+var help=(c.waiRel&&c.waiRel.key==="shengwo"&&c.zongRel&&c.zongRel.key==="shengwo")?"外格・總格助人"
+:(c.waiRel&&c.waiRel.key==="shengwo")?"外格助人"
+:(c.zongRel&&c.zongRel.key==="shengwo")?"總格助人":"";
+if(help)tags.push(help);
+var cap=help?4:3;
+if(c.sanCai&&c.ke===0&&tags.length<cap)tags.push("三才助力");
+if(!c.allJi&&tags.length<cap){
 var weak=c.four.filter(function(g){return g.luck.pts<2;})[0];
 if(weak)tags.push("留意"+weak.name+weak.luck.label);
 }
-return tags.slice(0,3);
+return tags.slice(0,cap);
 }
 function nmTop12SanCaiText(c){
 if(!c.sanCai)return "";
@@ -7699,7 +8011,7 @@ c.giv.forEach(function(s,i){if(s<5||s>20)out.push((i===0?"名一":"名二")+" "+
 if(out.length)
 return "未入選前 12 名的原因："+out.join("、")
 +"，超出推薦只算的 5～20 畫範圍（1～4 畫極難取名、21 畫以上可選的字太少，所以不列入推薦）。"+tail;
-var rankText=rank?"，綜合排序第 "+rank+" 名":"";
+var rankText=rank?"綜合排序第 "+rank+" 名":"";
 var weak=c.four.filter(function(g){return g.luck.pts<2;});
 if(weak.length)
 return "未入選前 12 名的原因："
@@ -7734,7 +8046,7 @@ var wxFlow=c.grids.slice(0,3).map(function(g){
 return '<span class="nm-wx-circle" style="background:'+NM_TOP12_WX_BG[g.wx]+'">'+g.wx+"</span>";
 }).join('<span class="nm-top12-arrow">→</span>');
 var tags=nmTop12Tags(c).map(function(t){
-var tc=t.indexOf("補")===0?"t1":t.indexOf("三才")===0?"t2":t.indexOf("留意")===0?"t3":"t0";
+var tc=t.indexOf("助人")>=0?"t4":t.indexOf("補")===0?"t1":t.indexOf("三才")===0?"t2":t.indexOf("留意")===0?"t3":"t0";
 return '<span class="nm-top12-tag '+tc+'">'+esc(t)+"</span>";
 }).join("");
 var headLabel=opts.contrast
@@ -7764,7 +8076,7 @@ var xiText=xiInfo.xi.length?nmComboXiText(xiInfo):"";
 var head="<h3>最推薦的 12 組格局</h3>"
 +'<p class="note">雙名格局，名一、名二各 5～20 畫；照四格大吉／吉、'
 +(xiText?("人格或總格補姓名取向喜用（"+xiText+"，首選★優先）"):"人格或總格補喜用（尚未對照喜用，填生辰或在上方點選喜用後會依喜用重排）")
-+"、三才助力、常用筆畫區間綜合排序。"
++"、三才助力、常用筆畫區間綜合排序，同分時優先比對外格、總格與人格生剋（生人格者優先）。"
 +(forExport?"":"點一組格局，下方展開選字面板挑字試算。")+"</p>"
 +(r.allJiTotal<12
 ?'<p class="note">這個姓氏在 5～20 畫內四格皆吉只有 '+r.allJiTotal+" 組，其餘照吉凶接近程度補滿 12 組，卡片亮點有照實標明要留意的格。</p>"
@@ -7808,7 +8120,7 @@ return '<div class="card"><details class="sec-details sec-green"><summary><b>吉
 +'<p class="note">先給最推薦的 12 組雙名格局，點一組才展開選字面板挑字、帶入重新分析；不用再從 1 畫慢慢找。你目前名字的格局會標出來對照：在 12 組內標「★ 目前名字的格局」，不在就列在 12 組最上方一張對照卡。</p>'
 +'<details class="export-hide"><summary>排序說明（點開）</summary><p class="note">雙名只算名一、名二皆 5～20 畫，1～4 畫極難取名的筆畫直接排除。排序照順序比：①人格、地格、外格、總格四格皆吉優先，大吉格數多者優先於吉；②'
 +termBtn("人格")+"或"+termBtn("總格")+"尾數五行命中上方姓名取向"+termBtn("喜用")+"（命中首選★最高分，兩格都命中再加）；③"
-+termBtn("三才配置")+"相生／助力型加分（只用在這 12 組推薦排序，名字本身算分照舊看四格，天格只列出不參與）；④名一、名二落在常用好取名區間 7～16 畫微加分，避免全擠在冷門大筆畫。點格局卡片後，下方先看五格試算，再展開選字面板：性別篩選、自動避開生肖忌字、喜用五行排前面，選好一鍵套用重新分析。</p>"
++termBtn("三才配置")+"相生／助力型加分（只用在這 12 組推薦排序，名字本身算分照舊看四格，天格只列出不參與）；④名一、名二落在常用好取名區間 7～16 畫微加分，避免全擠在冷門大筆畫；⑤主分數相同時，以外格、總格對人格的五行生剋比序，生人格（卡片標「外格助人」「總格助人」）優先，其次比和或人格生該格，相剋排後。點格局卡片後，下方先看五格試算，再展開選字面板：性別篩選、自動避開生肖忌字、喜用五行排前面，選好一鍵套用重新分析。</p>"
 +'<button class="btn2" type="button" data-close="details">收合</button></details>'
 +'<div id="nm-combo-lists">'+nmComboListsHTML(surStrokes,xiInfo,false,surname,current)+"</div>"
 +'<div id="nm-trial"></div>'
@@ -8329,7 +8641,8 @@ function renderNameResults(){
     html+='<h3 class="sec-blue">熊崎式姓名學（五格剖象法）</h3>'
       +'<p class="note">判讀與算分看人格、地格、外格、總格四格；天格只列出、不另外算分，三才配置在上方綜合報告解說助力或內耗。筆畫可點改，改了即時重算。</p>'
       +nmPouxingHTML(res,i);
-    html+='<details class="sec-details sec-blue"><summary>五格短解（天格只列不參與，點開）</summary>'+nmGridsShortHTML(res)+collapseBtn+"</details>";
+html+=nmRenRelCardsHTML(res);
+html+='<details class="sec-details sec-blue"><summary>五格短解（天格只列不參與，點開）</summary>'+nmGridsShortHTML(res)+collapseBtn+"</details>";
     /* 八字姓名學展開：逐字字典表＋喜用修正＋剖析結果 */
     html+='<h3 class="sec-blue">八字姓名學</h3>'
       +'<p class="note">逐字五行、部首、筆畫、字義直接顯示、不用點開，再對照八字喜用。八字姓名學主要看「用字五行」是否補到喜用，與五格筆畫五行分開論斷，兩者五行不同屬於正常現象。</p>'
@@ -8546,7 +8859,7 @@ function nmRulesHTML(){
     +"<li><b>名一（中間字）：</b>21～40歲、內在情緒、平輩人際、感情與婚姻態度；身體對應胸腔、心臟、肺部、支氣管、肝膽與腸胃，情緒壓力最容易先卡在這裡。</li>"
     +"<li><b>名二（尾字）：</b>41歲以後、事業執行力、財庫結果、晚年與子女緣；身體對應腰部以下、腎臟、婦科、泌尿系統、生殖系統、筋骨與雙腿。女生名二（或陰邊）帶過剛、受剋或寒涼字根，除了容易漏財操勞，身體上最常提醒留意婦科與下肢循環。</li>"
     +"<li><b>陰陽邊（橫向拆字）：</b>左右結構看右陽左陰、上下結構看上陽下陰、包圍結構看外陽內陰。陽邊是外顯面，看外人眼中的樣子、工作表現、人際互動與表面風光；陰邊是內在面，看私底下的內心世界、抗壓性、真實財庫與先天體質。陽邊好、陰邊破是外面光鮮、私底下累、存不到錢或身體暗疾多；陽邊破、陰邊好是初期慢熱不被看好，越走越穩、裡子厚實。</li></ol>"
-    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。面板附小提醒「日常多直呼其名，名一與名二五行相生最關鍵」；名一、名二互相連動，選完一邊另一欄立刻重排，相生／比和且合喜用排最前標「相生／比和」，相剋沉底淡化標「相剋」，兩字相剋預覽區會提醒（不阻擋套用）；預覽顯示姓→名一→名二三字五行箭頭，一路順生或相生回補亮「✨ 三字連環相生（氣場流通極佳）」徽章，進階開關（預設關）勾選後名一優先推姓氏所生的五行。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。目前名字的筆畫組合若在12組內，該卡標深綠「★ 目前名字的格局」徽章；若不在，12組最上方另列一張虛線邊框的「目前名字格局（對照參考）」卡，比照推薦卡列姓氏、五行格局與四格吉凶，註明未入選前12名的原因（四格未全吉、未補到首選喜用、筆畫超出5～20畫，或單名／三字名不在雙名推薦範圍），一樣可點開選字保留原筆畫只換字。匯出與列印保留最推薦12組格局清單與目前名字對照，選字面板與篩選按鈕完全不印。</li>"
+    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分；主分數相同時再比外格、總格與人格生剋（生人格優先，卡片膠囊標「外格助人」「總格助人」）。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。面板附小提醒「日常多直呼其名，名一與名二五行相生最關鍵」；名一、名二互相連動，選完一邊另一欄立刻重排，相生／比和且合喜用排最前標「相生／比和」，相剋沉底淡化標「相剋」，兩字相剋預覽區會提醒（不阻擋套用）；預覽顯示姓→名一→名二三字五行箭頭，一路順生或相生回補亮「✨ 三字連環相生（氣場流通極佳）」徽章，進階開關（預設關）勾選後名一優先推姓氏所生的五行。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。目前名字的筆畫組合若在12組內，該卡標深綠「★ 目前名字的格局」徽章；若不在，12組最上方另列一張虛線邊框的「目前名字格局（對照參考）」卡，比照推薦卡列姓氏、五行格局與四格吉凶，註明未入選前12名的原因（四格未全吉、未補到首選喜用、筆畫超出5～20畫，或單名／三字名不在雙名推薦範圍），一樣可點開選字保留原筆畫只換字。匯出與列印保留最推薦12組格局清單與目前名字對照，選字面板與篩選按鈕完全不印。</li>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81靈動數數理名稱與含義已補齊（熊崎81數理台灣通行名目，例：32數「寶馬金鞍」財帛豐裕、33數「旭日升天」鸞鳳相會桃花旺要自制），每一格都顯示數理名稱與含義；吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），含義白話為本站整理；本站計分大吉與吉同為2分、凶與大凶同為0分，差別只在標籤強弱。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
 }
@@ -12764,6 +13077,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone103 -->
+<!-- standalone104 -->
 </body>
 </html>
