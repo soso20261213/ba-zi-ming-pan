@@ -223,18 +223,42 @@ tr.nm-main td{background:#fbe3c2}
 .nm-combo-filter:has(input:disabled){opacity:.65;cursor:default}
 .nm-combo-match{color:#2c662e;font-weight:800}
 .nm-combo.on{background:#f3e3c2;border-color:var(--gold)}
-/* 最推薦12組格局卡片（兩段式：先看格局，點卡片才展開選字；匯出只留這份清單） */
-.nm-top12-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px;margin:10px 0}
-.nm-top12-card{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;padding:12px 14px;background:#fffdf7;cursor:pointer;font:inherit;color:inherit}
-.nm-top12-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nm-top12-rank{background:#a31621;color:#fff;font-weight:800;border-radius:999px;padding:1px 10px;font-size:.85em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-top12-strokes{font-size:1.12em;font-weight:800;color:#7a3b12}
-.nm-top12-cells{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.95em}
-.nm-top12-cell{white-space:nowrap}
-.nm-top12-cell .luck{padding:0 8px;font-size:.85em;margin-left:4px}
-.nm-top12-hl{color:#2c662e;font-weight:800;line-height:1.45}
-.nm-top12-cta{color:var(--mut);font-size:.88em;font-weight:700}
-@media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}}
+/* 最推薦12組格局卡片（兩段式：先看格局，點卡片才展開選字；匯出只留這份清單）
+   卡片加寬不爆框：桌面一排最多3張、手機單欄；五行格局為視覺主角、四格2×2框、特色膠囊、底部對齊 */
+.nm-top12-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px;margin:10px 0}
+@media(min-width:1100px){.nm-top12-grid{grid-template-columns:repeat(3,1fr)}}
+.nm-top12-card{display:flex;flex-direction:column;gap:7px;width:100%;height:100%;padding:14px 16px;background:#fffdf7;cursor:pointer;font:inherit;color:inherit;text-align:left;border-radius:16px;min-width:0}
+.nm-top12-card.on,.nm-combo.nm-top12-card.on{background:#fbe3c2;border:2.5px solid var(--gold);box-shadow:0 4px 14px rgba(194,81,31,.28)}
+.nm-top12-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nm-top12-rank{background:#a31621;color:#fff;font-weight:800;border-radius:999px;padding:2px 12px;font-size:.88em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-strokes{background:#f3e3c2;color:#7a4a21;border:1px solid #e6cda6;border-radius:999px;padding:2px 11px;font-size:.85em;font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-sur{color:var(--mut);font-size:.86em;font-weight:600;line-height:1.45}
+.nm-top12-wx{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:1.12em;font-weight:900;color:#7a3b12;line-height:1.4}
+.nm-wx-circle{display:inline-flex;align-items:center;justify-content:center;width:1.65em;height:1.65em;border-radius:999px;color:#fff;font-weight:900;font-size:1em;line-height:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-arrow{color:var(--mut);font-weight:900}
+.nm-top12-sancai{color:#2c662e;font-weight:800;font-size:.92em;line-height:1.45}
+.nm-top12-cells{display:grid;grid-template-columns:1fr 1fr;background:#fdf6ea;border:1px solid #e6cda6;border-radius:12px;overflow:hidden;font-size:.86em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-cell{display:flex;align-items:center;gap:3px;padding:7px 8px;white-space:nowrap;min-width:0}
+.nm-top12-cell:nth-child(odd){border-right:1px solid #ecd9ba}
+.nm-top12-cell:nth-child(-n+2){border-bottom:1px solid #ecd9ba}
+.nm-top12-cell .luck{padding:0 7px;font-size:.82em;margin-left:auto}
+.nm-top12-tags{display:flex;flex-wrap:wrap;gap:6px}
+.nm-top12-tag{background:#e6f2da;color:#245c2a;border:1px solid #b9d6ae;border-radius:999px;padding:2px 11px;font-size:.86em;font-weight:800;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-top12-cta{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;text-align:center;color:var(--gold2);font-size:.95em;font-weight:800}
+.nm-top12-card.on .nm-top12-cta{color:#a31621}
+@media(max-width:560px){.nm-top12-grid{grid-template-columns:1fr}.nm-top12-card{padding:13px 14px}.nm-top12-cell{padding:7px 8px;font-size:.94em}}
+#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:168px}
+@media(min-width:900px){#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:96px}}
+.nm-pick-more{display:block;width:100%;margin:10px 0 2px;padding:10px}
+.nm-pick-all{margin:8px 0 2px;text-align:center;color:var(--mut);font-weight:700;font-size:.9em}
+.nm-pick-custom{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px;background:#fdf6ea;border:1px solid #e6cda6;border-radius:12px;padding:9px 11px}
+.nm-pick-custom label{font-weight:800;color:#7a4a21;font-size:.92em}
+.nm-pick-custom input[type=text]{width:4.2em;text-align:center;font-size:1.15em;padding:5px 4px}
+.nm-pick-custom .nm-custom-info{flex:1 1 100%;font-weight:700;color:#245c2a;font-size:.92em;line-height:1.5}
+.nm-pick-custom .nm-custom-info:empty{display:none}
+.nm-pick-custom select{padding:6px 8px}
+.nm-pick-back{white-space:nowrap}
+.nm-pick-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 /* 吉祥筆畫選字試算面板（網頁互動元件，匯出／列印不印，見 export-hide 與 @media print） */
 .nm-pick-panel{border:1.5px solid #d9a05b;border-radius:14px;background:#fffdf7;padding:12px;margin:12px 0}
 .nm-pick-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
@@ -7357,7 +7381,38 @@ return parts.join("・");
 function nmComboXiText(xiInfo){
 return xiInfo.xi.map(function(w){return wxSpan(w,w+(w===xiInfo.first?"★":""));}).join("、");
 }
-function nmComboListsHTML(surStrokes,xiInfo,forExport){
+function nmTop12Tags(c){
+var tags=[];
+if(c.allDaji)tags.push("四格大吉");
+else if(c.allJi)tags.push("四格皆吉"+(c.daji?"・大吉×"+c.daji:""));
+else tags.push("接近皆吉");
+var ren=c.grids[1],zong=c.grids[4];
+if(c.renMatch&&c.zongMatch&&ren.wx===zong.wx)
+tags.push("補"+((c.renFirst||c.zongFirst)?"首選":"喜用")+ren.wx+((c.renFirst||c.zongFirst)?" ★":""));
+else{
+if(c.renMatch)tags.push("補"+(c.renFirst?"首選":"喜用")+ren.wx+(c.renFirst?" ★":""));
+if(c.zongMatch&&tags.length<3)tags.push("補"+(c.zongFirst?"首選":"喜用")+zong.wx+(c.zongFirst?" ★":""));
+}
+if(c.sanCai&&c.ke===0&&tags.length<3)tags.push("三才助力");
+if(!c.allJi&&tags.length<3){
+var weak=c.four.filter(function(g){return g.luck.pts<2;})[0];
+if(weak)tags.push("留意"+weak.name+weak.luck.label);
+}
+return tags.slice(0,3);
+}
+function nmTop12SanCaiText(c){
+if(!c.sanCai)return "";
+var tian=c.grids[0].wx,ren=c.grids[1].wx,di=c.grids[2].wx;
+var fwd=nmWxRel(tian,ren)==="相生"&&nmWxRel(ren,di)==="相生";
+if(c.ke===0){
+if(c.sheng===2)return "三才大吉・"+(fwd?"順生相生":"相生回補");
+if(c.sheng===1)return "三才助力・相生比和";
+return "三才助力・比和互助";
+}
+if(c.ke===1)return "三才一助力、一內耗";
+return "三才內耗型・多留意溝通";
+}
+function nmComboListsHTML(surStrokes,xiInfo,forExport,surname){
 var r=nmTop12(surStrokes,xiInfo);
 var xiText=xiInfo.xi.length?nmComboXiText(xiInfo):"";
 var head="<h3>最推薦的 12 組格局</h3>"
@@ -7368,16 +7423,32 @@ var head="<h3>最推薦的 12 組格局</h3>"
 +(r.allJiTotal<12
 ?'<p class="note">這個姓氏在 5～20 畫內四格皆吉只有 '+r.allJiTotal+" 組，其餘照吉凶接近程度補滿 12 組，卡片亮點有照實標明要留意的格。</p>"
 :"");
+var surChars=surname?surname.split(""):[];
+var surLine=surChars.length
+?"姓氏："+surChars.map(function(ch,idx){
+var info=nmCharInfo(ch);
+return esc(ch)+" "+(surStrokes[idx]!=null?surStrokes[idx]:(info.strokes||""))+" 畫"+(info.wx?"\u3010"+wxSpan(info.wx,info.wx)+"\u3011":"");
+}).join("、")+"（不列入計算）"
+:"姓氏："+surStrokes.join("＋")+" 畫（不列入計算）";
 var cards=r.list.map(function(c,i){
 var cells=c.four.map(function(g){
 return '<span class="nm-top12-cell">'+g.name+" "+g.value+"\u3010"+wxSpan(g.wx,g.wx)+"\u3011"
 +'<span class="luck '+nmLuckClass(g.luck.label)+'">'+g.luck.label+"</span></span>";
 }).join("");
-return '<button type="button" class="btn2 nm-combo nm-top12-card" data-giv="'+c.giv.join(",")+'" aria-pressed="false">'
+var wxFlow=c.grids.slice(0,3).map(function(g){
+return '<span class="nm-wx-circle" style="background:'+WX_COLOR[g.wx]+'">'+g.wx+"</span>";
+}).join('<span class="nm-top12-arrow">→</span>');
+var tags=nmTop12Tags(c).map(function(t){
+return '<span class="nm-top12-tag">'+esc(t)+"</span>";
+}).join("");
+return '<button type="button" class="btn2 nm-combo nm-top12-card" data-giv="'+c.giv.join(",")+'" aria-pressed="false" title="'+esc(nmTop12Highlight(c))+'">'
 +'<span class="nm-top12-head"><span class="nm-top12-rank">推薦 '+(i+1)+'</span>'
-+'<span class="nm-top12-strokes">名一 '+c.giv[0]+" 畫＋名二 "+c.giv[1]+" 畫</span></span>"
++'<span class="nm-top12-strokes">筆畫組合 '+c.giv[0]+" ＋ "+c.giv[1]+" 畫</span></span>"
++'<span class="nm-top12-sur">'+surLine+"</span>"
++'<span class="nm-top12-wx">五行格局：'+wxFlow+"</span>"
++'<span class="nm-top12-sancai">'+esc(nmTop12SanCaiText(c))+"</span>"
 +'<span class="nm-top12-cells">'+cells+"</span>"
-+'<span class="nm-top12-hl">'+esc(nmTop12Highlight(c))+"</span>"
++'<span class="nm-top12-tags">'+tags+"</span>"
 +(forExport?"":'<span class="nm-top12-cta">點開選字 ▾</span>')
 +"</button>";
 }).join("");
@@ -7392,13 +7463,14 @@ return '<div class="card"><details class="sec-details sec-green"><summary><b>吉
 +termBtn("人格")+"或"+termBtn("總格")+"尾數五行命中上方姓名取向"+termBtn("喜用")+"（命中首選★最高分，兩格都命中再加）；③"
 +termBtn("三才配置")+"相生／助力型加分（只用在這 12 組推薦排序，名字本身算分照舊看四格，天格只列出不參與）；④名一、名二落在常用好取名區間 7～16 畫微加分，避免全擠在冷門大筆畫。點格局卡片後，下方先看五格試算，再展開選字面板：性別篩選、自動避開生肖忌字、喜用五行排前面，選好一鍵套用重新分析。</p>"
 +'<button class="btn2" type="button" data-close="details">收合</button></details>'
-+'<div id="nm-combo-lists">'+nmComboListsHTML(surStrokes,xiInfo,false)+"</div>"
++'<div id="nm-combo-lists">'+nmComboListsHTML(surStrokes,xiInfo,false,surname)+"</div>"
 +'<div id="nm-trial"></div>'
 +'<div id="nm-pick" class="export-hide"></div>'
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
-/* 精選取名吉字庫：常用、寓意好、適合取名的字，依康熙筆畫分組，每組再分性別偏向（女／男／中）。
-   共 927 字（1畫2字、2畫13字、3畫起每畫18字以上，另收25～30畫少數字，吉祥組合點到大筆畫也有字可選）。
+/* 精選取名吉字庫：台灣常見、寓意正向的繁體字，依康熙筆畫分組，每組再分性別偏向（女／男／中）。
+   共 1,759 字（5～20畫以台灣常見正向命名用字為主，另收1～4畫與21～30畫少數字）；每字筆畫已用本站13,062字字典逐字校對，
+   字典查不到或負面不雅字（繃、墊、誘、踊、塵、瑕、嫩、熊、銅等）不收。
    每字筆畫已用本站康熙筆畫資料庫（NM_STROKES／NM_CHAR_FIX）逐字核對分組；字義五行不在這裡另標，
    顯示與排序一律用本站既有判定 nmCharInfo（部首為主、字義五行表為輔），跟上方逐字表同一套。
    康熙1畫只有一、乙兩字；2畫本站資料庫共19字，多是部首或生僻字，適合取名的只有13字，照實收，不塞生僻字、也不捏造筆畫湊數，這是字庫覆蓋的例外。 */
@@ -7407,22 +7479,22 @@ var NM_PICK={
 2:{"中":"丁人入刀力又乃二卜几了厂儿"},
 3:{"女":"小女夕丫丸","男":"子","中":"千士大山川工巾弓上于凡久三丈也土口"},
 4:{"女":"心丹云月","男":"仁元太孔少王允夫牛犬","中":"天文日木友公升介午引才支斤方中今火水井手"},
-5:{"女":"奶玉永","男":"田甲申仔仕兄仙孕卯","中":"世主生白石禾立冬平正玄甘用半古可台史司功加由未"},
-6:{"女":"好如妃安字守宇宅冰","男":"任伍光先全共列吉存","中":"伊休同名后向再回因在地圭戌亥份企伏伐丞充行竹多"},
-7:{"女":"妤妙妝妞妥妨杏完江","男":"君男孚孛孜","中":"含吳初利孝宋宏成判岐岑辰伸酉吟兵努里李池谷良"},
-8:{"女":"妮宛宜明汪沈沙妹","男":"武岳岩岱岸炎金坤刻","中":"周命和典宗官宙定孟季味其決昌旺知忠雨松林易長幸快"},
-9:{"女":"妍姿姷姝姣姮姻娃姚姜柳怡客宣室星映春昭昱泉泰河波昧","男":"俊信威峙思炳炫炬孩","中":"貞重風虹秋柏香亮勇柔厚品美"},
-10:{"女":"娜娟娥姬娉娛娣旆芳芬芙芝珍玲珊","男":"修剛島峰峨峪峭峻留烈孫神酒","中":"桃桂桐桑桔恆恭息恰容時晃晉洋洪洲袁財夏原書花紙高"},
-11:{"女":"婕婉婧苓苗若英苑茉梅梓梨梁雪珠珮悅朗晚晨浩浪海","男":"偉健崇崎崙崛寅卿振許紳","中":"動野康祥問強"},
-12:{"女":"婷媛媚茗茜棉棟棠森植雲珺琇情惜惟富期景晴晶智淑淵清","男":"傑傅凱創嵐然堯翔","中":"勝貴賀喜盛發順理棋茶筆深博黃越"},
-13:{"女":"嫄荺筠莉莎荷莊楓楚楠楷榆楊琦琪琳琴想愈愉意愛感暖暗湖湘裙裕媼微渚","男":"勤新照鈴鈺農","中":"詩郎義港園圓塘塔奧聖雍匯會渙渠渡游湛湯"},
-14:{"女":"嫣嫦嫩瑀瑄瑋瑕瑗瑙瑚瑛瑜瑞瑟慈寧溪碧閨鳶","男":"銘福熙熊銀銅碩","中":"菁菊華菱菲萃萊萌萍榕榮榴槐溫壽通源塵塾境墅誕誘踊準溯溶滄滔滋豪貌輔逢閣"},
-15:{"女":"嬋嬌嫻萱葉葛董葵槿樑樓樟瑢瑣瑤瑩瑪瑯瑰瑱慕慧慶寬寫緣嬈嬉履幣廟緬緲翩影","男":"銳鋒","中":"賜賞賢輝興樂墨德毅滿億增墩導徵凜摩滴漁漂漆漏漠漢漣漪漫漱漲漳漸漾盤"},
-16:{"女":"嬙嬛嬝瑾璀璃璇璉璋憬憨","男":"錦龍學","中":"蒙蓉樺橙樹橋霖霓霏曉潔潤潮澄澈靜達"},
-17:{"女":"蓮蔓蔡蔭檀霞霜璐璘璜璞璟璠璣憶澳總績繁繃繆繇襄","男":"優嶺嶼嶽營燦鍾鍊鍛鍵孺","中":"勵謙鄒陽遠聰"},
-18:{"女":"蕭蕉蕙檸檬璧璨璩璫環曙曜濟濤繐繒織繕繖繞繡繢","男":"戴斷燿鎮鎰","中":"謹醫醬釐禮簫壘礎謳遨隕隘韙"},
-19:{"女":"蕾薇薔薛璵璿寵繩繪繫繭韻","男":"疆鏡鏈鏗鏘龐","中":"勸鄭鄰鄧霧麒鵬鵲疇礙膺臆襖韞"},
-20:{"女":"露瓊寶瀚瀛瀟繼朧飄馨薩薰藍","男":"鐘鐙嚴騰","中":"釋懷曦瀧獻競籍羅耀覺警議闡齡壤巉巋礦礪礫礬罌鄴"},
+5:{"女":"玉永巧卉幼平","男":"田甲申仔仕兄仙卯弘令巨","中":"世主生白石禾立冬正玄甘用半古可台史司功加由未丙丘付仗代冉左市布必旦本母民包北五以他冊出刊卡占去召叮叫只句外央"},
+6:{"女":"好如安字守宇冰朵衣曲羽","男":"任伍光先全共吉仲兆朱旨早旭印交仰庄寺尖羊考至西老六合各式收年帆州有米耳件","中":"伊休同名后向再回因在地圭行竹亦旬伏份企充"},
+7:{"女":"妤妙妞妥杏完江彤伶佟伽希形","男":"君男伯佑佐克弟志材村杜杞束步杉杖言豆貝赤走足身車辛甫秀私位住伴佃但余助呈呂告均坐壯夾序廷延","中":"含吳初利孝宋宏成辰李池良每汝汐巡亨伸努岐岑谷酉里"},
+8:{"女":"妮宛宜明妹始姐姑佳佩亞享京委姓姊妯","男":"武岳炎金坤卓協固坦坪垂夜奇奈奉居屆屈岡府弦往征念忻房所承技抒投抗折放政昀昂昆昇昊昔朋服杭杰東杲杳板枕枚果枝欣汽沂沃沉沐沖沛炙爭版牧物狀狂玖直社祀祁秉空糾肋肌舍艾虎采門青非來例侍依兒兩具","中":"和定昌旺忠雨松林長幸使供孤尚庚炒周孟汪知"},
+9:{"女":"妍姿姷姝姣姮姻娃姚姜柳怡客宣室星映春昭昱泉泰河波昧姵姶姺姞姠姡姤姥姨姩姪姭姱姲姳姴","男":"俊信威峙思炳炫炬孩亭侯便俠俏保俐俞冠前勇勉勃勁南厚品型垣奔奕契奏奎封帝帥幽度建弈彥待律性急柔柏皇盈相眉盼祈禹科秋紅紀美虹衫香","中":"貞重風亮"},
+10:{"女":"娜娟娥姬娉娛娣旆芳芬芙芝珍玲珊倩倪倫倬娘娓娠娩娌","男":"恩恭息恰修剛島峰峨峪峭峻留烈孫神酒倉倍倖倘候倚值兼冥准凌凍原員哥哲唐城夏套奚宮宰宴宵家容射展師席座庫庭弱徐徑徒恆時晃晉書朔校核根格栽桂桃桐桑桔桓","中":"洋洪洲袁財花紙高"},
+11:{"女":"婕婉婧苓苗若英苑茉梅梓梨梁雪珠珮朗晚晨浩浪海婦婪婀婆","男":"悅悉悌悟悠偉健崇崎崙崛寅卿振許紳乾凰曼商國堅堂培寄宿密尉專將崖崑崔巢常帳帷康庸庶庵張強彗彬彩彫得徙從御悄挺挽敖救教啟敏敘族旋旌晝晤曹望梯梢梵桿桶梱梧梗械梃梭梆梔條","中":"動野祥問"},
+12:{"女":"婷媛媚茗茜棉棟棠森植雲珺琇惜惟富期景晴晶智淑淵清","男":"情傑傅凱創嵐然堯翔勝貴賀喜盛發順理棋茶筆深博黃越喬單喧雁雅雄集韌善","中":"備勞勛喻圍場堰壹壺尊尋幅彭惠捷敦敢斑普晰朝棧棒椒椎棚款涼淡淺涯涵淘淨焰猛琅球疏登皖皓稀童竣筐筒筍筏結絮給絢脈脊舒茫荒茸草虛詞貼買超趁距邵邸酥量閑防雯"},
+13:{"女":"嫄荺筠莉莎荷莊楓楚楠楷榆楊琦琪琳琴暖暗湖湘裙裕微","男":"想愈愉意愛感勤新照鈴鈺農詩郎義港園圓塘塔奧聖雍匯渠渡游湛湯","中":"會渙傾催塞塚填嵩廉彙愜慨插提揖揭揚敬斟暑暉業極概歲殿毓湧渦渴湍渺渾煮煎煙煉煜煬煦煌煥猶琢琥睛睫睦矮碎碰碗碘碌硼祺稜稔節筵粱粵絹綏羨群肆脩艇莖莒荼補裘裝裊詳誇詣詮資賅跳較載逆迷郁酪閘陀阿雋雌雷電雹靖靴頌飯馴鼎鼓"},
+14:{"女":"嫣嫦瑀瑄瑋瑗瑙瑚瑛瑜瑞瑟慈寧溪碧閨鳶嘉禎綺翠鳳榛暢綸語齊","男":"銘福熙銀碩豪睿維誠鳴端","中":"菁菊華菱菲萃萊萌萍榕榮榴槐溫壽通源境準僖像僑兢劃團夢嫡實寢察嶄幕廓彰態歌滋溢溯滑溜滔熔琿碟碳種管箕箋箔箏粹精綰綽綾綠緊綱綢綿罩翟臺萋菴蜜裴裹認說誕貌賓赫趙輕逕閣韶頗領颯飽魁"},
+15:{"女":"嬋嬌嫻萱葉葛董葵槿樑樓樟瑢瑤瑩瑪瑰瑱慕慶寬寫緣影漢","男":"慧銳鋒賜賞賢輝興樂墨德毅滿億增","中":"墩儀嘹嘩嘯嬉幣廣彈徵慢慣慰摯整暮槽槳漳滴漩漾漱漲漣漕漫漪滬熟熱熨獎盤磁磋磅萬稿箱篁練緯緻緘緬編線緞翩著蒂葦萼葡葩衛褐諄論豎賦躺輪逵週醇醉鋅銷鋪鋁閭霄鞍黎"},
+16:{"女":"嬙嬛嬝瑾璀璃璇璉璋","男":"錦龍學","中":"蓉樺橙樹橋霖霓曉潔潤潮澄澈靜達儘劑壁壇奮憐憲憑撈撐曆暹樽橫橢潦澆潭潛潸澗潘燈熹燙燄瓢甌盧磚磬積穎篙簑篤篛篡糖翰膈腿蒲蒸蓀蒼衡諸諫諱諧諾謂諷豫輻輯遊道遂遐遍鄂錠錳錯鋼錫錚錘陵陰陶雕頷頭駢默黔龜"},
+17:{"女":"蓮蔓蔡檀霞霜璐憶澤禧聯聲徽","男":"優嶺嶼嶽營燦鍾鍊鍛鍵鴻隆應駿勵謙聰","中":"鄒陽遠償幫彌懂懇擅擁擎擘曖濂澡濃澧澳激澹燮燥燭燴牆璜璣瞥瞳瞬瞭矯磷磯礁簇篾篷縮績縲總繅繁聳膝膠蔚蔭蓬蔥襄謎谿賺賽轅輿遘遜遞醣鍍鎂鍋闊隊階隍韓顆黛齋"},
+18:{"女":"蕙檸檬璧璨環曙曜濟濤繡翼濱","男":"戴燿鎮鎰","中":"謹禮叢櫂爵璩璦簫簧簪簞簣簡翹蕊蕈蕃蕭豐遭雙顏題颺馥鯉鵠"},
+19:{"女":"蕾薇薔寵韻","男":"麒鵬","中":"勸鄭鄰鄧霧鵲壟龐擴攀櫓瀏爆爍牘獸瓣禱穩簸繪羹膽臉薪譜贊蹼蹬蹺轔選遼鏡鏟鏈鏜鏢鏍鏘難靡願鬍麗麓"},
+20:{"女":"露瓊寶瀚瀛瀟飄馨薰藍","男":"鐘騰","中":"釋懷曦耀覺瀨瀕礬籌籃糯臏艦警譯贍邁鐃鏽闡騫鰓鹹麵齡"},
 21:{"女":"櫻瓏瀾纏儷鶯麝","男":"巍鐵鐫鐮鐲霸","中":"譽攘欄爛籐續藕藜藤藥覽護躍轟辯顧飆饒驅鶴"},
 22:{"女":"瓔懿孌歡藹藺藻蘇蘊蘋","男":"巒巔疊鑑鑄驍","中":"讀邊儼囊彎懽攜攝權灌籟籠聽蘑襯襲隱霽驕鷗"},
 23:{"女":"蘭戀纓纖鬟鷺","男":"巖鑠麟","中":"攢攣攤曬欒灑灘籤蘗蘚變顯驗驚驛體"},
@@ -7462,18 +7534,40 @@ function nmPickRelLabel(aWx,bWx){
   if(r==="相生"||r==="被生")return "相生";
   return "相剋";
 }
-function nmPickCharWx(ch){return ch?nmCharInfo(ch).wx:null;}
+function nmPickCharWx(ch){
+var st=nmPickState;
+if(st&&st.custom){
+for(var i=0;i<st.custom.length;i++){
+if(st.custom[i]&&st.custom[i].ch===ch&&st.custom[i].wx)return st.custom[i].wx;
+}
+}
+return ch?nmCharInfo(ch).wx:null;
+}
+var NM_PICK_PAGE=48;
+function nmPickResetShown(){
+var st=nmPickState;
+if(st)st.shown=st.giv.map(function(){return NM_PICK_PAGE;});
+}
+function nmPickScrollTo(el){
+if(!el)return;
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
 function nmPickSurnameChars(){
   var st=nmPickState;
   return st&&st.surname?st.surname.split(""):[];
 }
-function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter,link){
+function nmPickSorted(strokes,xiInfo,zodiac,avoidJi,genderFilter,link,wxFilter){
   var list=nmPickCandidates(strokes).filter(function(it){
     if(genderFilter==="女")return it.gender==="女"||it.gender==="中";
     if(genderFilter==="男")return it.gender==="男"||it.gender==="中";
-    if(genderFilter==="中")return it.gender==="中";
-    return true;
-  });
+ if(genderFilter==="中")return it.gender==="中";
+return true;
+}).filter(function(it){
+if(!wxFilter||wxFilter==="all")return true;
+if(wxFilter==="xi")return xiInfo.xi.indexOf(it.wx)>=0;
+return it.wx===wxFilter;
+});
   list.forEach(function(it){
     var j=nmPickRootJudge(it,zodiac);
     it.yiT=j.yiT;it.jiT=j.jiT;
@@ -7525,17 +7619,47 @@ function nmPickZoneHTML(zone,strokes,xiInfo,zodiac){
     var surChars=nmPickSurnameChars();
     if(surChars.length)link.chainFromWx=nmPickCharWx(surChars[surChars.length-1]);
   }
-  var list=nmPickSorted(strokes,xiInfo,zodiac,st.avoidJi,st.gender,link);
-  var h='<div class="nm-pick-zone"><h4>'+label+"（"+strokes+"畫）候選字"
-    +'<span class="note">　共 '+list.length+" 字</span></h4>";
-  if(!list.length){
-    h+='<p class="note">這個筆畫在目前篩選下沒有候選字，換「全部」或換一組筆畫試試。</p>';
-  }else{
-    h+='<div class="nm-pick-grid">'+list.map(function(it){
-      return nmPickCharHTML(it,zone,xiInfo,zodiac,st.sel[zone]===it.ch);
-    }).join("")+"</div>";
-  }
-  return h+"</div>";
+ var list=nmPickSorted(strokes,xiInfo,zodiac,st.avoidJi,st.gender,link,st.wxFilter);
+if(!st.shown)nmPickResetShown();
+var shown=Math.min(st.shown[zone]||NM_PICK_PAGE,list.length);
+/* 已選字若被重排到目前批次之後，自動擴大批次讓它看得見 */
+if(st.sel[zone]){
+for(var si=0;si<list.length;si++){
+if(list[si].ch===st.sel[zone]&&si>=shown){shown=si+1;st.shown[zone]=shown;}
+}
+}
+var remain=list.length-shown;
+var custom=st.custom&&st.custom[zone];
+var customVal=st.customInput&&st.customInput[zone]?st.customInput[zone]:"";
+var h='<div class="nm-pick-zone"><h4>'+label+"（"+strokes+"畫）候選字"
++'<span class="note">　共 '+list.length+" 字，先顯示精選 "+shown+" 字</span></h4>"
++'<div class="nm-pick-custom"><label for="nm-custom-'+zone+'">找不到想要的字？直接輸入 1 字試算</label>'
++'<input type="text" id="nm-custom-'+zone+'" class="nm-custom-input" data-zone="'+zone+'" maxlength="2" value="'+esc(customVal)+'" placeholder="例：嘉" autocomplete="off">'
++'<button type="button" class="btn2 nm-custom-go" data-zone="'+zone+'">帶入試算</button>'
++'<span class="nm-custom-info" id="nm-custom-info-'+zone+'">'
++(custom?esc(custom.info||""):"")+"</span>"
++(custom&&custom.unknown
+?'<label>手動筆畫 <input type="number" class="nm-custom-strokes" data-zone="'+zone+'" min="1" max="40" value="'+(custom.strokes||strokes)+'"></label>'
++'<label>五行 <select class="nm-custom-wx" data-zone="'+zone+'">'
++["木","火","土","金","水"].map(function(w){
+return '<option value="'+w+'"'+(custom.wx===w?" selected":"")+">"+w+"</option>";
+}).join("")+"</select></label>"
++'<button type="button" class="btn2 nm-custom-apply" data-zone="'+zone+'">用手動筆畫／五行試算</button>'
+:"")
++"</div>";
+if(!list.length){
+h+='<p class="note">這個筆畫在目前篩選下沒有候選字，換「全部」或換一組筆畫試試，也可以直接在上方輸入想要的字。</p>';
+}else{
+h+='<div class="nm-pick-grid">'+list.slice(0,shown).map(function(it){
+return nmPickCharHTML(it,zone,xiInfo,zodiac,st.sel[zone]===it.ch);
+}).join("")+"</div>";
+if(remain>0){
+h+='<button type="button" class="btn2 nm-pick-more" data-zone="'+zone+'">＋ 顯示更多候選字（還剩 '+remain+" 字）</button>";
+}else if(list.length>NM_PICK_PAGE){
+h+='<p class="nm-pick-all">已顯示全部 '+list.length+" 字</p>";
+}
+}
+return h+"</div>";
 }
 function nmPickPreviewHTML(){
   var st=nmPickState;
@@ -7584,9 +7708,15 @@ function nmPickRender(){
   var xiInfo=nmComboXiOf(ctx),zodiac=ctx.zodiac||"";
   st.xiInfo=xiInfo;st.zodiac=zodiac;
   var title=(st.giv.length===1?"單名 "+st.giv[0]+" 畫":"雙名 "+st.giv[0]+"＋"+st.giv[1]+" 畫");
-  var genderBtns=[["all","全部"],["女","偏女名"],["男","偏男名"],["中","中性"]].map(function(p){
-    return '<button type="button" data-gender="'+p[0]+'"'+(st.gender===p[0]?' class="on"':"")+">"+p[1]+"</button>";
-  }).join("");
+ var genderBtns=[["all","全部"],["女","偏女名"],["男","偏男名"],["中","中性"]].map(function(p){
+return '<button type="button" data-gender="'+p[0]+'"'+(st.gender===p[0]?' class="on"':"")+">"+p[1]+"</button>";
+}).join("");
+if(!st.wxFilter)st.wxFilter="all";
+var wxBtns=[["all","全部"],["xi","只看喜用"],["木","木"],["火","火"],["土","土"],["金","金"],["水","水"]].map(function(p){
+var dot=(p[0].length===1&&WX_COLOR[p[0]])
+?'<span style="color:'+(st.wxFilter===p[0]?"#fff7ea":WX_COLOR[p[0]])+'">●</span> ':"";
+return '<button type="button" data-wx="'+p[0]+'"'+(st.wxFilter===p[0]?' class="on"':"")+">"+dot+p[1]+"</button>";
+}).join("");
   var sortNote=xiInfo.xi.length
     ?"候選字照姓名取向喜用（"+nmComboXiText(xiInfo)+"）排序：首選★最前，喜用五行標色點與「喜用」。"
     :"還沒有姓名取向喜用可對照（填生辰或在上方點選喜用），候選字先照生肖字根與常用順序排。";
@@ -7595,15 +7725,17 @@ function nmPickRender(){
     :"還沒選生肖（填生日或點選生肖），生肖字根先不對照。";
   box.innerHTML='<div class="nm-pick-panel">'
     +'<div class="nm-pick-head"><h3>選字試算：'+title+'（姓「<span class="pname">'+esc(st.surname)+"</span>」）</h3>"
-    +'<button type="button" class="btn2" id="nm-pick-close">收起選字</button></div>'
+    +'<span><button type="button" class="btn2 nm-pick-back">↑ 回上面換別組格局</button> '
++'<button type="button" class="btn2" id="nm-pick-close">收起選字</button></span></div>'
     +(st.giv.length>1?'<p class="nm-pick-tip">日常多直呼其名，名一與名二五行相生最關鍵</p>':"")
     +'<p class="note">'+sortNote+zodiacNote+"點字選入下方預覽。</p>"
     +'<details><summary>選字說明（點開）</summary><p class="note">字庫是精選常用、寓意好的取名吉字，筆畫用本站康熙筆畫資料庫核對，字下色點是本站既有判定的字義五行（木綠、火紅、土黃褐、金深灰、水藍），跟上方逐字表同一套。性別篩選「偏女名」「偏男名」含中性字，「中性」只看中性字。'
     +(zodiac?"屬"+zodiac+"的"+termBtn("宜用字根")+"標「＋」加分；"+termBtn("避忌字根")+"標「避忌」，「自動避開生肖忌字」開著時排到最後，還是可以選，多留意就好、不是不能用。":"填生日或點選生肖後，這裡會對照生肖喜用／避忌字根排序標示。")
     +"名一、名二會互相連動：選完一邊，另一欄立刻重排，與已選字"+termBtn("相生")+"或"+termBtn("比和")+"、又合喜用的排最前並標「相生／比和」，"+termBtn("相剋")+"的沉到最後淡化標「相剋」；兩字真的相剋，預覽區會提醒，但不阻擋套用。預覽區有三字五行箭頭，一路順生或相生回補會亮「三字連環相生」徽章；進階開關勾選後，名一優先推姓氏所生的五行（標「姓生」）。"
-    +"格局筆畫都在5～20畫，字庫每一畫都有足夠候選字。選好按「套用此名重新分析」，會填回上方姓名欄並立刻重算整份分析（最推薦12組格局也會重新產生）。</p>"
+    +"格局筆畫都在5～20畫，字庫先顯示精選48字（喜用五行＋常用度排序），按「顯示更多」分批展開；上方五行篩選可只看喜用或單一五行，找不到想要的字也可以直接輸入1字試算。提醒：依本站康熙筆畫，「漢」是15畫、「翼／濤／濱」是18畫，所以選14／17畫格局時不會出現在候選字裡，要選15／18畫格局或直接輸入試算。選好按「套用此名重新分析」，會填回上方姓名欄並立刻重算整份分析（最推薦12組格局也會重新產生）。</p>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>'
-    +'<div class="nm-pick-controls"><span class="seg seg-wrap" id="nm-pick-gender">'+genderBtns+"</span>"
+    +'<div class="nm-pick-controls"><span class="note"><b>五行篩選</b></span><span class="seg seg-wrap" id="nm-pick-wx">'+wxBtns+"</span></div>"
++'<div class="nm-pick-controls"><span class="seg seg-wrap" id="nm-pick-gender">'+genderBtns+"</span>"
     +'<label class="chk"><input type="checkbox" id="nm-pick-avoid"'+(st.avoidJi?" checked":"")+(zodiac?"":" disabled")
     +"><span>自動避開生肖忌字（排最後）</span></label>"
     +(st.giv.length>1?'<label class="chk"><input type="checkbox" id="nm-pick-chain"'+(st.chainAdv?" checked":"")
@@ -7612,15 +7744,54 @@ function nmPickRender(){
     +'<div class="nm-pick-zones'+(st.giv.length>1?" two":"")+'">'
     +st.giv.map(function(strokes,zone){return nmPickZoneHTML(zone,strokes,xiInfo,zodiac);}).join("")
     +"</div>"
-    +'<div id="nm-pick-preview">'+nmPickPreviewHTML()+"</div>"
-    +"</div>";
-  box.querySelectorAll("#nm-pick-gender button").forEach(function(b){
-    b.addEventListener("click",function(){st.gender=b.getAttribute("data-gender");nmPickRender();});
-  });
-  var avoid=$("nm-pick-avoid");
-  if(avoid)avoid.addEventListener("change",function(){st.avoidJi=avoid.checked;nmPickRender();});
-  var chainBox=$("nm-pick-chain");
-  if(chainBox)chainBox.addEventListener("change",function(){st.chainAdv=chainBox.checked;nmPickRender();});
+ +'<div id="nm-pick-preview">'+nmPickPreviewHTML()+"</div>"
++'<div class="nm-pick-foot"><button type="button" class="btn2 nm-pick-back">↑ 回上面換別組格局</button></div>'
++"</div>";
+ box.querySelectorAll("#nm-pick-gender button").forEach(function(b){
+b.addEventListener("click",function(){st.gender=b.getAttribute("data-gender");nmPickResetShown();nmPickRender();});
+});
+box.querySelectorAll("#nm-pick-wx button").forEach(function(b){
+b.addEventListener("click",function(){st.wxFilter=b.getAttribute("data-wx");nmPickResetShown();nmPickRender();});
+});
+var avoid=$("nm-pick-avoid");
+if(avoid)avoid.addEventListener("change",function(){st.avoidJi=avoid.checked;nmPickResetShown();nmPickRender();});
+var chainBox=$("nm-pick-chain");
+if(chainBox)chainBox.addEventListener("change",function(){st.chainAdv=chainBox.checked;nmPickResetShown();nmPickRender();});
+box.querySelectorAll(".nm-pick-back").forEach(function(b){
+b.addEventListener("click",function(){nmPickScrollTo($("nm-combo-lists"));});
+});
+box.querySelectorAll(".nm-pick-more").forEach(function(b){
+b.addEventListener("click",function(){
+var zone=Number(b.getAttribute("data-zone"));
+if(!st.shown)nmPickResetShown();
+st.shown[zone]=(st.shown[zone]||NM_PICK_PAGE)+NM_PICK_PAGE;
+nmPickRender();
+var again=box.querySelector('.nm-pick-more[data-zone="'+zone+'"]');
+if(again&&again.focus)again.focus({preventScroll:true});
+});
+});
+box.querySelectorAll(".nm-custom-go").forEach(function(b){
+b.addEventListener("click",function(){nmPickCustomGo(Number(b.getAttribute("data-zone")));});
+});
+box.querySelectorAll(".nm-custom-input").forEach(function(inp){
+inp.addEventListener("keydown",function(ev){
+if(ev.key==="Enter"){ev.preventDefault();nmPickCustomGo(Number(inp.getAttribute("data-zone")));}
+});
+inp.addEventListener("change",function(){nmPickCustomGo(Number(inp.getAttribute("data-zone")));});
+});
+box.querySelectorAll(".nm-custom-apply").forEach(function(b){
+b.addEventListener("click",function(){
+var zone=Number(b.getAttribute("data-zone"));
+var sEl=box.querySelector('.nm-custom-strokes[data-zone="'+zone+'"]');
+var wEl=box.querySelector('.nm-custom-wx[data-zone="'+zone+'"]');
+if(!st.custom||!st.custom[zone])return;
+st.custom[zone].strokes=sEl?Number(sEl.value)||st.giv[zone]:st.giv[zone];
+st.custom[zone].wx=wEl?wEl.value:st.custom[zone].wx;
+st.custom[zone].info=st.custom[zone].ch+"：手動設定 "+st.custom[zone].strokes+" 畫，已帶入試算（字典查不到這個字，筆畫／五行照你填的算）。";
+st.sel[zone]=st.custom[zone].ch;
+nmPickRender();
+});
+});
   $("nm-pick-close").addEventListener("click",function(){
     box.innerHTML="";nmPickState=null;
     document.querySelectorAll(".nm-combo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false");});
@@ -7675,11 +7846,41 @@ function nmPickApply(){
   peopleMsg("nm",autoSaveNoteText());
   if($("out-nm").innerHTML)$("out-nm").scrollIntoView({block:"start"});
 }
+function nmPickCustomGo(zone){
+var st=nmPickState,box=$("nm-pick");
+if(!st||!box)return;
+var inp=box.querySelector('.nm-custom-input[data-zone="'+zone+'"]');
+var raw=inp?inp.value.trim():"";
+if(!st.custom)st.custom=st.giv.map(function(){return null;});
+if(!st.customInput)st.customInput=st.giv.map(function(){return "";});
+st.customInput[zone]=raw;
+if(!raw){
+st.custom[zone]={ch:"",unknown:false,info:"請先輸入 1 個字，例如「嘉」。"};
+nmPickRender();return;
+}
+var ch=raw.charAt(0);
+var info=nmCharInfo(ch);
+if(info.strokes==null){
+st.custom[zone]={ch:ch,unknown:true,strokes:st.giv[zone],wx:nmTailWx(st.giv[zone]),
+info:"「"+ch+"」在本站 13,062 字字典查不到，不亂猜筆畫／五行。請在下方手動選筆畫與五行，再按「用手動筆畫／五行試算」，一樣可以組合試算。"};
+nmPickRender();return;
+}
+var diff=info.strokes!==st.giv[zone];
+st.custom[zone]={ch:ch,unknown:false,strokes:info.strokes,wx:info.wx,
+info:ch+"：康熙 "+info.strokes+" 畫"+(info.radical?"，部首「"+info.radical+"」":"")+(info.wx?"，【"+info.wx+"】行":"")
++"，已帶入試算。"+(diff?"提醒：這個字是 "+info.strokes+" 畫，跟本組格局的 "+st.giv[zone]+" 畫不同，套用後會照實際筆畫重新分析，五格格局會跟著變。":"跟本組格局筆畫相同。")};
+st.sel[zone]=ch;
+nmPickRender();
+}
 function nmPickOpen(giv,surStrokes){
-  var surname=nmState&&nmState.names[0]?nmState.names[0].surname:"";
-  nmPickState={giv:giv.slice(),surStrokes:surStrokes.slice(),surname:surname,
-    gender:"all",avoidJi:true,chainAdv:false,sel:giv.map(function(){return null;})};
-  nmPickRender();
+var surname=nmState&&nmState.names[0]?nmState.names[0].surname:"";
+nmPickState={giv:giv.slice(),surStrokes:surStrokes.slice(),surname:surname,
+gender:"all",wxFilter:"all",avoidJi:true,chainAdv:false,
+sel:giv.map(function(){return null;}),
+shown:giv.map(function(){return NM_PICK_PAGE;}),
+custom:giv.map(function(){return null;}),
+customInput:giv.map(function(){return "";})};
+nmPickRender();
 }
 function wireNmCombos(surStrokes){
   document.querySelectorAll(".nm-combo").forEach(function(btn){
@@ -7692,8 +7893,8 @@ btn.classList.add("on");btn.setAttribute("aria-pressed","true");
         +numbered(grids.map(function(g){
           if(g.name==="天格")return {t:"天格 "+g.value+"：只列出不參與（數字只供算外格，三才不算）。",b:"算式 "+g.formula};
           return {t:g.name+" "+nmNumLabel(g)+"（"+g.wx+"，"+g.luck.label+"）："+g.text,b:"算式 "+g.formula};}));
-      nmPickOpen(giv,surStrokes);
-      $("nm-trial").scrollIntoView({block:"nearest"});
+ nmPickOpen(giv,surStrokes);
+nmPickScrollTo($("nm-pick"));
     });
   });
 }
@@ -11514,7 +11715,7 @@ var xiInfo=nmComboXiOf(nmContext());
 info={xi:xiInfo.xi,first:xiInfo.first,
 surStrokes:res.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;})};
 }
-return {html:nmComboListsHTML(info.surStrokes,{xi:info.xi||[],first:info.first||""},true),
+return {html:nmComboListsHTML(info.surStrokes,{xi:info.xi||[],first:info.first||""},true,info.surname||(nmState&&nmState.names[0]?nmState.names[0].surname:"")),
 surStrokes:info.surStrokes.slice()};
 }catch(e){return null;}
 }
@@ -12155,7 +12356,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone99</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone100</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
