@@ -70,6 +70,7 @@ input.yr{width:6.2em}
 select{width:auto;max-width:100%}
 .chk{display:inline-flex;align-items:center;gap:6px;background:var(--input);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer;min-height:2.4rem}
 .chk input{width:20px;height:20px;accent-color:var(--gold)}
+.lny-tag{display:inline-block;background:#fbe3c2;border:1.5px solid #d9a05b;color:#7a3f10;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.92em}
 .seg{display:inline-flex;align-self:flex-start;border:1.5px solid #d9a05b;border-radius:999px;overflow:hidden;background:var(--input)}
 .seg button{background:transparent;color:#8a5a2b;border:0;padding:8px 15px;font-size:1em;cursor:pointer;font-weight:700}
 .seg button.on{background:var(--gold);color:#fff7ea}
@@ -1126,7 +1127,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 
 <details><summary>排盤規則與資料來源說明（點開）</summary>
 <ol class="num">
-<li>年柱以立春交節時刻換年，不以農曆正月初一換年；月柱以十二個「節」的交節時刻換月，不依農曆月份。</li>
+<li>年柱預設以立春交節時刻換年；八字排盤與雙人合盤輸入區的「生肖／年柱換年」可改選「農曆過年」，改以農曆正月初一換年（月干五虎遁與大運順逆同步照新年干算），結果頁會標註「※ 採農曆過年換年」。月柱一律以十二個「節」的交節時刻換月，不依農曆月份。</li>
 <li>節氣交節時刻用天文太陽黃經計算，誤差約數分鐘。出生時間若在交節前後 10 分鐘內，建議再對照通書確認。</li>
 <li>23:00 起算隔日子時：日柱進到下一日，時干依新日柱推算。紫微斗數同樣 23:00 換日。</li>
 <li>國曆／農曆換算（1900–2050，含閏月）使用瀏覽器內建的中國曆法資料庫，離線可算。</li>
@@ -1348,7 +1349,7 @@ function resolveBirth(inp){
   }
   var effUtc=utcMs+corrMin*60000;
   var effWall=new Date(wallMs+corrMin*60000);
-  return {name:inp.name||"",gender:inp.gender||"",unknownTime:!!inp.unknownTime,
+  return {name:inp.name||"",gender:inp.gender||"",unknownTime:!!inp.unknownTime,lunarNewYear:!!inp.lunarNewYear,
     solar:{y:sy,m:sm,d:sd},lunar:lunar,hh:hh,mm:mm,offset:offset,tzName:tz[0],
     wallText:fmtWall(sy,sm,sd,hh,mm),corrMin:corrMin,corrNote:corrNote,
     effUtc:effUtc,effWall:effWall,
@@ -1358,7 +1359,18 @@ function resolveBirth(inp){
 function calcBazi(b){
   var ew=b.effWall;
   var lichun=termInstant(ew.getUTCFullYear(),1);
-  var gzYear=ew.getUTCFullYear()-(b.effUtc<lichun?1:0);
+  var gzYearLichun=ew.getUTCFullYear()-(b.effUtc<lichun?1:0);
+  /* 換年口徑：預設立春交節換年；選「農曆過年」改以農曆正月初一換年
+     （以校正後出生地日期的農曆年為準）。年干變了，月干五虎遁與大運順逆
+     都照新年干走（下方都用 yearP.g 推），整張盤邏輯一致。 */
+  var lunarNewYear=!!b.lunarNewYear;
+  var gzYear=gzYearLichun;
+  if(lunarNewYear){
+    var effLunar=solarToLunar(ew.getUTCFullYear(),ew.getUTCMonth()+1,ew.getUTCDate());
+    if(effLunar)gzYear=effLunar.y;
+    else if(b.lunar)gzYear=b.lunar.y;
+    else lunarNewYear=false; /* 農曆換算不可用時退回立春，不假裝已切換 */
+  }
   var yIdx=((gzYear-4)%60+60)%60;
   var yearP={g:yIdx%10,z:yIdx%12};
   var list=jieListAround(ew.getUTCFullYear());
@@ -1452,7 +1464,7 @@ function calcBazi(b){
       startYearsFloat:startYearsFloat,steps:steps,ageNow:ageNow};
   }
   return {birth:b,yearP:yearP,monthP:monthP,dayP:dayP,hourP:hourP,pillars:pillars,
-    gzYear:gzYear,lichun:lichun,curJie:curJie,nextJie:nextJie,rolled:rolled,
+    gzYear:gzYear,gzYearLichun:gzYearLichun,lunarNewYear:lunarNewYear,lichun:lichun,curJie:curJie,nextJie:nextJie,rolled:rolled,
     dayDate:{y:dy,m:dm,d:dd},score:score,total:total,dayWx:dayWx,
     supportRatio:ratio,strength:strength,strong:strong,monthSS:monthSS,geju:geju,
     xiWx:xiWx,jiWx:jiWx,xiFirst:xiCalc.xiFirst,xiDetail:xiCalc,special:special,kong:kong,dayun:dayun,
@@ -1466,6 +1478,9 @@ function liunian(year){
 function currentGzYear(){var now=new Date(),y=now.getFullYear();return now.getTime()<termInstant(y,1)?y-1:y;}
 /* 目前農曆年：以正月初一換年（紫微虛歲用） */
 function currentLunarYear(){var now=new Date(),l=solarToLunar(now.getFullYear(),now.getMonth()+1,now.getDate());return l?l.y:now.getFullYear();}
+/* 目前流年干支年照這張盤的換年口徑：選農曆過年就以正月初一換年，否則立春 */
+function currentGzYearFor(c){return c&&c.lunarNewYear?currentLunarYear():currentGzYear();}
+function liunianBasis(c){return c&&c.lunarNewYear?"流年以農曆正月初一換年":"流年以立春換年";}
 
 /* ============ 喜用判定（三法並陳，透明計分，可手動修正） ============
    1 調候（《窮通寶鑑》思路）：先看出生季節冷暖燥濕，最優先。
@@ -2535,8 +2550,8 @@ function buildReading(c){
     }else sj.push({t:"目前尚未起運或已過第十步大運，以流年為主參考。",b:"起運歲數"+c.dayun.startText});
     sj.push({t:"起運年齡約"+c.dayun.startText+"（"+c.dayun.startDateText+"前後），之後每十年換一步大運，節奏圖見上方大運區。",b:"出生到"+(c.dayun.forward?"下一個":"上一個")+"節氣"+c.dayun.targetJie.name+"距離換算"});
   }else sj.push({t:"選了性別後可以看大運與時機。",b:"大運順逆需要性別"});
-  var nowY=currentGzYear(),ln=liunian(nowY);
-  sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln.g)]+"。",b:"流年干支以立春換年"});
+  var nowY=currentGzYearFor(c),ln=liunian(nowY);
+  sj.push({t:"目前流年"+nowY+"年"+pillarText(ln)+"，天干十神是"+shiShen(c.dayP.g,ln.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln.g)]+"。",b:liunianBasis(c)});
   secs.push({title:"時機",items:sj});
   return secs;
 }
@@ -2593,7 +2608,7 @@ var KONG_PILLAR_PLAIN={
 "時柱":{area:"子女、晚輩、晚年與計畫成果",plain:"子女晚輩緣分與晚年成果容易打折，計畫不要押在最後才收成，提早落實、提早存。好處是晚年包袱輕，適合修行學習、過自己的日子"}};
 function kongwangInfo(c){
 var hits=c.pillars.filter(function(it){return c.kong.indexOf(it.p.z)>=0;});
-var nowY=currentGzYear();
+var nowY=currentGzYearFor(c);
 var years=[];
 for(var y=nowY;y<=nowY+23;y++){
 var ln=liunian(y);
@@ -2630,7 +2645,7 @@ return pillarText(s)+"大運（"+dayunYearText(s)+"・"+dayunAgeText(s)+"）地�
 t+="\u3010流年要注意年份\u3011流年地支是"+ZHI[c.kong[0]]+"或"+ZHI[c.kong[1]]+"的年份就是空亡年，未來24年有："
 +info.years.map(function(x){return x.y+"年（約"+x.age+"歲）"+pillarText(x.ln)+"、天干十神"+x.ss;}).join("、")
 +"。空亡年注意事項直白講：計畫容易落空或打折，重大投資、簽約、借錢、合夥不要押滿，承諾要白紙黑字；好事不要先講滿，落實了才算數；適合學習、進修、修行、整理舊事、把基礎打好；身體作息多留意，不舒服看醫生。空亡年不是倒楣年，是「虛」的一年——把事情做實，就能把打折補回來。"
-+(info.thisYearKong?"目前流年是"+info.nowY+"年（立春換年），正是空亡年，上面的注意事項現在就適用。":"目前流年是"+info.nowY+"年（立春換年），不是空亡年。");
++(info.thisYearKong?"目前流年是"+info.nowY+"年（"+(c.lunarNewYear?"農曆正月初一換年":"立春換年")+"），正是空亡年，上面的注意事項現在就適用。":"目前流年是"+info.nowY+"年（"+(c.lunarNewYear?"農曆正月初一換年":"立春換年")+"），不是空亡年。");
 return t;
 }
 function kongwangImpact(c){
@@ -2646,7 +2661,7 @@ function baziConclusion(c){
   var top=Object.keys(g).sort(function(a,b){return g[b]-g[a];})[0];
   var topPlain={"比劫":"靠自己與朋友同輩","食傷":"靠才華與表達","財":"靠務實與經營錢財","官殺":"靠責任與名聲","印":"靠學問與貴人"}[top];
   var cur=c.dayun?c.dayun.steps.filter(function(s){return s.cur;})[0]:null;
-  var nowY=currentGzYear(),ln=liunian(nowY),lnSS=shiShen(c.dayP.g,ln.g);
+  var nowY=currentGzYearFor(c),ln=liunian(nowY),lnSS=shiShen(c.dayP.g,ln.g);
   return "一句話結論：你是<b>"+GAN[c.dayP.g]+c.dayWx+"日主</b>（日主就是代表你自己的那個字），"+DAYMASTER_PLAIN[GAN[c.dayP.g]].split("：")[1]
     +"。整體"+c.strength+"，人生主軸偏向<b>"+topPlain+"</b>"
     +(c.xiWx.length?"，對你有幫助的五行是<b>"+c.xiWx.join("、")+"</b>":"")
@@ -2724,7 +2739,7 @@ function buildLunshu(c){
   items.push({t:"【十神重點】十神是「其他字跟你的關係名稱」，用來看性格、事業、財運、感情各由什麼力量主導。你命盤最突出的是"+gSorted[0]+"（合計"+g[gSorted[0]].toFixed(1)+"），其次是"+gSorted[1]+"（合計"+g[gSorted[1]].toFixed(1)+"）；最弱的是"+gSorted[gSorted.length-1]+"（合計"+(g[gSorted[gSorted.length-1]]||0).toFixed(1)+"）。每個十神在你命裡有沒有、在哪裡、影響什麼，點上方「十神」標題條，表和論述一起展開逐個講。",
     b:"十神計數：天干1、藏干本氣1／其他0.5"});
   /* 6b 空亡：落柱項目＋流年年份 */
-  items.push({t:kongwangText(c),b:"空亡依日柱所在旬："+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"；流年以立春換年"});
+  items.push({t:kongwangText(c),b:"空亡依日柱所在旬："+ZHI[c.kong[0]]+"、"+ZHI[c.kong[1]]+"；"+liunianBasis(c)});
   /* 7 大運流年 */
   if(c.dayun){
     var curIdx=-1;c.dayun.steps.forEach(function(s,i){if(s.cur)curIdx=i;});
@@ -2735,17 +2750,17 @@ function buildLunshu(c){
       if(curIdx+1<c.dayun.steps.length){var nx=c.dayun.steps[curIdx+1],nxSS=shiShen(c.dayP.g,nx.g);
         dyText+="下一步"+pillarText(nx)+"大運："+dayunYearText(nx)+"・"+dayunAgeText(nx)+"，主題轉向"+SS_WORK[nxSS]+"，可以提前佈局。";}
     }else dyText+="目前尚未起運或已過第十步大運，以流年為主參考。";
-    var nowY=currentGzYear();
+    var nowY=currentGzYearFor(c);
     [nowY,nowY+1].forEach(function(y){
       var ln=liunian(y),ss=shiShen(c.dayP.g,ln.g);
       dyText+=y+"年（約"+(y-c.birth.solar.y)+"歲）流年"+pillarText(ln)+"，天干十神"+ss+"，該年主題偏向"+SS_WORK[ss]
         +(c.xiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[ln.g])>=0?"，天干五行屬忌神，宜穩紮穩打":""))+"。";
     });
-    items.push({t:dyText,b:"大運順逆與起運計算、流年以立春換年"});
+    items.push({t:dyText,b:"大運順逆與起運計算、"+liunianBasis(c)});
   }else{
-    var nowY2=currentGzYear(),ln2=liunian(nowY2);
+    var nowY2=currentGzYearFor(c),ln2=liunian(nowY2);
     items.push({t:"【大運與流年重點】大運需要性別才能排（順逆不同），選了性別後這裡會講目前十年階段。目前流年"+nowY2+"年"+pillarText(ln2)+"，天干十神是"+shiShen(c.dayP.g,ln2.g)+"，今年主題偏向"+SS_WORK[shiShen(c.dayP.g,ln2.g)]+"。",
-      b:"流年以立春換年"});
+      b:liunianBasis(c)});
   }
   return items;
 }
@@ -3250,7 +3265,12 @@ function buildHepan(a,b,rel){
   }
   var dayKinds=branchEntry(C.dayLabel,a.dayP.z,b.dayP.z,isMarried?1.15:1,C.dayContext);
   branchEntry("年支",a.yearP.z,b.yearP.z,0.65,C.yearContext(A,B,a,b));
-  notes.push("年支以立春換年，與嫻嫻派用農曆新年換的生肖可能不同；本報告年支只看一次，不重複計算。");
+  if(a.lunarNewYear&&b.lunarNewYear)
+    notes.push("年支兩人都採農曆過年換年（不以立春計），與嫻嫻派生肖同口徑；本報告年支只看一次，不重複計算。");
+  else if(a.lunarNewYear||b.lunarNewYear)
+    notes.push("年支口徑："+(a.lunarNewYear?A:B)+"採農曆過年換年（不以立春計），"+(a.lunarNewYear?B:A)+"以立春換年，兩人照各自選的口徑比對；本報告年支只看一次，不重複計算。");
+  else
+    notes.push("年支以立春換年，與嫻嫻派用農曆新年換的生肖可能不同；本報告年支只看一次，不重複計算。");
 
   /* ---- 4. 十神互動：良性組合加分，傷人組合提醒（文案依角色） ---- */
   var ssAB=shiShen(a.dayP.g,b.dayP.g),ssBA=shiShen(b.dayP.g,a.dayP.g);
@@ -3479,7 +3499,7 @@ var GLOSSARY={
 "胎":"十二長生之一：新力量剛萌芽，適合醞釀準備。",
 "養":"十二長生之一：力量慢慢養成，適合培養實力。",
 "節氣":"一年二十四個季節節點，八字換月、換年看節氣，不看農曆月份。",
-"立春":"春天開始的節氣，八字以立春換年，不以農曆新年換年。",
+"立春":"春天開始的節氣，八字傳統以立春換年；本站可改選農曆過年（正月初一）換年。",
 "交節":"節氣到達的那一刻，過了就換月或換年。",
 "通書":"傳統曆書，查節氣、宜忌與吉日的書。",
 "子時":"晚上十一點到凌晨一點，八字以二十三點起算隔日。",
@@ -4067,6 +4087,10 @@ function formHTML(p,opts){
   +pickField(p,"hh","時（0–23）")+pickField(p,"mm","分")
   +'<label class="chk"><input type="checkbox" id="'+p+'-unknown">不知道時辰</label>'
   +'</div><div class="picker" id="'+p+'-picker"></div>'
+  +(opts.lunarNewYear?'<div class="row"><div class="field"><span class="lab">生肖／年柱換年</span>'
+    +'<span class="seg" id="'+p+'-lny"><button type="button" data-v="lichun" class="on">立春（傳統）</button>'
+    +'<button type="button" data-v="lunar">農曆過年</button></span></div>'
+    +'<span class="note" style="align-self:center">春節與立春之間出生者，若習慣照農曆生肖排盤，選「農曆過年」</span></div>':"")
   +'<div class="row">'
   +'<div class="field"><label for="'+p+'-tz">出生地時區</label><select id="'+p+'-tz">'+tzOpts+'</select></div>'
   +'<label class="chk"><input type="checkbox" id="'+p+'-ts">真太陽時校正</label>'
@@ -4089,7 +4113,8 @@ function readForm(p){
   return {name:$(p+"-name").value.trim(),gender:segValue(p+"-gender"),cal:segValue(p+"-cal")||"solar",
     y:num(p+"-y"),m:num(p+"-m"),d:num(p+"-d"),leap:$(p+"-leap").checked,
     hh:num(p+"-hh"),mm:num(p+"-mm")===null?0:num(p+"-mm"),unknownTime:$(p+"-unknown").checked,
-    tzIndex:Number($(p+"-tz").value),trueSolar:$(p+"-ts").checked,lon:num(p+"-lon")};
+    tzIndex:Number($(p+"-tz").value),trueSolar:$(p+"-ts").checked,lon:num(p+"-lon"),
+    lunarNewYear:$(p+"-lny")?segValue(p+"-lny")==="lunar":undefined};
 }
 function fillForm(p,inp){
   $(p+"-name").value=inp.name||"";segSet(p+"-gender",inp.gender||"");segSet(p+"-cal",inp.cal||"solar");
@@ -4097,6 +4122,7 @@ function fillForm(p,inp){
   $(p+"-leap").checked=!!inp.leap;$(p+"-hh").value=inp.hh==null?"":inp.hh;$(p+"-mm").value=inp.mm==null?"":inp.mm;
   $(p+"-unknown").checked=!!inp.unknownTime;$(p+"-tz").value=inp.tzIndex||0;
   $(p+"-ts").checked=!!inp.trueSolar;$(p+"-lon").value=inp.lon==null?"":inp.lon;
+  if($(p+"-lny"))segSet(p+"-lny",inp.lunarNewYear?"lunar":"lichun");
   updateLeap(p);
 }
 function updateLeap(p){$(p+"-leapwrap").style.display=segValue(p+"-cal")==="lunar"?"inline-flex":"none";}
@@ -4157,6 +4183,7 @@ function wireForm(p){
     });
   });
   wireSeg(p+"-gender");wireSeg(p+"-cal",function(){updateLeap(p);});
+  if($(p+"-lny"))wireSeg(p+"-lny");
 }
 /* ============ 生辰延用：八字／合盤第一人／紫微／姓名分析共用同一組 ============ */
 /* 勾選「延用同一組生辰」的盤互相同步（國曆/農曆、年月日時分、性別；姓名不延用）；
@@ -4171,14 +4198,16 @@ function shareRead(p){
     function num(id){var v=$(id).value.trim();return v===""?null:Number(v);}
     return {cal:"solar",leap:false,y:num("nm-y"),m:num("nm-m"),d:num("nm-d"),
       hh:num("nm-hh"),mm:num("nm-mm")===null?0:num("nm-mm"),
-      unknownTime:$("nm-unknown").checked,gender:segValue("nm-gender")};
+      unknownTime:$("nm-unknown").checked,gender:segValue("nm-gender"),
+      lunarNewYear:segValue("nm-lny")==="lunar"};
   }
   var r=readForm(p);
   return {cal:r.cal,leap:r.leap,y:r.y,m:r.m,d:r.d,hh:r.hh,mm:r.mm,
-    unknownTime:r.unknownTime,gender:r.gender};
+    unknownTime:r.unknownTime,gender:r.gender,lunarNewYear:r.lunarNewYear};
 }
 function shareWrite(p,s){
   if(p==="nm"){
+    if(s.lunarNewYear!==undefined)segSet("nm-lny",s.lunarNewYear?"lunar":"lichun");
     /* 姓名分析只有國曆欄位：共用的是農曆時換算成國曆同一天帶入 */
     var y=s.y,m=s.m,d=s.d;
     if(s.cal==="lunar"){
@@ -4195,6 +4224,7 @@ function shareWrite(p,s){
   $(p+"-leap").checked=!!s.leap;
   $(p+"-hh").value=s.hh==null?"":s.hh;$(p+"-mm").value=s.mm==null?"":s.mm;
   $(p+"-unknown").checked=!!s.unknownTime;
+  if($(p+"-lny")&&s.lunarNewYear!==undefined)segSet(p+"-lny",s.lunarNewYear?"lunar":"lichun");
   updateLeap(p);
 }
 function shareHasValue(s){return !!(s&&(s.y!=null||s.m!=null||s.d!=null||s.hh!=null||s.gender));}
@@ -4205,7 +4235,7 @@ function shareText(s){
     +[s.y,s.m,s.d].filter(function(v){return v!=null;}).join("-")
     +(s.cal==="lunar"&&s.leap?"（閏月）":"");
   var time=s.unknownTime?"時辰未知":(s.hh!=null?pad(s.hh)+":"+pad(s.mm||0):"");
-  return date+(time?" "+time:"")+(s.gender?"・"+s.gender:"");
+  return date+(time?" "+time:"")+(s.gender?"・"+s.gender:"")+(s.lunarNewYear?"・農曆過年換年":"");
 }
 /* 勾選框只在真的有生辰、已同步時才勾；沒生辰不勾，避免以為已經同步 */
 function shareNotes(){
@@ -4238,7 +4268,10 @@ function shareSetOn(p,on){
 }
 function shareSyncFrom(p){
   if(!SHARE_TABS[p]||shareOptOut[p])return;
+  var prevLny=sharedBirth?sharedBirth.lunarNewYear:undefined;
   sharedBirth=shareRead(p);sharedBirth.src=p;
+  /* 紫微沒有換年切換，從那邊同步生辰時保留原本選的口徑（八字／合盤／姓名分析都有切換） */
+  if(sharedBirth.lunarNewYear===undefined&&prevLny!==undefined)sharedBirth.lunarNewYear=prevLny;
   Object.keys(SHARE_TABS).forEach(function(q){
     if(q!==p&&!shareOptOut[q])shareWrite(q,sharedBirth);
   });
@@ -4254,12 +4287,13 @@ function shareExpected(p,s){
     if(sol){y=sol.y;m=sol.m;d=sol.d;}
   }
   return {cal:"solar",leap:false,y:y,m:m,d:d,hh:s.hh,mm:s.mm,
-    unknownTime:s.unknownTime,gender:s.gender};
+    unknownTime:s.unknownTime,gender:s.gender,lunarNewYear:s.lunarNewYear};
 }
 function shareSame(a,b){
   return !!(a&&b&&a.cal===b.cal&&!!a.leap===!!b.leap&&a.y===b.y&&a.m===b.m&&a.d===b.d
     &&a.hh===b.hh&&(a.mm||0)===(b.mm||0)&&!!a.unknownTime===!!b.unknownTime
-    &&(a.gender||"")===(b.gender||""));
+    &&(a.gender||"")===(b.gender||"")
+    &&(a.lunarNewYear===undefined||b.lunarNewYear===undefined||!!a.lunarNewYear===!!b.lunarNewYear));
 }
 /* 切換分頁、按排盤／鑑定前再抓一次這一盤的生辰，
    就算打字當下沒觸發到同步（點選、貼上、瀏覽器自動填入等），也不會漏帶 */
@@ -4279,13 +4313,17 @@ function wireShare(){
     $(p+"-unknown").addEventListener("change",function(){shareSyncFrom(p);});
     if(p!=="nm"){
       $(p+"-leap").addEventListener("change",function(){shareSyncFrom(p);});
-      [p+"-gender",p+"-cal"].forEach(function(id){
+      [p+"-gender",p+"-cal",p+"-lny"].forEach(function(id){
+        if(!$(id))return;
         $(id).querySelectorAll("button").forEach(function(b){
           b.addEventListener("click",function(){shareSyncFrom(p);});
         });
       });
     }else{
       $("nm-gender").querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){shareSyncFrom(p);});
+      });
+      $("nm-lny").querySelectorAll("button").forEach(function(b){
         b.addEventListener("click",function(){shareSyncFrom(p);});
       });
     }
@@ -4314,6 +4352,7 @@ function draftCollect(){
     gender:segValue("nm-gender"),
     y:$("nm-y").value,m:$("nm-m").value,d:$("nm-d").value,
     hh:$("nm-hh").value,mm:$("nm-mm").value,unknown:$("nm-unknown").checked,
+    lny:segValue("nm-lny"),
     zodiac:segValue("nm-zodiac"),
     xi:Array.prototype.map.call(document.querySelectorAll("#nm-xi button.on"),
       function(b){return b.getAttribute("data-v");}),
@@ -4351,6 +4390,7 @@ function draftRestore(){
     $("nm-y").value=d.nm.y||"";$("nm-m").value=d.nm.m||"";$("nm-d").value=d.nm.d||"";
     $("nm-hh").value=d.nm.hh||"";$("nm-mm").value=d.nm.mm||"";
     $("nm-unknown").checked=!!d.nm.unknown;
+    segSet("nm-lny",d.nm.lny==="lunar"?"lunar":"lichun");
     segSet("nm-zodiac",d.nm.zodiac||"");
     nmFormXiFirst=d.nm.xiFirst||"";
     document.querySelectorAll("#nm-xi button").forEach(function(b){
@@ -4441,6 +4481,7 @@ function normalizePerson(raw){
     y:num(raw.y),m:num(raw.m),d:num(raw.d),
     hh:num(raw.hh),mm:num(raw.mm),unknownTime:!!raw.unknownTime,
     tzIndex:raw.tzIndex||0,trueSolar:!!raw.trueSolar,lon:num(raw.lon),
+    lunarNewYear:raw.lunarNewYear===undefined?undefined:!!raw.lunarNewYear,
     zodiac:raw.zodiac||"",
     savedAt:raw.savedAt||Date.now(),updatedAt:raw.updatedAt||raw.savedAt||Date.now()};
   if(personHasBirth(p))p.zodiac=personZodiac(p);
@@ -4481,6 +4522,8 @@ function mergePersonInto(list,incoming){
     ["cal","leap","y","m","d","hh","mm","unknownTime","tzIndex","trueSolar","lon"]
       .forEach(function(k){cur[k]=incoming[k];});
   }
+  /* 沒帶換年口徑的存檔（紫微／神豬）不覆蓋原本選的口徑；有帶就更新 */
+  if(incoming.lunarNewYear!==undefined)cur.lunarNewYear=incoming.lunarNewYear;
   if(personHasBirth(cur))cur.zodiac=personZodiac(cur);
   cur.updatedAt=Date.now();
   list.splice(idx,1);list.unshift(cur);
@@ -4545,6 +4588,7 @@ function personDisplayName(p){
 function personTitle(p){
   var z=personZodiac(p),parts=[];
   if(z)parts.push("屬"+z);
+  if(p.lunarNewYear)parts.push("農曆過年換年");
   if(!p.name&&personHasBirth(p)){
     /* 顯示名稱已含年月日＋性別，只再補時辰 */
     parts.push(p.unknownTime?"時辰未知":(p.hh!=null?pad(p.hh)+":"+pad(p.mm||0):"未填時辰"));
@@ -4597,6 +4641,7 @@ function autoSaveNameAnalysis(){
       y:hasBirth?y:null,m:hasBirth?m:null,d:hasBirth?d:null,
       hh:hasBirth?num("nm-hh"):null,mm:hasBirth?num("nm-mm"):null,
       unknownTime:hasBirth?$("nm-unknown").checked:false,
+      lunarNewYear:segValue("nm-lny")==="lunar",
       zodiac:segValue("nm-zodiac")};
   }));
 }
@@ -4604,7 +4649,7 @@ function autoSaveNameAnalysis(){
 function personToInput(p){
   return {name:p.name,gender:p.gender,cal:p.cal,leap:p.leap,y:p.y,m:p.m,d:p.d,
     hh:p.hh,mm:p.mm,unknownTime:p.unknownTime,
-    tzIndex:p.tzIndex,trueSolar:p.trueSolar,lon:p.lon};
+    tzIndex:p.tzIndex,trueSolar:p.trueSolar,lon:p.lon,lunarNewYear:!!p.lunarNewYear};
 }
 function applyPersonToForm(p,person){
   fillForm(p,personToInput(person));
@@ -4612,7 +4657,7 @@ function applyPersonToForm(p,person){
   else if(SHARE_TABS[p]&&!shareOptOut[p]){
     /* 換成沒生辰的命主：延用的舊生辰一起清掉，免得切分頁舊生辰跑回來跟新名字混在一起 */
     sharedBirth={cal:"solar",leap:false,y:null,m:null,d:null,hh:null,mm:0,
-      unknownTime:false,gender:person.gender||"",src:p};
+      unknownTime:false,gender:person.gender||"",lunarNewYear:!!person.lunarNewYear,src:p};
     Object.keys(SHARE_TABS).forEach(function(q){
       if(q!==p&&!shareOptOut[q])shareWrite(q,sharedBirth);});
   }
@@ -4659,18 +4704,19 @@ function applyPersonToName(person){
   $("nm-hh").value=person.hh==null?"":person.hh;
   $("nm-mm").value=person.mm==null?"":person.mm;
   $("nm-unknown").checked=!!person.unknownTime;
+  segSet("nm-lny",person.lunarNewYear?"lunar":"lichun");
   segSet("nm-zodiac",personZodiac(person));
   if(personHasBirth(person)&&!shareOptOut.nm){
     sharedBirth={cal:person.cal,leap:person.leap,y:person.y,m:person.m,d:person.d,
       hh:person.hh,mm:person.mm,unknownTime:person.unknownTime,
-      gender:person.gender,src:"nm"};
+      gender:person.gender,lunarNewYear:!!person.lunarNewYear,src:"nm"};
     ["bz","hpa","zw"].forEach(function(q){
       if(!shareOptOut[q])shareWrite(q,sharedBirth);});
     shareNotes();
   }else if(!shareOptOut.nm){
     /* 沒生辰的命主：延用的舊生辰一起清掉，不跟新名字混 */
     sharedBirth={cal:"solar",leap:false,y:null,m:null,d:null,hh:null,mm:0,
-      unknownTime:false,gender:person.gender||"",src:"nm"};
+      unknownTime:false,gender:person.gender||"",lunarNewYear:!!person.lunarNewYear,src:"nm"};
     ["bz","hpa","zw"].forEach(function(q){
       if(!shareOptOut[q])shareWrite(q,sharedBirth);});
     shareNotes();
@@ -4751,6 +4797,9 @@ function personEditHTML(person){
     +'<div class="field"><label>生肖（沒生辰才手選）</label><select class="pe-zodiac">'+zodOpts+'</select></div>'
     +'<div class="field"><label>出生地時區</label><select class="pe-tz">'+tzOpts+'</select></div>'
     +'<label class="chk"><input type="checkbox" class="pe-ts"'+(p.trueSolar?" checked":"")+'>真太陽時校正</label>'
+    +'<div class="field"><label>生肖／年柱換年</label><select class="pe-lny">'
+    +'<option value="lichun"'+(p.lunarNewYear?"":" selected")+'>立春（傳統）</option>'
+    +'<option value="lunar"'+(p.lunarNewYear?" selected":"")+'>農曆過年</option></select></div>'
     +'<div class="field"><label>經度（東經正）</label><input type="number" step="0.1" class="pe-lon" value="'+val(p.lon)+'" style="width:6.5em"></div>'
     +'</div>'
     +'<div class="flexbtns" style="margin:4px 0"><button class="btn" type="submit">存好</button>'
@@ -4844,7 +4893,8 @@ function savePeopleEdit(form){
     hh:num(".pe-hh"),mm:num(".pe-mm"),
     unknownTime:form.querySelector(".pe-unknown").checked,
     zodiac:v(".pe-zodiac"),tzIndex:Number(v(".pe-tz")),
-    trueSolar:form.querySelector(".pe-ts").checked,lon:num(".pe-lon")};
+    trueSolar:form.querySelector(".pe-ts").checked,lon:num(".pe-lon"),
+    lunarNewYear:v(".pe-lny")==="lunar"};
   var editId=form.getAttribute("data-people-edit");
   var list=migratePeople();
   if(editId&&editId!=="new"){
@@ -4927,7 +4977,8 @@ function renderBazi(c,inp,keepXi){
   html+='<p class="note">國曆 '+b.solar.y+"-"+b.solar.m+"-"+b.solar.d
     +(b.lunar?"｜農曆 "+b.lunar.y+"年"+(b.lunar.leap?"閏":"")+b.lunar.m+"月"+b.lunar.d+"日":"")
     +(b.unknownTime?"｜時辰未知":"｜"+pad(b.hh)+":"+pad(b.mm))
-    +(b.gender?"｜"+b.gender:"")+"｜生肖（年柱）"+c.shengxiao+"</p>";
+    +(b.gender?"｜"+b.gender:"")+"｜生肖（年柱）"+c.shengxiao
+    +(c.lunarNewYear?' <span class="lny-tag">※ 採農曆過年換年</span>':"")+"</p>";
   if(b.unknownTime)html+='<p class="red"><b>不知道時辰：時柱標未知，以下只用年月日三柱參考，感情、財運、十神等結論都較不完整，晚年、子女等時柱相關內容無法判斷。</b></p>';
   /* 第一眼先給命主看得懂的結論與影響，專業表格收合在後 */
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
@@ -4993,7 +5044,13 @@ function renderBazi(c,inp,keepXi){
   /* 排盤依據 */
   html+='<details><summary>排盤依據（點開核對）</summary><ol class="num">'
     +"<li>出生地標準時間："+b.wallText+"（"+esc(b.tzName)+"）"+(b.corrNote?"；"+esc(b.corrNote)+"，校正後 "+b.effWallText:"")+"。</li>"
-    + "<li>年柱："+b.effWall.getUTCFullYear()+" 年立春交節約 "+fmtInstantLocal(c.lichun,b.offset)+"（出生地時間，天文近似計算），出生在立春"+(b.effUtc<c.lichun?"前，屬前一年干支（"+c.gzYear+" 年）":"後")+"，年柱 "+pillarText(c.yearP)+"。</li>"
+    +(c.lunarNewYear
+      ?"<li>年柱：※ 採農曆過年換年（不以立春計）：出生屬農曆 "+c.gzYear+" 年，年柱 "+pillarText(c.yearP)+"（生肖"+c.shengxiao+"）；月干五虎遁與大運順逆都照這個年干算。"
+        +(c.gzYear!==c.gzYearLichun
+          ?"對照傳統立春口徑："+b.effWall.getUTCFullYear()+" 年立春交節約 "+fmtInstantLocal(c.lichun,b.offset)+"，若以立春計會是 "+c.gzYearLichun+" 年干支；這段期間兩種口徑不同，本盤照你選的農曆過年口徑。"
+          :"這次出生不在春節與立春之間，農曆過年口徑與立春口徑算出的年柱相同。")
+        +"</li>"
+      :"<li>年柱："+b.effWall.getUTCFullYear()+" 年立春交節約 "+fmtInstantLocal(c.lichun,b.offset)+"（出生地時間，天文近似計算），出生在立春"+(b.effUtc<c.lichun?"前，屬前一年干支（"+c.gzYear+" 年）":"後")+"，年柱 "+pillarText(c.yearP)+"。</li>")
     +"<li>月柱：出生時最近的節是"+c.curJie.name+"（約 "+fmtInstantLocal(c.curJie.t,b.offset)+"），月支"+ZHI[c.monthP.z]+"，依五虎遁月干"+GAN[c.monthP.g]+"，月柱 "+pillarText(c.monthP)+"。</li>"
     +"<li>日柱："+(c.rolled?"23:00 後換日，":"")+"以 "+c.dayDate.y+"-"+c.dayDate.m+"-"+c.dayDate.d+" 計算，日柱 "+pillarText(c.dayP)+"。</li>"
     +(c.hourP?"<li>時柱："+pad(b.effWall.getUTCHours())+":"+pad(b.effWall.getUTCMinutes())+" 為"+ZHI[c.hourP.z]+"時，依五鼠遁時干"+GAN[c.hourP.g]+"，時柱 "+pillarText(c.hourP)+"。</li>":"<li>時柱：不知道時辰，不排。</li>")
@@ -5069,7 +5126,7 @@ function renderBazi(c,inp,keepXi){
       +'<button class="btn2" type="button" data-close="details">收合</button></details>';
     html+='<button class="btn2" type="button" data-close="details">收合節奏圖</button></details>';
     /* 流年 */
-    var nowY=currentGzYear();
+    var nowY=currentGzYearFor(c);
     html+="<h3>"+termBtn("流年")+"查詢（看某一年）</h3>";
     html+='<p class="note">流年是每一年的主題，疊在大運上看。<span class="op-hint">填年份（例如 '+nowY+'），看那一年幾歲、主題偏向什麼。</span></p>';
     html+='<div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">'
@@ -5102,7 +5159,7 @@ function renderBazi(c,inp,keepXi){
       var rels=branchRelations(ln.z,c.dayP.z);
       var xiNote=c.xiWx.indexOf(GAN_WX[ln.g])>=0?"天干五行屬喜用，傳統上較順":(c.jiWx.indexOf(GAN_WX[ln.g])>=0?"天干五行屬忌神，宜穩紮穩打":"天干五行中性");
       $("ln-out").innerHTML=numbered([
-        {h:y+"年（約"+(y-c.birth.solar.y)+"歲）流年<b class=\"big\">"+gzSpan(ln)+"</b>（"+wxSpan(GAN_WX[ln.g],GAN_WX[ln.g])+wxSpan(ZHI_WX[ln.z],ZHI_WX[ln.z])+"，生肖"+SHENGXIAO[ln.z]+"），天干十神是"+ss+"：這一年主題偏向"+esc(SS_WORK[ss])+"。",b:"流年以立春換年"},
+        {h:y+"年（約"+(y-c.birth.solar.y)+"歲）流年<b class=\"big\">"+gzSpan(ln)+"</b>（"+wxSpan(GAN_WX[ln.g],GAN_WX[ln.g])+wxSpan(ZHI_WX[ln.z],ZHI_WX[ln.z])+"，生肖"+SHENGXIAO[ln.z]+"），天干十神是"+ss+"：這一年主題偏向"+esc(SS_WORK[ss])+"。",b:liunianBasis(c)},
         {t:xiNote+"。",b:"喜用"+(c.xiWx.join("、")||"未定")+"、忌神"+(c.jiWx.join("、")||"無明顯忌神")},
         {t:rels.length?("流年地支與日支"+rels.join("、")+"，感情與生活面留意溝通與變動。"):"流年地支與日支無明顯合沖，相對平穩。",b:"地支關係表"},
         {t:(c.kong.indexOf(ln.z)>=0
@@ -5150,7 +5207,8 @@ function miniPillars(c,label){
   return '<p><span class="pname">'+esc(label)+"</span>："+c.pillars.map(function(it){
       return '<b class="big">'+gzSpan(it.p)+"</b>";
     }).join(" ")
-    +(c.hourP?"":" 時柱未知")+"｜日主 "+ganSpan(c.dayP.g)+wxSpan(c.dayWx,c.dayWx)+"｜"+c.strength+"｜生肖"+c.shengxiao+"</p>";
+    +(c.hourP?"":" 時柱未知")+"｜日主 "+ganSpan(c.dayP.g)+wxSpan(c.dayWx,c.dayWx)+"｜"+c.strength+"｜生肖"+c.shengxiao
+    +(c.lunarNewYear?' <span class="lny-tag">※ 採農曆過年換年</span>':"")+"</p>";
 }
 function renderHepan(){
   shareCapture("hpa");
@@ -5251,6 +5309,12 @@ function renderHepan(){
   var modeM=String(r.mode||"").match(/^相處模式：([^。]+)。([\s\S]*)$/);
   var html='<div class="card"><h2>合盤結果（'+esc(rel)+"）："
     +'<span class="pname">'+esc(dispA)+'</span> × <span class="pname">'+esc(dispB)+"</span></h2>";
+  var lnyNames=[];
+  if(A.bazi.lunarNewYear)lnyNames.push(dispA);
+  if(B.bazi.lunarNewYear)lnyNames.push(dispB);
+  if(lnyNames.length)html+='<p class="note"><span class="lny-tag">※ '
+    +lnyNames.map(function(n){return '<span class="pname">'+esc(n)+"</span>";}).join("、")
+    +"採農曆過年換年，年柱與年支比對照此口徑</span></p>";
   /* 頂部總覽主卡：分數＋一句話結論＋支撐亮點／摩擦提醒膠囊，第一眼先看到 */
   html+='<div class="hp-overview"><div class="hp-ov-top">'
     +'<div class="hp-score"><div class="hp-score-lab">綜合契合分數</div>'
@@ -7618,7 +7682,7 @@ function nmPickApply(){
   if(y&&m&&d){
     summary+="｜生辰 "+y+"-"+m+"-"+d
       +($("nm-unknown").checked||hh===""?"（時辰未知）":" "+hh+":"+(mm===""?"00":mm))
-      +(gender?"｜"+gender:"");
+      +(gender?"｜"+gender:"")+(segValue("nm-lny")==="lunar"?"｜農曆過年換年":"");
   }else summary+="｜未填生辰";
   nmCollapseInput(summary);
   autoSaveNameAnalysis();
@@ -7661,7 +7725,8 @@ function nmContext(){
     ctx.birthGiven=true;
     var unknown=$("nm-unknown").checked||hh==="";
     var inp={name:"",gender:gender,cal:"solar",y:Number(y),m:Number(m),d:Number(d),leap:false,
-      hh:unknown?null:Number(hh),mm:mm===""?0:Number(mm),unknownTime:unknown,tzIndex:0,trueSolar:false,lon:null};
+      hh:unknown?null:Number(hh),mm:mm===""?0:Number(mm),unknownTime:unknown,tzIndex:0,trueSolar:false,lon:null,
+      lunarNewYear:segValue("nm-lny")==="lunar"};
     var birth=resolveBirth(inp);
     if(birth.error){ctx.birthError=birth.error;return ctx;}
     var bazi=calcBazi(birth);
@@ -7688,7 +7753,7 @@ function nmContext(){
   ctx.purpose=nmPurpose;
   ctx.purposeXi=purposeXi(ctx.bazi||null,eff,nmPurpose);
   if(eff.manual)ctx.xiSource="手動設定喜用（你在結果區點選修正）";
-  else if(ctx.bazi)ctx.xiSource="本站八字排盤自動判定（日主"+GAN[ctx.bazi.dayP.g]+ctx.bazi.dayWx+"，"+ctx.bazi.strength+"，調候優先、扶抑與病藥並看）";
+  else if(ctx.bazi)ctx.xiSource="本站八字排盤自動判定（日主"+GAN[ctx.bazi.dayP.g]+ctx.bazi.dayWx+"，"+ctx.bazi.strength+"，調候優先、扶抑與病藥並看"+(ctx.bazi.lunarNewYear?"，年柱採農曆過年換年":"")+"）";
   else if(formXi.length)ctx.xiSource="你直接點選的喜用五行";
   return ctx;
 }
@@ -7703,7 +7768,8 @@ function renderNameResults(){
   var html="";
   results.forEach(function(res,i){
     var full=res.entry.surname+res.entry.given;
-    html+='<div class="card"><h2><span class="pname">'+esc(full)+'</span>'+(results.length>1?' <span class="note">（第 '+(i+1)+" 組）</span>":"")+"</h2>";
+    html+='<div class="card"><h2><span class="pname">'+esc(full)+'</span>'+(results.length>1?' <span class="note">（第 '+(i+1)+" 組）</span>":"")+"</h2>"
+      +(ctx.bazi&&ctx.bazi.lunarNewYear?'<p class="note"><span class="lny-tag">※ 採農曆過年換年</span></p>':"");
     /* 簡單重點先行：81靈數格局、性格底色、拆字提醒條列，細節在下方 */
     html+=nmSimpleSummaryHTML(res,ctx);
     /* 實務派綜合報告三段（81靈數與三才／生肖拆字位置（只看名一、名二）／實務建議），標題先露三才判定、點開看全文；重點摘要只留上方簡單重點 */
@@ -7824,6 +7890,10 @@ function nameFormHTML(){
     +pickField("nm","hh","時（0–23）")+pickField("nm","mm","分")
     +'<label class="chk"><input type="checkbox" id="nm-unknown">不知道時辰</label></div>'
     +'<div class="picker" id="nm-picker"></div>'
+    +'<div class="row"><div class="field"><span class="lab">生肖／年柱換年</span>'
+    +'<span class="seg" id="nm-lny"><button type="button" data-v="lichun" class="on">立春（傳統）</button>'
+    +'<button type="button" data-v="lunar">農曆過年</button></span></div>'
+    +'<span class="note" style="align-self:center">春節與立春之間出生者，若習慣照農曆生肖排盤，選「農曆過年」；八字喜用與生肖照此基準，與八字／合盤同步</span></div>'
     +'<details><summary>不填生日，也可以直接點選生肖與喜用五行（點開）</summary>'
     +'<p class="note">填了生日會自動判定喜用，鑑定後也能在結果區修正；這裡的點選是不填生日時用的。</p>'
     +'<p class="lab">生肖（點一個）</p><div class="seg seg-wrap" id="nm-zodiac">'+zodiacBtns+"</div>"
@@ -7863,7 +7933,7 @@ function submitName(){
   if(y&&m&&d){
     summary+="｜生辰 "+y+"-"+m+"-"+d
       +($("nm-unknown").checked||hh===""?"（時辰未知）":" "+hh+":"+(mm===""?"00":mm))
-      +(gender?"｜"+gender:"");
+      +(gender?"｜"+gender:"")+(segValue("nm-lny")==="lunar"?"｜農曆過年換年":"");
   }else summary+="｜未填生辰";
   nmCollapseInput(summary);
   autoSaveNameAnalysis();
@@ -12012,9 +12082,9 @@ if(typeof document!=="undefined"&&$("export-all-btn")){
   });
 }
 function init(){
-  $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤",share:true});
-  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,share:true});
-  $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true});
+  $("form-bz").innerHTML=formHTML("bz",{submitText:"排八字命盤",share:true,lunarNewYear:true});
+  $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,share:true,lunarNewYear:true});
+  $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true,lunarNewYear:true});
   $("form-zw").innerHTML=formHTML("zw",{submitText:"排紫微命盤",share:true});
   $("form-nm").innerHTML=nameFormHTML();
   $("nm-rules").innerHTML=nmRulesHTML();
@@ -12027,7 +12097,7 @@ function init(){
       openPicker("nm",key);
     });
   });
-  wireSeg("nm-gender");wireSeg("nm-zodiac");
+  wireSeg("nm-gender");wireSeg("nm-zodiac");wireSeg("nm-lny");
   wireShare();
   document.querySelectorAll("#nm-xi button").forEach(function(b){
     b.addEventListener("click",function(){
@@ -12100,7 +12170,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone96</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone97</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
