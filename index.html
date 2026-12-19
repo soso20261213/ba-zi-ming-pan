@@ -134,6 +134,8 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .zwcell .rings{color:#8a7a63;font-size:.72em;line-height:1.6;margin-top:3px;padding-top:3px;border-top:1px solid #e5cfa8}
 .zwcell .rings b{color:#a63d17}
 .zwcell .sihua{color:#fff;background:#c0392b;border-radius:4px;padding:0 3px;margin-left:1px;font-size:.78em}
+.zw-bright{font-size:.62em;font-weight:900;margin-left:1px;vertical-align:.18em}
+.zw-bright.br-good{color:#1e6b34}.zw-bright.br-mid{color:#8a7a63}.zw-bright.br-bad{color:#b83a26}
 .zwgrid.hide-misc .misc,.zwgrid.hide-rings .rings{display:none}
 .zwlegend .lg-main{color:#8f2f12;font-weight:800}.zwlegend .lg-aux{color:#2e6b34;font-weight:700}
 .zwlegend .lg-sha{color:#b83a26;font-weight:700}.zwlegend .lg-misc{color:#7a5a33}.zwlegend .lg-ring{color:#8a7a63}
@@ -929,6 +931,28 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-cat.c-work{background:#6c4a8c}.zw-cat.c-health{background:#2e7d32}.zw-cat.c-warn{background:#c2511f}
 .zw-cat.c-sihua{background:#35703a}.zw-cat.c-now{background:#1d4e6e}
 .zw-cat .term-auto{border-bottom:none;color:#fff}
+/* 流年運勢卡：全盤總覽下方、全盤影響上方；年份膠囊切換，十二宮方格同步紅標 */
+.zw-year-card{border:2.5px solid #d9a441;background:linear-gradient(180deg,#fff8ec,#fdf6e9);border-radius:16px;padding:12px 15px;margin:0 0 14px}
+.zw-year-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.zw-year-title{font-size:1.18rem;font-weight:900;color:#8f3410;margin:0;line-height:1.4}
+.zw-year-sub{font-weight:700;color:#8a5a2b}
+.zw-year-pills{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.zw-year-pill{font:inherit;font-weight:900;color:#7a3410;background:#fffdf7;border:1.5px solid #d9a441;border-radius:999px;padding:6px 15px;min-height:38px;cursor:pointer;line-height:1.4}
+.zw-year-pill.on{background:#b83a26;border-color:#b83a26;color:#fff;box-shadow:0 2px 7px rgba(184,58,38,.28)}
+.zw-year-pill:focus-visible{outline:3px solid #2f6f9f;outline-offset:2px}
+.zw-year-meta{font-weight:800;color:#5d3410;line-height:1.7;margin:0 0 8px}
+.zw-year-sihua{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.zw-year-points{display:grid;gap:8px}
+.zw-year-point{background:#fffdf7;border:1.5px solid #eccfa0;border-radius:11px;padding:9px 12px;line-height:1.75;color:#222222}
+.zw-year-point.alt{background:#fdf3df}
+.zw-year-detail{font-size:.94em;line-height:1.75;color:#333333}
+.zw-year-detail p{margin:.45em 0}
+.zw-year-title .term-auto,.zw-year-sihua .term-auto{color:inherit;font-weight:inherit}
+.zwcell{position:relative}
+.zwcell.has-year-tag{border-color:#b83a26;box-shadow:inset 0 0 0 1.5px #b83a26}
+.zwcell.has-year-tag .pn-btn{padding-right:64px;box-sizing:border-box}
+.zw-year-tag{position:absolute;top:5px;right:5px;z-index:2;background:#b83a26;color:#fff;border-radius:999px;padding:1px 8px;font-size:.72em;font-weight:900;line-height:1.55;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px rgba(143,29,16,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(max-width:560px){.zw-year-card{padding:11px 12px}.zw-year-pill{padding:5px 12px;min-height:36px}.zwcell.has-year-tag .pn-btn{padding-right:0;padding-top:25px}.zw-year-tag{font-size:.68em;padding:0 6px}}
 /* 八字／四字「影響與注意事項」：比照紫微白底分類小卡，內文深炭黑高對比 */
 .zw-cat.c-brick{background:#b83a26}
 .mp-impact.bz-impact{background:#fdf6e9}
@@ -972,7 +996,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-fold>summary::-webkit-details-marker{display:none}
 .zw-fold[open]>summary{color:#1d4e6e}
 .zw-topic-fold{margin-top:6px}
-@media print{.zw-pal-card,.zw-overview,.zw-impact-item{break-inside:avoid}.zw-fold{display:none}}
+@media print{.zw-pal-card,.zw-overview,.zw-year-card,.zw-impact-item{break-inside:avoid}.zw-fold{display:none}}
 @media(max-width:720px){.bz-cards{grid-template-columns:1fr}}
 @media print{.bz-card{break-inside:avoid}}
 .cur-badge{background:#b83a26;color:#fff;border-radius:999px;padding:1px 11px;font-size:.85em;font-weight:900;white-space:nowrap}
@@ -2310,57 +2334,57 @@ var ZW_PALACE_PLAIN={
 var ZW_STAR_PLAIN={
 "紫微":"領導星：重面子、有主見、想當家作主","天機":"智慧星：腦筋快、善謀劃、也容易想太多",
 "太陽":"光明星：熱心、重名聲、付出型","武曲":"財星：務實、執行力強、重結果",
-"天同":"福星：溫和、知足、重享受","廉貞":"桃花與原則星：有魅力、重規矩也重感情",
-"天府":"庫星：穩重、會守成、重安全感","太陰":"月亮星：細膩、重感情、理財偏保守",
+"天同":"福星：溫和知足、人緣好；太安逸怕衝突，要練習拍板","廉貞":"桃花與原則星：有魅力、重規矩也重感情",
+"天府":"庫星：穩重、會守成、重安全感","太陰":"月亮星：細膩體貼、會理財；想太多、情緒容易悶心裡",
 "貪狼":"慾望星：多才多藝、社交強、興趣廣","巨門":"口才星：善表達、也容易有口舌是非",
-"天相":"印星：重規矩、樂於助人、做事有條理","天梁":"蔭星：老成、重原則、遇事有人幫",
+"天相":"印星：重規矩、好配合、有條理；太在意面子眼光、耳根軟","天梁":"蔭星：穩重、重原則、遇事有人幫；過頭容易固執操心說教",
 "七殺":"將星：果斷、衝勁強、不喜歡被管","破軍":"變動星：敢衝敢改、人生起伏較大"};
 var ZW_MINOR_PLAIN={
-"左輔":"有人幫忙分擔，做事容易得到平輩、朋友或同事出力相助，不用什麼都自己扛",
-"右弼":"暗中有人幫忙，遇到困難常有人默默拉一把，人緣是你的助力",
-"文昌":"讀書、考試、文件、名聲方面有幫助，做事有條理，講話寫字容易被肯定",
-"文曲":"口才與才藝好，講話有感染力，喜歡音樂藝術，感情表達也比較感性",
-"天魁":"明著來的貴人，遇到事情容易有長輩、上司或有份量的人出面幫忙",
-"天鉞":"暗中來的貴人，平常不顯眼，關鍵時刻有人幫你一把",
-"祿存":"錢財守得住，有固定收入或存錢能力，生活比較安定；也要防太保守、不敢花不敢衝",
+"左輔":"有人幫忙分擔，平輩朋友同事出力相助；幫手多也要自己拍板，別過度依賴",
+"右弼":"暗中有人幫忙，關鍵時刻有人默默拉一把；人情要回報，決定自己拿",
+"文昌":"讀書考試文件有條理，容易被肯定；想太多顧慮細節會拖慢行動，先完成再完美",
+"文曲":"口才才藝好，講話有感染力；想太多顧慮細節會拖慢行動，感情別糾結",
+"天魁":"明著來的貴人，長輩上司出面幫忙；資源順別安於現狀，自己也要拚",
+"天鉞":"暗中來的貴人，關鍵時刻有人幫一把；機會要自己開口，別等別人決定",
+"祿存":"錢財守得住，固定收入安定；太保守安於現狀會錯過機會，適度投入、自己拍板",
 "天馬":"坐不住、愛往外跑，工作與生活容易變動，動起來反而有機會；一直待在家容易煩躁",
-"擎羊":"脾氣衝、個性硬，容易跟人起衝突或受傷，做事太急要先停三秒",
-"陀羅":"事情容易拖延糾纏，心裡悶著放不下，錢與感情都要防被拖住耗掉",
-"火星":"脾氣來得快、爆發力強，容易突然發火或遇到突發狀況，衝動時不要做決定",
-"鈴星":"悶燒型脾氣，心裡糾結很久才爆發，容易失眠想太多，要找人講出來",
-"地空":"想法跳躍、愛做夢，計畫容易落空，錢不要投在沒把握的夢想上",
-"地劫":"計畫容易生變、錢財容易耗損，做事要留備案，不要把全部押在一次機會",
+"擎羊":"決斷力強、快刀斬亂麻，敢切斷拖泥帶水；別太急、講話別太直，先確認方向再出手",
+"陀羅":"抗壓耐力強、堅持到底，能磨出成果；別糾結無意義小事，該放手就放手",
+"火星":"危機爆發力強、執行快，能打破僵局；先確認方向，避三分鐘熱度，衝動決定先緩一緩",
+"鈴星":"高壓下沉得住氣、冷靜布局，能處理複雜難題；心事別悶太久，找人講出來",
+"地空":"思維跳脫、通透有奇招，擅斷捨離；財務合約要落實，想法要落地",
+"地劫":"看得開、斷捨離、轉彎快，奇招解困；財務合約落實、留備案，不把全部押在一次機會",
 "紅鸞":"感情與喜事緣分，單身容易遇到對象，有伴的容易有喜事氣氛，家裡熱鬧",
 "天喜":"喜事與好人緣，容易有好消息，別人喜歡找你一起開心",
 "咸池":"桃花魅力強，容易吸引異性，也要防感情糾纏、玩樂花錢沒節制",
 "華蓋":"喜歡獨處、愛想事情，對宗教藝術有興趣；熱鬧場合容易覺得累，不是不合群",
-"孤辰":"容易覺得孤單，跟人保持距離，熱鬧時也像局外人，要主動開口不要悶著",
-"寡宿":"人際與感情偏冷清，容易獨來獨往；有伴的要多陪伴，不要各過各的",
+"孤辰":"獨立不盲從、耐寂寞，能冷靜決定；主動開口，別什麼都自己扛",
+"寡宿":"獨立不盲從、耐寂寞，能冷靜決定；有伴多陪伴，別各過各的",
 "龍池":"才藝與品味好，喜歡漂亮有質感的東西，做事有面子緣",
 "鳳閣":"氣質與才華，喜歡藝術美感，別人看你比較有氣質、好相處",
-"天哭":"心情容易低落想哭，遇到事情往心裡放，要找人說、不要一個人扛",
-"天虛":"容易覺得空虛、想太多，計畫容易變卦，做事要一步一步落實",
-"蜚廉":"容易有是非口舌、小人騷擾，講話留三分，不要跟著傳話",
-"破碎":"事情容易破耗不順、東西容易壞，重要計畫多檢查，錢留一點備用",
-"劫煞":"容易遇到突發阻礙或被搶機會，出門在外小心，重要東西看好",
-"災煞":"容易有意外波折與小災小難，開車騎車小心，危險的事不要逞強",
-"大耗":"錢容易大進大出、破耗花費多，大筆支出先冷靜，不要衝動買",
+"天哭":"同理心強、感性重感情；心情低落找人說，別一個人扛",
+"天虛":"直覺敏銳、想像力豐富、危機意識強；計畫一步步落實，別只停在想",
+"蜚廉":"反應快、對是非漏洞敏感；講話留三分，不跟著傳話",
+"破碎":"擅拆舊問題、看見漏洞提前修；重要計畫多檢查，錢留一點備用",
+"劫煞":"對風險漏洞敏感、反應快，擅提前防範；出門留意，重要東西看好",
+"災煞":"對風險敏感，擅拆舊問題、提前防範；開車騎車小心，危險的事不逞強",
+"大耗":"捨得投入、格局大方；預算控管，大筆支出先冷靜，不要衝動買",
 "天德":"有福氣與化解力，遇到困難容易大事化小，待人厚道福氣更明顯",
 "月德":"心地柔軟、有人緣，遇到困難容易有人幫忙化解，家裡氣氛比較和氣",
-"天空":"容易想太多、計畫落空，錢與承諾不要講太滿，落實比想像重要",
+"天空":"想法自由、不被框架綁、靈感強；承諾落實，話不要講太滿",
 "年解":"困難有轉圜機會，卡住的事情慢慢會解開，不要在最急的時候亂做決定",
 "天官":"容易得到肯定與地位，做事有責任感，長輩上司看重你",
 "天福":"天生有福氣，心地善良，遇到困難容易有人幫、事情有轉機",
 "天廚":"有口福，喜歡吃也懂吃，靠飲食、手藝或照顧人吃飯方面容易有緣",
-"截路":"事情走到一半容易被卡住、路被截斷，計畫要留備案，不要只靠一條路",
-"空亡":"努力容易落空、好處打折，錢與承諾要落實，不要只聽好聽話（截路與空亡合稱截空）",
-"旬空":"這方面容易覺得虛、使不上力，好處打折；凶的方面也跟著減輕，穩穩做就好",
-"天刑":"做事講規矩原則，也容易跟規定、法律、紀律打交道，不要貪小便宜走偏門",
+"截路":"不被框架綁，能截斷不適合的路，靈感領悟強、也能緩衝煞忌；計畫承諾分段落實，不只靠一條路",
+"空亡":"看得開、不被框架綁、靈感領悟強，也能緩衝煞忌；錢與合約落實到白紙黑字（截路與空亡合稱截空）",
+"旬空":"看得開、靈感領悟、緩衝煞忌，穩穩做反而順；承諾落實，不要講滿",
+"天刑":"自律重規矩、精準專業；別太硬，感情裡放軟一點，不走偏門",
 "天姚":"魅力與桃花，喜歡打扮、社交，異性緣好，也要防感情太隨意",
 "解神":"困難有解、有人幫忙化解，卡住時找對人講，事情會慢慢鬆開",
 "天巫":"直覺強、機緣來得突然，升遷或機會常在意想不到的時候出現，要把握",
-"天月":"身體容易有小毛病提醒，作息飲食要顧，不舒服看醫生不要拖",
-"陰煞":"暗中阻礙與說不清的小麻煩，容易被小人或誤會困擾，事情講清楚、留證據",
+"天月":"身體提醒敏銳，早調養早好；作息飲食顧好，不舒服看醫生不要拖",
+"陰煞":"直覺敏銳、危機意識強；事情講清楚、留證據，別自己嚇自己",
 "三台":"地位與面子，做事容易被看見、被肯定，適合站出來負責",
 "八座":"有地位與靠山感，做事穩重，別人願意給你位置與尊重",
 "恩光":"容易得到賞識與恩惠，長輩上司願意提拔你，要懂得感謝回報",
@@ -2369,8 +2393,8 @@ var ZW_MINOR_PLAIN={
 "封誥":"容易得到肯定、表揚或正式名分，做事照規矩走會有好結果",
 "天才":"聰明有天分，學東西快，想法比別人靈活，要把聰明用在正事上",
 "天壽":"做事穩定有耐力，生活規律對你最有幫助，不要熬夜透支身體",
-"天傷":"人際上容易受傷或被朋友拖累，借錢合夥先講清楚，不要不好意思",
-"天使":"身體與作息要多留意，累了就休息，不舒服看醫生，不要硬撐"};
+"天傷":"重感情講義氣、對人際漏洞敏感；借錢合夥先講清界線，不要不好意思",
+"天使":"身體提醒敏銳，知道休息調養；累了就休息，不舒服看醫生，不要硬撐"};
 var ZW_RING_PLAIN={
 "長生":"氣勢正在生長，做事有活力、適合開始新計畫","沐浴":"桃花與變動多，心情起伏，感情與玩樂要節制",
 "冠帶":"慢慢成熟有面子，適合學習打扮、建立形象","臨官":"事業運往上走，做事有魄力，適合爭取位置",
@@ -2379,10 +2403,10 @@ var ZW_RING_PLAIN={
 "墓":"錢與心事容易藏起來，適合存錢守成，不要悶著不講","絕":"容易覺得走投無路，其實是轉機前，冷靜不要亂做決定",
 "胎":"新計畫在醞釀，適合準備學習，不要急著出手","養":"慢慢養成、有人照顧，適合休養與培養實力",
 "博士":"聰明有學問，講話有道理，適合讀書考試","力士":"有力氣有執行力，做事肯拚，但脾氣硬要收",
-"青龍":"喜事與財氣，做事順利、容易有好消息","小耗":"小錢一直花出去，日常開銷要管，不要小看小錢",
+"青龍":"喜事與財氣，做事順利、容易有好消息","小耗":"捨得花在生活品質；日常開銷有預算，小錢累積也要管",
 "將軍":"有魄力敢負責，適合帶人做事，脾氣不要太衝","奏書":"文件、考試、講話有幫助，適合寫東西與報告",
-"飛廉":"是非口舌小人，講話小心，不要傳話惹事","喜神":"喜事開心，人緣好，家裡容易有好氣氛",
-"病符":"身體小毛病提醒，作息飲食要顧，不舒服看醫生","大耗":"錢容易大筆花出去，大支出先冷靜",
+"飛廉":"反應快、對是非敏感；講話留三分，不要傳話惹事","喜神":"喜事開心，人緣好，家裡容易有好氣氛",
+"病符":"身體小毛病提醒，作息飲食要顧，不舒服看醫生","大耗":"捨得投入、格局大方；大支出先冷靜，預算控管",
 "伏兵":"暗中有阻礙，做事要防小人與突發狀況，留備案","官府":"容易跟規定、合約、罰單、文件打交道，做事照規矩",
 "將星":"有領導力，別人願意聽你的，適合負責帶頭","攀鞍":"容易升遷進步，做事有靠山，機會來要把握",
 "歲驛":"奔波變動，常常往外跑，動起來反而有機會","息神":"心情容易低落想休息，不要一個人悶著",
@@ -2393,69 +2417,69 @@ var ZW_RING_PLAIN={
 "官符":"容易跟規定、合約、罰單打交道，文件看清楚","龍德":"有福氣化解，遇到困難容易大事化小",
 "白虎":"容易有血光小傷與衝突，開車騎車小心，脾氣收一點","天德":"有福氣化解，待人厚道，困難容易解開",
 "弔客":"家裡長輩與喪事話題多留意，多關心長輩身體","華蓋":"喜歡獨處想事情，對藝術宗教有興趣",
-"劫煞":"突發阻礙，出門小心，重要東西看好","災煞":"意外波折，開車騎車小心，不要逞強",
+"劫煞":"對風險漏洞敏感、反應快，擅提前防範；出門留意，重要東西看好","災煞":"對風險敏感，擅拆舊問題提前防範；開車騎車小心，不逞強",
 "咸池":"桃花魅力強，防感情糾纏與玩樂花錢"};
 /* 每顆星基本星力：[主什麼, 好處, 壞處]，直白短句；主星輔星煞星雜曜十二神全有 */
 var ZW_STAR_INFO={
 "紫微":["領導、面子、當家作主","有主見、能扛責任、別人願意跟","愛面子、孤高、聽不進勸，沒人幫時更累"],
 "天機":["智慧、謀劃、變動","腦筋快、善分析、點子多","想太多、善變、定不下來"],
 "太陽":["光明、名聲、付出，也看父親與男人緣","熱心大方、照顧人、容易有名聲","太操勞、愛面子，付出多回報少時最累"],
-"武曲":["財星、執行、果斷","務實肯拚、會賺錢、守紀律","太硬太急、不講情面、脾氣衝"],
-"天同":["福星、享受、溫和","知足好相處、有福氣、人緣好","太安逸、怕吃苦、進取心弱"],
+"武曲":["財星、執行、果斷","務實肯拚、會賺錢、守紀律","太硬太急、不講情面，講話留三分"],
+"天同":["福星、享受、溫和","知足好相處、有福氣、人緣好","太安逸怕衝突，容易拖著交別人決定，要練習拍板"],
 "廉貞":["桃花、原則、感情與規矩","有魅力、重原則、感情濃烈有才華","情緒化、鑽牛角尖，感情糾纏與口舌要防"],
 "天府":["庫星、守成、安全感","穩重、會存錢守得住、有包容","太保守怕變動、佔有慾強、行動慢"],
-"太陰":["月亮、感情、存錢，也看母親與女人緣","細膩體貼、會存錢、理財穩、女人緣好","想太多、情緒悶、太保守，煩心時容易睡不好"],
+"太陰":["月亮、感情、存錢，也看母親與女人緣","細膩體貼、會存錢、理財穩、女人緣好","想太多、情緒悶心裡，煩心時容易睡不好，講出來比較好"],
 "貪狼":["慾望、桃花、才藝、社交","多才多藝、社交強、機會多敢爭取","貪心好玩、感情複雜、花錢沒節制"],
 "巨門":["口才、是非、研究分析","會講話、善分析、靠嘴吃飯","口舌是非多、疑心重、講話容易傷人"],
-"天相":["印星、規矩、輔佐、面子","重規矩、樂於助人、做事有條理","太在意面子、耳根軟、容易被牽著走"],
-"天梁":["蔭星、原則、長輩、化解","老成穩重、遇事有人幫、逢凶化吉","愛管閒事、嘮叨太固執、容易招忌妒"],
-"七殺":["將星、果斷、衝勁、權威","敢拚敢擔當、行動快、不服輸","脾氣衝、孤獨、人生起伏大、不喜歡被管"],
-"破軍":["變動、破舊立新、開創","敢衝敢改、開創力強、不怕重來","起伏大耗損多，感情錢財容易破了再來"],
-"左輔":["平輩貴人、有人出力幫忙","有人分擔、團隊運好、不用自己全扛","太靠別人，自己主見容易被分走"],
-"右弼":["暗中貴人、人緣幫忙","關鍵時刻有人默默拉一把","欠人情債，感情桃花要防糾纏"],
-"文昌":["讀書、考試、文件、名聲","聰明有條理，考試文件運好","太重面子規矩，化忌時文件容易出錯"],
-"文曲":["口才、才藝、感情表達","講話有感染力、才藝好、桃花緣佳","情緒化、感情糾纏，化忌時口舌文件出錯"],
-"天魁":["明著來的貴人、長輩上司","有份量的人出面幫，機會明著來","太靠貴人，自己不拚機會就溜走"],
-"天鉞":["暗中來的貴人、私下幫忙","關鍵時刻有人幫，不顯眼的機會多","機會要自己開口，不講沒人知道"],
-"祿存":["財祿、固定收入、守財","存得住錢、生活安定、有固定收入","太保守不敢花不敢衝，被羊陀夾時更悶"],
+"天相":["印星、規矩、輔佐、面子","重規矩、好配合、樂於助人、做事有條理","太在意面子眼光、耳根軟容易搖擺，練習自己拍板"],
+"天梁":["蔭星、原則、長輩、化解","穩重、重原則、遇事有人幫、逢凶化吉","過頭容易固執、操心、說教，幫忙要有界線"],
+"七殺":["將星、果斷、衝勁、權威","敢拚敢擔當、行動快、不服輸","急時先確認方向、別硬碰硬，獨處充電"],
+"破軍":["變動、破舊立新、開創","敢衝敢改、開創力強、不怕重來","起伏比較大，感情錢財破了再來，預算留備案"],
+"左輔":["平輩貴人、有人出力幫忙","有人分擔、團隊運好、不用自己全扛","幫手多也要自己拍板，別過度依賴、不敢決定"],
+"右弼":["暗中貴人、人緣幫忙","關鍵時刻有人默默拉一把","人情要回報，決定自己拿，別過度依賴"],
+"文昌":["讀書、考試、文件、名聲","聰明有條理，考試文件運好","想太多顧慮細節會拖慢行動，先完成再完美；化忌時文件多檢查"],
+"文曲":["口才、才藝、感情表達","講話有感染力、才藝好、桃花緣佳","想太多顧慮細節會拖慢行動，感情別糾結；化忌時講話多想一秒"],
+"天魁":["明著來的貴人、長輩上司","有份量的人出面幫，機會明著來","資源順別安於現狀、缺危機感，自己也要拚"],
+"天鉞":["暗中來的貴人、私下幫忙","關鍵時刻有人幫，不顯眼的機會多","機會要自己開口、自己決定，不講沒人知道"],
+"祿存":["財祿、固定收入、守財","存得住錢、生活安定、有固定收入","太保守安於現狀會錯過機會，適度投入、自己拍板"],
 "天馬":["奔波、變動、外出機會","動起來有機會，外出發展比較好","坐不住、奔波勞碌、安定不下來"],
-"擎羊":["衝突、脾氣硬、刀傷提醒","衝勁強、敢爭取、做事快","脾氣衝、容易起衝突受傷破財"],
-"陀羅":["拖延、糾纏、悶住","有耐力肯磨、做事執著","拖延糾纏，錢與感情容易被拖住耗掉"],
-"火星":["爆發、突發、脾氣急","爆發力強、機會來得快、敢衝","脾氣爆發、突發狀況多，衝動容易壞事"],
-"鈴星":["悶燒、糾結、暗火","能忍耐、後勁爆發力強","悶著想太多、睡不好，爆發時更傷"],
-"地空":["落空、夢想、想法跳躍","想法獨特不落俗套，適合創意","計畫容易落空，錢不要押在夢想上，主星打折"],
-"地劫":["耗損、生變、破財","看得開不執著，適合放下轉行","計畫生變、錢財耗損，主星打折，要留備案"],
+"擎羊":["決斷、快刀斬亂麻","決斷力強、敢切斷拖泥帶水、做事快","別太急、講話別太直，先確認方向再出手"],
+"陀羅":["抗壓、耐力、堅持","抗壓耐力強、堅持到底，能磨出成果","別糾結無意義小事，該放手就放手"],
+"火星":["危機爆發、執行快、打破僵局","爆發力強、執行快，僵局能被打破","先確認方向，避三分鐘熱度，衝動決定先緩一緩"],
+"鈴星":["高壓沉著、冷靜布局","高壓下沉得住氣，能處理複雜難題","心事別悶太久，找人講出來，睡眠要顧"],
+"地空":["思維跳脫、通透、斷捨離","想法獨特有奇招，看得開、擅斷捨離","財務合約要落實，想法要落地，不押在沒把握的夢想上"],
+"地劫":["看得開、斷捨離、轉彎快","不執著、奇招解困，適合放下轉行","財務合約落實、留備案，不把全部押在一次機會"],
 "紅鸞":["感情、喜事緣分","容易遇到對象，家裡有喜事氣氛","感情來得快，要看清人再投入"],
 "天喜":["喜事、好人緣、好消息","開心熱鬧，別人喜歡找你","太愛熱鬧，玩樂花錢要節制"],
 "咸池":["桃花、魅力","異性緣好、有吸引力","感情糾纏，玩樂花錢沒節制"],
 "華蓋":["獨處、才華、宗教藝術","有才華想得深，適合研究創作","孤獨不合群，感情偏冷清"],
-"孤辰":["孤單、距離感","獨立，能自己過日子","容易覺得孤單，跟人疏遠"],
-"寡宿":["冷清、獨來獨往","清靜獨立、不黏人","感情人際冷清，容易各過各的"],
+"孤辰":["獨立、不盲從、耐寂寞","獨立能自己過日子，冷靜決定","主動開口，別什麼都自己扛"],
+"寡宿":["獨立、不盲從、耐寂寞","清靜獨立、不黏人，冷靜決定","有伴多陪伴，別各過各的"],
 "龍池":["才藝、品味、面子","有品味才藝，別人看得起","太重面子，花錢裝門面"],
 "鳳閣":["氣質、才華、美感","有氣質好相處，才華容易被看見","太重外表，花錢打扮沒節制"],
-"天哭":["心情低落、想哭","感性重感情、心軟","容易低落悶著哭、想不開，要找人說"],
-"天虛":["空虛、想太多、計畫變卦","想像力豐富、看得開","空虛不踏實，計畫容易落空"],
-"蜚廉":["是非、口舌、小人","反應快、講話靈活","是非小人多，傳話容易惹事"],
-"破碎":["破耗、東西容易壞","看得開，不執著小東西","事情破耗不順，東西常壞、小錢一直漏"],
-"劫煞":["突發阻礙、被搶機會","警覺性高、反應快","突發阻礙，出門小心、東西看好"],
-"災煞":["意外波折、小災小難","警覺性高，能提前避險","意外小傷，開車騎車要小心"],
-"大耗":["大筆破耗、花錢","花錢大方，捨得投資自己","錢大進大出，衝動大支出最傷"],
+"天哭":["同理心、感性、重感情","感性心軟，能體會別人感受","心情低落找人說，別一個人扛"],
+"天虛":["直覺、想像力、危機意識","直覺敏銳、想像力豐富、看得開","計畫一步步落實，別只停在想"],
+"蜚廉":["反應快、對是非敏感","反應快、講話靈活，能察覺漏洞","講話留三分，不跟著傳話"],
+"破碎":["拆舊問題、看見漏洞","擅拆舊問題、提前修，看得開不執著","重要計畫多檢查，錢留一點備用"],
+"劫煞":["風險敏感、提前防範","對風險漏洞敏感、警覺性高、反應快","出門留意，重要東西看好"],
+"災煞":["風險敏感、拆舊問題","對風險敏感，擅提前防範、避險","開車騎車小心，危險的事不逞強"],
+"大耗":["捨得投入、格局大方","花錢大方，捨得投入與投資自己","預算控管，大筆支出先冷靜"],
 "天德":["福氣、化解、厚道","大事化小、有人幫，待人厚道福更顯","太心軟，容易被人占便宜"],
 "月德":["柔軟、人緣、化解","家裡和氣，有人幫忙化解","太心軟，不敢拒絕別人"],
-"天空":["想太多、計畫落空","想法自由，不被規矩綁住","話講太滿做不到，錢與承諾容易落空"],
+"天空":["想法自由、不被框架綁、靈感強","不被規矩綁住，靈感領悟強","承諾落實，話不要講太滿"],
 "年解":["困難轉圜、化解","卡住的事情會慢慢解開","解得慢急不得，最急時不要亂做決定"],
 "天官":["地位、肯定、責任","被長輩上司看重，容易有地位","壓力大，太重面子"],
 "天福":["福氣、善良、轉機","心地善良，遇難容易有人幫","太安逸，只靠福氣不肯拚"],
 "天廚":["口福、飲食、手藝","有口福懂吃，靠手藝照顧人有緣","太愛吃，花錢在吃喝、體重要注意"],
-"截路":["事情被截斷、卡住","凶事也被截斷，壞的跟著減輕","走到一半卡住，主星打折，計畫要留備案"],
-"空亡":["落空、打折","凶的也打折減輕，比較看得開","努力容易落空，好處打折，承諾不算數"],
-"旬空":["虛、使不上力","凶的減輕，穩穩做反而沒事","好處打折、使不上力，不要講滿"],
-"天刑":["規矩、原則、法律紀律","講原則，適合專業紀律型工作","太硬，容易跟規定法律打交道，感情偏冷"],
+"截路":["不被框架綁、截斷不適合的路","靈感領悟強，也能緩衝煞忌，壞的跟著減輕","計畫承諾分段落實，不只靠一條路"],
+"空亡":["看得開、不被框架綁、靈感領悟","緩衝煞忌，凶的也減輕，比較看得開","錢與合約落實到白紙黑字，承諾不講滿"],
+"旬空":["看得開、靈感領悟、緩衝煞忌","凶的減輕，穩穩做反而順","承諾落實，不要講滿"],
+"天刑":["自律、規矩、精準專業","自律重規矩、精準，適合專業紀律型工作","別太硬，感情裡放軟一點，不走偏門"],
 "天姚":["魅力、桃花、社交打扮","異性緣好、會打扮、社交強","感情太隨意，桃花容易糾纏"],
 "解神":["化解、有人幫忙解困","卡住找對人講，事情會鬆開","解得慢，要主動開口求助"],
 "天巫":["直覺、機緣、升遷機會","直覺準，機會突然來，把握住就好","機會來得突然，沒準備容易接不住"],
-"天月":["身體小毛病提醒","早發現早調養就沒事","小毛病拖著變大，作息飲食要顧"],
-"陰煞":["暗中阻礙、誤會、小人","直覺準，能察覺不對勁","說不清的麻煩，被誤會、小人暗害，事情要留證據"],
+"天月":["身體提醒、早調養","提醒敏銳，早發現早調養就沒事","作息飲食顧好，小毛病不要拖"],
+"陰煞":["直覺敏銳、危機意識","直覺準，能察覺不對勁、提前防範","事情講清楚、留證據，別自己嚇自己"],
 "三台":["地位、面子、被看見","做事容易被肯定，適合站出來負責","太重面子，壓力大"],
 "八座":["地位、靠山、尊重","穩重有靠山，別人願意給位置","太靠別人給位置，自己也要站穩"],
 "恩光":["賞識、恩惠、提拔","長輩上司願意提拔你","欠人情，要懂得感謝回報"],
@@ -2464,8 +2488,8 @@ var ZW_STAR_INFO={
 "封誥":["肯定、表揚、正式名分","照規矩走會有好結果，容易被表揚","太重名分形式，壓力大"],
 "天才":["聰明、天分、學得快","想法靈活，學東西比別人快","聰明不用在正事，反被聰明誤"],
 "天壽":["穩定、耐力、規律","有耐力，生活規律最幫你","太慢太保守錯過機會，熬夜最傷"],
-"天傷":["人際受傷、被朋友拖累","重感情、講義氣","借錢合夥容易被拖累，不好意思拒絕最傷"],
-"天使":["身體、作息提醒","累了知道休息，能慢慢調養","硬撐身體出狀況，不舒服要看醫生"],
+"天傷":["重感情、講義氣、人際敏感","重感情講義氣，對人際漏洞敏感","借錢合夥先講清界線，不要不好意思"],
+"天使":["身體提醒、休息調養","提醒敏銳，累了知道休息、慢慢調養","不要硬撐，不舒服看醫生"],
 "長生":["氣勢正在生長、開始","有活力，適合開始新計畫","太急，根基還沒穩就衝"],
 "沐浴":["桃花、變動、心情起伏","有魅力、愛打扮","感情玩樂沒節制，心情起伏大"],
 "冠帶":["慢慢成熟、面子形象","有面子，適合學習打扮建立形象","太重外表，花錢裝門面"],
@@ -2481,7 +2505,7 @@ var ZW_STAR_INFO={
 "博士":["聰明學問、講道理","適合讀書考試，講話有道理","太愛講道理、固執"],
 "力士":["力氣、執行力、肯拚","做事肯拚有力氣","脾氣硬、太衝"],
 "青龍":["喜事、財氣、順利","好消息多，財氣順","太得意忘形"],
-"小耗":["小錢一直花出去","小錢花在生活品質上","日常開銷漏錢，自己不自覺"],
+"小耗":["捨得花在生活品質","小錢花在生活品質上，格局不小氣","日常開銷有預算，小錢累積也要管"],
 "將軍":["魄力、負責、帶人","敢負責，適合帶人做事","脾氣衝、太強勢"],
 "奏書":["文件、考試、講話報告","寫東西、報告、考試有幫助","文件容易出錯，講話要小心"],
 "飛廉":["是非口舌、小人","反應快","傳話惹是非，小人騷擾"],
@@ -3651,6 +3675,13 @@ var GLOSSARY={
 "病藥":"找命盤最大的毛病（太旺的五行），能治它的就是藥。",
 "大運":"約每十年換一步的運勢階段，看人生不同時期的主題。",
 "流年":"每一年的運勢，看當年的主題與重點。",
+"流年命宮":"當年的命宮位置，由該年地支決定；它疊在哪個本命宮位，今年就特別看那個生活面向。",
+"流年四化":"依當年天干定的流祿、流權、流科、流忌，看今年好處、主導、名聲與最在意投入各落在哪裡。",
+"流祿":"流年化祿：今年緣分、好處與順手機會集中的地方，值得主動爭取；順也要自己拍板。",
+"流權":"流年化權：今年想主導、扛責任、把事情推起來的地方，講話留三分。",
+"流科":"流年化科：今年容易被看見、被肯定、遇到貴人的地方，適合把成果拿出來。",
+"流忌":"流年化忌：今年極度在意、投入最深、容易操心的地方；執著用對地方能磨出深度，學抓放別內耗。",
+"疊宮":"流年或大限的宮位落在某個本命宮位上，兩邊主題疊在一起看，當年感受會更明顯。",
 "起運":"大運從幾歲開始走。",
 "順行":"照順序往下走：大運或宮位依序前進。",
 "逆行":"倒著走：大運或宮位逆序前進。",
@@ -3773,11 +3804,11 @@ var GLOSSARY={
 "紫微":"紫微斗數的簡稱；也是一顆主星，領導、重面子、想當家作主。",
 "桃花":"感情與異性緣、人緣魅力的代稱。",
 "驛馬":"奔波、移動、外出機會的星，動起來比較有機會。",
-"吉星":"帶來幫助的星：有人幫、比較順。",
-"凶星":"提醒小心的星：衝突、拖延或波折，低調保守。",
-"兇星":"提醒小心的星：衝突、拖延或波折，低調保守。",
+"吉星":"帶來幫助的星：有人幫、資源順；幫手多也要自己拍板，別過度依賴。",
+"凶星":"磨練提醒的星：力量比較衝、比較磨人，用對了是決斷耐力，過頭才提醒放慢。",
+"兇星":"磨練提醒的星：力量比較衝、比較磨人，用對了是決斷耐力，過頭才提醒放慢。",
 "吉神":"帶來好處與幫助的星。",
-"凶神":"提醒小心的星，低調保守、不要逞強。",
+"凶神":"磨練提醒的星，用對了是力量，過頭才提醒放慢。",
 "兇神":"提醒小心的星，低調保守、不要逞強。",
 "吉曜":"帶來好處的星曜。",
 "兇曜":"提醒小心的星曜，低調保守。",
@@ -3787,17 +3818,23 @@ var GLOSSARY={
 "本宮":"正在看的這個宮位。",
 "鄰宮":"左右相鄰的宮位，會一起影響本宮。",
 "對宮":"正對面的宮位，兩宮互相牽動。",
-"夾宮":"左右兩個鄰宮一起影響這個宮：好星托起，壞星壓住。",
+"夾宮":"左右兩個鄰宮一起影響這個宮：助力托起，磨練催你成長，步調自己抓穩。",
 "三方四正":"看一個宮位，要連同跟它互相照應的另外三個宮一起看。",
 "會照":"其他相關宮位的星，力量照進這個宮。",
 "沖照":"正對面宮位的星，力量直接衝過來影響這個宮。",
 "無主星":"這個宮沒有主星，要借對面宮的主星來看，力量打折。",
 "借對宮":"本宮無主星時，借正對面宮位的主星來判斷。",
 "主星":"紫微十四顆主要星曜，決定每個宮位的大方向。",
+"廟旺利陷":"主星在不同地支的亮度分級：廟最亮、旺次之，再來得、利、平、不，陷最暗；亮的主星好處容易發揮，落陷要多經營。",
+"星曜亮度":"主星在某個地支明亮或暗弱的程度，廟最亮、陷最暗，跟著地支走、不跟著宮名走。",
+"亮度":"星曜在某個地支明亮或暗弱的程度，廟最亮、陷最暗。",
+"入廟":"主星落在最亮的位置，好處容易發揮、底氣足。",
+"旺地":"主星明亮有力的位置，僅次於入廟，表現穩定。",
+"落陷":"主星落在最暗的位置，優點要多經營才顯現，不是沒救。",
 "輔星":"輔助主星的星，代表有人幫、比較順。",
-"六吉星":"左輔、右弼、文昌、文曲、天魁、天鉞，帶來幫助與貴人。",
-"煞星":"提醒小心的星，代表衝突、拖延或波折。",
-"六煞星":"擎羊、陀羅、火星、鈴星、地空、地劫，提醒小心衝突與落空。",
+"六吉星":"左輔、右弼、文昌、文曲、天魁、天鉞，帶來幫助與貴人；幫手多也要自己拍板。",
+"煞星":"磨練力量的星：決斷、耐力、爆發力、斷捨離，用對地方是本事，過頭才提醒。",
+"六煞星":"擎羊決斷、陀羅耐力、火星爆發、鈴星沉著、地空地劫斷捨離，過頭才提醒放慢落實。",
 "雜曜":"紫微的小星，份量輕。",
 "星曜":"紫微命盤裡的星的總稱。",
 "十二神":"紫微四組小星，每組十二顆，份量最輕，當參考。",
@@ -3806,26 +3843,26 @@ var GLOSSARY={
 "將前十二神":"看權威、奔波、煞氣等的一組小星，份量輕。",
 "歲前十二神":"看流年吉凶的一組小星，份量輕。",
 "四化":"化祿、化權、化科、化忌，代表星曜的變化方向。",
-"化祿":"四化之一：緣分、財祿、好處集中的地方。",
+"化祿":"四化之一：緣分、財祿、好處集中的地方；資源順也要保持危機感、自己拍板。",
 "化權":"四化之一：掌控、權力、想主導的地方。",
 "化科":"四化之一：名聲、貴人、被看見的地方。",
-"化忌":"四化之一：牽掛、課題、容易卡住要多留意的地方。",
+"化忌":"四化之一：極度在意、投入、責任感強的地方，執著用在專業能磨出深度，學抓放別內耗。",
 "生年四化":"依出生年天干定的四化，是天生的好處與牽掛落點。",
 "宮干":"每個宮位的天干，決定這個宮的四化飛到哪。",
-"四化飛入":"每個宮位把化祿、化權、化科、化忌送到星所在的宮，看好處與牽掛落在哪。",
+"四化飛入":"每個宮位把化祿、化權、化科、化忌送到星所在的宮，看好處與投入落在哪。",
 "飛入":"別的宮的四化送進這個宮，好處或牽掛落到這裡。",
 "飛出":"這個宮的四化送到別的宮，好處或牽掛落到那邊。",
-"自化":"這個宮的四化又飛回自己宮，好處或牽掛多半是自己的事。",
+"自化":"這個宮的四化又飛回自己宮，好處或投入多半是自己的事；自化忌不另外重扣評分。",
 "五行局":"紫微的分類，決定十年運勢從幾歲開始走。",
 "大限":"紫微約每十年走一個宮位，以虛歲計算。",
 "命主":"紫微看命宮主星的分類；嫻嫻派裡的命主（我）就是你自己。",
 "身主":"紫微看身宮主星的分類。",
 "安星訣":"紫微把星放進宮位的傳統規則。",
-"截空":"截路與空亡的合稱：事情容易卡住或落空，要留備案。",
-"截路":"小星：事情容易走到一半被卡住。",
-"旬空":"小星：這方面使不上力，好處容易落空。",
-"地空":"提醒小心的星：想法計畫容易落空。",
-"地劫":"提醒小心的星：計畫容易生變，要留備案。",
+"截空":"截路與空亡的合稱：不被框架綁、靈感領悟、緩衝煞忌，計畫承諾落實。",
+"截路":"小星：不被框架綁，能截斷不適合的路，計畫分段落實。",
+"旬空":"小星：看得開、靈感領悟、緩衝煞忌，承諾落實不講滿。",
+"地空":"思維跳脫、通透有奇招、擅斷捨離，財務合約要落實。",
+"地劫":"看得開、斷捨離、轉彎快，財務合約落實、留備案。",
 "年解":"化解的小星：困難容易解開、有人幫忙化解。",
 "輔弼":"左輔與右弼的合稱：有人出力幫忙的貴人星。",
 "昌曲":"文昌與文曲的合稱：讀書、考試、文件與才藝星。",
@@ -4173,6 +4210,7 @@ var EXPLAIN_RE=/說明|規則|來源|依據|為什麼|方法|算法|是什麼|�
 function isExplainDetails(d){
   if(!d||d.tagName!=="DETAILS")return false;
   if(d.classList.contains("lunshu")||d.classList.contains("sec-details")
+    ||d.classList.contains("zw-year-fold")
     ||d.classList.contains("mp-fortune")||d.classList.contains("mp-saved-item"))return false;
   var sm=d.querySelector(":scope > summary");if(!sm)return false;
   return EXPLAIN_RE.test(sm.textContent);
@@ -5781,16 +5819,19 @@ function renderHepan(saveOpts){
   $("out-hp").scrollIntoView({block:"start"});
 }
 function ziweiPalaceYears(z,p){return (z.birth.solar.y+p.ageFrom-1)+"–"+(z.birth.solar.y+p.ageTo-1)+"年";}
-/* ============ 紫微全盤互看：三方四正會照／對宮沖照／夾宮／四化飛入／吉煞小星增減／空亡打折 ============
-不單看一顆星：每宮力量 = 本宮主星＋同宮吉煞小星增減＋四化＋空亡打折，
-再加三方四正會照與左右鄰宮夾宮，才下結論。權重是本站整理參考，不是定論。 */
+/* ============ 紫微全盤互看：主星亮度／三方四正會照／對宮沖照／夾宮／四化飛入／吉煞小星增減／空亡打折 ============
+不單看一顆星：每宮力量 = 本宮主星＋廟旺利陷亮度＋同宮吉煞小星增減＋四化＋空亡打折，
+再加三方四正會照與左右鄰宮夾宮，才下結論。權重是本站整理參考，不是定論。
+亮度跟著地支走：廟旺明顯加分、得利小加、平與不不扣、落陷才扣分；
+主星廟旺又帶生年化祿／化權／化科，是「有實力但有波折」，評級下限中等，
+不因單顆煞星或對宮化忌沖照就判偏弱；對宮化忌、空亡沖照只輕扣，不重複重扣。 */
 var ZW_VOID_DISCOUNT={"截路":3,"空亡":3.5,"旬空":2,"地空":3.5,"地劫":3.5};
 var ZW_VOID_PLAIN={
-"截路":"事情走到一半容易被截斷、卡住，好處要分段落實，不要只靠一條路",
-"空亡":"努力與好處容易落空打折，承諾聽聽就好，錢與合約要落實到白紙黑字",
-"旬空":"這方面使不上力、好處打折；但凶的方面也跟著減輕，穩穩做反而沒事",
-"地空":"想法容易落空、計畫變卦，錢不要押在沒把握的夢想上",
-"地劫":"計畫容易生變、錢財容易耗損，做事留備案，不要把全部押在一次機會"};
+"截路":"不被框架綁、靈感領悟強，也能緩衝煞忌；計畫承諾分段落實，不要只靠一條路",
+"空亡":"看得開、不被框架綁、靈感領悟強，也能緩衝煞忌；錢與合約落實到白紙黑字",
+"旬空":"看得開、靈感領悟、緩衝煞忌，穩穩做反而順；承諾落實，不要講滿",
+"地空":"思維跳脫、通透有奇招，擅斷捨離；財務合約要落實，想法要落地",
+"地劫":"看得開、斷捨離、轉彎快，奇招解困；財務合約落實、留備案，不押滿一次機會"};
 var ZW_MISC_PLUS=["紅鸞","天喜","龍池","鳳閣","天德","月德","年解","天官","天福","天廚","解神","天巫","三台","八座","恩光","天貴","台輔","封誥","天才","天壽"];
 var ZW_MISC_MINUS=["天哭","天虛","蜚廉","破碎","劫煞","災煞","大耗","天空","陰煞","天傷","天使","天月"];
 function zwMiscDir(name,palaceName){
@@ -5814,7 +5855,30 @@ return p.stars.filter(function(s){return z.sihuaMap[s.name];})
 function zwStarPalace(z,name){
 return z.palaces.filter(function(p){return p.stars.some(function(s){return s.name===name;});})[0];
 }
-/* 本宮力量：主星為底，吉星加、煞星減、小星雜曜增減、四化加強或牽掛、空亡打折 */
+/* 十四主星廟旺利陷亮度表：每列依子丑寅卯辰巳午未申酉戌亥（索引＝地支），廟最亮、陷最暗 */
+var ZW_BRIGHT={
+"紫微":"平廟旺旺得旺廟廟旺旺得旺","天機":"廟陷得旺利平廟陷得旺利平","太陽":"陷不旺廟旺旺旺得得平不陷",
+"武曲":"旺廟得利廟平旺廟得利廟平","天同":"旺不利平平廟陷不旺平平廟","廉貞":"平利廟平利陷平利廟平利陷",
+"天府":"廟廟廟得廟得旺廟得旺廟得","太陰":"廟廟旺陷陷陷不不利旺旺廟","貪狼":"旺廟平利廟陷旺廟平利廟陷",
+"巨門":"旺不廟廟陷旺旺不廟廟陷旺","天相":"廟廟廟陷得得廟得廟陷得得","天梁":"廟旺廟廟廟陷廟旺陷得廟陷",
+"七殺":"旺廟廟旺廟平旺廟廟旺廟平","破軍":"廟旺得陷旺平廟旺得陷旺平"};
+var ZW_BRIGHT_SCORE={"廟":2.5,"旺":2,"得":0.7,"利":0.3,"平":0,"不":0,"陷":-2.5};
+var ZW_BRIGHT_PLAIN={"廟":"入廟最亮，好處容易發揮、底氣足","旺":"在旺地明亮有力，表現穩定",
+"得":"得地，位置合宜，能正常發揮","利":"小有助力，看環境配合","平":"亮度普通，靠同宮搭配決定",
+"不":"不得地，長處不容易使出來，但不另外扣分","陷":"落陷最暗，優點要多經營才顯現"};
+function zwBright(name,zhi){var row=ZW_BRIGHT[name];return row?row[zhi]:"";}
+function zwBrightDelta(names,zhi){
+if(!names.length)return 0;
+var sum=0;names.forEach(function(s){sum+=ZW_BRIGHT_SCORE[zwBright(s,zhi)]||0;});
+return sum/names.length; /* 雙主星取平均：顆數已在底分算過，亮度只看品質 */
+}
+/* 有實力但有波折：主星廟／旺且同一顆帶生年化祿／化權／化科，評級下限中等 */
+function zwProtected(z,p){
+return zwNames(p,"main").some(function(s){
+var b=zwBright(s,p.zhi);
+return (b==="廟"||b==="旺")&&["化祿","化權","化科"].indexOf(z.sihuaMap[s])>=0;});
+}
+/* 本宮力量：主星為底，亮度加減、吉星加、煞星減、小星雜曜增減、四化加強或牽掛、空亡打折 */
 function zwPalaceBase(z,p){
 var byZhi=zwByZhi(z),opp=byZhi[(p.zhi+6)%12];
 var main=zwNames(p,"main"),aux=zwNames(p,"aux"),sha=zwNames(p,"sha"),misc=zwNames(p,"misc");
@@ -5825,29 +5889,38 @@ if(main.length===1)score=10;
 else if(main.length>=2)score=13;
 else{borrowed=true;score=zwNames(opp,"main").length>=2?7.5:6;}
 var parts=[];
-parts.push(main.length?("主星"+main.join("、")):("無主星，借對宮"+opp.name+"主星"+(zwNames(opp,"main").join("、")||"（對宮也無主星）")+"，力量先打折、較受環境與對方影響"));
+parts.push(main.length?("主星"+main.map(function(s){return s+zwBright(s,p.zhi);}).join("、")):("無主星，借對宮"+opp.name+"主星"+(zwNames(opp,"main").map(function(s){return s+zwBright(s,opp.zhi);}).join("、")||"（對宮也無主星）")+"，力量較受環境與對方影響，選對環境就是助力"));
+var brightNames=main.length?main:zwNames(opp,"main");
+var brightZhi=main.length?p.zhi:opp.zhi;
+var brightList=brightNames.map(function(s){return {star:s,level:zwBright(s,brightZhi)};});
+var brightDelta=zwBrightDelta(brightNames,brightZhi)*(main.length?1:0.5); /* 借對宮主星，亮度只算一半 */
+score+=brightDelta;
+if(brightList.length)parts.push("主星亮度"+brightList.map(function(x){return x.star+x.level;}).join("、")
++(brightDelta>0.05?"，亮度加分，主星底氣足":brightDelta<-0.05?"，落陷扣分，優點要多經營才顯現":"，亮度居中，不加不扣")
++(main.length?"":"（借對宮主星，亮度只算一半）"));
 var auxScore=Math.min(aux.length*2,6);
-if(aux.length){score+=auxScore;parts.push("吉星"+aux.join("、")+"同宮加分，有人幫、有名聲或守得住，主星力量被托起來");}
+if(aux.length){score+=auxScore;parts.push("吉星"+aux.join("、")+"同宮助力，有人幫、資源順，主星力量被托起來；幫手多也要自己拍板，別安於現狀");}
 var shaPlain=sha.filter(function(n){return!ZW_VOID_DISCOUNT[n];});
-if(shaPlain.length){score-=Math.min(shaPlain.length*2.5,6);parts.push("煞星"+shaPlain.join("、")+"同宮扣分，脾氣、衝突或拖延會削弱主星的好處，做事先停三秒");}
+if(shaPlain.length){score-=Math.min(shaPlain.length*2.5,6);parts.push("煞星"+shaPlain.join("、")+"同宮磨練，決斷、耐力、爆發力用對地方是本事，急時先確認方向、講話留三分");}
 var plus=[],minus=[],neutral=[];
 misc.forEach(function(n){var d=zwMiscDir(n,p.name);if(d===1)plus.push(n);else if(d===-1)minus.push(n);else if(d===0)neutral.push(n);});
-if(plus.length){score+=Math.min(plus.length*0.7,3.5);parts.push("加分小星"+plus.join("、")+"，把主星的好處再推一把（喜事、貴人、才藝或化解）");}
-if(minus.length){score-=Math.min(minus.length*0.7,3.5);parts.push("扣分小星"+minus.join("、")+"，是小耗損、小是非或心情身體提醒，會慢慢磨掉主星力量，不要小看累積");}
+if(plus.length){score+=Math.min(plus.length*0.7,3.5);parts.push("助力小星"+plus.join("、")+"，把主星力量再推一把（喜事、貴人、才藝或化解）");}
+if(minus.length){score-=Math.min(minus.length*0.7,3.5);parts.push("提醒小星"+minus.join("、")+"，是直覺、風險意識、自律與身體提醒，留意預算與界線，磨練用對地方是本事");}
 if(neutral.length)parts.push("性情小星"+neutral.join("、")+"，不直接加減力量，是把主星的個性往桃花、獨處或講規矩方向推");
 sihua.forEach(function(s){
 if(s.type==="化祿"){score+=3;parts.push(s.star+"化祿同宮，緣分與好處集中在這裡，這方面容易有收穫");}
-else if(s.type==="化權"){score+=2.5;parts.push(s.star+"化權同宮，這方面你想主導、也扛得起責任，力量變強但脾氣也硬");}
+else if(s.type==="化權"){score+=2.5;parts.push(s.star+"化權同宮，這方面你想主導、也扛得起責任，力量變強，講話留三分");}
 else if(s.type==="化科"){score+=2;parts.push(s.star+"化科同宮，這方面容易被看見、有名聲貴人，凶的方面也有化解");}
-else if(s.type==="化忌"){score-=3;parts.push(s.star+"化忌同宮，這方面最牽掛、最容易卡住，主題被放大但不順，要多經營、不要硬衝也不要逃避");}
+else if(s.type==="化忌"){score-=3;parts.push(s.star+"化忌同宮，這方面極度在意、投入、責任感強，執著用在專業目標能磨出深度，學抓放別內耗");}
 });
 voids.forEach(function(n){
 score-=ZW_VOID_DISCOUNT[n];
-parts.push(n+"落"+p.name+"，主星力量直接打折："+ZW_VOID_PLAIN[n]);
+parts.push(n+"落"+p.name+"，不被框架綁、緩衝煞忌，計畫承諾要落實："+ZW_VOID_PLAIN[n]);
 });
-if(voids.length>=2)parts.push("空亡類有"+voids.length+"顆疊在同一宮，打折更明顯，這方面好事不要先講滿，落實了才算數");
+if(voids.length>=2)parts.push("空亡類有"+voids.length+"顆疊在同一宮，靈感與緩衝更明顯，這方面不要先講滿，計畫承諾落實了才算數");
 return {score:score,main:main,aux:aux,sha:sha,misc:misc,plus:plus,minus:minus,neutral:neutral,
-voids:voids,sihua:sihua,borrowed:borrowed,opp:opp,parts:parts};
+voids:voids,sihua:sihua,borrowed:borrowed,opp:opp,parts:parts,
+bright:brightList,brightDelta:brightDelta,protected:zwProtected(z,p)};
 }
 function zwRelated(z,p){
 var byZhi=zwByZhi(z);
@@ -5862,7 +5935,7 @@ var delta=0,notes=[],jiFrom=[],luFrom=[],shaFrom=[],auxFrom=[],voidFrom=[];
 others.forEach(function(o){
 var isOpp=o===rel.opp,tag=isOpp?"對宮沖照":"三方會照";
 zwSihuaIn(z,o).forEach(function(s){
-if(s.type==="化忌"){delta-=isOpp?3:2.2;jiFrom.push(o.name+s.star+"化忌"+tag);}
+if(s.type==="化忌"){delta-=isOpp?1.8:1.4;jiFrom.push(o.name+s.star+"化忌"+tag);} /* 對宮化忌只輕扣：牽掛會沖照過來，但不跟本宮化忌同重、避免重複重扣 */
 else if(s.type==="化祿"){delta+=2;luFrom.push(o.name+s.star+"化祿"+tag);}
 else if(s.type==="化權"){delta+=1.5;luFrom.push(o.name+s.star+"化權"+tag);}
 else if(s.type==="化科"){delta+=1.2;luFrom.push(o.name+s.star+"化科"+tag);}
@@ -5871,13 +5944,13 @@ var oAux=zwNames(o,"aux"),oSha=zwNames(o,"sha").filter(function(n){return!ZW_VOI
 var oVoid=o.stars.map(function(s){return s.name;}).filter(function(n){return ZW_VOID_DISCOUNT[n];});
 if(oAux.length){delta+=Math.min(oAux.length*0.8,2.4);auxFrom.push(o.name+"吉星"+oAux.join("、"));}
 if(oSha.length){delta-=Math.min(oSha.length*1,2.5);shaFrom.push(o.name+"煞星"+oSha.join("、"));}
-if(oVoid.length){delta-=Math.min(oVoid.length*0.8,1.6);voidFrom.push(o.name+oVoid.join("、"));}
+if(oVoid.length){delta-=isOpp?Math.min(oVoid.length*0.4,0.8):Math.min(oVoid.length*0.8,1.6);voidFrom.push(o.name+oVoid.join("、"));} /* 對宮空亡減半扣，不與借星打折重複 */
 });
-if(luFrom.length)notes.push(luFrom.join("、")+"，外來的助力與好處會照進"+p.name+"，這方面容易得到支援");
+if(luFrom.length)notes.push(luFrom.join("、")+"，外來的助力與好處會照進"+p.name+"，資源順也要保持危機感、自己拍板");
 if(auxFrom.length)notes.push(auxFrom.join("；")+"會照，貴人與幫手多半從這些方面來");
-if(jiFrom.length)notes.push(jiFrom.join("、")+"，牽掛與卡點會"+(jiFrom.some(function(t){return t.indexOf("沖照")>=0;})?"從對面直接衝過來":"照進來")+"，"+p.name+"的事常被那方面拖住，要一起處理、不能只看本宮");
-if(shaFrom.length)notes.push(shaFrom.join("；")+"會照，衝突與波折會從這些方面波及"+p.name+"，先防那邊起火");
-if(voidFrom.length)notes.push(voidFrom.join("；")+"在三方四正裡，"+p.name+"的好處也會被打一點折，計畫留備案");
+if(jiFrom.length)notes.push(jiFrom.join("、")+"，在意與投入會"+(jiFrom.some(function(t){return t.indexOf("沖照")>=0;})?"從對面照過來":"照進來")+"，"+p.name+"的事要連那方面一起看，執著用對地方磨出深度，學抓放別內耗");
+if(shaFrom.length)notes.push(shaFrom.join("；")+"會照，決斷、耐力與爆發力從這些方面照進"+p.name+"，急時先確認方向、步調抓穩");
+if(voidFrom.length)notes.push(voidFrom.join("；")+"在三方四正裡，"+p.name+"不被框架綁、煞忌有緩衝，計畫承諾落實、留備案");
 if(!notes.length)notes.push("三方四正沒有明顯吉煞四化會照，"+p.name+"主要看本宮自己，變化比較少");
 var oppMain=zwNames(rel.opp,"main");
 notes.push("對宮是"+rel.opp.name+"（主星"+(oppMain.join("、")||"無，借本宮看")+"），兩宮互相沖照："+p.name+"的事常被"+rel.opp.name+"牽動，反過來也一樣，不能分開看");
@@ -5894,9 +5967,9 @@ var vd=pal.stars.map(function(s){return s.name;}).filter(function(n){return ZW_V
 return {pal:pal,ji:ji,sha:sha,vd:vd};
 }
 var sides=nb.map(side),pairShort=[];
-var pairs=[["左輔","右弼","輔弼夾，有人左右幫忙"],["文昌","文曲","昌曲夾，名聲才藝被托起來"],
-["天魁","天鉞","魁鉞夾，貴人左右到"],["擎羊","陀羅","羊陀夾，左右都是壓力與拖延，脾氣與錢都要防被夾住耗掉"],
-["火星","鈴星","火鈴夾，脾氣左右悶燒又爆發，衝動時不要做決定"],["地空","地劫","空劫夾，左右都落空耗損，主星力量被夾著打折，計畫錢財更要落實"]];
+var pairs=[["左輔","右弼","輔弼夾，有人左右幫忙，也要自己拍板"],["文昌","文曲","昌曲夾，名聲才藝被托起來，別想太多拖慢行動"],
+["天魁","天鉞","魁鉞夾，貴人左右到，別安於現狀"],["擎羊","陀羅","羊陀夾，決斷與耐力左右磨練，急時先確認方向、別糾結小事"],
+["火星","鈴星","火鈴夾，爆發與沉著左右並存，先確認方向、心事別悶太久"],["地空","地劫","空劫夾，思維跳脫左右斷捨離，財務合約更要落實"]];
 pairs.forEach(function(pr){
 if((has(nb[0],[pr[0]])&&has(nb[1],[pr[1]]))||(has(nb[0],[pr[1]])&&has(nb[1],[pr[0]]))){
 notes.push(pr[2]+"（"+nb[0].name+"與"+nb[1].name+"夾"+p.name+"）");pairShort.push(pr[2].split("，")[0]);
@@ -5907,26 +5980,29 @@ var jiSides=sides.filter(function(s){return s.ji.length;}).length;
 var shaSides=sides.filter(function(s){return s.sha.length;}).length;
 var voidSides=sides.filter(function(s){return s.vd.length;}).length;
 if(!notes.length){
-if(jiSides===2){delta+=1.5;notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"都有吉星或化祿化科，是吉夾，"+p.name+"被左右托起來，困難時有人幫");}
-else if(shaSides===2){delta-=1.8;notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"都有煞星或化忌，是煞夾忌夾，"+p.name+"被左右壓住，容易左右為難、被兩邊的事拖住");}
-else if(jiSides===1&&shaSides===1){notes.push("左右鄰宮一邊吉、一邊煞夾"+p.name+"，助力與壓力同時來，這方面常是好壞一起到，順的時候留一點防備");}
+if(jiSides===2){delta+=1.5;notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"都有吉星或化祿化科，是吉夾，"+p.name+"被左右托起來，困難時有人幫；幫手多也要自己拍板");}
+else if(shaSides===2){delta-=1.8;notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"都有煞星或化忌，是磨練夾忌夾，兩邊都催"+p.name+"成長，步調自己抓穩、學抓放別內耗");}
+else if(jiSides===1&&shaSides===1){notes.push("左右鄰宮一邊助力、一邊磨練夾"+p.name+"，助力與磨練同時來，順的時候自己拍板、急的時候先確認方向");}
 else notes.push("左右鄰宮"+nb[0].name+"、"+nb[1].name+"沒有明顯吉夾或煞夾，"+p.name+"不受鄰宮強力牽制");
 }
-if(voidSides===2){delta-=1.2;notes.push("左右鄰宮都有空亡類星，夾著"+p.name+"打折，好處更要落實才算數");}
-else if(voidSides===1)notes.push("鄰宮有空亡類星，"+p.name+"的好處被旁邊打一點折，計畫留備案");
+if(voidSides===2){delta-=1.2;notes.push("左右鄰宮都有空亡類星，夾著"+p.name+"靈感緩衝，計畫承諾更要落實才算數");}
+else if(voidSides===1)notes.push("鄰宮有空亡類星，"+p.name+"有靈感緩衝，計畫承諾落實、留備案");
 return {delta:delta,notes:notes,neighbors:nb,jiSides:jiSides,shaSides:shaSides,voidSides:voidSides,pairShort:pairShort};
 }
+/* 門檻隨亮度加分同步校準，避免每宮一起灌水變強；相對強弱才是重點 */
+var ZW_LV={strong:18,upper:14,mid:10.5,weak:7};
 function zwLevel(score){
-if(score>=17)return "強";
-if(score>=13)return "中上";
-if(score>=9.5)return "中等";
-if(score>=6)return "偏弱";
+if(score>=ZW_LV.strong)return "強";
+if(score>=ZW_LV.upper)return "中上";
+if(score>=ZW_LV.mid)return "中等";
+if(score>=ZW_LV.weak)return "偏弱";
 return "虛、明顯打折";
 }
 function zwNet(z,p){
 var base=zwPalaceBase(z,p),hui=zwHuizhao(z,p),jia=zwJia(z,p);
-var total=base.score+hui.delta+jia.delta;
-return {p:p,base:base,hui:hui,jia:jia,total:total,level:zwLevel(total)};
+var rawTotal=base.score+hui.delta+jia.delta,total=rawTotal,floored=false;
+if(base.protected&&total<ZW_LV.mid){total=ZW_LV.mid;floored=true;} /* 廟旺帶祿權科下限中等：有波折、需操心，但不判偏弱 */
+return {p:p,base:base,hui:hui,jia:jia,total:total,rawTotal:rawTotal,floored:floored,level:zwLevel(total)};
 }
 /* 宮干四化飛入：每宮天干飛祿權科忌到星所在宮，看牽掛與好處流向哪裡 */
 function zwFeihua(z){
@@ -5947,11 +6023,11 @@ var notes=[];
 var jiIn=into.filter(function(f){return f.type==="化忌";});
 var luIn=into.filter(function(f){return f.type==="化祿";});
 if(jiIn.length)notes.push("四化飛忌入"+p.name+"："+jiIn.map(function(f){return f.from.name+"（"+GAN[f.from.gan]+"干）飛"+f.star+"化忌入";}).join("、")
-+"，代表那些方面的牽掛最後都落到"+p.name+"，處理"+p.name+"的事要連那邊一起看");
++"，代表那些方面的在意與投入最後都落到"+p.name+"，處理"+p.name+"的事要連那邊一起看，學抓放別內耗");
 if(luIn.length)notes.push("四化飛祿入"+p.name+"："+luIn.map(function(f){return f.from.name+"飛"+f.star+"化祿入";}).join("、")
 +"，好處與緣分會從那些方面流進"+p.name);
 self.forEach(function(f){
-notes.push(p.name+"自化"+f.type.slice(1)+"（"+f.star+"），這方面的"+(f.type==="化忌"?"牽掛多半是自己放不下、自己跟自己過不去，想開了就鬆了"
+notes.push(p.name+"自化"+f.type.slice(1)+"（"+f.star+"），這方面的"+(f.type==="化忌"?"投入深、責任感強，多半是自己在意，學抓放別內耗；自化忌不另外重扣評分"
 :f.type==="化祿"?"好處自己會生出來，不太靠別人":"力量自己加強，個性更明顯")+"");
 });
 return notes;
@@ -5959,9 +6035,12 @@ return notes;
 /* 星名按鈕：點了看基本星力（主什麼／好處／壞處／落此宮影響） */
 function zwStarChip(z,p,name,kind,ringLabel){
 var h=z.sihuaMap[name];
+var br=kind==="main"?zwBright(name,p.zhi):"";
+var brCls=(br==="廟"||br==="旺")?"br-good":(br==="陷"?"br-bad":"br-mid");
 return '<button type="button" class="zwstar'+(ringLabel?" zwring":"")+'" data-zhi="'+p.zhi+'" data-star="'+esc(name)
 +'" data-kind="'+kind+'"'+(ringLabel?' data-ring="'+esc(ringLabel)+'"':"")+">"
 +(ringLabel?"<b>"+esc(ringLabel.replace("十二神",""))+"</b>":"")+esc(name)
++(br?'<span class="zw-bright '+brCls+'" title="亮度：'+br+'">'+br+"</span>":"")
 +(h?'<b class="sihua">'+h+"</b>":"")+"</button>";
 }
 function zwChips(z,p,names,kind){
@@ -5977,33 +6056,38 @@ var n=zwNet(z,p),base=n.base,rel=n.hui.rel,opp=rel.opp;
 var lines=[];
 lines.push({label:"重點",html:'<span class="zw-pal-title">【'+p.name+"】力量"+zwLevelLabel(n.level)+"</span>・"+esc(ZW_PALACE_PLAIN[p.name])
 +(p.isShen?"・身宮在這":"")});
-if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看好壞"});
-else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"（對宮也無主星）")+"力量打折、較受環境與對方影響"});
-lines.push({label:"吉星",html:base.aux.length?zwChips(z,p,base.aux,"aux")+"加分，有人幫、托起主星":"無，沒有貴人加分"});
+if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看力量與提醒"});
+else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"（對宮也無主星）")+"力量較受環境與對方影響，選對環境就是助力"});
+if(base.bright.length)lines.push({label:"亮度",html:esc(base.bright.map(function(x){return x.star+x.level;}).join("、"))
++"・"+esc(base.bright.map(function(x){return ZW_BRIGHT_PLAIN[x.level];}).join("；"))
++(base.brightDelta>0.05?"，評分加分":base.brightDelta<-0.05?"，評分扣分":"，評分不加不扣")
++(base.borrowed?"（借對宮主星，亮度只算一半）":"")
++(n.floored?"。主星廟旺又帶生年化祿／化權／化科，本身有底氣，雖見煞星或對宮化忌，評級下限維持中等、不判偏弱":"")});
+lines.push({label:"吉星",html:base.aux.length?zwChips(z,p,base.aux,"aux")+"助力，有人幫、托起主星"+(base.aux.length>=3?"；幫手多也要自己拍板，別安於現狀":""):"無，靠自己主導也可以"});
 var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
-lines.push({label:"煞星",html:shaPlain.length?zwChips(z,p,shaPlain,"sha")+"扣分，脾氣衝突波折，做事先停三秒":"無，相對平順"});
-lines.push({label:"空亡打折",html:base.voids.length?base.voids.map(function(x){return zwStarChip(z,p,x,zwKindOf(p,x));}).join("")
-+"主星力量打折，好事落實才算、壞事也減輕":"無，主星力量不打折"});
-lines.push({label:"加分小星",html:base.plus.length?zwChips(z,p,base.plus,"misc")+"把主星好處再推一把":"無"});
-lines.push({label:"扣分小星",html:base.minus.length?zwChips(z,p,base.minus,"misc")+"小耗損小是非，慢慢磨掉力量":"無"});
+lines.push({label:"煞星",html:shaPlain.length?zwChips(z,p,shaPlain,"sha")+"磨練力量：決斷、耐力、爆發力用對地方是本事，急時先確認方向":"無，節奏相對平順"});
+lines.push({label:"空亡提醒",html:base.voids.length?base.voids.map(function(x){return zwStarChip(z,p,x,zwKindOf(p,x));}).join("")
++"不被框架綁、靈感領悟、緩衝煞忌；計畫承諾落實才算":"無，計畫照步調落實即可"});
+lines.push({label:"助力小星",html:base.plus.length?zwChips(z,p,base.plus,"misc")+"把主星力量再推一把":"無"});
+lines.push({label:"提醒小星",html:base.minus.length?zwChips(z,p,base.minus,"misc")+"磨練提醒：直覺、風險意識與自律，留意預算與界線":"無"});
 if(base.neutral.length)lines.push({label:"性情小星",html:zwChips(z,p,base.neutral,"misc")+"不加減力量，推個性方向"});
 var huiTags=[];
 if(n.hui.luFrom.length)huiTags.push("化祿、化權、化科會照，有助力");
 if(n.hui.auxFrom.length)huiTags.push("吉星會照，貴人從那邊來");
-if(n.hui.jiFrom.length)huiTags.push("化忌照入，卡點要一起處理");
-if(n.hui.shaFrom.length)huiTags.push("煞星會照，波折會波及這宮");
-if(n.hui.voidFrom.length)huiTags.push("空亡會照，好處打一點折");
+if(n.hui.jiFrom.length)huiTags.push("化忌照入，在意投入、學抓放");
+if(n.hui.shaFrom.length)huiTags.push("煞星會照，決斷耐力從那邊來");
+if(n.hui.voidFrom.length)huiTags.push("空亡會照，靈感緩衝、計畫落實");
 lines.push({label:"三方四正",html:esc(rel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+opp.name)
 +"・"+(huiTags.length?huiTags.join("；"):"沒有明顯會照，主要看本宮")});
 lines.push({label:"對宮",html:opp.name+"主星"+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"無")
 +"兩宮互相牽動，不能分開看"});
 var jiaText;
-if(n.jia.pairShort.length)jiaText=n.jia.pairShort.join("、")+(n.jia.delta>0?"，被左右托起，困難時有人幫":"，被左右壓住，容易左右為難");
-else if(n.jia.jiSides===2)jiaText="吉夾，被左右托起，困難時有人幫";
-else if(n.jia.shaSides===2)jiaText="煞夾忌夾，被左右壓住，容易左右為難";
-else if(n.jia.jiSides===1&&n.jia.shaSides===1)jiaText="一邊吉一邊煞，助力與壓力一起來";
+if(n.jia.pairShort.length)jiaText=n.jia.pairShort.join("、")+(n.jia.delta>0?"，被左右托起，困難時有人幫，也要自己拍板":"，左右都是磨練，步調自己抓穩");
+else if(n.jia.jiSides===2)jiaText="吉夾，被左右托起，困難時有人幫，也要自己拍板";
+else if(n.jia.shaSides===2)jiaText="磨練夾忌夾，兩邊都催你成長，步調自己抓穩、學抓放";
+else if(n.jia.jiSides===1&&n.jia.shaSides===1)jiaText="一邊助力一邊磨練，助力與磨練一起來";
 else jiaText="無明顯吉夾煞夾，不受鄰宮牽制";
-if(n.jia.voidSides>=1)jiaText+="；鄰宮有空亡，好處打一點折";
+if(n.jia.voidSides>=1)jiaText+="；鄰宮有空亡，靈感緩衝、計畫落實";
 lines.push({label:"夾宮",html:esc(rel.neighbors.map(function(x){return x.name;}).join("、")+"夾這宮")+"・"+jiaText});
 var fei=zwFeihua(z);
 var into=fei.filter(function(f){return f.to.name===p.name&&!f.self;});
@@ -6012,14 +6096,14 @@ var feiParts=[];
 var jiIn=into.filter(function(f){return f.type==="化忌";});
 var luIn=into.filter(function(f){return f.type==="化祿";});
 var qkIn=into.filter(function(f){return f.type==="化權"||f.type==="化科";});
-if(jiIn.length)feiParts.push("飛忌入←"+jiIn.map(function(f){return f.from.name;}).join("、")+"（牽掛落這裡）");
+if(jiIn.length)feiParts.push("飛忌入←"+jiIn.map(function(f){return f.from.name;}).join("、")+"（在意投入落這裡，學抓放）");
 if(luIn.length)feiParts.push("飛祿入←"+luIn.map(function(f){return f.from.name;}).join("、")+"（好處流進來）");
 if(qkIn.length)feiParts.push("飛權科入←"+qkIn.map(function(f){return f.from.name;}).join("、")+"（力量名聲加強）");
 self.forEach(function(f){
-feiParts.push("自化"+f.type.slice(1)+"（"+f.star+"）"+(f.type==="化忌"?"牽掛多半自己放不下"
+feiParts.push("自化"+f.type.slice(1)+"（"+f.star+"）"+(f.type==="化忌"?"投入深、責任感強，學抓放別內耗"
 :f.type==="化祿"?"好處自己會生出來":"力量自己加強"));
 });
-lines.push({label:"四化飛入",html:feiParts.length?esc(feiParts.join("；")):"無飛祿飛忌入，牽掛好處不特別集中這裡"});
+lines.push({label:"四化飛入",html:feiParts.length?esc(feiParts.join("；")):"無飛祿飛忌入，好處與投入不特別集中這裡"});
 if(p.isShen)lines.push({label:"身宮",html:"中年後重心偏這主題，跟命宮一起看：命宮是底子，身宮是後天投入方向"});
 lines.push({label:"注意",html:esc(zwPalaceAdvice(z,p))});
 var tianma=p.stars.some(function(s){return s.name==="天馬";});
@@ -6043,48 +6127,50 @@ var h=esc(x).replace(/【([^】]+)】/g,'<span class="zw-pal-title">【$1】</sp
 return (i===0?"":"<br>・")+h;
 }).join("");
 }
-/* 點星說明：主什麼／好處／壞處／落此宮影響，條列短句 */
+/* 點星說明：主什麼／好用之處／過頭提醒／落此宮影響，條列短句，一體兩面不吹捧不恐嚇 */
 function zwStarInfoHTML(z,p,name,kind,ringLabel){
-var info=ZW_STAR_INFO[name]||[ZW_MINOR_PLAIN[name]||ZW_RING_PLAIN[name]||"","份量輕，當參考","不要只看一顆下結論"];
+var info=ZW_STAR_INFO[name]||[ZW_MINOR_PLAIN[name]||ZW_RING_PLAIN[name]||"","份量輕，當氣氛參考","不要只看一顆下結論，連整宮一起看"];
 var kindLabel=kind==="main"?"主星":kind==="aux"?"吉星（輔星）":kind==="sha"?"煞星"
 :kind==="ring"?(ringLabel||"十二神"):"雜曜小星";
 var effect;
-if(kind==="main")effect="這宮大方向由它定調，好處在這方面最明顯，壞處也先在這方面防";
-else if(kind==="aux")effect="加分，托起本宮主星，這方面有人幫、比較順";
-else if(kind==="sha"&&ZW_VOID_DISCOUNT[name])effect="空亡類打折，本宮主星力量被打折，好事落實才算、壞事也減輕";
-else if(kind==="sha")effect="扣分，削弱本宮主星，這方面脾氣衝突波折多，先停三秒";
+if(kind==="main")effect="這宮大方向由它定調，力量在這方面最明顯，過頭提醒也先在這方面留意";
+else if(kind==="aux")effect="助力，托起本宮主星，這方面有人幫、資源順；幫手多也要自己拍板，別安於現狀";
+else if(kind==="sha"&&ZW_VOID_DISCOUNT[name])effect="空亡類：不被框架綁、靈感領悟、緩衝煞忌，計畫承諾落實才算";
+else if(kind==="sha")effect="磨練力量：決斷、耐力、爆發力或斷捨離，用對地方是本事，急時先確認方向";
 else if(kind==="ring")effect="份量最輕，當氣氛參考，不要只看它下結論";
 else{
 var d=zwMiscDir(name,p.name);
-effect=d===1?"加分小星，把本宮主星好處再推一把"
-:d===-1?"扣分小星，小耗損小是非慢慢磨掉主星力量"
-:d===-2?"空亡類打折，本宮主星力量被打折，好事落實才算、壞事也減輕"
+effect=d===1?"助力小星，把本宮主星力量再推一把"
+:d===-1?"提醒小星：直覺、風險意識、自律與身體提醒，留意預算與界線"
+:d===-2?"空亡類：不被框架綁、靈感領悟、緩衝煞忌，計畫承諾落實才算"
 :"性情小星，不直接加減力量，把主星個性往這方向推";
 }
 var sihua=z.sihuaMap[name];
-var sihuaText={"化祿":"生年化祿，好處緣分集中在這宮，主動爭取",
-"化權":"生年化權，這方面想主導、扛得起責任，脾氣也硬",
-"化科":"生年化科，這方面容易被看見、有名聲貴人，凶也有化解",
-"化忌":"生年化忌，這方面最牽掛最容易卡，要多經營，不要硬衝也不要逃避"}[sihua];
+var sihuaText={"化祿":"生年化祿，好處緣分集中在這宮，主動爭取；資源順也要保持危機感、自己拍板",
+"化權":"生年化權，這方面想主導、扛得起責任，講話留三分",
+"化科":"生年化科，這方面容易被看見、有名聲貴人，磨練也有化解",
+"化忌":"生年化忌，這方面極度在意、投入、責任感強，執著用在專業目標磨出深度，學抓放別內耗"}[sihua];
 var base=zwPalaceBase(z,p);
 var same=[];
 var otherAux=base.aux.filter(function(x){return x!==name;});
 var otherSha=base.sha.filter(function(x){return x!==name&&!ZW_VOID_DISCOUNT[x];});
 var otherVoid=base.voids.filter(function(x){return x!==name;});
-if(otherAux.length)same.push("吉星"+otherAux.join("、")+"加分");
-if(otherSha.length)same.push("煞星"+otherSha.join("、")+"扣分");
-if(otherVoid.length)same.push(otherVoid.join("、")+"打折");
-if(base.plus.length&&kind==="main")same.push("加分小星"+base.plus.join("、"));
-if(base.minus.length&&kind==="main")same.push("扣分小星"+base.minus.join("、"));
+if(otherAux.length)same.push("吉星"+otherAux.join("、")+"助力");
+if(otherSha.length)same.push("煞星"+otherSha.join("、")+"磨練提醒");
+if(otherVoid.length)same.push(otherVoid.join("、")+"落實提醒");
+if(base.plus.length&&kind==="main")same.push("助力小星"+base.plus.join("、"));
+if(base.minus.length&&kind==="main")same.push("提醒小星"+base.minus.join("、"));
 var items=[
 "<b>主什麼：</b>"+esc(info[0]),
-"<b>好處：</b>"+esc(info[1]),
-"<b>壞處：</b>"+esc(info[2]),
+"<b>好用之處：</b>"+esc(info[1]),
+"<b>過頭提醒：</b>"+esc(info[2]),
 "<b>落"+p.name+"影響：</b>"+esc(ZW_PALACE_PLAIN[p.name])+"・"+effect,
-"<b>同宮增減：</b>"+(same.length?esc(same.join("；")):"同宮沒有明顯增減，力量照這顆星本身看")];
+"<b>同宮搭配：</b>"+(same.length?esc(same.join("；")):"同宮沒有明顯增減，力量照這顆星本身看")];
+if(kind==="main"&&zwBright(name,p.zhi))items.push("<b>亮度：</b>"+esc(name)+"在"+ZHI[p.zhi]+"宮為"+zwBright(name,p.zhi)
++"，"+ZW_BRIGHT_PLAIN[zwBright(name,p.zhi)]+"（廟旺加分、得利小加、平與不不扣、落陷才扣分）");
 if(sihuaText)items.push("<b>四化：</b>"+sihuaText);
 if(name==="天馬"&&zwTianmaNote(p.name))items.push("<b>注意：</b>"+esc(zwTianmaNote(p.name)));
-items.push("<b>提醒：</b>單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，看整宮條列為準");
+items.push("<b>提醒：</b>單顆星是基本性子，力量一體兩面，實際看同宮、三方四正、夾宮、四化、空亡搭配，以整宮條列為準");
 return '<div class="zw-star-box"><h3>'+esc(name)+"（"+kindLabel+"）落"+p.name
 +(sihua?"・生年"+sihua:"")+'</h3><ol class="num">'
 +items.map(function(t){return "<li>"+t+"</li>";}).join("")
@@ -6096,7 +6182,7 @@ document.querySelectorAll(".zwcell").forEach(function(el){
 el.classList.toggle("sel",Number(el.getAttribute("data-zhi"))===zhi);});
 var items=zwPalaceLines(z,p).map(function(l,i){
 var it={h:"<b>"+l.label+"：</b>"+l.html};
-if(i===0)it.b=p.name+"全盤互看：本宮＋三方四正＋對宮沖照＋夾宮＋四化飛入＋小星增減＋空亡打折";
+if(i===0)it.b=p.name+"全盤互看：本宮＋主星亮度＋三方四正＋對宮沖照＋夾宮＋四化飛入＋小星搭配＋空亡提醒";
 return it;
 });
 $("zw-detail").innerHTML="<h3>"+p.name+"（"+GAN[p.gan]+ZHI[p.zhi]+"宮）條列</h3>"+numbered(items,true);
@@ -6187,20 +6273,20 @@ var ZW_MAIN_TRAIT={
 "天機":["腦筋快、點子多","想太多、容易定不下來"],
 "太陽":["熱心大方、喜歡照顧人","容易操心、付出比回報多"],
 "武曲":["務實肯拚、重結果","個性太硬、不太講情面"],
-"天同":["溫和好相處、知足","太安逸、進取心弱一點"],
+"天同":["溫和好相處、知足、人緣好","太安逸怕衝突，容易拖著交別人決定，要練習拍板"],
 "廉貞":["有魅力、重感情也重原則","情緒起伏大、容易鑽牛角尖"],
 "天府":["穩重、會守成、重安全感","太保守、怕變動"],
-"太陰":["細膩體貼、會存錢","想太多、心情容易悶著"],
+"太陰":["細膩體貼、會理財","想太多、情緒容易悶心裡"],
 "貪狼":["多才多藝、社交強、興趣廣","容易貪心好玩、花錢沒節制"],
 "巨門":["口才好、善分析","講話太直、容易有口舌是非"],
-"天相":["重規矩、樂於助人、做事有條理","太在意面子、耳根軟"],
-"天梁":["老成穩重、重原則、遇事有人幫","愛管閒事、比較固執嘮叨"],
-"七殺":["果斷敢拚、不喜歡被管","脾氣衝、人生起伏比較大"],
-"破軍":["敢衝敢改、不怕重來","起伏耗損比較大"]};
+"天相":["重規矩、好配合、樂於助人、做事有條理","太在意面子眼光、耳根軟容易搖擺"],
+"天梁":["穩重、重原則、遇事有人幫","過頭容易固執、操心、說教"],
+"七殺":["果斷敢拚、不喜歡被管","急時先確認方向，別硬碰硬"],
+"破軍":["敢衝敢改、不怕重來","起伏比較大，斷捨離是本事，預算留備案"]};
 var ZW_PALACE_ADVICE={
 "命宮":["順著自己的個性走就好，重要決定自己拍板，不要為了配合別人把主軸弄丟。",
 "個性不算強勢，選對環境和夥伴比硬拚重要，環境對了你就順。",
-"容易被環境和別人牽著走，重要決定先寫下來想一晚，不要當場被說服。"],
+"選對環境和夥伴很重要，重要決定先寫下來想一晚，步調自己抓穩。"],
 "兄弟宮":["平輩朋友是你的助力，有事開口找人幫，不要什麼都自己扛。",
 "跟兄弟姊妹、平輩相處重在講清楚，錢和分工先說好，感情反而長久。",
 "平輩之間容易有摩擦或借錢糾紛，合夥借貸先立字據，幫忙也要量力。"],
@@ -6221,7 +6307,7 @@ var ZW_PALACE_ADVICE={
 "換環境容易遇到突發狀況，出門在外多留備案，重要變動不要一次全換。"],
 "交友宮":["朋友下屬是你的貴人，人際經營好，機會常從朋友那邊來。",
 "朋友貴在真心不在多，誰能幫你、誰會拖累你，心裡要有數。",
-"交友容易被拖累，借錢合夥先講清楚，不好意思拒絕最傷。"],
+"人情往來要分清界線，借錢合夥先講清楚，不好意思拒絕最傷。"],
 "官祿宮":["工作是你發揮的主場，適合爭取位置和責任，表現會被看見。",
 "工作靠專業累積，把一門本事做深，比一直換跑道有用。",
 "工作容易卡在環境或上司，先把本事和證照補起來，不要衝動辭職裸奔。"],
@@ -6235,7 +6321,7 @@ var ZW_PALACE_ADVICE={
 "跟長輩相處重在溝通，想法不同先聽完再講，不要硬碰硬。",
 "跟父母長輩容易有代溝或緣分較薄，盡孝量力就好，不要把自己逼太緊。"]};
 function zwLevelLabel(level){return level==="虛、明顯打折"?"偏弱":level;}
-function zwAdviceBand(total){return total>=13?0:(total>=9.5?1:2);}
+function zwAdviceBand(total){return total>=ZW_LV.upper?0:(total>=ZW_LV.mid?1:2);}
 function zwPalacePlain(z,p){
 var n=zwNet(z,p),base=n.base,topic=ZW_PALACE_TOPIC[p.name];
 var text;
@@ -6255,13 +6341,14 @@ var hasLu=base.sihua.some(function(s){return s.type==="化祿";});
 var hasQuan=base.sihua.some(function(s){return s.type==="化權";});
 var hasKe=base.sihua.some(function(s){return s.type==="化科";});
 var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
-if(hasJi)clauses.push("這也是你最放不下、最容易卡住的地方");
-if(base.voids.length)clauses.push(["好事容易打折，落實了才算數",
-"計畫容易走到一半變卦，不要講滿","承諾聽聽就好，落實到白紙黑字才算"]
+if(hasJi)clauses.push("這也是你極度在意、投入最深的地方，執著用對地方能磨出深度，學抓放別內耗");
+if(base.voids.length)clauses.push(["不被框架綁、靈感領悟強，計畫承諾落實了才算數",
+"思維跳脫有奇招，計畫不要講滿、留備案","看得開也緩衝煞忌，承諾落實到白紙黑字才算"]
 [(p.name.charCodeAt(0)+p.name.charCodeAt(1))%3]);
-if(hasLu)clauses.push("好處和緣分容易集中在這裡，值得主動爭取");
-if(shaPlain.length>=2)clauses.push("脾氣和衝突容易壞事，先停三秒再開口");
-if(base.aux.length>=2)clauses.push("困難時常有人幫一把，不用什麼都自己扛");
+if(hasLu)clauses.push("好處和緣分容易集中在這裡，值得主動爭取；資源順也要保持危機感、自己拍板");
+if(shaPlain.length>=2)clauses.push("決斷、耐力與爆發力是力量，急的時候先確認方向再出手");
+if(base.aux.indexOf("文昌")>=0&&base.aux.indexOf("文曲")>=0)clauses.push("想得細是優點，別因顧慮太多拖慢行動");
+if(base.aux.length>=2)clauses.push("困難時常有人幫一把，也要練習自己拍板，不要太依賴別人決定");
 if(hasQuan)clauses.push("這方面你想自己作主，也扛得起責任");
 if(hasKe)clauses.push("這方面容易被看見、有人肯定");
 clauses=clauses.slice(0,2);
@@ -6270,31 +6357,38 @@ return text;
 }
 function zwPalaceAdvice(z,p){
 var n=zwNet(z,p),base=n.base;
+/* 命宮主星廟旺帶化科／化祿、又見煞星或對宮化忌：有底氣但操心，不講被牽著走 */
+var oppJi=zwSihuaIn(z,base.opp).some(function(s){return s.type==="化忌";});
+var mingBrightKeLu=p.name==="命宮"&&base.main.some(function(s){
+var b=zwBright(s,p.zhi);
+return (b==="廟"||b==="旺")&&(z.sihuaMap[s]==="化科"||z.sihuaMap[s]==="化祿");});
+if(mingBrightKeLu&&(base.sha.length||oppJi))
+return "本身有底氣與專業，但外在變動多、容易操心，遇事穩住步調即可。";
 var text=ZW_PALACE_ADVICE[p.name][zwAdviceBand(n.total)];
 var hasJi=base.sihua.some(function(s){return s.type==="化忌";});
 var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
-if(hasJi)text+="這方面多花一點心思經營，急不得也躲不掉。";
-else if(base.voids.length)text+=[ZW_PALACE_TOPIC[p.name]+"的承諾要落實到白紙黑字，不要只聽好聽話。",
-"計畫留備案，"+ZW_PALACE_TOPIC[p.name]+"不要押滿。",
+if(hasJi)text+="這方面投入深是你的責任感，把執著用在專業與目標上，學抓放、別內耗。";
+else if(base.voids.length)text+=[ZW_PALACE_TOPIC[p.name]+"的承諾落實到白紙黑字，靈感要落地。",
+"計畫留備案，"+ZW_PALACE_TOPIC[p.name]+"不要押滿，斷捨離也是本事。",
 "順的時候先存下來，"+ZW_PALACE_TOPIC[p.name]+"落實了才算數。"]
 [(p.name.charCodeAt(0)+p.name.charCodeAt(1))%3];
-else if(shaPlain.length>=2)text+="脾氣上來先離開現場三分鐘。";
+else if(shaPlain.length>=2)text+="急的時候先確認方向，決斷力用對地方就是本事。";
 return text;
 }
 /* 飛化白話：只抓最關鍵的 2～3 個心力流向 */
 function zwFlowText(f){
 var from=f.from.name,to=f.to.name,toFlow=ZW_PALACE_FLOW[to];
 if(f.self)return f.type==="化忌"
-?ZW_PALACE_TOPIC[from]+"的牽掛多半是自己放不下，想開了就鬆了"
+?ZW_PALACE_TOPIC[from]+"投入深、責任感強，多半是自己在意，學抓放別內耗"
 :ZW_PALACE_TOPIC[from]+"的好處自己會生出來，不太靠別人";
 if(f.type==="化忌"){
-if(from==="命宮")return "你最放不下的是"+toFlow+"，很多決定繞著這件事轉";
-if(from==="財帛宮")return "錢容易花在"+toFlow+"上，也最容易為這件事煩心";
+if(from==="命宮")return "你極度在意、投入最深的是"+toFlow+"，執著用對地方磨出深度，學抓放別內耗";
+if(from==="財帛宮")return "錢與心力容易投入"+toFlow+"，捨得投入也要預算控管、學抓放";
 if(from==="官祿宮")return to==="福德宮"?"工作壓力容易影響心情，忙起來先顧睡眠":"工作壓力容易牽動"+toFlow;
-if(from==="夫妻宮")return "感情的牽掛容易落到"+toFlow+"，吵架時不要把那邊也拖下水";
+if(from==="夫妻宮")return "感情的投入容易落到"+toFlow+"，在意是責任感，吵架時別把那邊也拖下水";
 if(from==="福德宮")return "心情好壞容易牽動"+toFlow;
 if(from==="遷移宮")return "外出和變動容易牽動"+toFlow;
-return ZW_PALACE_TOPIC[from]+"的牽掛容易落到"+toFlow;
+return ZW_PALACE_TOPIC[from]+"的在意與投入容易落到"+toFlow+"，學抓放別內耗";
 }
 if(from==="命宮")return "你的好處和緣分容易落在"+toFlow+"，主動經營那邊最划算";
 if(from==="財帛宮")return "在"+toFlow+"上花錢花心思，反而容易有好回報";
@@ -6337,7 +6431,7 @@ var plain1="你最順手的是"+ZW_PALACE_TOPIC[sorted[0].p.name]+"（"+sorted[0
 +(shen.name==="命宮"?"身宮跟命宮同宮，你一生主軸一致，想法和行動比較合一，不太會中年突然換跑道。"
 :"身宮在"+shen.name+"，代表中年後你會越來越把心力放在"+ZW_PALACE_TOPIC[shen.name]
 +"；命宮是你本來的底子，身宮是你後來投入的方向，兩邊合得來，中年後就比較不累。");
-var detail1="老師看盤是全盤通透後互做影響：同一顆星，吉星煞星同宮、三方四正會照、對宮沖照、左右夾宮、四化飛入、空亡打折，力量就完全不同，不能看到這顆星就制式講。你的盤全盤看：最強"+sorted[0].p.name+"（"+sorted[0].level+"）、"+sorted[1].p.name+"（"+sorted[1].level+"），這是本錢，順著用省力；最弱"+sorted[sorted.length-1].p.name+"（"+sorted[sorted.length-1].level+"）、"+sorted[sorted.length-2].p.name+"（"+sorted[sorted.length-2].level+"），這兩方面是課題，借強宮來幫、不要硬衝。身宮在"+shen.name+"，中年後重心偏向"+ZW_PALACE_PLAIN[shen.name]+"，要跟命宮一起看：命宮是你本來的底子，身宮是你後天越走越投入的方向，兩邊合不合，決定你中年後累不累。";
+var detail1="老師看盤是全盤通透後互做影響：同一顆星，吉星煞星同宮、三方四正會照、對宮沖照、左右夾宮、四化飛入、空亡提醒，力量就完全不同，不能看到這顆星就制式講。你的盤全盤看：最強"+sorted[0].p.name+"（"+sorted[0].level+"）、"+sorted[1].p.name+"（"+sorted[1].level+"），這是本錢，順著用省力；最需要經營"+sorted[sorted.length-1].p.name+"（"+sorted[sorted.length-1].level+"）、"+sorted[sorted.length-2].p.name+"（"+sorted[sorted.length-2].level+"），這兩方面是磨練課題，借順手的那邊來幫，執著用對地方磨出深度。身宮在"+shen.name+"，中年後重心偏向"+ZW_PALACE_PLAIN[shen.name]+"，要跟命宮一起看：命宮是你本來的底子，身宮是你後天越走越投入的方向，兩邊合不合，決定你中年後累不累。";
 items.push({t:"【全盤總論】"+plain1,detail:detail1,
 b:"整盤十二宮一起評的強弱，本站權重參考"});
 /* 2 命・遷移・財帛・官祿連動 */
@@ -6345,12 +6439,12 @@ var coreNames=["命宮","遷移宮","財帛宮","官祿宮"];
 var core=coreNames.map(function(n){return zwNet(z,byName[n]);});
 var mingN=core[0],qianN=core[1],caiN=core[2],guanN=core[3];
 var coreConcl=[];
-if(caiN.total<9.5&&guanN.total<9.5)coreConcl.push("工作和錢都還在打底，先求穩再求快，守住固定收入和本事，不要借錢衝、不要把全部押在一次機會；等一邊站穩，再慢慢拉另一邊。");
+if(caiN.total<ZW_LV.mid&&guanN.total<ZW_LV.mid)coreConcl.push("工作和錢都還在打底，先求穩再求快，守住固定收入和本事，不要借錢衝、不要把全部押在一次機會；等一邊站穩，再慢慢拉另一邊。");
 else if(guanN.total>=caiN.total+3)coreConcl.push("你靠工作、專業和位置賺錢，比靠投機機會穩，先把本事和位置做起來，錢跟著來；守錢要另外用紀律，不要賺到就花掉。");
 else if(caiN.total>=guanN.total+3)coreConcl.push("你賺錢的本事和機會比頭銜強，適合靠生意、業務或專業變現，不必死守一個職位；但合約文件要看清楚，名聲面自己補。");
 else coreConcl.push("工作和錢互相拉抬，工作穩了錢就穩，錢穩了工作也敢衝，兩邊不要只顧一邊。");
 if(qianN.total>=mingN.total+3)coreConcl.push("出外、換環境、接觸外人反而幫你，悶在原地容易卡；機會多半在外面，敢走出去比守著強。");
-else if(mingN.total>=qianN.total+3)coreConcl.push("你本人扛得起，但外在環境變動和突發狀況比較多，換工作、搬家要多留備案，不要被外在牽著走。");
+else if(mingN.total>=qianN.total+3)coreConcl.push("你本人扛得起，但外在環境變動和突發狀況比較多，換工作、搬家要多留備案，步調自己抓穩。");
 else coreConcl.push("你跟環境互相影響，選對環境你就順，環境不對你就累，選人選地方比拚命重要。");
 if(shen.name!=="命宮"&&coreNames.indexOf(shen.name)>=0)coreConcl.push("中年後你會越來越把心力放在"+ZW_PALACE_TOPIC[shen.name]+"，跟個性、際遇、錢、工作綁得更緊，一動全動，決定前一起想。");
 else if(shen.name!=="命宮")coreConcl.push("中年後你會多一個新重心："+ZW_PALACE_TOPIC[shen.name]+"，要提前佈局，不要到時候才轉。");
@@ -6358,12 +6452,12 @@ else coreConcl.push("你一生主軸一致，想法和行動比較合一，不�
 var plain2="你的個性、際遇、錢和工作是綁在一起的，一邊動、其他邊跟著動，重大決定四邊一起想。"+coreConcl.join("");
 var detail2="這四宮是命宮的三方四正，互相影響最直接：命宮看自己、遷移宮是命宮對宮看外出與外在際遇（兩宮對沖，你跟環境互相牽動）、財帛宮看賺錢方式、官祿宮看事業，三方會照命宮，代表你的性格、際遇、錢、事業是綁在一起的，不能分開講。"
 +core.map(function(n){return n.p.name+"全盤力量"+n.level+"（主星"+(n.base.main.join("、")||"無主星借對宮")
-+(n.base.aux.length?"，吉星"+n.base.aux.join("、")+"加分":"")
-+(n.base.sha.length?"，煞星"+n.base.sha.join("、")+"扣分":"")
-+(n.base.plus.length?"，加分小星"+n.base.plus.join("、"):"")
-+(n.base.minus.length?"，扣分小星"+n.base.minus.join("、"):"")
++(n.base.aux.length?"，吉星"+n.base.aux.join("、")+"助力":"")
++(n.base.sha.length?"，煞星"+n.base.sha.join("、")+"磨練提醒":"")
++(n.base.plus.length?"，助力小星"+n.base.plus.join("、"):"")
++(n.base.minus.length?"，提醒小星"+n.base.minus.join("、"):"")
 +(n.base.sihua.length?"，"+n.base.sihua.map(function(s){return s.star+s.type;}).join("、"):"")
-+(n.base.voids.length?"，"+n.base.voids.join("、")+"打折":"")+"）";}).join("；")+"。"
++(n.base.voids.length?"，"+n.base.voids.join("、")+"落實提醒":"")+"）";}).join("；")+"。"
 +coreConcl.join("")
 +(shen.name!=="命宮"?"身宮在"+shen.name+"（全盤力量"+zwNet(z,shen).level+"）。":"身宮與命宮同宮。");
 items.push({t:"【個性・際遇・錢・工作連動】"+plain2,detail:detail2,
@@ -6371,71 +6465,71 @@ b:"命宮、遷移宮、財帛宮、官祿宮四宮互看；身宮位置"});
 /* 3 心力流向：只抓關鍵 2～3 個，飛化明細收折疊 */
 var flows=zwKeyFlows(z);
 var plain3="你的心力和好處主要往這幾個方向流："+flows.map(function(f,i){return (i+1)+". "+f;}).join("；")+"。";
-var sihuaPlain={"化祿":"緣分、財祿、好處集中","化權":"掌控、想主導、扛責任","化科":"名聲、貴人、被看見","化忌":"牽掛、課題、容易卡住"};
+var sihuaPlain={"化祿":"緣分、財祿、好處集中，資源順也要自己拍板","化權":"掌控、想主導、扛責任","化科":"名聲、貴人、被看見","化忌":"極度在意、投入、責任感強，學抓放別內耗"};
 var siText="四化是出生年天干帶來的四種力量，落在哪宮、沖照哪宮、跟其他四化是同宮還是對沖，影響完全不同："
 +z.sihua.map(function(s,i){var pal=zwStarPalace(z,s),type=["化祿","化權","化科","化忌"][i];
 return s+type+"在"+(pal?pal.name:"？")+"（"+sihuaPlain[type]+"，還會照三方、沖對宮"+(pal?zwRelated(z,pal).opp.name:"")+"）";}).join("；")+"。";
 if(luPal&&jiPal){
-if(luPal.name===jiPal.name)siText+="化祿化忌同在"+luPal.name+"，這方面好處與牽掛一起來，得到越多越放不下，要學會見好就收。";
-else if(zwRelated(z,luPal).opp.name===jiPal.name)siText+="化祿在"+luPal.name+"、化忌在對宮"+jiPal.name+"，兩邊對沖拉扯：這邊有好處、那邊就卡住，決定時兩邊一起算，不要只看好處那邊。";
-else if(zwRelated(z,luPal).trine.some(function(x){return x.name===jiPal.name;}))siText+="化祿與化忌在三方會照，"+luPal.name+"的好處會被"+jiPal.name+"的牽掛分走一部分，賺到、得到之後先留一份下來，不要全部再押回去。";
-else siText+="化祿與化忌不在同一組三方四正，好處與牽掛分開在"+luPal.name+"與"+jiPal.name+"，各處理各的，不要把"+jiPal.name+"的卡點帶去影響"+luPal.name+"的好處。";
+if(luPal.name===jiPal.name)siText+="化祿化忌同在"+luPal.name+"，這方面好處與投入一起來，越在意越投入，學抓放、見好就收。";
+else if(zwRelated(z,luPal).opp.name===jiPal.name)siText+="化祿在"+luPal.name+"、化忌在對宮"+jiPal.name+"，兩邊互相牽動：這邊有好處、那邊最在意投入，決定時兩邊一起算，不要只看好處那邊。";
+else if(zwRelated(z,luPal).trine.some(function(x){return x.name===jiPal.name;}))siText+="化祿與化忌在三方會照，"+luPal.name+"的好處會投入"+jiPal.name+"的在意之處，賺到、得到之後先留一份下來，不要全部再押回去。";
+else siText+="化祿與化忌不在同一組三方四正，好處與投入分開在"+luPal.name+"與"+jiPal.name+"，各處理各的，把執著用在"+jiPal.name+"磨出深度。";
 }
 var fei=zwFeihua(z);
 var mingFei=fei.filter(function(f){return f.from.name==="命宮";});
-siText+="【四化飛入】每宮天干還會飛化到別宮，看牽掛與好處流向哪裡。命宮（"+GAN[ming.gan]+"干）飛出："
+siText+="【四化飛入】每宮天干還會飛化到別宮，看在意投入與好處流向哪裡。命宮（"+GAN[ming.gan]+"干）飛出："
 +mingFei.map(function(f){return f.star+f.type+"入"+f.to.name+(f.self?"（自化）":"");}).join("、")
-+"。白話：你這個人最在意、最放不下的，是飛忌入的那一宮；你最容易得到好處與緣分的，是飛祿入的那一宮。";
++"。白話：你這個人極度在意、投入最深的，是飛忌入的那一宮，學抓放別內耗；你最容易得到好處與緣分的，是飛祿入的那一宮，資源順也要自己拍板。";
 ["財帛宮","官祿宮","夫妻宮","遷移宮","福德宮"].forEach(function(pn){
 var p=byName[pn];
 var ji=fei.filter(function(f){return f.from.name===pn&&f.type==="化忌";})[0];
 var lu=fei.filter(function(f){return f.from.name===pn&&f.type==="化祿";})[0];
-if(ji&&lu)siText+=pn+"飛祿入"+lu.to.name+"、飛忌入"+ji.to.name+"："+pn+"的好處流向"+lu.to.name+"，牽掛落到"+ji.to.name+"，這三宮要一起看。";
+if(ji&&lu)siText+=pn+"飛祿入"+lu.to.name+"、飛忌入"+ji.to.name+"："+pn+"的好處流向"+lu.to.name+"，在意投入落到"+ji.to.name+"，這三宮要一起看。";
 });
 var selfJi=fei.filter(function(f){return f.self&&f.type==="化忌";});
 var selfLu=fei.filter(function(f){return f.self&&f.type==="化祿";});
-if(selfJi.length)siText+="自化忌在"+selfJi.map(function(f){return f.from.name;}).join("、")+"，這方面牽掛多半是自己放不下，想開了就鬆了，不要怪環境。";
+if(selfJi.length)siText+="自化忌在"+selfJi.map(function(f){return f.from.name;}).join("、")+"，這方面投入深、責任感強，多半是自己在意，學抓放別內耗；自化忌不另外重扣評分。";
 if(selfLu.length)siText+="自化祿在"+selfLu.map(function(f){return f.from.name;}).join("、")+"，這方面好處自己會生出來，不太靠別人。";
 items.push({t:"【你的心力流向】"+plain3,detail:siText,
 b:"生年四化依出生年天干；宮干飛化依各宮天干"});
-/* 4 好事打折提醒 */
+/* 4 落實提醒（空亡類） */
 if(voidPals.length){
 var plain4="在"+voidPals.map(function(x){return ZW_PALACE_TOPIC[x.p.name];}).join("、")
-+"這幾方面，好事容易打折：計畫走到一半容易變卦，承諾聽聽就好，錢和合約要落實到白紙黑字。"
-+"好處打折的同時，壞事也跟著減輕，不用嚇自己；這幾方面不要講滿、不要押滿，落實了才算數。";
-var vText="截路、空亡、旬空、地空、地劫都是讓力量打折的星，落在哪宮，哪宮主星的好處就先打折，不能照主星字面講滿："
++"這幾方面，你不被框架綁、靈感領悟強、看得開，也能緩衝煞忌；提醒是計畫和承諾要落實，錢和合約寫到白紙黑字。"
++"不要講滿、不要押滿，想法落地、落實了才算數。";
+var vText="截路、空亡、旬空、地空、地劫都是不被框架綁、靈感領悟、緩衝煞忌的星，落在哪宮，哪宮就提醒計畫承諾落實，不能只講滿不落地："
 +voidPals.map(function(x){
 var n=zwNet(z,x.p);
-return x.p.name+"有"+x.voids.join("、")+"，本宮主星"+(n.base.main.join("、")||"無主星借對宮")+"力量被打折，全盤互看後"+n.level+"（"
+return x.p.name+"有"+x.voids.join("、")+"，本宮主星"+(n.base.main.join("、")||"無主星借對宮")+"思維跳脫、斷捨離，全盤互看後"+n.level+"（"
 +x.voids.map(function(v){return v+"："+ZW_VOID_PLAIN[v];}).join("；")+"）";
 }).join("；")+"。";
 var coreVoid=voidPals.filter(function(x){return coreNames.indexOf(x.p.name)>=0||x.p.name==="夫妻宮";});
 if(coreVoid.length)vText+="其中"+coreVoid.map(function(x){return x.p.name;}).join("、")+"是重點宮位，這幾方面計畫與錢不要押滿、承諾要落實，順的時候先存下來，不要先花掉。";
-vText+="提醒：空亡打折不全是壞事——好事打折，壞事也跟著減輕；煞星化忌落在空亡宮，凶的力量同樣被打折。重點是這方面不要講滿、不要押滿，落實了才算數。";
-items.push({t:"【好事打折提醒】"+plain4,detail:vText,
+vText+="提醒：空亡類是靈感與緩衝——看得開、不被框架綁，煞星化忌落在空亡宮，磨練也跟著緩衝。重點是這方面不要講滿、不要押滿，財務合約落實了才算數。";
+items.push({t:"【落實提醒】"+plain4,detail:vText,
 b:"截路空亡依生年干、旬空依生年干支旬、地空地劫依生時"});
 }
-/* 5 貴人與波折分佈 */
+/* 5 助力與磨練分佈 */
 var auxHeavy=z.palaces.filter(function(p){return zwNames(p,"aux").length>=2;});
 var shaHeavy=z.palaces.filter(function(p){return zwNames(p,"sha").filter(function(n){return!ZW_VOID_DISCOUNT[n];}).length>=2;});
 var plusHeavy=z.palaces.map(function(p){return {p:p,n:zwPalaceBase(z,p).plus};}).filter(function(x){return x.n.length>=3;});
 var minusHeavy=z.palaces.map(function(p){return {p:p,n:zwPalaceBase(z,p).minus};}).filter(function(x){return x.n.length>=3;});
 var plain5parts=[];
-if(auxHeavy.length)plain5parts.push("在"+auxHeavy.map(function(p){return ZW_PALACE_TOPIC[p.name];}).join("、")+"方面常有人幫，是你的助力");
-if(shaHeavy.length)plain5parts.push("在"+shaHeavy.map(function(p){return ZW_PALACE_TOPIC[p.name];}).join("、")+"方面脾氣和衝突比較多，做事先停三秒、留備案");
+if(auxHeavy.length)plain5parts.push("在"+auxHeavy.map(function(p){return ZW_PALACE_TOPIC[p.name];}).join("、")+"方面常有人幫、資源順，是你的助力，也要自己拍板、別安於現狀");
+if(shaHeavy.length)plain5parts.push("在"+shaHeavy.map(function(p){return ZW_PALACE_TOPIC[p.name];}).join("、")+"方面決斷、耐力與爆發力集中，急時先確認方向、步調抓穩");
 if(plusHeavy.length)plain5parts.push(ZW_PALACE_TOPIC[plusHeavy[0].p.name]+"方面喜事、貴人和才藝特別明顯");
-if(minusHeavy.length)plain5parts.push(ZW_PALACE_TOPIC[minusHeavy[0].p.name]+"方面小耗損、小是非比較多，不要小看累積");
+if(minusHeavy.length)plain5parts.push(ZW_PALACE_TOPIC[minusHeavy[0].p.name]+"方面提醒小星集中，直覺與風險意識強，留意預算與界線");
 var plain5=plain5parts.length?plain5parts.join("；")+"。"
-:"貴人和波折都比較分散，沒有哪一方面特別靠人吃飯，也沒有哪裡特別倒楣。";
-var distText="吉星煞星小星不是裝飾，是增減主星力量的："
-+(auxHeavy.length?"吉星集中在"+auxHeavy.map(function(p){return p.name+"（"+zwNames(p,"aux").join("、")+"）";}).join("、")+"，這些方面有人幫、主星被托起來，是本錢；":"吉星分散，沒有哪一宮特別靠貴人吃飯；")
-+(shaHeavy.length?"煞星集中在"+shaHeavy.map(function(p){return p.name+"（"+zwNames(p,"sha").join("、")+"）";}).join("、")+"，這些方面脾氣衝突波折多，主星好處被削弱，做事先停三秒、留備案；":"煞星沒有集中爆發，波折比較分散；")
-+(plusHeavy.length?"加分小星集中在"+plusHeavy.map(function(x){return x.p.name+"（"+x.n.join("、")+"）";}).join("、")+"，喜事貴人才藝在這些方面特別明顯；":"")
-+(minusHeavy.length?"扣分小星集中在"+minusHeavy.map(function(x){return x.p.name+"（"+x.n.join("、")+"）";}).join("、")+"，小耗損小是非心情身體提醒在這些方面累積，不要小看；":"")
-+"小星單顆份量輕，但同宮疊多顆、又在三方四正會照，就會真的改變主星表現，所以全盤一起算，不逐顆嚇人。";
+:"助力與磨練都比較分散，沒有哪一方面特別靠人，也沒有哪裡特別吃力。";
+var distText="吉星煞星小星不是裝飾，是主星力量的助力與磨練搭配："
++(auxHeavy.length?"吉星集中在"+auxHeavy.map(function(p){return p.name+"（"+zwNames(p,"aux").join("、")+"）";}).join("、")+"，這些方面有人幫、資源順、主星被托起來，是本錢，也要自己拍板、別安於現狀；":"吉星分散，沒有哪一宮特別靠貴人；")
++(shaHeavy.length?"煞星集中在"+shaHeavy.map(function(p){return p.name+"（"+zwNames(p,"sha").join("、")+"）";}).join("、")+"，這些方面決斷、耐力、爆發力與斷捨離集中，用對地方是本事，急時先確認方向、講話留三分；":"煞星沒有集中，磨練比較分散；")
++(plusHeavy.length?"助力小星集中在"+plusHeavy.map(function(x){return x.p.name+"（"+x.n.join("、")+"）";}).join("、")+"，喜事貴人才藝在這些方面特別明顯；":"")
++(minusHeavy.length?"提醒小星集中在"+minusHeavy.map(function(x){return x.p.name+"（"+x.n.join("、")+"）";}).join("、")+"，直覺、風險意識、自律與身體提醒在這些方面最明顯，留意預算與界線；":"")
++"小星單顆份量輕，但同宮疊多顆、又在三方四正會照，就會真的改變主星表現，所以全盤一起看，一體兩面、不逐顆嚇人。";
 var tianmaPal=zwStarPalace(z,"天馬");
 if(tianmaPal&&["命宮","子女宮","田宅宮"].indexOf(tianmaPal.name)>=0)distText+=zwTianmaNote(tianmaPal.name);
-items.push({t:"【貴人與波折分佈】"+plain5,detail:distText,
+items.push({t:"【助力與磨練分佈】"+plain5,detail:distText,
 b:"六吉星、六煞星、雜曜小星全盤分佈"});
 /* 6 目前這十年 */
 if(curPal){
@@ -6443,10 +6537,10 @@ var curNet=zwNet(z,curPal),curRel=zwRelated(z,curPal);
 var plain6="你現在走"+curPal.name+"這十年（"+ziweiPalaceYears(z,curPal)+"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲），主題是"
 +ZW_PALACE_TOPIC[curPal.name]+"，這方面"+zwLevelLabel(curNet.level)+"。"+zwPalacePlain(z,curPal)
 +"這十年順著這個主題安排比較省力，逆著做會特別累。";
-var detail6="你是"+z.bureauWx+z.bureau+"局，大限從虛歲"+z.bureau+"歲開始，"+(z.forward?"順行":"逆行")+"，每十年換一個宮位主題。目前虛歲約"+xuAge+"歲，走"+curPal.name+"大限（"+ziweiPalaceYears(z,curPal)+"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲），全盤互看這宮力量"+curNet.level+"。這十年不能只看"+curPal.name+"本宮，要連它的三方四正（"+curRel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+curRel.opp.name+"）一起看：這十年主題是"+ZW_PALACE_PLAIN[curPal.name]+"，助力與卡點多半從那幾宮來。"
+var detail6="你是"+z.bureauWx+z.bureau+"局，大限從虛歲"+z.bureau+"歲開始，"+(z.forward?"順行":"逆行")+"，每十年換一個宮位主題。目前虛歲約"+xuAge+"歲，走"+curPal.name+"大限（"+ziweiPalaceYears(z,curPal)+"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲），全盤互看這宮力量"+curNet.level+"。這十年不能只看"+curPal.name+"本宮，要連它的三方四正（"+curRel.trine.map(function(x){return x.name;}).join("、")+"、對宮"+curRel.opp.name+"）一起看：這十年主題是"+ZW_PALACE_PLAIN[curPal.name]+"，助力與磨練多半從那幾宮來。"
 +(curNet.base.sihua.length?"這宮有"+curNet.base.sihua.map(function(s){return s.star+s.type;}).join("、")+"，這十年這方面特別明顯。":"")
-+(curNet.base.voids.length?"這宮有"+curNet.base.voids.join("、")+"打折，這十年計畫不要押滿，落實一步算一步。":"")
-+(curNet.hui.jiFrom.length?"三方四正有化忌會照沖照，這十年牽掛會從那邊來，要一起處理。":"")
++(curNet.base.voids.length?"這宮有"+curNet.base.voids.join("、")+"，這十年靈感領悟、緩衝煞忌，計畫不要押滿，落實一步算一步。":"")
++(curNet.hui.jiFrom.length?"三方四正有化忌會照沖照，這十年在意與投入會從那邊來，學抓放別內耗。":"")
 +"順著這十年主題安排比較省力，逆著做會特別累。";
 items.push({t:"【目前這十年】"+plain6,detail:detail6,
 b:"五行局由命宮干支納音決定；大限每十年換一個主題"});
@@ -6455,7 +6549,7 @@ b:"五行局由命宮干支納音決定；大限每十年換一個主題"});
 var topicCount=items.length;
 z.palaces.forEach(function(p){
 items.push({h:zwPalaceLinesHTML(z,p),kind:"palace",palace:p.name,
-b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮，三方四正＋夾宮＋四化飛入＋小星增減＋空亡打折"});
+b:p.name+"在"+GAN[p.gan]+ZHI[p.zhi]+"宮，主星亮度＋三方四正＋夾宮＋四化飛入＋小星搭配＋空亡提醒"});
 });
 items=items.map(function(it,i){
 if(it.h)return it;
@@ -6474,18 +6568,18 @@ items.push("全盤影響：你最順手的是"+ZW_PALACE_TOPIC[sorted[0].p.name]
 +ZW_PALACE_TOPIC[sorted[sorted.length-2].p.name]+"（"+sorted[sorted.length-2].p.name+"），不要硬衝，借順手的那邊來幫。"
 +"你的個性、際遇、錢和工作綁在一起，一動全動，重大決定一起想。");
 var jiPal=zwStarPalace(z,z.sihua[3]),luPal=zwStarPalace(z,z.sihua[0]);
-if(jiPal)items.push("注意事項：你最放不下、最容易卡住的是"+ZW_PALACE_TOPIC[jiPal.name]+"（"+jiPal.name+"），連帶也會牽動"
-+ZW_PALACE_TOPIC[zwRelated(z,jiPal).opp.name]+"（"+zwRelated(z,jiPal).opp.name+"），這兩方面要一起經營，不要硬衝也不要逃避。");
-if(luPal)items.push("影響：你的好處和緣分容易集中在"+ZW_PALACE_TOPIC[luPal.name]+"（"+luPal.name+"），主動經營這方面，比亂槍打鳥有效。");
+if(jiPal)items.push("注意事項：你極度在意、投入最深的是"+ZW_PALACE_TOPIC[jiPal.name]+"（"+jiPal.name+"），責任感強，執著用在專業目標磨出深度、學抓放別內耗，連帶也會牽動"
++ZW_PALACE_TOPIC[zwRelated(z,jiPal).opp.name]+"（"+zwRelated(z,jiPal).opp.name+"），這兩方面要一起經營。");
+if(luPal)items.push("影響：你的好處和緣分容易集中在"+ZW_PALACE_TOPIC[luPal.name]+"（"+luPal.name+"），主動經營這方面最有效；資源順也要保持危機感、自己拍板。");
 var voidPals=z.palaces.map(function(p){
 var v=p.stars.map(function(s){return s.name;}).filter(function(n){return ZW_VOID_DISCOUNT[n];});
 return v.length?{p:p,voids:v}:null;
 }).filter(Boolean);
 if(voidPals.length)items.push("注意事項：在"+voidPals.map(function(x){return ZW_PALACE_TOPIC[x.p.name];}).join("、")
-+"這幾方面，好事容易打折，計畫和承諾要落實了才算數，錢不要押滿；好處打折的同時壞事也減輕，不用嚇自己。");
++"這幾方面，你不被框架綁、靈感領悟強、看得開，也能緩衝煞忌；計畫和承諾落實了才算數，財務合約寫清楚、錢不要押滿。");
 var shaHeavy=z.palaces.filter(function(p){return zwNames(p,"sha").filter(function(n){return!ZW_VOID_DISCOUNT[n];}).length>=2;});
 if(shaHeavy.length)items.push("注意事項：在"+shaHeavy.map(function(p){return ZW_PALACE_TOPIC[p.name];}).join("、")
-+"方面脾氣和衝突比較多，還會牽動其他方面，做事先停三秒、留備案。");
++"方面決斷、耐力與爆發力集中，還會牽動其他方面；急時先確認方向、講話留三分，力量用對地方是本事。");
 [["財帛宮","錢財"],["夫妻宮","感情"],["官祿宮","事業"],["疾厄宮","健康作息"]].forEach(function(pair){
 var p=byName[pair[0]];
 items.push(pair[1]+"影響："+zwPalacePlain(z,p)+zwPalaceAdvice(z,p));
@@ -6520,20 +6614,20 @@ rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🧭 命宮主軸</span>'
 rows+='<div class="zw-ov-row"><span class="zw-ov-lab">💪 最強本錢</span>'
 +palChip(sorted[0],"good")+palChip(sorted[1],"good")
 +'<span class="zw-ov-note">是你最順手的地方，順著用省力</span></div>';
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⚠️ 弱點課題</span>'
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌱 需要經營</span>'
 +palChip(sorted[sorted.length-1],"bad")+palChip(sorted[sorted.length-2],"bad")
 +'<span class="zw-ov-note">最需要經營，不要硬衝，借順手的那邊來幫</span></div>';
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">✨ 好處與牽掛</span>'
+rows+='<div class="zw-ov-row"><span class="zw-ov-lab">✨ 好處與投入</span>'
 +(luPal?'<span class="zw-chip good">化祿・'+esc(luStar)+"在"+esc(luPal.name)+'</span>'
 +'<span class="zw-ov-note">好處緣分集中在'+esc(ZW_PALACE_TOPIC[luPal.name])+"</span>":"")
 +(jiPal?'<span class="zw-chip ji">化忌・'+esc(jiStar)+"在"+esc(jiPal.name)+"</span>"
-+'<span class="zw-ov-note">最放不下的是'+esc(ZW_PALACE_TOPIC[jiPal.name])
-+"，連帶牽動"+esc(zwRelated(z,jiPal).opp.name)+"，兩邊一起處理</span>":"")
++'<span class="zw-ov-note">極度在意、投入最深的是'+esc(ZW_PALACE_TOPIC[jiPal.name])
++"，學抓放別內耗，連帶牽動"+esc(zwRelated(z,jiPal).opp.name)+"，兩邊一起看</span>":"")
 +"</div>";
-if(voidPals.length)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌫️ 好事打折</span>'
+if(voidPals.length)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌫️ 落實提醒</span>'
 +voidPals.map(function(x){return '<span class="zw-chip void">'+esc(x.p.name)
 +"（"+esc(x.voids.join("、"))+"）</span>";}).join("")
-+'<span class="zw-ov-note">這些方面好事容易打折，落實了才算數</span></div>';
++'<span class="zw-ov-note">不被框架綁、靈感領悟、緩衝煞忌；計畫承諾落實了才算數</span></div>';
 if(curPal)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⏳ 目前大限</span>'
 +'<span class="zw-chip blue">'+esc(curPal.name)+"大限（"+esc(ziweiPalaceYears(z,curPal))
 +"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲）</span>"
@@ -6611,11 +6705,11 @@ var html='<div class="zw-pal-card'+(i%2?" alt":"")+'">'
 +(p.isShen?'<span class="zw-shen">身宮在這</span>':"")
 +'<span class="zw-pal-age">大限 '+esc(ziweiPalaceYears(z,p))+"（虛歲"+p.ageFrom+"–"+p.ageTo+"歲）</span></div>"
 +'<p class="zw-pal-plain">'+esc(zwPalacePlain(z,p))+"</p>"
-+'<p class="zw-pal-tip'+(n.total>=9.5?" good":"")
++'<p class="zw-pal-tip'+(n.total>=ZW_LV.mid?" good":"")
 +'"><span class="zw-tip-lab">💡 建議：</span>'+esc(zwPalaceAdvice(z,p))+"</p>"
 +'<details class="zw-fold"><summary>▸ 查看星曜與飛化依據</summary>';
-[["主星","r-main"],["吉星","r-aux"],["煞星","r-sha"],["空亡打折","r-void"],
-["加分小星","r-plus"],["扣分小星","r-minus"],["性情小星","r-plus"]].forEach(function(r){
+[["主星","r-main"],["亮度","r-main"],["吉星","r-aux"],["煞星","r-sha"],["空亡提醒","r-void"],
+["助力小星","r-plus"],["提醒小星","r-minus"],["性情小星","r-plus"]].forEach(function(r){
 var v=byLabel[r[0]];
 if(!v)return;
 if(r[0]!=="主星"&&/^無/.test(v))return;
@@ -6632,6 +6726,174 @@ html+='<p class="zw-pal-foot">十二神：'+(byLabel["十二神"]||"")
 return html+"</details></div>";
 }).join("")+"</div>";
 }
+/* ===== 流年運勢：農曆年地支定流年命宮疊本命，天干定流年四化；白話三重點在上，星曜依據收折疊 ===== */
+var ZW_YEAR_FOCUS={
+"命宮":"把自己的狀態、方向與重要決定排在前面，先想清楚要什麼再往前走",
+"兄弟宮":"兄弟姊妹、平輩朋友與合作分工會變重要，誰幫得上忙、界線怎麼分要先講清",
+"夫妻宮":"感情與另一半相處是主軸，關係裡的溝通、陪伴與共同決定都要花心思經營",
+"子女宮":"孩子、晚輩或自己孵的作品與計畫會佔心力，陪伴與耐心比催促有用",
+"財帛宮":"賺錢、存錢與花錢方式是主軸，收入怎麼來、錢怎麼留住要排在前面想",
+"疾厄宮":"身體、作息與生活節奏要排第一，先把睡覺、飲食與運動顧穩，其他事才有力氣",
+"遷移宮":"外出、換環境、接觸外人與新機會是主軸，動起來比守在原地更容易打開局面",
+"交友宮":"朋友、下屬與人際往來是主軸，誰能幫你、誰會拖累你，今年會看得特別清楚",
+"官祿宮":"工作、事業位置與責任是主軸，表現容易被看見，也要決定力氣要押在哪裡",
+"田宅宮":"家裡氣氛、房子與家庭安排是主軸，把家整理穩，心就比較定",
+"福德宮":"心情、享受與休息充電是主軸，先把自己照顧好，判斷力才不會被情緒牽走",
+"父母宮":"父母、長輩與上位者的相處是主軸，溝通方式與界線拿捏會影響整年心情"};
+var ZW_YEAR_LU={
+"命宮":"主動站出來爭取、替自己做決定比較順手，機會多半要靠自己開口",
+"兄弟宮":"平輩朋友與合作夥伴容易帶來助力，有事開口找人幫，不要自己全扛",
+"夫妻宮":"感情緣分與另一半助力比較明顯，重要事情兩個人一起商量更容易順",
+"子女宮":"孩子、晚輩或作品計畫容易有好消息，投入陪伴與培養會有回報",
+"財帛宮":"賺錢機會與收入比較順手，適合主動爭取加薪、接案或把專業變現，賺到先存一份",
+"疾厄宮":"身體調養比較有資源，適合把檢查、運動、作息調整排進生活，慢慢做會見效",
+"遷移宮":"外出、換環境、接觸外人容易遇到機會，敢走出去比守著更划算",
+"交友宮":"朋友與人際容易帶來貴人和機會，經營真心關係，別只在有事時才找人",
+"官祿宮":"工作機會、升遷或被委以重任的機會比較明顯，適合主動爭取位置與表現",
+"田宅宮":"家裡與房子方面比較順，適合整理、置產評估或把家庭安排定下來",
+"福德宮":"心情與享受比較有福氣，適合培養興趣、休息充電，狀態好運氣也跟著好",
+"父母宮":"長輩、上司或有份量的人容易幫一把，有事多商量，緣分要珍惜也要回報"};
+var ZW_YEAR_KE={
+"命宮":"自己的名聲與專業容易被看見，適合把成果拿出來，不要太低調",
+"兄弟宮":"在平輩圈子裡容易被肯定，合作時把功勞與分工講清，名聲會更好",
+"夫妻宮":"感情容易被理解、關係比較有正式感，適合把承諾與未來講清楚",
+"子女宮":"孩子、晚輩或作品成果容易被肯定，多肯定他們，信心會被養起來",
+"財帛宮":"理財專業與信用容易被看見，適合把帳目、合約與收費方式做得清楚可信",
+"疾厄宮":"容易遇到懂的人或對的方法照顧身體，聽專業建議、不要自己亂試偏方",
+"遷移宮":"在外面的名聲與形象比較好，適合對外曝光、拜訪客戶或到新環境建立口碑",
+"交友宮":"人際名聲比較好，別人願意介紹機會，答應的事做到，口碑會累積",
+"官祿宮":"工作表現容易被看見、被肯定，適合爭取頭銜、證照或公開成果",
+"田宅宮":"家裡與房子文件、名分方面比較順，重要手續照規矩辦、不要拖",
+"福德宮":"學習領悟與心情安定比較有幫助，適合進修、沉澱，把興趣做深",
+"父母宮":"容易得到長輩肯定與提拔，禮數做到、話講清楚，助力會更明顯"};
+var ZW_YEAR_JI={
+"命宮":["最容易把壓力往自己身上攬，什麼都想自己扛、自己想通","先分清哪些是自己的責任、哪些要交出去，重要決定寫下來想一晚再拍板"],
+"兄弟宮":["平輩之間容易卡在借錢、合夥或分工不均，不好意思講反而更傷感情","錢與分工先白紙黑字講清，幫忙量力，界線清楚感情才長久"],
+"夫妻宮":["感情最容易卡在溝通與脾氣上，悶著猜、冷戰或翻舊帳都會放大問題","有話當天講開，先聽完再回應，吵架不把錢與家人一起拖下水"],
+"子女宮":["跟孩子或晚輩容易卡在管教、陪伴時間與期待不同，越催越反彈","規矩一致、陪伴先行，少用命令多用商量，錢不要一次給太多"],
+"財帛宮":["錢最容易卡在衝動支出、替人作保或把全部押在一次機會上","先守固定收入與備用金，大筆支出冷靜三天，不借錢投資、不替人作保"],
+"疾厄宮":["身體與作息最容易累積小毛病，熬夜硬撐會把小問題拖大","作息先規律，不舒服早點看醫生，不要靠意志力硬撐"],
+"遷移宮":["外出與換環境容易遇到突發狀況，計畫一變就整盤被牽動","重要變動留備案與退路，不要一次全換，文件與行程多檢查一遍"],
+"交友宮":["人情往來最容易卡在不好意思拒絕，借錢合夥沒講清會傷關係","界線先講清，借錢合夥立字據，幫忙量力，不好意思最傷"],
+"官祿宮":["工作壓力與責任最容易集中，忙起來又想自己全扛，最後累到判斷變差","先排優先順序、學會分工，重要承諾不要講滿，留緩衝再答應"],
+"田宅宮":["家裡容易卡在摩擦、房子支出或家庭安排談不攏，錢與情緒會互相牽動","買房裝修預算抓寬，家庭決定先講清分工，不要把錢全押在房子上"],
+"福德宮":["最容易想太多、睡不好，心事悶著越想越鑽牛角尖","心事找人講出來，培養固定放鬆習慣，睡好比想通更重要"],
+"父母宮":["跟父母長輩容易卡在代溝、操心或想法不同，硬碰硬只會更僵","先聽完再講，盡孝量力、界線溫和講清，不要把自己逼太緊"]};
+function zwYearInfo(z,year){
+var gz=liunian(year),byZhi=zwByZhi(z);
+var labels=["流祿","流權","流科","流忌"],types=["化祿","化權","化科","化忌"];
+return {year:year,gan:gz.g,zhi:gz.z,palace:byZhi[gz.z],
+sihua:ZW_SIHUA[gz.g].map(function(star,i){
+return {label:labels[i],type:types[i],star:star,palace:zwStarPalace(z,star)};})};
+}
+function zwYearMain(z,p){
+var main=zwNames(p,"main"),opp=zwByZhi(z)[(p.zhi+6)%12];
+if(main.length)return {names:main,borrowed:false,opp:opp,at:p};
+return {names:zwNames(opp,"main"),borrowed:true,opp:opp,at:opp};
+}
+function zwYearMainText(z,p){
+var m=zwYearMain(z,p);
+if(!m.names.length)return "無主星（對宮也無主星，連三方一起看）";
+var text=m.names.map(function(s){return s+zwBright(s,m.at.zhi);}).join("、");
+return m.borrowed?("無主星，借對宮"+m.opp.name+"的"+text):text;
+}
+function zwYearBodyHTML(z,year){
+var info=zwYearInfo(z,year),p=info.palace,rel=zwRelated(z,p),base=zwPalaceBase(z,p),net=zwNet(z,p);
+var main=zwYearMain(z,p),lu=info.sihua[0],quan=info.sihua[1],ke=info.sihua[2],ji=info.sihua[3];
+var prefix=year===currentLunarYear()?"今年":year+"年";
+var goods=main.names.map(function(s){return ZW_MAIN_TRAIT[s]?ZW_MAIN_TRAIT[s][0]:"";}).filter(Boolean).join("，");
+var watch=main.names.map(function(s){return ZW_MAIN_TRAIT[s]?ZW_MAIN_TRAIT[s][1]:"";}).filter(Boolean).join("；");
+var focus=prefix+"生活重心落在"+ZW_PALACE_TOPIC[p.name]+"："+ZW_YEAR_FOCUS[p.name]+"。";
+if(main.names.length&&!main.borrowed)focus+="主星"+main.names.join("、")+"帶出「"+goods+"」的做事方式，留意"+watch+"。";
+else if(main.names.length)focus+="這宮無主星，借對宮"+main.opp.name+"的"+main.names.join("、")+"來看，比較受環境與身邊的人影響，選對環境與夥伴就是助力；本身帶一點「"+goods+"」，留意"+watch+"。";
+else focus+="這宮與對宮都無主星，更要連三方一起看，選對環境與夥伴就是助力。";
+focus+="本命"+p.name+"是"+zwLevelLabel(net.level)+"，"+(net.total>=ZW_LV.mid
+?"順著這個主題安排比較省力。":"不要硬衝，先借自己順手的那邊來幫。");
+var chance;
+if(lu.palace.name===ke.palace.name){
+chance="流祿"+lu.star+"與流科"+ke.star+"都落本命"+lu.palace.name+"，好處與被看見集中在"
++ZW_PALACE_TOPIC[lu.palace.name]+"："+ZW_YEAR_LU[lu.palace.name]+"；"+ZW_YEAR_KE[ke.palace.name]+"。";
+}else{
+chance="流祿"+lu.star+"落本命"+lu.palace.name+"，"+ZW_YEAR_LU[lu.palace.name]
++"。流科"+ke.star+"落本命"+ke.palace.name+"，"+ZW_YEAR_KE[ke.palace.name]+"。";
+}
+chance+="順的時候也要自己拍板，不要因為太順就安於現狀。";
+var jiText=ZW_YEAR_JI[ji.palace.name];
+var caution="流忌"+ji.star+"落本命"+ji.palace.name+"，"+prefix+"最容易在"+ZW_PALACE_TOPIC[ji.palace.name]
++"上操心或卡住："+jiText[0]+"。這份在意也是責任感，投入對地方能磨出深度；務實做法是"
++jiText[1]+"，學抓放、別內耗。";
+var annualIn={};
+info.sihua.forEach(function(s){(annualIn[s.palace.name]=annualIn[s.palace.name]||[]).push(s.label+s.star);});
+function relText(pal,role){
+var b=zwPalaceBase(z,pal),sha=b.sha.filter(function(n){return!ZW_VOID_DISCOUNT[n];});
+var parts=[role+"本命"+pal.name+"（主星"+zwYearMainText(z,pal)];
+if(annualIn[pal.name])parts.push("流年四化"+annualIn[pal.name].join("、"));
+if(b.aux.length)parts.push("吉星"+b.aux.join("、"));
+if(sha.length)parts.push("煞星"+sha.join("、"));
+if(b.voids.length)parts.push("空亡類"+b.voids.join("、"));
+return parts.join("；")+"）";
+}
+var xuAge=year-(z.lunar?z.lunar.y:z.birth.solar.y)+1;
+var decade=z.palaces.filter(function(pal){return xuAge>=pal.ageFrom&&xuAge<=pal.ageTo;})[0];
+var decadeText=decade?("當年虛歲"+xuAge+"歲，所走大限是"+decade.name+"（"+ziweiPalaceYears(z,decade)
++"），十年主題是"+ZW_PALACE_TOPIC[decade.name]+"；流年看當年重點、大限看十年主題，兩邊同主題時感受更明顯。")
+:("當年虛歲"+xuAge+"歲，尚未起大限或已走完十二宮大限，流年重點先照本命疊宮與流年四化看。");
+var shaPlain=base.sha.filter(function(n){return!ZW_VOID_DISCOUNT[n];});
+var html='<p class="zw-year-meta">'+year+" "+GAN[info.gan]+ZHI[info.zhi]+"年｜流年命宮在"
++ZHI[info.zhi]+"宮（疊在本命"+esc(p.name)+"）｜主星："+esc(zwYearMainText(z,p))+"</p>";
+html+='<div class="zw-year-sihua">'+info.sihua.map(function(s,i){
+var cls=["good","blue","void","ji"][i];
+return '<span class="zw-chip '+cls+'">'+esc(s.label)+" "+esc(s.star)+"落本命"+esc(s.palace.name)+"</span>";
+}).join("")+"</div>";
+html+='<div class="zw-year-points">'
++'<div class="zw-year-point"><span class="zw-cat c-now">'+prefix+"主軸</span>"+esc(focus)+"</div>"
++'<div class="zw-year-point alt"><span class="zw-cat c-sihua">'+prefix+"好處與機會</span>"+esc(chance)+"</div>"
++'<div class="zw-year-point"><span class="zw-cat c-warn">'+prefix+"留意與破局</span>"+esc(caution)+"</div>"
++"</div>";
+html+='<details class="zw-fold zw-year-fold"><summary>▸ 查看流年星曜依據</summary><div class="zw-year-detail">'
++"<p><b>流年命宮三方四正：</b>"+esc([relText(p,"流年命宮疊"),relText(rel.trine[0],"三方"),
+relText(rel.trine[1],"三方"),relText(rel.opp,"對宮")].join("；"))+"。三方與對宮會一起牽動"+prefix+"主軸，不能只看疊宮那一格。</p>"
++"<p><b>流年四化落宮：</b>"+esc(info.sihua.map(function(s){
+var plain={"流祿":"好處與順手機會","流權":"想主導、扛責任","流科":"被看見、被肯定","流忌":"極度在意、投入最深"}[s.label];
+return s.label+s.star+"落本命"+s.palace.name+"（"+plain+"在"+ZW_PALACE_TOPIC[s.palace.name]+"）";
+}).join("；"))+"。流權"+quan.star+"落本命"+quan.palace.name+"，"+prefix+"在"+ZW_PALACE_TOPIC[quan.palace.name]
++"上比較想自己作主、也扛得起責任，講話留三分。</p>"
++"<p><b>疊宮同宮搭配：</b>"+esc("吉星"+(base.aux.length?base.aux.join("、"):"無")
++"；煞星"+(shaPlain.length?shaPlain.join("、"):"無")
++"；空亡類"+(base.voids.length?base.voids.join("、"):"無")
++"；助力小星"+(base.plus.length?base.plus.join("、"):"無")
++"；提醒小星"+(base.minus.length?base.minus.join("、"):"無"))
++"。吉星是助力也要自己拍板，煞星是決斷耐力與爆發力，空亡類是靈感緩衝、計畫承諾要落實。</p>"
++"<p><b>大限對照：</b>"+esc(decadeText)+"</p>"
++'<p class="zw-pal-foot">依據：流年以農曆年干支計，地支定流年命宮、天干定流年四化；白話重點依疊宮、主星與流祿、流科、流忌落宮整理。</p>'
++"</div></details>";
+return html;
+}
+function zwYearCardHTML(z,year){
+var cur=currentLunarYear(),years=[cur-1,cur,cur+1,cur+2];
+return '<section class="zw-year-card" aria-label="流年運勢"><div class="zw-year-head">'
++'<p class="zw-year-title">流年運勢（當年重點）</p>'
++'<span class="zw-year-sub export-hide">點年份切換，十二宮方格紅標跟著移動</span></div>'
++'<div class="zw-year-pills export-hide" role="group" aria-label="選擇流年年份">'
++years.map(function(y){
+var gz=liunian(y);
+return '<button type="button" class="zw-year-pill'+(y===year?" on":"")+'" data-zw-year="'+y
++'" aria-pressed="'+(y===year?"true":"false")+'">'+y+" "+GAN[gz.g]+ZHI[gz.z]+"</button>";
+}).join("")+"</div>"
++'<div id="zw-year-body">'+zwYearBodyHTML(z,year)+"</div></section>";
+}
+function zwYearSyncTag(year){
+var out=$("out-zw");if(!out)return;
+out.querySelectorAll(".zw-year-tag").forEach(function(el){el.remove();});
+out.querySelectorAll(".zwcell.has-year-tag").forEach(function(el){el.classList.remove("has-year-tag");});
+var cell=out.querySelector('.zwcell[data-zhi="'+liunian(year).z+'"]');
+if(!cell)return;
+cell.classList.add("has-year-tag");
+var tag=document.createElement("span");
+tag.className="zw-year-tag";tag.setAttribute("data-no-term","1");
+tag.textContent=year+"流年";
+cell.appendChild(tag);
+}
 var lastZiwei=null;
 function renderZiwei(z){
   lastZiwei=z;
@@ -6642,7 +6904,9 @@ function renderZiwei(z){
   if(z.leapNote)html+='<p class="note">'+esc(z.leapNote)+"</p>";
   /* 第一眼先結論與影響，十二宮大表收合在後 */
   var zwL=ziweiLunshu(z);
+  var zwYear=currentLunarYear();
   html+=zwOverviewHTML(z);
+  html+=zwYearCardHTML(z,zwYear);
   html+=zwImpactHTML(ziweiImpactItems(z));
   var zwTopics=zwL.items.filter(function(it){return it.kind==="topic";});
   var zwPals=zwL.items.filter(function(it){return it.kind==="palace";});
@@ -6660,8 +6924,8 @@ function renderZiwei(z){
     +"</div>";
   html+='<p class="note">'+termBtn("大限")+"是每十年一個人生階段，以虛歲計算，"+(z.forward?"順行":"逆行")+"；每宮都標了年份與歲數。</p>";
   html+='<details class="lunshu sec-blue" open><summary>紫微命盤十二宮<span class="zw-op-hint">（點宮名看整宮條列，點星名看星力）</span> <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
-  html+='<p class="note zw-howto">看法：點宮名，下面條列整宮重點（主星、吉煞、小星、空亡、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），會跳出對話框看這顆星主什麼、好處、壞處、落此宮影響，關閉就回原位，不用收合。</p>';
-html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫）</span>　<span class="lg-misc">小字＝雜曜小星</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
+  html+='<p class="note zw-howto">看法：右上角紅標是目前選的流年命宮，切換上方年份會跟著移動。點宮名，下面條列整宮重點（主星、亮度、吉星、煞星、空亡、助力／提醒小星、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），會跳出對話框看這顆星主什麼、好用之處、過頭提醒、落此宮影響，關閉就回原位，不用收合。</p>';
+html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星（後面小字是廟旺利陷亮度：廟最亮、旺明亮、得利平不居中、陷最暗）</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫，磨練力量）</span>　<span class="lg-misc">小字＝雜曜小星（助力／提醒／性情）</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
 html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-misc">雜曜小星：顯示中（點一下隱藏）</button>'
 +'<button class="btn2" type="button" id="zw-toggle-rings">十二神：顯示中（點一下隱藏）</button></div>';
   /* 4x4 宮位格 */
@@ -6682,7 +6946,8 @@ var main=p.stars.filter(function(s){return s.kind==="main";});
 var aux=p.stars.filter(function(s){return s.kind==="aux";});
 var sha=p.stars.filter(function(s){return s.kind==="sha";});
 var misc=p.stars.filter(function(s){return s.kind==="misc";});
-html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
+html+='<div class="zwcell'+(p.isMing?" ming":"")+(zhi===liunian(zwYear).z?" has-year-tag":"")+'" data-zhi="'+zhi+'">'
++(zhi===liunian(zwYear).z?'<span class="zw-year-tag" data-no-term="1">'+zwYear+"流年</span>":"")
 +'<button type="button" class="pn-btn" data-zw-palace="'+zhi+'"><span class="pn">'+p.name+(p.isShen?"・身宮":"")+'</span>'
 +'<span class="gz2" style="display:block">'+GAN[p.gan]+ZHI[p.zhi]+"宮｜大限虛歲"+p.ageFrom+"–"+p.ageTo+"歲<br>"+ziweiPalaceYears(z,p)+"</span></button>"
 +'<div class="stars">'+(main.length?zwChips(z,p,main.map(function(x){return x.name;}),"main"):'<span class="mut">無主星</span>')+"</div>"
@@ -6699,13 +6964,14 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
     +"<li>閏月規則：閏月十五日前作本月、十六日起作下一個月。</li>"
     +"<li>23:00 起換日，農曆日期進到下一日。</li>"
     +"<li>五行局由命宮干支納音決定，大限起始歲數等於局數（虛歲），陽男陰女順行、陰男陽女逆行。</li>"
-    +"<li>主星十四顆、六吉星左輔右弼文昌文曲天魁天鉞、祿存天馬、六煞星擎羊陀羅火星鈴星地空地劫；四化依出生年天干。</li>"
+    +"<li>流年運勢以農曆年干支計：地支定流年命宮，疊在哪個本命宮位就看那個生活面向；天干定流祿、流權、流科、流忌落在哪個本命宮位。年份預設今年農曆年，可切換前一年與後兩年，十二宮方格右上角紅標同步標出流年命宮。</li>"
+    +"<li>主星十四顆、六吉星左輔右弼文昌文曲天魁天鉞、祿存天馬、六煞星擎羊陀羅火星鈴星地空地劫；四化依出生年天干。主星後的小字是廟旺利陷亮度，依主星落的地支查表：廟最亮、旺明亮、得、利、平、不居中、陷最暗，點星名有白話說明。</li>"
 +"<li>雜曜小星全套依通行安星訣：紅鸞天喜咸池華蓋孤辰寡宿龍池鳳閣天哭天虛蜚廉破碎劫煞災煞大耗天德月德天空年解（依生年支）、天官天福天廚截路空亡（合稱截空，依生年干）、旬空（依生年干支所在旬，取與年支同陰陽者）、天刑天姚解神天巫天月陰煞（依生月）、三台八座恩光天貴（依輔弼昌曲與生日）、台輔封誥（依生時）、天才天壽天傷天使（依命宮身宮）。</li>"
 +"<li>四組十二神：長生十二神依五行局起長生、博士十二神依祿存起博士，陽男陰女順行、陰男陽女逆行；將前十二神依生年支三合起將星順行；歲前十二神依生年支起歲建順行。</li>"
 +"<li>天馬在命宮、子女宮、田宅宮時的養動物提醒，標明是江沅璟老師說法，僅供參考，不是定論。</li>"
-+"<li>解讀全盤互看，不單看一顆星：每宮力量＝本宮主星＋同宮吉星煞星增減＋小星雜曜增減＋生年四化＋空亡類（截路、空亡、旬空、地空、地劫）打折，再加三方四正會照、對宮沖照、左右夾宮、宮干四化飛入飛出與自化，才評級強弱。同一顆星可能在本宮、三方四正、夾宮、四化飛入多層重複影響，這是本站整理的評分方式、不是傳統定論，分數不要當絕對強弱；命、身、遷移、財帛、官祿連動講，排盤結果直接展開，點標題可收合。</li>"
-+"<li>每宮條列短句、重點先行；每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，以整宮條列為準。</li>"
-+"<li>解讀一律直白講對生活的影響；小星單顆份量輕，但同宮疊多顆、又在三方四正會照時會真的增減主星力量，所以全盤一起算。重要決定請結合實際情況與專業意見。</li></ol>"
++"<li>解讀全盤互看，不單看一顆星：每宮力量＝本宮主星＋廟旺利陷亮度（廟旺明顯加分、得利小加、平與不不扣、落陷才扣分，雙主星取平均、借對宮主星亮度算一半）＋同宮吉星助力、煞星磨練、助力／提醒小星搭配＋生年四化＋空亡類（截路、空亡、旬空、地空、地劫）落實提醒，再加三方四正會照、對宮沖照、左右夾宮、宮干四化飛入飛出與自化，才評級強弱。主星廟旺又帶生年化祿、化權或化科，代表有實力但有波折、需操心，評級下限維持中等，不因單顆煞星或對宮化忌沖照就判偏弱；對宮化忌與空亡沖照只輕扣，自化忌與飛忌入不另外重扣評分。星曜解讀一體兩面：煞星是決斷耐力爆發與斷捨離、化忌是在意投入責任感、空亡是靈感領悟緩衝煞忌、吉星與化祿資源順也要自己拍板，不吹捧也不恐嚇。同一顆星可能在本宮、三方四正、夾宮、四化飛入多層重複影響，這是本站整理的評分方式、不是傳統定論，分數不要當絕對強弱；命、身、遷移、財帛、官祿連動講，排盤結果直接展開，點標題可收合。</li>"
++"<li>每宮條列短句、重點先行；每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好用之處、過頭提醒、落此宮影響，關閉回原位、不佔版面。單顆星是基本性子，力量一體兩面，實際看同宮、三方四正、夾宮、四化、空亡搭配，以整宮條列為準。</li>"
++"<li>解讀一律直白講對生活的影響；小星單顆份量輕，但同宮疊多顆、又在三方四正會照時會真的改變主星表現，所以全盤一起看。重要決定請結合實際情況與專業意見。</li></ol>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+='<div class="flexbtns export-hide"><span class="people-msg" id="zw-auto-msg" role="status">'
     +esc(autoSaveNoteText())+'</span></div>';
@@ -6717,6 +6983,19 @@ if(zwOut&&!zwOut.dataset.zwWired){
 zwOut.dataset.zwWired="1";
 zwOut.addEventListener("click",function(e){
 if(!lastZiwei||!e.target.closest)return;
+var yearBtn=e.target.closest("[data-zw-year]");
+if(yearBtn){
+var y=Number(yearBtn.getAttribute("data-zw-year"));
+zwOut.querySelectorAll("[data-zw-year]").forEach(function(btn){
+var on=Number(btn.getAttribute("data-zw-year"))===y;
+btn.classList.toggle("on",on);
+btn.setAttribute("aria-pressed",on?"true":"false");
+});
+var yearBody=$("zw-year-body");
+if(yearBody)yearBody.innerHTML=zwYearBodyHTML(lastZiwei,y);
+zwYearSyncTag(y);
+return;
+}
 if(e.target.closest("[data-term]"))return;
 var star=e.target.closest(".zwstar");
 if(star){zwShowStar(lastZiwei,Number(star.getAttribute("data-zhi")),
@@ -7998,7 +8277,7 @@ var NM_ZW_STAR={
 "太陰":{core:"細膩、重感情、理財偏保守",plus:"細膩體貼",watch:"想太多、悶著不說、做事偏保守",advice:"心裡的事找信任的人講出來，決定了就先做一小步"},
 "貪狼":{core:"多才多藝、社交強、興趣廣",plus:"社交才藝",watch:"興趣太多、容易分心、什麼都想要",advice:"一次專心一件事，收尾比開頭重要"},
 "巨門":{core:"善表達、觀察力強、講話有份量",plus:"口才與觀察力",watch:"容易有口舌是非、話太直傷人",advice:"重要的話先想三秒，留三分餘地"},
-"天相":{core:"重規矩、樂於助人、做事有條理",plus:"條理與人緣",watch:"太在意公平與面子、容易被別人牽著走",advice:"幫人之前先確認自己的立場與底線"},
+"天相":{core:"重規矩、樂於助人、做事有條理",plus:"條理與人緣",watch:"太在意公平、面子與眼光，耳根軟容易搖擺，練習自己拍板",advice:"幫人之前先確認自己的立場與底線"},
 "天梁":{core:"老成、重原則、遇事有人幫",plus:"原則與貴人緣",watch:"愛操心、把別人的事攬在身上",advice:"幫忙要有界線，自己的身體先顧好"},
 "七殺":{core:"果斷、衝勁強、不喜歡被管",plus:"果斷衝勁",watch:"脾氣衝、硬碰硬、容易跟權威對著幹",advice:"衝之前先停三秒，繞個彎常常更快到"},
 "破軍":{core:"敢衝敢改、不怕打掉重來",plus:"開創魄力",watch:"起伏較大、耐性不足、容易半途換方向",advice:"變動前先留好退路與存款，心會比較定"}};
@@ -8041,7 +8320,7 @@ function nmSectionsHTML(res,ctx,nameIdx){
   }
   var star0=mainStars[0]||null;
   var trait=star0?NM_ZW_STAR[star0.name]
-    :{core:"底子比較隨環境與身邊的人走",plus:"適應力",watch:"容易被環境牽著走、方向感要自己定",advice:"先定一個小方向，穩定做三個月再評估"};
+    :{core:"底子比較隨環境與身邊的人走",plus:"適應力",watch:"方向感要自己定，選對環境就是助力",advice:"先定一個小方向，穩定做三個月再評估"};
   var starName=star0?star0.name:"命宮";
   var starWx=star0?(NM_STAR_WX[star0.name]||""):"";
   var shen=z.palaces.filter(function(p){return p.isShen;})[0];
@@ -13402,6 +13681,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone107 -->
+<!-- standalone108 -->
 </body>
 </html>
