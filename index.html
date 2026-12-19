@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
 <title>嫻嫻算算</title>
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -591,14 +590,15 @@ details.nm-report .nm-warn{color:#b83a26;font-weight:900}
 .mp-fortune-btn{background:#eef5e4;color:#2c662e;border:2px solid #7fae6d;font-weight:900;padding:9px 20px}
 button[data-mp-load],button[data-load]{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:900}
 button[data-mp-del],button[data-del]{color:var(--red);border-color:#e0a08a}
-/* 已存紀錄入口：全站最明顯的大卡片按鈕 */
-#mp-saved-box{margin-top:18px}
-#mp-saved-box-top{margin:10px 0 14px}
-#mp-saved-box,#mp-saved-box-top{border:2.5px solid #b83a26;background:#fff3df;border-radius:16px;padding:6px 14px 12px;box-shadow:0 2px 8px rgba(184,58,38,.20)}
-#mp-saved-box>summary,#mp-saved-box-top>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;list-style:none;cursor:pointer;background:#b83a26;color:#fff;border-radius:12px;padding:13px 16px;margin:6px -6px 9px;font-size:1.42rem;font-weight:900;line-height:1.3}
+/* 已存紀錄入口：紅色醒目小長條（2026-12-19 朱朱小米：按鈕小一點，別佔版面） */
+#mp-saved-box{margin-top:12px}
+#mp-saved-box-top{margin:8px 0 10px}
+#mp-saved-box,#mp-saved-box-top{border:2px solid #b83a26;background:#fff3df;border-radius:12px;padding:3px 8px 6px;box-shadow:0 1px 5px rgba(184,58,38,.16)}
+#mp-saved-box>summary,#mp-saved-box-top>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;cursor:pointer;background:#b83a26;color:#fff;border-radius:9px;padding:6px 12px;margin:3px -3px 5px;font-size:1.05rem;font-weight:900;line-height:1.35}
 #mp-saved-box>summary::-webkit-details-marker,#mp-saved-box-top>summary::-webkit-details-marker{display:none}
 .saved-count{background:#fff;color:#b83a26;border-radius:999px;padding:1px 15px;font-size:.68em;font-weight:900;white-space:nowrap;line-height:1.7}
-.saved-hint{margin-left:auto;font-size:.6em;font-weight:700;color:#ffe9d2;white-space:nowrap}
+#mp-saved-box>summary .saved-count,#mp-saved-box-top>summary .saved-count{padding:0 10px;font-size:.78em;line-height:1.6}
+.saved-hint{margin-left:auto;font-size:.72em;font-weight:700;color:#ffe9d2;white-space:nowrap}
 .mp-saved-item{border:2px solid #dfb877;background:#fff8ec;border-radius:12px;padding:4px 13px}
 .mp-saved-item>summary{color:#2b2118;font-weight:800;font-size:1.02em;padding:9px 0}
 .mp-saved-item>summary .pname{color:#1e6b34}
@@ -680,7 +680,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .dayun-chip{border:1.5px solid #dfb877;background:#fffdf7;border-radius:11px;padding:6px 11px;font-size:.95em;line-height:1.5}
 .dayun-chip.cur{border:2.5px solid #b83a26;background:#fff3df;font-weight:900;color:#8f3410}
 .cur-badge{background:#b83a26;color:#fff;border-radius:999px;padding:1px 11px;font-size:.85em;font-weight:900;white-space:nowrap}
-@media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary,#mp-saved-box-top>summary{font-size:1.3rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
+@media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary,#mp-saved-box-top>summary{font-size:1rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
 /* 嫻嫻派兩步：「名字本身」（綠）、「與命主關係」（紅）；標題就寫這幾個字，不寫長 */
 .mp-name-self{border:2px solid #7fae6d;background:#f4f8ec;border-radius:12px;padding:10px 14px;margin:10px 0}
 .mp-name-self>h4{background:#35703a;color:#fff;border:1.5px solid #35703a;font-size:1.22rem;margin:.1em 0 .55em}
@@ -751,6 +751,15 @@ details.note-fold>summary{list-style:none;display:inline-block;cursor:pointer;bo
 details.note-fold>summary::-webkit-details-marker{display:none}
 details.note-fold[open]>summary{margin-bottom:2px}
 details.note-fold>p.note{margin:4px 2px}
+/* 全站說明入口統一小膠囊：跟表頭 ⓘ 說明同尺寸（高約32px、字13.5px），不再橫跨整列大長條；內容分項（sec-details／lunshu／mp-* 等有 class 的）不動 */
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top),details.export-hide{border:none;background:transparent;padding:0;margin:6px 0}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)>summary,details.export-hide>summary,details.note-fold>summary,details.mp-age-fold>summary,details.mp-fortune-src>summary{list-style:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 12px;border:1.5px solid var(--line);background:#fffaf0;color:#7a4a21;border-radius:999px;font-size:13.5px;font-weight:800;line-height:1.35;cursor:pointer}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)>summary::-webkit-details-marker,details.export-hide>summary::-webkit-details-marker,details.mp-fortune-src>summary::-webkit-details-marker{display:none}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)>summary::before,details.export-hide>summary::before,details.mp-fortune-src>summary::before{content:"▸";font-size:11px;color:#b3541e}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)[open]>summary::before,details.export-hide[open]>summary::before,details.mp-fortune-src[open]>summary::before{content:"▾"}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)[open],details.export-hide[open]{background:#fdfaf2;border:1px solid #ead9bd;border-radius:12px;padding:8px 12px}
+details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top) .btn2[data-close],details.export-hide .btn2[data-close]{min-height:30px;padding:4px 12px;font-size:13px}
+@media(max-width:768px){details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top)>summary,details.export-hide>summary,details.note-fold>summary,details.mp-age-fold>summary,details.mp-fortune-src>summary{min-height:30px;padding:4px 10px;font-size:12.5px}}
 /* 全部匯出：預覽後用瀏覽器原生列印存 PDF（不用截圖排版，罕見字照畫面原樣印） */
 .export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
 .export-bar .btn{background:#1e5c3f;color:#fff;box-shadow:0 2px 6px rgba(30,92,63,.35)}
@@ -840,6 +849,7 @@ body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數�
 body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="wrap">
@@ -11620,7 +11630,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone92</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone93</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
