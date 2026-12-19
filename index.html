@@ -736,7 +736,8 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-read-h{font-size:1.14em;font-weight:900;color:#1e5c2a;margin:0 0 .3em}
 .bz-read-card ul{margin:.2em 0 10px;padding-left:1.25em}
 .bz-read-card li{margin:.32em 0}
-.bz-caution{margin-top:auto;background:#fdf3d8;border:1.5px solid #ecd29a;border-radius:10px;padding:8px 12px;font-weight:700;color:#7a4a10}
+.bz-caution{margin-top:auto;background:#fff1eb;border:1.5px solid #f0c4b2;border-left:4px solid #c23b22;border-radius:10px;padding:9px 12px;font-weight:700;color:#222222;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bz-caution-title{color:#b83a26;font-weight:900}
 /* ===== 紫微斗數卡片化（比照雙人合盤／八字）：全盤總覽主卡、影響分類標籤、總論主題卡、十二宮卡 ===== */
 .zw-overview{border:2.5px solid #a9c9de;background:linear-gradient(180deg,#eef5fa,#fdf6e9);border-radius:16px;padding:12px 15px;margin:10px 0 14px}
 .zw-ov-title{font-size:1.18rem;font-weight:900;color:#1d4e6e;margin:0 0 8px;line-height:1.4}
@@ -758,6 +759,15 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-cat.c-work{background:#6c4a8c}.zw-cat.c-health{background:#2e7d32}.zw-cat.c-warn{background:#c2511f}
 .zw-cat.c-sihua{background:#35703a}.zw-cat.c-now{background:#1d4e6e}
 .zw-cat .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+/* 八字／四字「影響與注意事項」：比照紫微白底分類小卡，內文深炭黑高對比 */
+.zw-cat.c-brick{background:#b83a26}
+.mp-impact.bz-impact{background:#fdf6e9}
+.bz-impact-list{display:grid;gap:8px;margin-top:8px}
+.bz-impact-item{background:#ffffff;border:1px solid #e2e2e2;border-radius:11px;padding:10px 13px;line-height:1.75;color:#222222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bz-warn-list{margin:6px 0 2px;padding:0;list-style:none}
+.bz-warn-list li{position:relative;margin:.38em 0;padding-left:1.15em;line-height:1.7;color:#222222}
+.bz-warn-list li::before{content:"";position:absolute;left:.15em;top:.62em;width:7px;height:7px;border-radius:50%;background:#c23b22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{.bz-impact-item{break-inside:avoid}}
 .zw-topic-list{margin:.3em 0;padding-left:1.3em}
 .zw-topic-list li{margin:.34em 0;line-height:1.75}
 .zw-pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -2064,9 +2074,29 @@ function siziDeepHTML(c,s){
   html+='<p class="note">以上是本站依詞意＋日主、月令、時辰五行生成的白話解讀，僅供參考，不要只看四個字決定人生。</p>';
   return html;
 }
+/* 影響與注意事項（八字／四字共用）：比照紫微白底分類小卡＋彩色膠囊；
+   注意事項依分號拆成獨立條列（紅色圓點），不再黏成一大段 */
+var IMPACT_CAT=[["目前階段影響","目前階段","c-now"],["目前階段","目前階段","c-now"],
+["空亡影響","空亡","c-work"],["空亡","空亡","c-work"],
+["注意事項","⚠️ 注意","c-brick"],["錢財","錢財","c-money"],["感情","感情","c-love"],
+["影響","整體","c-all"],["整體","整體","c-all"]];
 function impactBoxHTML(title,items){
-  return '<div class="mp-impact"><h4>'+esc(title)+'</h4><ul>'
-    +items.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul></div>";
+  return '<div class="mp-impact bz-impact"><h4>'+esc(title)+'</h4><div class="bz-impact-list">'
+    +items.map(function(t){
+      var cat=["整體","c-all"],body=String(t),isWarn=false;
+      for(var j=0;j<IMPACT_CAT.length;j++){
+        var pre=IMPACT_CAT[j][0]+"：";
+        if(body.indexOf(pre)===0){cat=[IMPACT_CAT[j][1],IMPACT_CAT[j][2]];body=body.slice(pre.length);isWarn=(IMPACT_CAT[j][0]==="注意事項");break;}
+      }
+      var inner;
+      if(isWarn){
+        var parts=body.split("；").map(function(x){return x.trim().replace(/。$/,"");}).filter(Boolean);
+        inner=parts.length>1
+          ?'<ul class="bz-warn-list">'+parts.map(function(x){return "<li>"+esc(x)+"。</li>";}).join("")+"</ul>"
+          :esc(body);
+      }else inner=esc(body);
+      return '<div class="bz-impact-item"><span class="zw-cat '+cat[1]+'">'+cat[0]+"</span>"+inner+"</div>";
+    }).join("")+"</div></div>";
 }
 function siziCardHTML(c){
   var html='<div class="card"><h2 class="sec-purple">四字斷終生</h2>';
@@ -2834,7 +2864,8 @@ function readingCardsHTML(secs,caution){
     return '<div class="bz-card bz-read-card'+(i%2?" alt":"")+'">'
       +'<p class="bz-read-h">'+(READ_ICON[sec.title]||"")+" "+esc(sec.title)+"</p>"
       +"<ul>"+lis+"</ul>"
-      +(caution[sec.title]?'<p class="bz-caution">⚠️ '+esc(caution[sec.title])+"</p>":"")
+      +(caution[sec.title]?'<p class="bz-caution"><span class="bz-caution-title">⚠️ 注意事項：</span>'
+        +esc(String(caution[sec.title]).replace(/^注意事項：/,""))+"</p>":"")
       +(bases?'<p class="bz-basis">'+esc(bases)+"</p>":"")
       +"</div>";
   }).join("")+"</div>";
@@ -12170,7 +12201,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone97</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone98</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
