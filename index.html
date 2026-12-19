@@ -301,7 +301,7 @@ tr.nm-main td{background:#fbe3c2}
 .nm-top12-contrast>.nm-top12-reason{grid-column:2;grid-row:4/span 3;align-self:start}
 .nm-top12-contrast>.nm-top12-cta{grid-column:1/-1;text-align:center;margin:0 -20px}
 }
-/* 紫微分項三層卡片：底子摘要條／生剋對照小卡／加分與調和白話框；術語只換字色、重複詞只標第一次（生剋詞每次可點） */
+/* 名字與紫微對照三層卡片：底子摘要條／生剋對照小卡／加分與調和白話框；術語只換字色、重複詞只標第一次（生剋詞每次可點） */
 .nm-zw{display:flex;flex-direction:column;gap:12px;margin:10px 0 4px}
 .nm-zw .term-auto{border-bottom:none;color:#1d5d8f}
 .nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom:none;color:#0f3f66}
@@ -548,27 +548,27 @@ button.nm-zw-rel:focus-visible{outline:2px solid #2f6f9f;outline-offset:2px}
 .cat-btn .cat-big{display:block;font-size:1.7em;line-height:1.15}
 .cat-btn .cat-sub{display:block;font-size:.78em;font-weight:700;color:var(--mut)}
 .cat-btn.open{background:#fdeeda;border-color:var(--gold)}
-.cat-btn.on{background:#35703a;color:#ffffff;border-color:#35703a;box-shadow:0 2px 6px rgba(53,112,58,.35)}
-.cat-btn.on .cat-sub{color:#dff0dd}
+.cat-btn.on{background:var(--gold);color:#fff7ea;border-color:var(--gold);box-shadow:0 2px 6px rgba(194,81,31,.35)}
+.cat-btn.on .cat-sub{color:#ffe3d1}
 .purpose-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
 .purpose-head .lab{margin:0;font-size:1.08em;color:#a63d17;line-height:1.45}
-.tap-hint{display:inline-block;background:#35703a;color:#fff;font-size:.82em;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
+.tap-hint{display:inline-block;background:#f3dfc0;color:#7a4a21;border:1px solid #e0bd8a;font-size:.82em;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
 .cat-btn{border-width:2px;box-shadow:0 3px 0 #d9a05b;transition:transform .08s,box-shadow .08s}
 .cat-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a05b}
 .cat-btn .cat-pick{display:block;margin-top:3px;font-size:.78em;font-weight:800;color:#b3541e}
-.cat-btn.open{border-color:#35703a;box-shadow:0 3px 0 #35703a}
-.cat-btn.on{box-shadow:0 3px 0 #245c2a,0 4px 10px rgba(53,112,58,.4);outline:2px solid #245c2a;outline-offset:1px}
+.cat-btn.open{border-color:var(--gold);box-shadow:0 3px 0 #d9a05b}
+.cat-btn.on{box-shadow:0 3px 0 #9a3d12,0 4px 10px rgba(194,81,31,.35);outline:2px solid #9a3d12;outline-offset:1px}
 .cat-btn.on .cat-pick{color:#fff}
 /* 子選項直接接在所選大按鈕正下方（同一欄），箭頭朝上指回大按鈕，不再靠最左 */
-.subrow{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 6px 7px;background:#f2f7ec;border:2px solid #35703a;border-radius:12px;box-shadow:0 3px 8px rgba(53,112,58,.18)}
-.subrow::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #35703a}
-.sub-hint{display:block;text-align:center;font-size:.86em;font-weight:800;color:#2e7d32;line-height:1.45}
+.subrow{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 6px 7px;background:#fdf6ea;border:1.5px solid #e0bd8a;border-radius:12px;box-shadow:0 2px 6px rgba(154,74,18,.12)}
+.subrow::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #e0bd8a}
+.sub-hint{display:block;text-align:center;font-size:.86em;font-weight:800;color:#8a5a2b;line-height:1.45}
 .sub-btn{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;background:#fff;color:#8a4a12;border:2px solid #d9a05b;border-radius:11px;padding:7px 2px;font:inherit;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:0 3px 0 #d9a05b}
 .sub-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9a05b}
 .sub-btn .sub-pick{font-size:.76em;font-weight:800;color:#b3541e}
-.sub-btn.on{background:#35703a;color:#ffffff;border-color:#245c2a;box-shadow:0 3px 0 #245c2a;outline:2px solid #245c2a;outline-offset:1px}
-.sub-btn.on .sub-pick{color:#fff}
-.sub-auto{text-align:center;background:#35703a;color:#ffffff;border:2px solid #245c2a;border-radius:11px;padding:7px 2px;font-weight:800;line-height:1.4}
+.sub-btn.on{background:#fdeeda;color:#8a3d12;border-color:var(--gold);box-shadow:0 2px 0 #d9a05b}
+.sub-btn.on .sub-pick{color:#a63d17}
+.sub-auto{text-align:center;background:#fdeeda;color:#8a3d12;border:1.5px solid #d9a05b;border-radius:11px;padding:7px 2px;font-weight:800;line-height:1.4}
 .purpose-now{margin:.1em 0 .35em;font-size:1.02em}
 .purpose-now b{color:#a63d17}
 .xi-table{font-size:.93em}
@@ -1385,7 +1385,7 @@ function xianSha256(input){
 
 <section class="panel" id="panel-name">
 <div class="card"><h2>姓名分析（八字・熊崎・生肖・紫微）</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：拆字亮點與提醒（有喜用再加一條八字喜用對照）；接著是實務派綜合報告（生肖拆字與位置對應、實務綜合建議，點開看兩段；拆字只看名一、名二，不看姓氏）；再來熊崎式姓名學（五格剖象圖、五格五行生剋對照、五格短解）直接展開；下面是八字姓名學逐字五行與字義卡片（每字一張、直接顯示不用點開），紫微分項先收合；81靈數格局與性格底色兩條論述（連同81靈數與三才解析）放在整張卡片最下方、預設收合，點開一次看完。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：拆字亮點與提醒（有喜用再加一條八字喜用對照）；接著是實務派綜合報告（生肖拆字與位置對應、實務綜合建議，點開看兩段；拆字只看名一、名二，不看姓氏）；再來熊崎式姓名學（五格剖象圖、五格五行生剋對照、五格短解）直接展開；下面是八字姓名學逐字五行與字義卡片（每字一張、直接顯示不用點開），名字與紫微對照直接展開；81靈數格局與性格底色兩條論述（連同81靈數與三才解析）放在整張卡片最下方、預設收合，點開一次看完。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
 <div id="nm-rules"></div>
@@ -8226,7 +8226,7 @@ function nmVerdict(res,ctx){
 /* 簡單重點＋81論述（2026-12-19 朱朱小米定，照截圖澄清）：
    上方簡單重點只留 ○ 拆字亮點與提醒，填了喜用再加一條八字喜用對照；
    ○ 81靈數格局 ○ 性格與運勢底色 這兩條長論述移到主卡片最下方
-   「81靈數格局與性格底色」折疊、預設收合（回傳 bottom81，組裝在紫微分項之後）。
+   「81靈數格局與性格底色」折疊、預設收合（回傳 bottom81，組裝在名字與紫微對照之後）。
    天格只列不參與、三才不算進簡單重點（只講四格五行）；外格為凶特別註明影響婚姻。 */
 function nmGridPhrase(g){
   var t=g.text.split("；")[0].split("，");
@@ -8601,7 +8601,7 @@ if(!advice.length)
     +sec1HTML;
   return {report:html,lingshu:lingshu};
 }
-/* 紫微分項專屬白話：主星性格（core 底子／plus 長處／watch 課題／advice 生活提醒），
+/* 名字與紫微對照專屬白話：主星性格（core 底子／plus 長處／watch 課題／advice 生活提醒），
    與名字五行帶來的特質對照，不用萬用罐頭句 */
 var NM_ZW_STAR={
 "紫微":{core:"重面子、有主見、想當家作主",plus:"領導氣勢",watch:"太在意別人怎麼看、拉不下臉求助",advice:"大事自己拍板沒問題，小事放手給別人做，反而更有威望"},
@@ -9554,10 +9554,10 @@ function nmContext(){
 
 function renderNameResults(keepXq){
   if(!nmState)return;
-  /* 即時重算（改筆畫／喜用／取向）時，熊崎式與最下方81折疊原本的開合狀態照舊；
-     新鑑定不帶參數：熊崎式預設展開、81折疊預設收合 */
+  /* 即時重算（改筆畫／喜用／取向）時，熊崎式、名字與紫微對照與最下方81折疊原本的開合狀態照舊；
+     新鑑定不帶參數：熊崎式與名字與紫微對照預設展開、81折疊預設收合 */
   var xqOpen=[];
-  if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-81fold").forEach(function(d,idx){xqOpen[idx]=d.open;});
+  if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-ziwei,#out-nm details.nm-81fold").forEach(function(d,idx){xqOpen[idx]=d.open;});
   var ctx=nmContext();
   if(ctx.birthError){$("nm-err").textContent="出生日期有誤："+ctx.birthError;$("out-nm").innerHTML="";return;}
   $("nm-err").textContent="";
@@ -9609,9 +9609,9 @@ function renderNameResults(keepXq){
         +'<li><b>八字喜用神不動，姓名學可以依目的取捨。</b>八字喜用神（調候、扶抑、病藥三法）是命局本身的平衡，固定不動、僅供對照；但姓名學真的可以動——命主想加強的方向不一樣，補字的優先順序就不一樣。總概括就是福祿壽喜四種：福是福氣圓滿（圓滿均衡照八字喜用神、貴人人緣優先比肩劫財的同輩助力與印星的包容、木火親和），祿是財祿功名（財運亨通看財星與食傷生財、身弱要先扶身不可硬補財星；事業發展看官印），壽是健康長壽（健康平安看五行偏枯與調候，太寒補火、太燥補水），喜是喜事臨門（感情圓滿看日支夫妻宮與配偶星、避開沖剋；名氣曝光優先食傷的表現與火的能量，適合想提升知名度、舞台曝光或經營個人品牌的人，五格人格總格吉數也配合，像藝人為了提升知名度根本不管其他）。本站讓你先選福祿壽喜哪一類、再選子方向，依方向制定「姓名取向喜用」（首選★＋輔助），剖析與建議補字以姓名取向喜用為準；就算與八字喜用或生肖有衝突也照你的選擇呈現，只提醒取捨、不阻擋。</li>'
         +"</ol>"+collapseBtn+"</details>";
     }
-    /* 其餘收合 */
-    html+='<details class="sec-details sec-blue"><summary>紫微分項（點開）</summary>'+nmSectionsHTML(res,ctx,i)+collapseBtn+"</details>";
-    /* 81靈數論述＝主卡片最後一塊：紫微分項之後、預設收合（不加 open）；
+    /* 名字與紫微對照預設展開（open），三層卡直接顯示；標題可點收合 */
+    html+='<details class="sec-details sec-blue nm-ziwei" open><summary>名字與紫微對照</summary>'+nmSectionsHTML(res,ctx,i)+collapseBtn+"</details>";
+    /* 81靈數論述＝主卡片最後一塊：名字與紫微對照之後、預設收合（不加 open）；
        81靈數格局＋性格與運勢底色兩條原稿，連同81靈數與三才解析一次看完，無內層收合 */
     if(simpleParts.bottom81||nmParts.lingshu){
       html+='<details class="sec-details sec-blue nm-81fold"><summary>81靈數格局與性格底色（點開）</summary>'
@@ -9650,7 +9650,7 @@ function renderNameResults(keepXq){
     +'<p class="note">姓名學是傳統民俗參考，不同派別的筆畫與吉凶表可能不同；本站筆畫以康熙字典為準、可逐字修正。名字好不好，自己與家裡人喜歡、叫得順口最重要。</p>'
     +collapseBtn+"</details></div>";
   $("out-nm").innerHTML=html;
-  if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-81fold").forEach(function(d,idx){d.open=!!xqOpen[idx];});
+  if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-ziwei,#out-nm details.nm-81fold").forEach(function(d,idx){d.open=!!xqOpen[idx];});
   /* 筆畫修正即時重算 */
   document.querySelectorAll(".nm-stroke").forEach(function(input){
     input.addEventListener("change",function(){
@@ -9791,7 +9791,7 @@ function nmRulesHTML(){
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
     +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；判讀與算分看人格、地格、外格、總格四格，天格只列出，三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說助力或內耗、不另外加扣）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置，只看名一、名二，不看姓氏）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「神豬鑑定」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位四塊卡片（總評、生肖關係、互補與雷點、實務建議）；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：先看成員名字本身吉兇（尾數格局＋生肖姓名學字根，字根看自己名字合不合自己生肖、含在名字本身裡，不再兩邊交叉另算）、再看跟命主合（五格生剋＋生肖關係）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
-    +"<li>結果先給簡單重點：拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在最下方81靈數論述裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。81靈數格局與性格底色兩條論述移到卡片最下方折疊、預設收合，報告不重複。簡單重點下方是實務派綜合報告，照兩段寫：生肖拆字與位置對應（只看名一21～40歲情緒感情、名二41歲後財庫事業與下肢婦科，不看姓氏，逐字字根對生肖判加分扣分，陽邊好陰邊破與葷素同字點反差；逐字拆字只在報告出現一份，紫微分項不再重複）、實務綜合建議（先講最需要注意的一點，再給2～3句）。報告與81靈數解析嚴格用系統已算好的五格數值、尾數五行與三才配置解讀，不重算筆畫；熊崎式姓名學（剖象圖、生剋對照、五格短解）在實務派綜合報告之後、八字姓名學之前直接展開；81靈數詳解（人格核心、地格基礎感情、外格人際、總格中晚年串聯，重複尾數放大，女性帶21、23、29、33、39事業強但感情重主導權，三才配置解說助力或內耗）併入最下方「81靈數格局與性格底色」折疊，細節也在下方逐字五行與字義卡片與紫微分項裡。</li>"
+    +"<li>結果先給簡單重點：拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在最下方81靈數論述裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。81靈數格局與性格底色兩條論述移到卡片最下方折疊、預設收合，報告不重複。簡單重點下方是實務派綜合報告，照兩段寫：生肖拆字與位置對應（只看名一21～40歲情緒感情、名二41歲後財庫事業與下肢婦科，不看姓氏，逐字字根對生肖判加分扣分，陽邊好陰邊破與葷素同字點反差；逐字拆字只在報告出現一份，名字與紫微對照不再重複）、實務綜合建議（先講最需要注意的一點，再給2～3句）。報告與81靈數解析嚴格用系統已算好的五格數值、尾數五行與三才配置解讀，不重算筆畫；熊崎式姓名學（剖象圖、生剋對照、五格短解）在實務派綜合報告之後、八字姓名學之前直接展開；81靈數詳解（人格核心、地格基礎感情、外格人際、總格中晚年串聯，重複尾數放大，女性帶21、23、29、33、39事業強但感情重主導權，三才配置解說助力或內耗）併入最下方「81靈數格局與性格底色」折疊，細節也在下方逐字五行與字義卡片和「名字與紫微對照」裡。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
     +"<li>三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說、不另外算分：天格是祖上、由姓氏決定，只列出數字；81靈數解析看天格、人格、地格尾數五行的生剋是助力還是內耗，判讀與算分照舊看人格、地格、外格、總格四格，五行由格數尾數定（1,2木 3,4火 5,6土 7,8金 9,0水，奇數陽、偶數陰）。五格與三才核心運算用 calculateFiveGrids：超過81減80循環查81靈數，外格單姓單名固定2、單姓雙名名二加1、複姓單名姓一加1、複姓雙名姓一加名二。</li>"
@@ -14058,6 +14058,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone117 -->
+<!-- standalone118 -->
 </body>
 </html>
