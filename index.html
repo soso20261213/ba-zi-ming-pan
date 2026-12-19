@@ -85,7 +85,7 @@ summary{cursor:pointer;color:#a63d17;font-weight:700;padding:7px 0}
 details p,details li{color:#5d4630}
 ol.num,ul.num{margin:.3em 0 .6em;padding-left:1.5em}
 ol.num li,ul.num li{margin:.34em 0}
-.basis{display:block;color:#9a8563;font-size:.86em;line-height:1.6;margin-top:3px}
+.basis{display:block;color:#767676;font-size:.86em;line-height:1.6;margin-top:3px}
 .basis-off{display:none}
 .show-basis .basis-off{display:block}
 .basis-toggle{margin-top:2px}
@@ -113,11 +113,11 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{background:#fdf0da;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.93em}
 .chip b{color:#a63d17}
-.term{background:none;border:0;border-bottom:1px solid var(--gold);color:#a63d17;font:inherit;padding:2px 1px;cursor:pointer;min-height:2rem}
-.term-xing{border-bottom:2px solid #a63d17;padding:0 1px;min-height:0;font-weight:inherit}
-/* 內文術語自動標記：金色底線，點了跳一句白話說明，關閉回原文 */
-.term-auto{background:none;border:0;border-bottom:1.5px solid var(--gold);color:inherit;font:inherit;padding:0 1px;cursor:pointer;min-height:0}
-.term-auto:focus-visible{outline:2px solid #a63d17;outline-offset:1px}
+.term{background:none;border:0;border-bottom:1.5px dashed #2f6f9f;color:inherit;font:inherit;padding:2px 1px;cursor:pointer;min-height:2rem}
+.term-xing{border-bottom:1.5px dashed #c23b22;padding:0 1px;min-height:0;font-weight:inherit}
+/* 內文術語自動標記：柔和藍色虛線底線（降噪，不用粗重咖啡實線），點了跳一句白話說明，關閉回原文 */
+.term-auto{background:none;border:0;border-bottom:1.5px dashed #2f6f9f;color:inherit;font:inherit;padding:0 1px;cursor:pointer;min-height:0}
+.term-auto:focus-visible,.term:focus-visible{outline:2px solid #2f6f9f;outline-offset:1px}
 .mp-badge .term-auto{border-bottom-color:rgba(255,255,255,.92)}
 .zwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
 .zwcell{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:6px;min-height:158px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;width:100%;overflow-wrap:anywhere}
@@ -160,7 +160,7 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .zwcenter{grid-column:2/4;grid-row:2/4;background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:3px}
 @media(max-width:560px){.zwgrid{gap:4px}.zwcell{min-height:0;padding:5px 4px}.zwcell .stars{font-size:.88em}.zwcell .pn{font-size:.86em}.zwcell .gz2{font-size:.7em}.zwcell .aux,.zwcell .sha{font-size:.73em}.zwcell .misc{font-size:.69em}.zwcell .rings{font-size:.65em}}
 .saved-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:7px 0;background:#fffdf7}
-.note{font-size:.9em;color:var(--mut)}
+.note{font-size:.9em;color:#555555}
 .pickwrap{display:flex;gap:4px;align-items:stretch}
 .pickbtn{background:#fdf0da;color:#a63d17;border:1.5px solid #d9a05b;border-radius:10px;padding:0 11px;font-size:.92em;font-weight:700;cursor:pointer;min-height:2.4rem;white-space:nowrap}
 .picker{display:none;border:1.5px solid #d9a05b;border-radius:14px;background:#fff8ec;padding:11px;margin:2px 0 11px}
@@ -410,7 +410,7 @@ tr.nm-main td{background:#fbe3c2}
 .mp-rank .pname{color:#1e6b34!important;font-weight:900}
 .mp-rank .pname *{color:inherit!important;font-weight:inherit}
 .mp-rank .note{color:#2b2118}
-.mp-rank .term,.mp-rank .term-auto{color:inherit;border-bottom-color:rgba(43,33,24,.45)}
+.mp-rank .term,.mp-rank .term-auto{color:inherit;border-bottom-color:rgba(47,111,159,.65)}
 .mp-rank .mp-badge,.mp-rank .mp-badge.shengwo,.mp-rank .mp-badge.tong,.mp-rank .mp-badge.wosheng,.mp-rank .mp-badge.woke,.mp-rank .mp-badge.kewo{background:#1e6b34;color:#fff;border:1px solid #1e6b34;padding:1px 12px;font-size:.92em;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.85)}
 .mp-rank-score{font-weight:900;color:#b83a26;white-space:nowrap}
@@ -531,11 +531,14 @@ details{border:1px solid #ead9bd;background:#fdfaf2;padding:2px 12px}
 summary{color:#8a7355;font-weight:600;font-size:.92em;padding:6px 0}
 details.mp-detail>summary,details.mp-fortune-src>summary{color:#8a7355;font-weight:600;font-size:.92em}
 /* 收合的內容分項（不是說明）：中層色條 */
-details.sec-details{border:1.5px solid #dfb877;background:#fff8ec}
-details.sec-details>summary{color:#8f3410;font-weight:900;font-size:1.08em;padding:9px 2px}
+details.sec-details{border:1.5px solid #2f6f9f;background:#ffffff}
+details.sec-details>summary{color:#ffffff;background:#2f6f9f;font-weight:900;font-size:1.08em;padding:8px 13px;margin:6px -6px 8px;border-radius:9px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+details.sec-details>summary .pname{color:#ffffff}
 /* L1 主標題：暖色塊大字 */
 .card h2{font-size:1.38rem;font-weight:900;color:#8f3410;background:#f6e3c2;border:1.5px solid #dfb877;border-radius:12px;padding:9px 14px;margin:.05em 0 .7em;line-height:1.35;border-bottom:1.5px solid #dfb877}
-.card h2 .note{color:#8a5a2b;font-size:.72em}
+.card h2 .note{color:#555555;font-size:.72em}
+.card h2.sec-blue .note{color:#e3f2fd}
+.card h2.sec-purple .note{color:#eadff7}
 /* L2 重點小標：淺色條粗體 */
 .card h3,.panel h3{font-size:1.16rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;padding:7px 12px;margin:1em 0 .5em;line-height:1.4}
 .mp-col>h3,.mp-person h3{margin-top:.1em}
@@ -558,7 +561,9 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .fold-body[hidden]{display:none}
 .fold-title,summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .ss-subhead{font-size:1.12rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;padding:7px 12px;margin:.9em 0 .5em;line-height:1.4}
-.card button.fold-h2{display:block;width:100%;text-align:left;font-family:inherit;font-size:1.38rem;font-weight:900;color:#8f3410;background:#f6e3c2;border:1.5px solid #dfb877;border-radius:12px;padding:9px 14px;margin:.05em 0 .7em;line-height:1.35;cursor:pointer;-webkit-appearance:none;appearance:none}
+/* 收合標題條：沉穩深藍底白字，跟下方白底結論框一眼分開；提示是右側淺藍白小膠囊，看得出可點開 */
+.card button.fold-h2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;width:100%;text-align:left;font-family:inherit;font-size:1.38rem;font-weight:900;color:#ffffff;background:#2f6f9f;border:1.5px solid #2f6f9f;border-radius:12px;padding:9px 14px;margin:.05em 0 .7em;line-height:1.35;cursor:pointer;overflow-wrap:anywhere;-webkit-appearance:none;appearance:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card button.fold-h2 .fold-hint{flex:none;font-size:.62em;font-weight:800;color:#e3f2fd;background:rgba(255,255,255,.16);border:1.5px solid rgba(227,242,253,.7);border-radius:999px;padding:2px 13px;white-space:nowrap;line-height:1.5}
 .fold-hint{font-size:.66em;font-weight:700;color:#8a5a2b;white-space:nowrap}
 @media(max-width:560px){.card button.fold-h2{font-size:1.26rem}}
 /* 姓名分析簡單重點：三條條列，一眼看懂，細節在下方表格與收合裡 */
@@ -619,8 +624,9 @@ details.lunshu{border:2.5px solid #b83a26;background:#fff8ec;border-radius:14px;
 details.lunshu>summary{list-style:none;cursor:pointer;background:#b83a26;color:#fff;border-radius:11px;padding:12px 16px;margin:6px -6px 8px;font-size:1.3rem;font-weight:900;line-height:1.35}
 details.lunshu>summary::-webkit-details-marker{display:none}
 details.lunshu>summary .lunshu-hint{font-size:.66em;font-weight:700;color:#ffe9d2;white-space:nowrap}
-.lunshu-conclusion{font-size:1.14em;font-weight:800;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:11px;padding:10px 14px;line-height:1.6;margin:10px 0}
-.lunshu-conclusion b{color:#b83a26}
+/* 一句話結論：純白底＋深炭黑字＋左側深藍強調邊，關鍵字亮磚紅，重點一眼跳出來 */
+.lunshu-conclusion{font-size:1.14em;font-weight:700;color:#222222;background:#ffffff;border:1.5px solid #d7e3ec;border-left:5px solid #2f6f9f;border-radius:11px;padding:10px 14px;line-height:1.65;margin:10px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lunshu-conclusion b{color:#c23b22;font-weight:900}
 details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 
 /* 雙人合盤結果卡片化（比照嫻嫻派：色塊、膠囊標籤、人名深綠）：只改呈現，計算與文案不動 */
@@ -642,7 +648,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-chip.good{background:#e3f0e0;border:1.5px solid #7fae7a;color:#245c2a}
 .hp-chip.bad{background:#fdeadd;border:1.5px solid #e0a06a;color:#9c3410}
 .hp-chip-none{color:var(--mut);font-weight:700}
-.hp-ov-note{font-size:.9em;color:var(--mut);line-height:1.65;margin:10px 0 0;border-top:1.5px dashed #e0c08a;padding-top:8px}
+.hp-ov-note{font-size:.9em;color:#555555;line-height:1.65;margin:10px 0 0;border-top:1.5px dashed #e0c08a;padding-top:8px}
 .hp-sec-h{font-size:1.22rem!important;margin:1.1em 0 .5em!important}
 .hp-sec-h.good{color:#245c2a}.hp-sec-h.bad{color:#a83a12}.hp-sec-h.act{color:#8f3410}
 .hp-item{border:1.5px solid #eccfa0;background:#fffdf7;border-radius:13px;padding:11px 14px;margin:9px 0;line-height:1.75}
@@ -655,7 +661,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-item-lead{font-size:1.06em;font-weight:900;color:#5d3410;margin:.1em 0 .3em;line-height:1.65}
 .hp-item p{margin:.35em 0}
 .hp-item .hp-concl{font-weight:900;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:10px;padding:7px 12px}
-.hp-basis{font-size:.86em;color:#9a8563;line-height:1.6;margin:.55em 0 0!important;border-top:1px dashed #e6cda6;padding-top:5px}
+.hp-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0!important;border-top:1px dashed #e6cda6;padding-top:5px}
 .hp-point{border-radius:14px;padding:12px 15px;margin:10px 0;line-height:1.75;background:#fffdf7}
 .hp-point.good{border:2.5px solid #7fae7a}
 .hp-point.bad{border:2.5px solid #e08a5a}
@@ -688,21 +694,18 @@ details.lunshu.sec-green>summary .lunshu-hint{color:#dcf0da}
 details.lunshu.sec-purple{border-color:#6c4a8c}
 details.lunshu.sec-purple>summary{background:#6c4a8c}
 details.lunshu.sec-purple>summary .lunshu-hint{color:#eadff7}
-.card button.fold-h2.sec-blue{background:#e2edf6;border-color:#8fb8d4;color:#1d4e6e}
-.card button.fold-h2.sec-blue .fold-hint{color:#2f6f9f}
-.card button.fold-h2.sec-green{background:#e4f1e2;border-color:#93c48d;color:#1e5c2a}
-.card button.fold-h2.sec-green .fold-hint{color:#2e7d32}
-.card h2.sec-blue{background:#e2edf6;border-color:#8fb8d4;color:#1d4e6e}
-.card h2.sec-purple{background:#efe7f7;border-color:#b79fd1;color:#4a2f66}
+.card button.fold-h2.sec-blue,.card button.fold-h2.sec-green{background:#2f6f9f;border-color:#2f6f9f;color:#ffffff}
+.card button.fold-h2.sec-blue .fold-hint,.card button.fold-h2.sec-green .fold-hint{color:#e3f2fd}
+.card h2.sec-blue{background:#2f6f9f;border-color:#2f6f9f;color:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card h2.sec-purple{background:#6c4a8c;border-color:#6c4a8c;color:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card h2.sec-blue .term,.card h2.sec-blue .term-auto,.card h2.sec-purple .term,.card h2.sec-purple .term-auto{color:#ffffff;border-bottom-color:rgba(255,255,255,.9)}
 .card h3.sec-blue{background:#e2edf6;border-color:#a9c9de;color:#1d4e6e}
 .ss-box.sec-blue{border-color:#2f6f9f}
 .ss-box.sec-blue .ss-title,.ss-box.sec-blue button.ss-title{background:#2f6f9f}
 .ss-box.sec-blue .ss-title .note,.ss-box.sec-blue .ss-title .ss-toggle-hint{color:#d8eaf6}
 .ss-subhead.sec-blue{background:#e2edf6;border-color:#a9c9de;color:#1d4e6e}
-details.sec-details.sec-blue{border-color:#8fb8d4;background:#f4f9fc}
-details.sec-details.sec-blue>summary{color:#1d4e6e}
-details.sec-details.sec-green{border-color:#93c48d;background:#f4f9f1}
-details.sec-details.sec-green>summary{color:#1e5c2a}
+details.sec-details.sec-blue,details.sec-details.sec-green{border-color:#2f6f9f;background:#ffffff}
+details.sec-details.sec-blue>summary,details.sec-details.sec-green>summary{background:#2f6f9f;color:#ffffff}
 details.nm-report.sec-green{border-color:#2e7d32}
 details.nm-report.sec-green>summary{color:#1e5c2a}
 /* ===== 八字排盤卡片化（比照雙人合盤）：十神小卡、命盤論述主題卡、白話解讀兩欄卡 ===== */
@@ -727,7 +730,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-line-lab.lab-what{color:#1d4e6e}.bz-line-lab.lab-where{color:#8a5a2b}.bz-line-lab.lab-impact{color:#245c2a}
 .bz-sub{display:inline-block;font-weight:900;border-radius:999px;padding:0 12px;margin:.55em 0 .1em;font-size:.92em;line-height:1.6;background:#eef5fa;border:1.5px solid #a9c9de;color:#1d4e6e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bz-sub.green{background:#eef6e6;border-color:#b9d6ae;color:#245c2a}
-.bz-basis{font-size:.86em;color:#9a8563;line-height:1.6;margin:.55em 0 0;border-top:1px dashed #e6cda6;padding-top:5px}
+.bz-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0;border-top:1px dashed #e6cda6;padding-top:5px}
 .bz-read-card{display:flex;flex-direction:column}
 .bz-read-h{font-size:1.14em;font-weight:900;color:#1e5c2a;margin:0 0 .3em}
 .bz-read-card ul{margin:.2em 0 10px;padding-left:1.25em}
@@ -3821,7 +3824,7 @@ document.addEventListener("click",function(e){
     +(tailBody||'<p class="modal-text" data-no-term="1">'+esc(text)+'</p>')
     +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',t,title);
 });
-/* 全站術語自動標記：內文裡的術語每一處都加金色底線，點了跳一句白話說明。
+/* 全站術語自動標記：內文裡的術語每一處都加藍色虛線底線，點了跳一句白話說明。
    按鈕、連結、收合標題、表單欄位、人名不標（那些本身可點或不是術語）；
    太陽／天空／格局／人格等日常詞加守門，只在命理脈絡才標。 */
 var TERM_AUTO_SKIP={"天才":1,"天使":1};
@@ -4924,7 +4927,7 @@ function renderBazi(c,inp,keepXi){
   /* 命盤論述：先結論，論述收合 */
   html+='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-blue" aria-expanded="false" data-hint-closed="點開看完整版 ▾" data-hint-open="點一下收合 ▴">命盤論述 <span class="fold-hint">點開看完整版 ▾</span></button>';
   html+='<p class="lunshu-conclusion bz-conclusion-dup">'+baziConclusion(c)+"</p>";
-  html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。<span class="op-hint">有金色底線的術語，每一處都能點開看一句白話。</span></p>';
+  html+='<p class="note">論述逐條講：你是什麼樣的人、身強身弱是什麼意思、五行旺缺的影響、格局白話、喜用忌神怎麼用在生活、十神重點、大運流年重點。<span class="op-hint">有藍色虛線底線的術語，每一處都能點開看一句白話。</span></p>';
   html+='<div class="fold-body" hidden><div class="bz-lunshu-cards">'+lunshuCardsHTML(buildLunshu(c))+"</div>"
     +'<button class="btn2" type="button" data-fold-close="1">收合命盤論述</button></div>';
   html+='<p class="note">論述是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
@@ -11703,7 +11706,7 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"&&$("site-info-btn")){
   $("site-info-btn").addEventListener("click",function(){
     openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
-      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。任一分頁分析成功，姓名生辰就自動存進「已算紀錄」（右上角「📋 紀錄」），八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤，不用重填，也不用按存檔；神豬鑑定整組分析自動存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。輸入會自動保留在這台裝置，關掉重開還在。分析算好後，按右上角「🖨️ 匯出 / 存 PDF」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有藍色虛線底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。任一分頁分析成功，姓名生辰就自動存進「已算紀錄」（右上角「📋 紀錄」），八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤，不用重填，也不用按存檔；神豬鑑定整組分析自動存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。輸入會自動保留在這台裝置，關掉重開還在。分析算好後，按右上角「🖨️ 匯出 / 存 PDF」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
       +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
   });
 }
@@ -11808,7 +11811,7 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone94</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone95</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
