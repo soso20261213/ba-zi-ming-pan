@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
 <title>嫻嫻算算</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -19,11 +20,39 @@ button,select,summary,input:not([type=checkbox],[type=radio]){min-height:2.4rem}
 @media(min-width:900px){body{font-size:20px}.wrap{padding:22px 40px 64px}
 form .row{gap:14px}form .field{flex:1 1 190px}form .field input[type=number],form .field input[type=text]{width:100%}
 .pickwrap input{flex:1;min-width:0}.seg button{padding:10px 26px}.btn{padding:12px 34px}
-.card{padding:24px 26px}.tabs button{padding:12px 6px}}
+.card{padding:24px 26px}.tabs button{padding:6px 6px}}
 h1{font-size:1.7rem;margin:.3em 0 .05em;color:#a63d17;letter-spacing:.06em}
 .sub{color:var(--mut);margin:0 0 12px;font-size:.95em}
-.tabs{display:flex;flex-wrap:wrap;gap:7px;position:sticky;top:0;z-index:20;background:rgba(250,241,224,.96);padding:9px 0;border-bottom:2px solid var(--line)}
-.tabs button{flex:1 1 auto;white-space:nowrap;background:#fffaf0;color:#7a4a21;border:1.5px solid var(--line);border-radius:999px;padding:8px 6px;font-size:1em;cursor:pointer;font-weight:700}
+/* 公版表頭精簡（電腦＋手機同步）：標題左、說明／命主／匯出三顆小按鈕右，同一行 */
+.site-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.site-head h1{margin:0;font-size:1.55rem;line-height:1.25}
+.site-head .sub{margin:1px 0 0;font-size:.88em}
+.head-tools{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.head-btn{display:inline-flex;align-items:center;gap:5px;height:32px;min-height:32px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;background:#fffaf0;color:#7a4a21;border:1.5px solid var(--line)}
+.head-btn:active{transform:translateY(1px)}
+.head-btn.tab-saved{border:2px solid #b83a26;background:#fff3df;color:#8f3410}
+.head-btn.tab-saved.on{background:#b83a26;border-color:#b83a26;color:#fff}
+.head-btn.tab-saved .tab-count{font-size:11.5px;padding:1px 8px;line-height:1.5}
+.head-btn.tab-saved.on .tab-count{background:#fff;color:#b83a26}
+.head-btn.head-export{background:#1e5c3f;border-color:#1e5c3f;color:#fff;box-shadow:0 2px 6px rgba(30,92,63,.35)}
+.hb-short{display:none}
+#export-bar-msg{display:block;text-align:right;font-size:.9em;margin-top:3px}
+#export-bar-msg:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;position:sticky;top:0;z-index:20;background:rgba(250,241,224,.96);padding:6px 0;margin-top:7px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1 1 auto;white-space:nowrap;background:#fffaf0;color:#7a4a21;border:1.5px solid var(--line);border-radius:999px;padding:5px 6px;min-height:34px;font-size:1em;cursor:pointer;font-weight:700}
+/* 手機版表頭再壓縮：分頁不固定置頂、單行左右滑動；右上小按鈕改極簡標籤 */
+@media(max-width:768px){
+.site-head{gap:6px 8px}
+.site-head h1{font-size:1.28rem}
+.site-head .sub{display:none}
+.head-tools{gap:5px}
+.head-btn{height:30px;min-height:30px;padding:0 9px;font-size:12.5px}
+.hb-long{display:none}
+.hb-short{display:inline}
+.tabs{position:static;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;padding:5px 15px;min-height:32px;font-size:15px}
+}
 .tabs button.on{background:var(--gold);color:#fff7ea;border-color:var(--gold);box-shadow:0 2px 6px rgba(194,81,31,.35)}
 .panel{display:none;padding-top:14px}
 .panel.on{display:block}
@@ -142,18 +171,16 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .pk-grid button.sel{background:var(--gold);color:#fff7ea;font-weight:800}
 .pk-grid button:active{background:var(--gold);color:#fff7ea}
 .flexbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-/* 命主資料：各分頁輸入區最上方一列「選命主／★ 存為命主」，不收合、存鈕大顆深綠一眼看到 */
+/* 已算紀錄：各分頁輸入區最上方一列「快速帶入」下拉，分析成功自動存檔、不用手動存 */
 .people-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#e6f2da;border:2px solid #7fae7a;border-radius:14px;padding:10px 12px;margin:0 0 12px}
 .people-lab{font-weight:900;color:#245c2a;white-space:nowrap;font-size:1.05em}
 .people-bar .people-sel{flex:1 1 120px;min-width:0;min-height:2.9rem;font-weight:700;border-color:#7fae7a}
-.people-save{background:#245c2a;color:#fff;border:2px solid #245c2a;border-radius:999px;padding:10px 22px;min-height:2.9rem;font-size:1.08em;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(36,92,42,.35)}
-.people-save:active{transform:translateY(1px)}
 .people-msg{flex:1 1 100%;font-weight:800;color:#245c2a}
 .people-msg:empty{display:none}
 .people-msg:not(:empty){background:#fffdf7;border:1.5px solid #7fae7a;border-radius:10px;padding:8px 12px}
 .people-msg.bad{color:#8a3b12;border-color:#d9a05b;background:#fbe3c2}
 #people-add{background:#245c2a;color:#fff;border:2px solid #245c2a;padding:10px 22px;min-height:2.9rem;font-size:1.08em;font-weight:900;box-shadow:0 2px 6px rgba(36,92,42,.35)}
-@media(max-width:560px){.people-bar{gap:6px;padding:9px}.people-lab{font-size:.98em}.people-save{padding:10px 14px;font-size:1.02em}.people-bar .people-sel{flex-basis:80px}}
+@media(max-width:560px){.people-bar{gap:6px;padding:9px}.people-lab{font-size:.98em}.people-bar .people-sel{flex-basis:80px}}
 .nm-summary-bar+.people-bar{margin-top:8px}
 .people-item{align-items:flex-start}
 .people-go{align-items:center}
@@ -560,21 +587,23 @@ details.nm-report .nm-warn{color:#b83a26;font-weight:900}
 .xi-sum{font-size:1.12em}
 .xi-sum>b:first-child{color:#8f3410;font-size:1.08em}
 /* 功能入口按鈕：存檔、看運勢、載入 */
-.mp-save-btn{background:#35703a;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:1.05em;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(53,112,58,.35)}
+.mp-auto-status{font-weight:800;color:#245c2a;align-self:center}
 .mp-fortune-btn{background:#eef5e4;color:#2c662e;border:2px solid #7fae6d;font-weight:900;padding:9px 20px}
 button[data-mp-load],button[data-load]{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:900}
 button[data-mp-del],button[data-del]{color:var(--red);border-color:#e0a08a}
 /* 已存紀錄入口：全站最明顯的大卡片按鈕 */
-#mp-saved-box{margin-top:18px;border:2.5px solid #b83a26;background:#fff3df;border-radius:16px;padding:6px 14px 12px;box-shadow:0 2px 8px rgba(184,58,38,.20)}
-#mp-saved-box>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;list-style:none;cursor:pointer;background:#b83a26;color:#fff;border-radius:12px;padding:13px 16px;margin:6px -6px 9px;font-size:1.42rem;font-weight:900;line-height:1.3}
-#mp-saved-box>summary::-webkit-details-marker{display:none}
+#mp-saved-box{margin-top:18px}
+#mp-saved-box-top{margin:10px 0 14px}
+#mp-saved-box,#mp-saved-box-top{border:2.5px solid #b83a26;background:#fff3df;border-radius:16px;padding:6px 14px 12px;box-shadow:0 2px 8px rgba(184,58,38,.20)}
+#mp-saved-box>summary,#mp-saved-box-top>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;list-style:none;cursor:pointer;background:#b83a26;color:#fff;border-radius:12px;padding:13px 16px;margin:6px -6px 9px;font-size:1.42rem;font-weight:900;line-height:1.3}
+#mp-saved-box>summary::-webkit-details-marker,#mp-saved-box-top>summary::-webkit-details-marker{display:none}
 .saved-count{background:#fff;color:#b83a26;border-radius:999px;padding:1px 15px;font-size:.68em;font-weight:900;white-space:nowrap;line-height:1.7}
 .saved-hint{margin-left:auto;font-size:.6em;font-weight:700;color:#ffe9d2;white-space:nowrap}
 .mp-saved-item{border:2px solid #dfb877;background:#fff8ec;border-radius:12px;padding:4px 13px}
 .mp-saved-item>summary{color:#2b2118;font-weight:800;font-size:1.02em;padding:9px 0}
 .mp-saved-item>summary .pname{color:#1e6b34}
 .mp-saved-item .note{color:#2b2118}
-/* 命主資料：分頁與標題同等醒目 */
+/* 已算紀錄：標題醒目 */
 .tabs button.tab-saved{border:2.5px solid #b83a26;background:#fff3df;color:#8f3410}
 .tabs button.tab-saved.on{background:#b83a26;border-color:#b83a26;color:#fff}
 .tab-count{background:#b83a26;color:#fff;font-size:.78em;padding:0 10px}
@@ -591,11 +620,67 @@ details.lunshu>summary .lunshu-hint{font-size:.66em;font-weight:700;color:#ffe9d
 .lunshu-conclusion{font-size:1.14em;font-weight:800;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:11px;padding:10px 14px;line-height:1.6;margin:10px 0}
 .lunshu-conclusion b{color:#b83a26}
 details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
+
+/* 雙人合盤結果卡片化（比照嫻嫻派：色塊、膠囊標籤、人名深綠）：只改呈現，計算與文案不動 */
+.hp-overview{border:2.5px solid #d9a441;background:linear-gradient(180deg,#fff3df,#fdf0da);border-radius:16px;padding:14px 16px;margin:10px 0 14px}
+.hp-ov-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.hp-score{flex:0 0 auto;text-align:center;background:#fffdf7;border:2px solid #d9a441;border-radius:14px;padding:8px 18px 10px;min-width:8.2em}
+.hp-score-lab{font-weight:900;color:#8f3410;font-size:.95em}
+.hp-score-num{font-size:2.5em;font-weight:900;color:#b83a26;line-height:1.12}
+.hp-score-num small{font-size:.38em;color:#8a5a2b;font-weight:800}
+.hp-score-band{font-size:.85em;font-weight:700;color:var(--mut)}
+.hp-ov-main{flex:1 1 260px;min-width:0}
+.hp-mode-type{display:inline-block;background:#b83a26;color:#fff;font-weight:900;border-radius:999px;padding:2px 16px;font-size:1.12em;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hp-mode-text{font-size:1.1em;font-weight:800;color:#8f3410;line-height:1.65;margin:.4em 0 .2em}
+.hp-ov-main .bar-row{margin:8px 0 2px}
+.hp-chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
+.hp-chip-lab{font-weight:900;white-space:nowrap;margin-right:2px}
+.hp-chip-lab.good{color:#245c2a}.hp-chip-lab.bad{color:#a83a12}
+.hp-chip{display:inline-block;border-radius:999px;padding:3px 14px;font-weight:800;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hp-chip.good{background:#e3f0e0;border:1.5px solid #7fae7a;color:#245c2a}
+.hp-chip.bad{background:#fdeadd;border:1.5px solid #e0a06a;color:#9c3410}
+.hp-chip-none{color:var(--mut);font-weight:700}
+.hp-ov-note{font-size:.9em;color:var(--mut);line-height:1.65;margin:10px 0 0;border-top:1.5px dashed #e0c08a;padding-top:8px}
+.hp-sec-h{font-size:1.22rem!important;margin:1.1em 0 .5em!important}
+.hp-sec-h.good{color:#245c2a}.hp-sec-h.bad{color:#a83a12}.hp-sec-h.act{color:#8f3410}
+.hp-item{border:1.5px solid #eccfa0;background:#fffdf7;border-radius:13px;padding:11px 14px;margin:9px 0;line-height:1.75}
+.hp-item.alt{background:#fdf3df}
+.hp-badge{display:inline-block;color:#fff;font-weight:900;border-radius:999px;padding:1px 14px;font-size:.94em;line-height:1.55;margin-bottom:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hp-badge.b-day{background:#b83a26}.hp-badge.b-xi{background:#35703a}.hp-badge.b-ji{background:#c2511f}
+.hp-badge.b-branch{background:#a66a1f}.hp-badge.b-ss{background:#7a4a8c}.hp-badge.b-palace{background:#b04a6a}
+.hp-badge.b-dayun{background:#2f6f9f}.hp-badge.b-other{background:#8a5a2b}
+.hp-badge .term-auto,.hp-tag.fix .term-auto,.hp-mode-type .term-auto{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+.hp-item-lead{font-size:1.06em;font-weight:900;color:#5d3410;margin:.1em 0 .3em;line-height:1.65}
+.hp-item p{margin:.35em 0}
+.hp-item .hp-concl{font-weight:900;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:10px;padding:7px 12px}
+.hp-basis{font-size:.86em;color:#9a8563;line-height:1.6;margin:.55em 0 0!important;border-top:1px dashed #e6cda6;padding-top:5px}
+.hp-point{border-radius:14px;padding:12px 15px;margin:10px 0;line-height:1.75;background:#fffdf7}
+.hp-point.good{border:2.5px solid #7fae7a}
+.hp-point.bad{border:2.5px solid #e08a5a}
+.hp-point-title{font-size:1.14em;font-weight:900;line-height:1.5;margin:0 0 .35em}
+.hp-point.good .hp-point-title{color:#245c2a}
+.hp-point.bad .hp-point-title{color:#9c3410}
+.hp-scene{margin:.3em 0}
+.hp-tag{display:inline-block;font-weight:900;border-radius:999px;padding:0 11px;margin-right:7px;font-size:.92em;line-height:1.6;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hp-tag.scene{background:#fdf0da;border:1.5px solid #dfb877;color:#8a5a2b}
+.hp-fix{border-radius:11px;padding:8px 12px;margin:.55em 0 0}
+.hp-point.good .hp-fix{background:#eef6e6;border:1.5px solid #b9d6ae}
+.hp-point.bad .hp-fix{background:#fdf3d8;border:1.5px solid #ecd29a}
+.hp-tag.fix{background:#35703a;color:#fff;border:1.5px solid #35703a}
+.hp-point.bad .hp-tag.fix{background:#c2511f;border-color:#c2511f}
+.hp-empty{border:1.5px dashed var(--line);border-radius:13px;background:var(--cream);padding:10px 14px;color:var(--mut);font-weight:700;margin:9px 0}
+.hp-steps{border:2.5px solid #7fae7a;background:linear-gradient(180deg,#f4f8ec,#eef6e6);border-radius:16px;padding:6px 15px 12px;margin:10px 0}
+.hp-step{display:flex;gap:12px;align-items:flex-start;background:#fffdf7;border:1.5px solid #c9dfbc;border-radius:13px;padding:11px 14px;margin:10px 0;line-height:1.75}
+.hp-step-lab{flex:0 0 auto;background:#245c2a;color:#fff;font-weight:900;border-radius:999px;padding:2px 13px;font-size:.92em;line-height:1.55;margin-top:2px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hp-step p{margin:0;min-width:0}
+.hp-step b.lead{color:#245c2a}
+@media(max-width:560px){.hp-score{min-width:7em;padding:7px 12px 8px}.hp-score-num{font-size:2.1em}.hp-step{gap:9px;padding:10px 12px}.hp-item,.hp-point{padding:10px 12px}}
+@media print{.hp-item,.hp-point,.hp-step,.hp-overview{break-inside:avoid}}
 .dayun-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .dayun-chip{border:1.5px solid #dfb877;background:#fffdf7;border-radius:11px;padding:6px 11px;font-size:.95em;line-height:1.5}
 .dayun-chip.cur{border:2.5px solid #b83a26;background:#fff3df;font-weight:900;color:#8f3410}
 .cur-badge{background:#b83a26;color:#fff;border-radius:999px;padding:1px 11px;font-size:.85em;font-weight:900;white-space:nowrap}
-@media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary{font-size:1.3rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
+@media(max-width:560px){.card h2{font-size:1.26rem}#mp-saved-box>summary,#mp-saved-box-top>summary{font-size:1.3rem}.ss-box .ss-title{font-size:1.32rem}.key-h,.mp-rank-box h3{font-size:1.16rem}details.lunshu>summary{font-size:1.16rem}}
 /* 嫻嫻派兩步：「名字本身」（綠）、「與命主關係」（紅）；標題就寫這幾個字，不寫長 */
 .mp-name-self{border:2px solid #7fae6d;background:#f4f8ec;border-radius:12px;padding:10px 14px;margin:10px 0}
 .mp-name-self>h4{background:#35703a;color:#fff;border:1.5px solid #35703a;font-size:1.22rem;margin:.1em 0 .55em}
@@ -688,7 +773,7 @@ details.note-fold>p.note{margin:4px 2px}
 .export-actions .btn[disabled]{opacity:.55}
 .export-actions[hidden]{display:none}
 #export-doc{max-width:900px;margin:0 auto;padding:8px 14px 48px}
-/* 匯出預覽／下載的 HTML 不顯示網頁存檔提示（如「✓ 已更新命主資料…」） */
+/* 匯出預覽／下載的 HTML 不顯示網頁存檔提示（如「✓ 已自動存入…」） */
 #export-doc .copy-msg{display:none!important}
 .export-head{text-align:center;padding:10px 0 4px}
 .export-head .t{font-size:1.6rem;font-weight:900;letter-spacing:.06em}
@@ -724,7 +809,7 @@ details.note-fold>p.note{margin:4px 2px}
 @media print{
 /* 原生列印存 PDF：瀏覽器自己排版、自己嵌字型，姷、荺等罕見字跟網頁畫面用同一套字型，不會缺字 */
 *{ -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.tabs,.flexbtns,form,.zw-modal-back,.export-toolbar,.export-bar,.nm-combo-filter{display:none!important}
+.tabs,.flexbtns,form,.zw-modal-back,.export-toolbar,.export-bar,.nm-combo-filter,.head-tools,#export-bar-msg{display:none!important}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.55;padding:0;
 font-family:"Noto Sans TC","Noto Sans SC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans CJK SC",system-ui,sans-serif}
 /* 匯出預覽開著（或按了列印／存成 PDF）時，只印預覽裡勾選的段落，不印原頁面 */
@@ -755,26 +840,28 @@ body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數�
 body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="wrap">
+<header class="site-head">
+<div class="site-title">
 <h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<details><summary>本站說明（點開）</summary><p class="note">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。姓名生辰存成「命主資料」後，八字／合盤／紫微／姓名分析都能選命主直接帶入排盤，不用重填；神豬鑑定只填姓名生肖，存檔留它的「已存紀錄」。輸入會自動保留在這台裝置，關掉重開還在，不用按存檔；存檔是正式紀錄。分析算好後，按分頁下方「匯出全部分析」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+</div>
+<div class="head-tools">
+<button class="head-btn" type="button" id="site-info-btn" aria-label="本站說明"><span class="hb-long">ⓘ 說明</span><span class="hb-short" aria-hidden="true">ⓘ</span></button>
+<button class="head-btn tab-saved" type="button" id="saved-tab-btn" data-tab="saved" aria-label="已算紀錄">📋 紀錄 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
+<button class="head-btn head-export" type="button" id="export-all-btn" aria-label="匯出全部分析，預覽後列印／存 PDF"><span class="hb-long">🖨️ 匯出 / 存 PDF</span><span class="hb-short" aria-hidden="true">🖨️ PDF</span></button>
+</div>
+</header>
+<span class="export-msg" id="export-bar-msg" role="status"></span>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">神豬鑑定</button>
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
 <button data-tab="name">姓名分析</button>
-<button data-tab="saved" class="tab-saved">★ 命主資料 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
 </nav>
-<div class="export-bar">
-<button class="btn" type="button" id="export-all-btn">匯出全部分析（預覽後列印／存 PDF）</button>
-<span class="export-hint">精簡版面：總覽一頁、每位成員約一頁，長篇說明不印；先預覽，確認後按列印，在系統畫面選「另存為 PDF」。</span>
-<span class="export-msg" id="export-bar-msg" role="status"></span>
-</div>
 
 <section class="panel" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
@@ -841,7 +928,11 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析後可存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">分析成功自動存進這裡，不用再按存檔；同一命主同一方向只留一筆，加人再分析會自動更新同一筆。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<div id="mp-saved-list-top"></div>
+<button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析成功自動存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -853,8 +944,8 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <li><b>八個方向可選（預設朋友），重點格與講法不同：</b>「家庭」我與家庭成員，每位再選身分——自己父母（人格為主，看父母性格、管教與講話份量，總格為輔看長遠相處與晚年福氣，講敬重與照顧）、公婆（夫家父母，外格為主看婆媳緣與夫家親友助力、人格為輔看性格份量，講婆媳相處與界線，外格凶數會明顯提醒）、岳父母（妻家父母，人格為主看靠山份量、外格為輔看妻家親友助力，講敬重與娘家支援）、子女（地格子女宮、親子互動，人格為輔，講陪伴管教與放手）、哥哥姐姐／弟弟妹妹（分長幼，外格手足緣、人格為輔，逐層對照外格、人格、總格、地格：我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞；講手足相處與照顧父母分工，生肖照實講）、夫妻（我與另一半，地格子女宮、配偶子女家庭基礎與外格夫妻宮為主，再看人格對外格的婚姻相處與人格對地格的子女家庭互動，任一方外格是凶數會明顯提醒婚後人緣親友助力弱、婚姻要特別留意，地格不好或雙方地格相剋提醒家庭子女基礎，影響照婚姻家庭子女寫：相處、婆媳親友、婚後分工），每位可各自選、講法跟著身分走，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；「親戚」自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬，外格為主看親友緣、地格為輔看親戚往來基礎，照實講不修飾，講往來人情與界線）；「朋友」「同學」我與朋友／同學，外格人格為主，講相處；「男女朋友」男方、女方，地格外格為主，講感情（相處基礎、外格兇提醒較圓融）；「同事」我與同事，外格（職場人緣、配合）人格為主，講工作配合與界線；「合夥人」我與合夥人，總格（整體後運、長遠合夥與分錢）人格（性格、決策誰說了算）為主，講分工、錢與決定權，平等沒有誰管誰的道理，哪邊剋都是強勢壓人；「雇傭關係」放最後，以命主（我）是管人／帶人的一方看想問的名字（員工問老闆請對調），總格人格為主，影響講工作分配。總評兩步一起看：先看名字本身（尾數格局＋生肖姓名學字根）、再看跟命主合（五格生剋＋生肖關係（六合、三合半合、沖害刑破自刑、同生肖）），存檔紀錄含方向。</li>
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；家庭裡夫妻與男女朋友地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
 <li><b>結果分兩步、先講人話，細節預設收合、版面乾淨。</b>每位想問的名字先顯示「名字本身」（尾數格局加生肖姓名學字根），主旨直接給百分比加判定一句話，嫻嫻派主要是看與命主的合比，第一步詳細資料（四格各一句主旨、三格同五行優缺點主旨（有才列）、字根主旨、拆字生肖姓名學逐字判讀、五格卡、81數理、尾數核算、尾數深度解析）預設收合、需要再點開，外格格局為凶仍直接特別註明會影響婚姻；再顯示「與命主關係」（五格生剋加生肖關係）的判定一句話與四塊卡片（總評、生肖關係、互補與雷點、實務建議），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點開看、收合回原文。總覽排序放在結果上方，照契合度總分由高到低排，一眼可見，分數跟每位「與命主關係」頂部是同一個。</li>
-<li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。每位可再加第二身分（選填，例：主身分夫妻、第二身分同事）：結果分開兩段判定，家裡照夫妻規則、工作照同事規則，各有自己的契合度總分與權重，不合成一個總分、不改單身分計算；總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號，存檔與匯出兩段都保留。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪，還沒存檔的會先提醒）。</li>
-<li><b>最多 20 人、可以存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。分析後按「存檔這次分析」，會存到這台裝置（不上傳）；同一命主同一方向只留一筆，加人再存會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面下方「已存紀錄」點開可看摘要、載入重新分析或刪除。清除瀏覽器資料會一併刪掉。</li>
+<li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。每位可再加第二身分（選填，例：主身分夫妻、第二身分同事）：結果分開兩段判定，家裡照夫妻規則、工作照同事規則，各有自己的契合度總分與權重，不合成一個總分、不改單身分計算；總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號，存檔與匯出兩段都保留。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪）。</li>
+<li><b>最多 20 人、分析成功自動存檔。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。按「開始分析」算出結果就自動存到這台裝置（不上傳），不用再按存檔；同一命主同一方向只留一筆，加人再分析會更新同一筆、不會變多筆，舊的重複會自動合併留最新，不同方向才分開存。頁面上方或下方「★ 已存紀錄」點開可看摘要、載入重新分析或刪除（上下是同一份紀錄）。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
 <button class="btn2" type="button" data-close="details">收合</button></details>
@@ -892,16 +983,16 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="out-mp"></div>
 <div id="mp-quick-add"></div>
-<details id="mp-saved-box"><summary><span>★ 已存紀錄</span><span class="saved-count" id="mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">問過的分析存在這台裝置的瀏覽器裡，不上傳。同一命主同一方向只留一筆，加人再存會更新同一筆，舊的重複會自動合併留最新。點一筆看摘要，可載入重新分析或刪除；清除瀏覽器資料會一併刪掉。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details id="mp-saved-box"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">分析成功自動存進這裡，不用再按存檔；同一命主同一方向只留一筆，加人再分析會自動更新同一筆，舊的重複會自動合併留最新。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。上面也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-saved-list"></div>
 <button class="btn2" type="button" data-close="details">收合</button></details>
 </div>
 </section>
 
 <section class="panel" id="panel-saved">
-<div class="card saved-card"><h2 class="saved-h2"><span>★ 命主資料</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：一筆含姓名、性別、生辰（國曆／農曆含閏月）、生肖（有生辰自動帶，沒生辰可手選）。八字／合盤／紫微／姓名分析輸入區都能選命主直接帶入排盤，填好的也能存為命主；神豬鑑定不放選命主列，要把命主帶過去按下方「神豬鑑定命主」，它的分析按「存檔這次分析」留在神豬鑑定「已存紀錄」，不進這裡；同姓名同生辰自動更新同一筆、不重複。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定下方「已存紀錄」是分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<div class="card saved-card"><h2 class="saved-h2"><span>已算紀錄</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：神豬鑑定、八字排盤、雙人合盤、紫微斗數、姓名分析只要分析成功，這組姓名／生辰就自動存進這裡，不用再按存檔；同姓名、或同出生年月日時，自動更新同一筆、不重複，姓名沒填就用出生年月日＋性別當顯示名稱。輸入區上方「快速帶入」可選一筆直接帶入排盤，下方每筆也能編輯、刪除、或一鍵帶入各分頁。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定的「已存紀錄」是整組分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -925,6 +1016,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 <div id="export-back" hidden role="dialog" aria-modal="true" aria-label="匯出預覽">
 <div class="export-toolbar"><div class="export-toolbar-in">
 <h2>匯出預覽</h2>
+<div class="export-hint">精簡版面：總覽一頁、每位成員約一頁，長篇說明不印；先預覽，確認後按列印，在系統畫面選「另存為 PDF」。</div>
 <div class="export-hint" id="export-found"></div>
 <div class="export-checks" id="export-checks"></div>
 <div class="export-actions">
@@ -4004,7 +4096,7 @@ function wireShare(){
   shareNotes();
 }
 /* ============ 自動草稿：生辰與各盤輸入自動存在這台裝置，不用按存檔 ============
-   存檔（命主資料／已存紀錄）是正式紀錄；草稿只是把目前輸入留著，關掉重開還在。 */
+   存檔（已算紀錄／已存紀錄）是正式紀錄；草稿只是把目前輸入留著，關掉重開還在。 */
 var DRAFT_KEY="xianxian-suan-suan-draft-v1";
 var draftReady=false;
 function draftSave(){
@@ -4105,9 +4197,9 @@ function draftRestore(){
   }
   shareNotes();
 }
-/* ============ 命主資料：全 App 通用（一筆姓名＋性別＋生辰＋生肖） ============
-   八字／合盤／紫微／姓名分析輸入區都有一列「選命主／存為命主」：選了直接帶入並排盤，
-   填好也能存為命主；同姓名同生辰更新同一筆、不重複。
+/* ============ 已算紀錄：全 App 通用（一筆姓名＋性別＋生辰＋生肖） ============
+   五個分頁分析成功即自動存檔（不用手動存）；八字／合盤／紫微／姓名分析輸入區
+   上方「快速帶入」選一筆直接帶入排盤；同姓名／同出生年月日時更新同一筆、不重複。
    舊「已存命盤」(bazi-saved-charts-v1) 首次開啟自動遷移進來，舊資料保留不刪當備份。
    只存這台裝置 localStorage，不上傳。嫻嫻派「已存紀錄」是分析紀錄，維持原樣。 */
 var PEOPLE_KEY="xianxian-people-v1";
@@ -4173,7 +4265,11 @@ function mergePersonInto(list,incoming){
   if(idx<0&&incoming.name){
     for(i=0;i<list.length;i++){
       q=list[i];
-      if(q.name===incoming.name&&(!personHasBirth(q)||!personHasBirth(incoming))){idx=i;break;}
+      /* 同姓名：一邊沒生辰（補齊）、或同曆別同年月日（時辰修正）都更新同一筆；
+         同姓名但出生年月日不同，視為同名不同人，分開存 */
+      if(q.name===incoming.name&&(!personHasBirth(q)||!personHasBirth(incoming)
+        ||((q.cal||"solar")===(incoming.cal||"solar")&&q.y===incoming.y
+          &&q.m===incoming.m&&q.d===incoming.d))){idx=i;break;}
     }
   }
   if(idx<0){list.unshift(incoming);return {person:incoming,updated:false};}
@@ -4189,7 +4285,7 @@ function mergePersonInto(list,incoming){
   list.splice(idx,1);list.unshift(cur);
   return {person:cur,updated:true};
 }
-/* 首次開啟：舊已存命盤自動遷移成命主資料（同姓名同生辰合併留最新），舊資料保留不刪 */
+/* 首次開啟：舊已存命盤自動遷移成已算紀錄（同姓名同生辰合併留最新），舊資料保留不刪 */
 function migratePeople(){
   var list=loadPeople();
   if(list)return list;
@@ -4214,34 +4310,66 @@ function savePerson(raw){
   refreshPeopleUI();renderPeople();
   return r;
 }
+/* 分析／排盤成功即自動存檔：各分頁算出結果後把這組資料丟進來，
+   同姓名／同出生年月日時由 mergePersonInto 更新同一筆、不重複新增。
+   沒姓名也沒生辰的不存（沒東西可帶入）。 */
+var autoSaveFailed=false;
+function autoSavePeople(raws){
+  var out=[];
+  (raws||[]).forEach(function(raw){
+    if(!raw)return;
+    var p=normalizePerson(raw);
+    if(!p.name&&!personHasBirth(p))return;
+    var filled=[p.y,p.m,p.d].filter(function(v){return v!=null;}).length;
+    if(filled>0&&filled<3)return;
+    var r=savePerson(raw);
+    if(r)out.push(r);
+  });
+  autoSaveFailed=out.length<(raws||[]).filter(function(r){return !!r;}).length;
+  return out;
+}
+function autoSaveNoteText(){
+  return autoSaveFailed
+    ?"自動存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式），這次分析不會留紀錄。"
+    :"✓ 已自動存入「已算紀錄」，右上角「📋 紀錄」可快速帶入、編輯或刪除。";
+}
+/* 沒填姓名：用出生年月日＋性別當顯示名稱（例：1990/05/12 女） */
+function personDisplayName(p){
+  if(p&&p.name)return p.name;
+  if(personHasBirth(p))
+    return (p.cal==="lunar"?"農曆":"")+p.y+"/"+pad(p.m)+"/"+pad(p.d)
+      +(p.cal==="lunar"&&p.leap?"（閏月）":"")+(p.gender?" "+p.gender:"");
+  return "（未填姓名）";
+}
 function personTitle(p){
   var z=personZodiac(p),parts=[];
   if(z)parts.push("屬"+z);
+  if(!p.name&&personHasBirth(p)){
+    /* 顯示名稱已含年月日＋性別，只再補時辰 */
+    parts.push(p.unknownTime?"時辰未知":(p.hh!=null?pad(p.hh)+":"+pad(p.mm||0):"未填時辰"));
+    return personDisplayName(p)+"｜"+parts.join("｜");
+  }
   if(p.gender)parts.push(p.gender);
   if(personHasBirth(p))
     parts.push((p.cal==="lunar"?"農曆":"國曆")+" "+p.y+"-"+p.m+"-"+p.d
       +(p.cal==="lunar"&&p.leap?"（閏月）":"")
       +(p.unknownTime?" 時辰未知":(p.hh!=null?" "+pad(p.hh)+":"+pad(p.mm||0):"")));
   else parts.push("未填生辰");
-  return (p.name||"（未填姓名）")+"｜"+parts.join("｜");
+  return personDisplayName(p)+"｜"+parts.join("｜");
 }
 function peopleBarHTML(target){
-  /* 神豬鑑定不放這一列：只填姓名生肖，存檔留已存紀錄 */
-  var who={bz:"八字排盤這位",zw:"紫微斗數這位",nm:"姓名分析這位",
-    hpa:"合盤第一個人",hpb:"合盤第二個人"}[target]||"這位";
+  /* 神豬鑑定不放這一列：它有上下兩個「★ 已存紀錄」入口挑整組分析 */
   return '<div class="people-bar" data-people-bar="'+target+'">'
-    +'<span class="people-lab">★ 命主資料</span>'
-    +'<select class="people-sel" data-people-target="'+target+'" aria-label="選命主直接帶入排盤">'
-    +'<option value="">選命主…</option></select>'
-    +'<button type="button" class="people-save" data-people-save="'+target+'"'
-    +' aria-label="把'+who+'存為命主" title="填好姓名生辰，按這顆存成命主">★ 存為命主</button>'
+    +'<span class="people-lab">快速帶入</span>'
+    +'<select class="people-sel" data-people-target="'+target+'" aria-label="選已算紀錄直接帶入排盤">'
+    +'<option value="">選紀錄帶入…</option></select>'
     +'<span class="people-msg" role="status"></span></div>';
 }
 function refreshPeopleUI(){
   var list=migratePeople();
   document.querySelectorAll(".people-sel").forEach(function(sel){
     var cur=sel.value;
-    sel.innerHTML='<option value="">'+(list.length?"選命主…":"尚無命主資料")+"</option>"
+    sel.innerHTML='<option value="">'+(list.length?"選紀錄帶入…":"尚無已算紀錄")+"</option>"
       +list.map(function(p){
         return '<option value="'+esc(p.id)+'">'+esc(personTitle(p))+"</option>";}).join("");
     sel.disabled=!list.length;
@@ -4256,38 +4384,22 @@ function peopleMsg(target,text){
     .forEach(function(el){el.textContent=text;
       el.classList.toggle("bad",!!text&&text.indexOf("✓")!==0&&text.indexOf("已帶入")!==0);});
 }
-/* ---- 各分頁把填好的資料存為命主 ---- */
-function collectPersonFromForm(p){
-  var inp=readForm(p);
-  if(!inp.name)return {error:"先填姓名再存為命主（生辰可之後在「命主資料」補）。",focus:p+"-name"};
-  var filled=[inp.y,inp.m,inp.d].filter(function(v){return v!=null;}).length;
-  if(filled>0&&filled<3)return {error:"出生年月日還沒填完，補齊或清空再存。",focus:p+"-y"};
-  return {person:inp};
-}
-function collectPersonFromName(){
-  var sur=$("nm-sur-0").value.trim(),giv=$("nm-giv-0").value.trim();
-  if(!sur||!giv)return {error:"先填姓氏與名字再存為命主。",focus:"nm-sur-0"};
+/* ---- 姓名分析自動存檔：第一組連生辰一起存，比較組只存姓名 ---- */
+function autoSaveNameAnalysis(){
+  if(!nmState||!nmState.names||!nmState.names.length)return;
   function num(id){var v=$(id).value.trim();return v===""?null:Number(v);}
   var y=num("nm-y"),m=num("nm-m"),d=num("nm-d");
-  var filled=[y,m,d].filter(function(v){return v!=null;}).length;
-  if(filled>0&&filled<3)return {error:"出生年月日還沒填完，補齊或清空再存。",focus:"nm-y"};
-  return {person:{surname:sur,given:giv,gender:segValue("nm-gender"),cal:"solar",
-    y:y,m:m,d:d,hh:num("nm-hh"),mm:num("nm-mm"),unknownTime:$("nm-unknown").checked,
-    zodiac:segValue("nm-zodiac")}};
+  var hasBirth=y!=null&&m!=null&&d!=null;
+  autoSavePeople(nmState.names.map(function(n,idx){
+    if(idx>0)return {surname:n.surname,given:n.given};
+    return {surname:n.surname,given:n.given,gender:segValue("nm-gender"),cal:"solar",
+      y:hasBirth?y:null,m:hasBirth?m:null,d:hasBirth?d:null,
+      hh:hasBirth?num("nm-hh"):null,mm:hasBirth?num("nm-mm"):null,
+      unknownTime:hasBirth?$("nm-unknown").checked:false,
+      zodiac:segValue("nm-zodiac")};
+  }));
 }
-function savePersonFromTarget(target){
-  var r=target==="nm"?collectPersonFromName():collectPersonFromForm(target);
-  if(r.error){
-    peopleMsg(target,r.error);
-    var f=$(r.focus);if(f)flagField(f,r.error,null);
-    return;
-  }
-  var saved=savePerson(r.person);
-  peopleMsg(target,saved
-    ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析都能選命主直接排。"
-    :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");
-}
-/* ---- 選命主直接帶入並排盤 ---- */
+/* ---- 選已算紀錄直接帶入並排盤 ---- */
 function personToInput(p){
   return {name:p.name,gender:p.gender,cal:p.cal,leap:p.leap,y:p.y,m:p.m,d:p.d,
     hh:p.hh,mm:p.mm,unknownTime:p.unknownTime,
@@ -4307,11 +4419,11 @@ function applyPersonToForm(p,person){
 }
 function personReadyToRun(p,person){
   if(!personHasBirth(person)){
-    peopleMsg(p,"已帶入"+(person.name||"命主")+"，這位還沒填生辰，補上年月日再排盤。");return false;}
+    peopleMsg(p,"已帶入"+personDisplayName(person)+"，這位還沒填生辰，補上年月日再排盤。");return false;}
   if(!person.gender){
-    peopleMsg(p,"已帶入"+person.name+"，還沒選性別，選了按排盤。");return false;}
+    peopleMsg(p,"已帶入"+personDisplayName(person)+"，還沒選性別，選了按排盤。");return false;}
   if(!person.unknownTime&&person.hh==null){
-    peopleMsg(p,"已帶入"+person.name+"，還沒填出生時（或勾不知道時辰），補上再排盤。");return false;}
+    peopleMsg(p,"已帶入"+personDisplayName(person)+"，還沒填出生時（或勾不知道時辰），補上再排盤。");return false;}
   return true;
 }
 function applyPerson(target,person){
@@ -4323,7 +4435,7 @@ function applyPerson(target,person){
     applyPersonToForm(target,person);
     function ready(r){return r.y!=null&&r.m!=null&&r.d!=null&&r.gender&&(r.unknownTime||r.hh!=null);}
     if(ready(readForm("hpa"))&&ready(readForm("hpb")))renderHepan();
-    else peopleMsg(target,"已帶入"+(person.name||"命主")+"到"
+    else peopleMsg(target,"已帶入"+personDisplayName(person)+"到"
       +(target==="hpa"?"第一個人":"第二個人")+"，另一位也選好（或填好）就會自動合盤。");
   }else if(target==="nm"){
     applyPersonToName(person);
@@ -4403,12 +4515,8 @@ if(typeof document!=="undefined"){
     sel.value="";
     if(person)applyPerson(target,person);
   });
-  document.addEventListener("click",function(e){
-    var btn=e.target.closest?e.target.closest("[data-people-save]"):null;
-    if(btn)savePersonFromTarget(btn.getAttribute("data-people-save"));
-  });
 }
-/* ---- 命主資料分頁：列出全部，可編輯、刪除、選盤直接排 ---- */
+/* ---- 已算紀錄管理頁：列出全部，可編輯、刪除、選盤直接排 ---- */
 var peopleEditingId=null,peopleDeletingId=null,peopleAdding=false;
 function personEditHTML(person){
   var isNew=!person;
@@ -4453,14 +4561,14 @@ function renderPeople(){
   var list=migratePeople();
   refreshPeopleUI();
   var html='<div class="flexbtns" style="margin:2px 0 8px">'
-    +'<button class="btn2" type="button" id="people-add">＋新增命主</button>'
-    +'<span class="note">點一位選要去哪個盤，直接帶入排；編輯可補生辰、性別、生肖。</span></div>';
+    +'<button class="btn2" type="button" id="people-add">＋新增紀錄</button>'
+    +'<span class="note">分析成功會自動存進來；點一位選要去哪個盤，直接帶入排，編輯可補姓名、生辰、性別、生肖。</span></div>';
   if(peopleAdding)html+=personEditHTML(null);
   if(!list.length&&!peopleAdding)
-    html+='<p class="note">還沒有命主資料。在八字／合盤／紫微／姓名分析填好姓名生辰按「存為命主」，'
-      +'或按上方「＋新增命主」；之後八字／合盤／紫微／姓名分析都能選命主直接排盤。</p>';
+    html+='<p class="note">尚無已算紀錄。去任一分頁分析一次，結果出來就會自動存進來，'
+      +'之後輸入區上方「快速帶入」選一筆就能直接排盤；也可以按上方「＋新增紀錄」先建一筆。</p>';
   html+=list.map(function(p){
-    var shownName=p.name||"（未填姓名）";
+    var shownName=personDisplayName(p);
     var title=(p.name?'<span class="pname">'+esc(p.name)+"</span>":esc(shownName))
       +esc(personTitle(p).slice(shownName.length));
     var h='<div class="saved-item people-item">'
@@ -4473,7 +4581,7 @@ function renderPeople(){
       +'<button class="btn2" type="button" data-people-go="name" data-id="'+esc(p.id)+'">姓名分析</button>'
       +'<button class="btn2" type="button" data-people-go="hepanA" data-id="'+esc(p.id)+'">合盤第一人</button>'
       +'<button class="btn2" type="button" data-people-go="hepanB" data-id="'+esc(p.id)+'">合盤第二人</button>'
-      +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">神豬鑑定命主</button>'
+      +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">神豬鑑定</button>'
       +'<button class="btn2" type="button" data-people-edit-btn="'+esc(p.id)+'">編輯</button>'
       +'<button class="btn2 people-del" type="button" data-people-del="'+esc(p.id)+'">'
       +(peopleDeletingId===p.id?"確定刪除？再按一次":"刪除")+"</button></div>";
@@ -4785,9 +4893,8 @@ function renderBazi(c,inp,keepXi){
   html+='<button class="btn2" type="button" data-fold-close="1">收合白話解讀</button></div>';
   html+='<p class="note">參考解讀，不是定論。重要決定（醫療、法律、投資、婚姻）請結合實際情況與專業意見，不要只看命盤。</p></div>';
   /* 操作 */
-  html+='<div class="card export-hide"><div class="flexbtns">'
-    +'<button class="people-save" type="button" id="bz-save">★ 存為命主</button>'
-    +'</div><p class="copy-msg" id="bz-action-msg" role="status"></p></div>';
+  html+='<div class="card export-hide"><span class="people-msg" id="bz-auto-msg" role="status">'
+    +esc(autoSaveNoteText())+'</span></div>';
   $("out-bz").innerHTML=html;
   if(c.dayun){
     var showLn=function(){
@@ -4809,19 +4916,6 @@ function renderBazi(c,inp,keepXi){
     $("ln-year").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();showLn();}});
     showLn();
   }
-  $("bz-save").addEventListener("click",function(){
-    var inp=Object.assign({},lastBaziInput);
-    var curName=$("bz-name").value.trim();
-    if(curName)inp.name=curName;
-    if(!inp.name){
-      copyMsg("bz-action-msg","先在上方填姓名再存為命主（生辰會一起存）。",false);
-      $("bz-name").focus();return;
-    }
-    var saved=savePerson(inp);
-    copyMsg("bz-action-msg",saved
-      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析選命主就能直接排。"
-      :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。",!!saved);
-  });
   wireXiEditor("bz",function(wx){
     var y=window.scrollY;
     if(wx===null)bzXiManual=null;
@@ -4855,7 +4949,7 @@ function computeFromForm(p,needGender,label,errId){
   return {inp:inp,birth:b,bazi:calcBazi(b)};
 }
 function miniPillars(c,label){
-  return "<p><b>"+esc(label)+"</b>："+c.pillars.map(function(it){
+  return '<p><span class="pname">'+esc(label)+"</span>："+c.pillars.map(function(it){
       return '<b class="big">'+gzSpan(it.p)+"</b>";
     }).join(" ")
     +(c.hourP?"":" 時柱未知")+"｜日主 "+ganSpan(c.dayP.g)+wxSpan(c.dayWx,c.dayWx)+"｜"+c.strength+"｜生肖"+c.shengxiao+"</p>";
@@ -4866,49 +4960,147 @@ function renderHepan(){
   var B=computeFromForm("hpb",true,"第二個人","hp-err");if(!B)return;
   $("hp-err").textContent="";
   var rel=$("hp-rel").value;
-  var nameA=A.birth.name||"甲",nameB=B.birth.name||"乙";
   var r=buildHepan(A.bazi,B.bazi,rel);
-  var html='<div class="card"><h2>合盤結果（'+esc(rel)+"）</h2>";
-  /* 第一眼先結論與影響，論述與命盤表收合在後 */
-  html+='<p class="lunshu-conclusion">一句話結論：'+esc(r.mode)+"</p>";
-  html+='<p class="note">影響重點：'+(r.support.length?"支撐點有"+esc(r.support.map(function(x){return x.title;}).join("；"))+"。":"")+(r.friction.length?"摩擦點有"+esc(r.friction.map(function(x){return x.title;}).join("；"))+"。":"沒有特別突出的摩擦點。")+"下面逐項講，術語都有白話：日主是代表自己那個字，日支是"+((rel==="夫妻"||rel==="戀人")?"配偶宮（看親密相處）":"相處位置")+"，十神是兩人互相看對方的角色。</p>";
+  /* 結果呈現卡片化（比照嫻嫻派）：計算邏輯與文案不動，只把同一份內容
+     拆成總覽主卡（分數＋結論＋膠囊標籤）／論述徽章小卡／支撐摩擦分色卡／
+     下一步行動卡；兩人姓名一律套 .pname 深綠粗體。 */
+  var dispA=A.birth.name||"第一個人",dispB=B.birth.name||"第二個人";
+  var hpNames=[dispA,dispB].filter(function(n,idx,arr){return n&&arr.indexOf(n)===idx;})
+    .sort(function(x,y){return y.length-x.length;});
+  function hpText(t){
+    var out=esc(t);
+    hpNames.forEach(function(n){
+      out=out.split(esc(n)).join("\u0001"+esc(n)+"\u0002");
+    });
+    return out.replace(/\u0001/g,'<span class="pname">').replace(/\u0002/g,"</span>");
+  }
+  function hpChipLabel(title){
+    var t=String(title||"");
+    var m=t.match(/^(日支|年支)(?:（[^）]*）)?(.)與(.)有(.+)$/);
+    if(m)return m[1]+m[2]+m[3]+m[4];
+    t=t.replace(/^核心支撐：/,"")
+       .replace(/^十神(?:良性互動|互動偏硬|互動要留意|互動)：/,"")
+       .replace(/^對方最自然的做事方式帶忌神.*$/,"做事方式帶忌神");
+    if(t.indexOf("：")>0)t=t.split("：")[0];
+    if(t.indexOf("，")>0)t=t.split("，")[0];
+    return t;
+  }
+  function hpChips(list,kind,emptyText){
+    if(!list.length)return '<span class="hp-chip-none">'+esc(emptyText)+"</span>";
+    var seen={},out=[];
+    list.forEach(function(x){
+      var lab=hpChipLabel(x.title);
+      if(seen[lab])return;seen[lab]=1;
+      out.push('<span class="hp-chip '+kind+'">'+hpText(lab)+"</span>");
+    });
+    return out.join("");
+  }
+  function hpSentences(t){
+    return (String(t||"").match(/[^。]+。?/g)||[]).map(function(x){return x.trim();}).filter(Boolean);
+  }
+  function hpItemHTML(it,idx){
+    var t=String(it.t||""),badge="合盤",cls="b-other",lead="",paras=[],concl="";
+    var branch=t.match(/^(日支|年支)(（[^）]*）)?(.)與(.)(有[^：]+|無明顯合沖刑害破)：([\s\S]*)$/);
+    if(t.indexOf("日主關係：")===0){badge="日主關係";cls="b-day";t=t.slice(5);}
+    else if(t.indexOf("喜用神互補：")===0){badge="喜用神互補";cls="b-xi";t=t.slice(6);}
+    else if(t.indexOf("忌神提醒：")===0){badge="忌神提醒";cls="b-ji";t=t.slice(5);}
+    else if(t.indexOf("十神互動：")===0){badge="十神互動";cls="b-ss";t=t.slice(5);}
+    else if(t.indexOf("配偶宮細看：")===0){badge="配偶宮";cls="b-palace";t=t.slice(6);}
+    else if(t.indexOf("目前大運節奏")===0){
+      badge="目前大運";cls="b-dayun";
+      t=t.replace(/^目前大運節奏（([^）]*)）：/,"$1。");
+    }
+    else if(branch){
+      badge=branch[1]+(branch[2]||"");cls="b-branch";
+      lead=branch[3]+"與"+branch[4]+branch[5]+"。";
+      t=branch[6];
+    }
+    var sents=hpSentences(t);
+    if(badge==="喜用神互補"){
+      /* 兩人各自一段，結論句拉出來加粗置頂，不擠成一整塊 */
+      paras=sents.filter(function(x){return x.indexOf("結論是")!==0&&x.indexOf("喜用判定未明")!==0;});
+      var tail=sents.filter(function(x){return x.indexOf("結論是")===0||x.indexOf("喜用判定未明")===0;});
+      concl=tail.join("");
+    }else if(lead){
+      paras=sents;
+    }else{
+      lead=sents.length?sents[0]:"";
+      paras=sents.slice(1);
+    }
+    var html='<div class="hp-item'+(idx%2?" alt":"")+'">'
+      +'<span class="hp-badge '+cls+'">'+esc(badge)+"</span>";
+    if(concl)html+='<p class="hp-item-lead">'+hpText(concl)+"</p>";
+    else if(lead)html+='<p class="hp-item-lead">'+hpText(lead)+"</p>";
+    paras.forEach(function(x){
+      var strong=/^(兩人合起來是|而且雙方|其中一方|雙方看對方都不是|這十年)/.test(x);
+      html+=strong?'<p class="hp-concl">'+hpText(x)+"</p>":"<p>"+hpText(x)+"</p>";
+    });
+    if(it.b)html+='<p class="hp-basis">（依據：'+hpText(it.b)+"）</p>";
+    return html+"</div>";
+  }
+  function hpPointHTML(x,idx,kind){
+    return '<div class="hp-point '+kind+'">'
+      +'<p class="hp-point-title">'+(idx+1)+". "+hpText(x.title)+"</p>"
+      +'<p class="hp-scene"><span class="hp-tag scene">💬 相處情境</span>'+hpText(x.scene)+"</p>"
+      +'<p class="hp-fix"><span class="hp-tag fix">💡 實務解法</span>'+hpText(x.fix)+"</p></div>";
+  }
+  function hpStepHTML(it,idx){
+    var t=String(it.t||""),lead="",rest=t,ci=t.indexOf("：");
+    if(ci>0&&ci<=42){lead=t.slice(0,ci+1);rest=t.slice(ci+1);}
+    return '<div class="hp-step"><span class="hp-step-lab">Step '+(idx+1)+"</span><p>"
+      +(lead?'<b class="lead">'+hpText(lead)+"</b>":"")+hpText(rest)+"</p></div>";
+  }
+  var modeM=String(r.mode||"").match(/^相處模式：([^。]+)。([\s\S]*)$/);
+  var html='<div class="card"><h2>合盤結果（'+esc(rel)+"）："
+    +'<span class="pname">'+esc(dispA)+'</span> × <span class="pname">'+esc(dispB)+"</span></h2>";
+  /* 頂部總覽主卡：分數＋一句話結論＋支撐亮點／摩擦提醒膠囊，第一眼先看到 */
+  html+='<div class="hp-overview"><div class="hp-ov-top">'
+    +'<div class="hp-score"><div class="hp-score-lab">綜合契合分數</div>'
+    +'<div class="hp-score-num">'+r.scoreRef+'<small> / 100</small></div>'
+    +'<div class="hp-score-band">55～95 分區間</div></div>'
+    +'<div class="hp-ov-main">'
+    +(modeM?'<span class="hp-mode-type">'+esc(modeM[1])+"</span>"
+           +'<p class="hp-mode-text">一句話結論：'+hpText(modeM[2])+"</p>"
+          :'<p class="hp-mode-text">一句話結論：'+hpText(r.mode)+"</p>")
+    +'<div class="bar-row" style="grid-template-columns:4.2em 1fr"><span>綜合契合</span>'
+    +'<div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div></div>'
+    +"</div></div>"
+    +'<div class="hp-chip-row"><span class="hp-chip-lab good">🟢 支撐亮點</span>'
+    +hpChips(r.support,"good","沒有特別突出的支撐點")+"</div>"
+    +'<div class="hp-chip-row"><span class="hp-chip-lab bad">🟠 摩擦提醒</span>'
+    +hpChips(r.friction,"bad","沒有特別突出的摩擦點")+"</div>"
+    +'<p class="hp-ov-note">下面逐項講，術語都有白話：日主是代表自己那個字，日支是'
+    +((rel==="夫妻"||rel==="戀人")?"配偶宮（看親密相處）":"相處位置")
+    +"，十神是兩人互相看對方的角色。</p></div>";
   if(A.birth.unknownTime||B.birth.unknownTime)
     html+='<p class="red"><b>有人不知道時辰：以三柱合盤，結論較不完整，時柱相關（晚年、子女）無法判斷。</b></p>';
-  html+=lunshuDetailsHTML("合盤論述（逐項講）",r.items);
+  /* 合盤論述預設展開，逐條徽章小卡、依據小字放格底 */
+  html+='<details class="lunshu" open><summary>合盤論述（逐項講） '
+    +'<span class="lunshu-hint" data-closed-hint="點開看論述 ▾">已展開，點一下收合 ▴</span></summary>'
+    +r.items.map(hpItemHTML).join("")
+    +'<button class="btn2" type="button" data-close="details">收合論述</button></details>';
+  html+='<h3 class="hp-sec-h good">🟢 支撐點</h3>'
+    +(r.support.length?r.support.map(function(x,i){return hpPointHTML(x,i,"good");}).join("")
+      :'<p class="hp-empty">沒有特別突出的支撐點，靠日常經營累積。</p>');
+  html+='<h3 class="hp-sec-h bad">🟠 摩擦點</h3>'
+    +(r.friction.length?r.friction.map(function(x,i){return hpPointHTML(x,i,"bad");}).join("")
+      :'<p class="hp-empty">沒有特別突出的摩擦點。</p>');
+  html+='<h3 class="hp-sec-h act">下一步建議</h3><div class="hp-steps">'
+    +r.adviceItems.map(hpStepHTML).join("")+"</div>";
   html+='<details class="lunshu"><summary>兩人命盤四柱 <span class="lunshu-hint">點開看表 ▾</span></summary>'
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
-    +wxLegendHTML()+miniPillars(A.bazi,nameA)+miniPillars(B.bazi,nameB)
+    +wxLegendHTML()+miniPillars(A.bazi,dispA)+miniPillars(B.bazi,dispB)
     +'<button class="btn2" type="button" data-close="details">收合命盤表</button></details>';
-  function pointItem(x){return {t:x.title+"。相處情境："+x.scene+"解法："+x.fix};}
-  html+="<h3>支撐點</h3>"+(r.support.length?numbered(r.support.map(pointItem)):'<p class="note">沒有特別突出的支撐點，靠日常經營累積。</p>');
-  html+="<h3>摩擦點</h3>"+(r.friction.length?numbered(r.friction.map(pointItem)):'<p class="note">沒有特別突出的摩擦點。</p>');
-  html+="<h3>下一步建議</h3>"+numbered(r.adviceItems);
-  html+='<div class="bar-row" style="grid-template-columns:4.2em 1fr 8.2em"><span>綜合契合</span><div class="bar-track"><div class="bar-fill" style="width:'+r.scoreRef+'%;background:var(--gold)"></div></div><span>'+r.scoreRef+" / 100（55～95）</span></div>";
   html+='<details><summary>分數怎麼算（點開）</summary><p class="note">基礎 68 分起算：'
     +esc(r.scoreParts.map(function(p){return p.label+" "+(p.pts>0?"+":"")+p.pts;}).join("、"))
     +"，合計 "+r.scoreRaw+" 分，再收進 55～95 區間（比照嫻嫻派，不給極端低分），得 "+r.scoreRef
     +' 分。日主天干五合、喜用神互補、十神良性互動（如正官配正財）都有效加分；同一對地支的刑、破等關係合併只計一次，不重複扣分。分數只是把支撐與摩擦量化參考，不要只看分數判斷關係。</p>'
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
-  if(r.notes&&r.notes.length)html+='<p class="note">備註：'+esc(r.notes.join(" "))+"</p>";
-  html+='<div class="flexbtns export-hide"><button class="people-save" type="button" id="hp-save-a">★ 存第一人為命主</button>'
-    +'<button class="people-save" type="button" id="hp-save-b">★ 存第二人為命主</button>'
-    +'<span class="people-msg" id="hp-save-msg" role="status"></span></div></div>';
+  if(r.notes&&r.notes.length)html+='<p class="note">備註：'+hpText(r.notes.join(" "))+"</p>";
+  html+='<div class="flexbtns export-hide"><span class="people-msg" id="hp-auto-msg" role="status"></span></div></div>';
   $("out-hp").innerHTML=html;
-  [["hp-save-a",A,"hpa","第一個人"],["hp-save-b",B,"hpb","第二個人"]].forEach(function(cfg){
-    $(cfg[0]).addEventListener("click",function(){
-      var inp=Object.assign({},cfg[1].inp);
-      var curName=$(cfg[2]+"-name").value.trim();
-      if(curName)inp.name=curName;
-      if(!inp.name){
-        $("hp-save-msg").textContent=cfg[3]+"還沒填姓名，先填姓名再存為命主。";
-        $(cfg[2]+"-name").focus();return;
-      }
-      var saved=savePerson(inp);
-      $("hp-save-msg").textContent=saved
-        ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name
-        :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。";
-    });
-  });
+  autoSavePeople([A.inp,B.inp]);
+  $("hp-auto-msg").textContent=autoSaveNoteText();
   $("out-hp").scrollIntoView({block:"start"});
 }
 function ziweiPalaceYears(z,p){return (z.birth.solar.y+p.ageFrom-1)+"–"+(z.birth.solar.y+p.ageTo-1)+"年";}
@@ -5536,21 +5728,10 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+'" data-zhi="'+zhi+'">'
 +"<li>每宮條列短句、重點先行；每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。單顆星是基本性子，實際力量已被同宮、三方四正、夾宮、四化、空亡增減過，以整宮條列為準。</li>"
 +"<li>解讀一律直白講對生活的影響；小星單顆份量輕，但同宮疊多顆、又在三方四正會照時會真的增減主星力量，所以全盤一起算。重要決定請結合實際情況與專業意見。</li></ol>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
-  html+='<div class="flexbtns export-hide"><button class="people-save" type="button" id="zw-save">★ 存為命主</button></div>'
-    +'<p class="copy-msg" id="zw-action-msg" role="status"></p>';
+  html+='<div class="flexbtns export-hide"><span class="people-msg" id="zw-auto-msg" role="status">'
+    +esc(autoSaveNoteText())+'</span></div>';
   html+="</div>";
   $("out-zw").innerHTML=html;
-  $("zw-save").addEventListener("click",function(){
-    var inp=readForm("zw");
-    if(!inp.name){
-      copyMsg("zw-action-msg","先在上方填姓名再存為命主（生辰會一起存）。",false);
-      flagField($("zw-name"),"先填姓名再存為命主。",$("zw-err"));return;
-    }
-    var saved=savePerson(inp);
-    copyMsg("zw-action-msg",saved
-      ?"✓ 已"+(saved.updated?"更新":"存入")+"命主資料："+saved.person.name+"，八字／合盤／紫微／姓名分析選命主就能直接排。"
-      :"存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。",!!saved);
-  });
 zwShowPalace(z,z.mingZhi);
 var zwOut=$("out-zw");
 if(zwOut&&!zwOut.dataset.zwWired){
@@ -5608,7 +5789,7 @@ function switchTab(name){
   var cur=document.querySelector(".panel.on");
   var curP=cur?TAB_SHARE[cur.id.replace("panel-","")]:"";
   if(curP)shareCapture(curP);
-  document.querySelectorAll("#tabs button").forEach(function(b){
+  document.querySelectorAll("#tabs button, #saved-tab-btn").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-tab")===name);});
   document.querySelectorAll(".panel").forEach(function(p){
     p.classList.toggle("on",p.id==="panel-"+name);});
@@ -7101,6 +7282,8 @@ function nmPickApply(){
       +(gender?"｜"+gender:"");
   }else summary+="｜未填生辰";
   nmCollapseInput(summary);
+  autoSaveNameAnalysis();
+  peopleMsg("nm",autoSaveNoteText());
   if($("out-nm").innerHTML)$("out-nm").scrollIntoView({block:"start"});
 }
 function nmPickOpen(giv,surStrokes){
@@ -7344,6 +7527,8 @@ function submitName(){
       +(gender?"｜"+gender:"");
   }else summary+="｜未填生辰";
   nmCollapseInput(summary);
+  autoSaveNameAnalysis();
+  peopleMsg("nm",autoSaveNoteText());
   if($("out-nm").innerHTML)$("out-nm").scrollIntoView({block:"start"});
 }
 function nmCollapseInput(summaryText){
@@ -7809,7 +7994,9 @@ if(entry){mpApplyDatasetOv(rows[i],entry);others.push(entry);}
   $("mp-err").textContent="";
   mpState={mode:mpMode,owner:owner,others:others};
   $("mp-quick-add").innerHTML="";
+  var mpOk=mpAutoSaveAnalysis();
   renderMpResults();
+  if(!mpOk)mpSaveMsg("自動存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式），這次分析不會留紀錄。");
   mpUpdateSummary();
   $("form-mp").style.display="none";
   $("mp-intro").style.display="none";
@@ -10114,7 +10301,7 @@ function renderMpResults(){
 var mpAlreadySaved=!!mpSig&&mpLoadRecords().some(function(r){return mpRecordSig(r)===mpSig;});
 var addMoreBtn='<div class="flexbtns">'+(mpIsPair(mpMode)?"":'<button type="button" class="btn2 mp-add-more">'+esc(L.addMoreLabel)+"</button>")
 +'<button type="button" class="btn2 mp-restart">重新算另一組</button>'
-+'<button type="button" class="btn2 mp-save-btn">'+(mpAlreadySaved?"已存檔 ✓":"存檔這次分析")+"</button>"
++'<span class="note mp-auto-status">'+(mpAlreadySaved?"✓ 已自動存檔":"尚未存檔（重新分析會自動存）")+"</span>"
 +'<span class="mp-save-msg" role="status"></span></div><div class="mp-restart-box"></div>';
   /* 先全部算好，總覽排序放結果上方一眼可見（名字本身吉兇在前、跟命主合在後）；每位第一步先看名字本身吉兇（尾數格局＋生肖姓名學），第二步再跟命主合（判定＋影響＋拆格比較），細節收合在下方 */
 var computed=otherRes.map(function(res,i){
@@ -10222,9 +10409,6 @@ html+=addMoreBtn;
   $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
 btn.addEventListener("click",mpShowQuickAdd);
 });
-document.querySelectorAll(".mp-save-btn").forEach(function(btn){
-btn.addEventListener("click",mpSaveCurrent);
-});
 document.querySelectorAll(".mp-restart").forEach(function(btn){
 btn.addEventListener("click",function(){mpShowRestart(btn);});
 });
@@ -10238,6 +10422,7 @@ var ovData=JSON.stringify({name:entry.surname+entry.given,overrides:entry.overri
 if(person==="owner")$("mp-owner-name").dataset.ov=ovData;
 else{var rowEl=document.querySelectorAll("#mp-others .mp-emp")[Number(person)];
 if(rowEl)rowEl.dataset.ov=ovData;}
+mpAutoSaveAnalysis();
 renderMpResults();
       window.scrollTo(0,y);
     });
@@ -10255,7 +10440,7 @@ function mpShowRestart(btn){
   box.innerHTML='<div class="mp-person"><h3>重新算另一組</h3>'
     +'<p class="note">清空目前的'+esc(L.other)+'（'+mpState.others.length+' 人），回到輸入重新填；'
     +'方向先不變，要換方向在輸入上方改。'
-    +(saved?"已存紀錄不會刪。":"這組還沒存檔，清空後就找不回來，要留先按「存檔這次分析」。")+"</p>"
+    +(saved?"已存紀錄不會刪。":"這組還沒存進已存紀錄（可能自動存檔失敗），清空後就找不回來。")+"</p>"
     +'<div class="flexbtns"><button type="button" class="btn mp-restart-keep">保留'+esc(L.self)
     +"（"+esc(ownerName)+"），只換"+esc(L.other)+"</button>"
     +'<button type="button" class="btn2 mp-restart-clear">'+esc(L.self)+"也清空，全部重填</button>"
@@ -10358,7 +10543,9 @@ function mpQuickAddSubmit(){
   mpSetGen2(last,entry.gen2);
   $("mp-quick-add").innerHTML="";
   mpUpdateSummary();
+  var mpOk=mpAutoSaveAnalysis();
   renderMpResults();
+  if(!mpOk)mpSaveMsg("自動存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式），這次分析不會留紀錄。");
   var anchor=$("mp-person-"+(mpState.others.length-1));
   if(anchor)anchor.scrollIntoView({block:"start"});
 }
@@ -10536,21 +10723,20 @@ return '<span class="pname">'+esc(ownerName)+'</span>';
 function mpSaveMsg(text){
 document.querySelectorAll(".mp-save-msg").forEach(function(el){el.textContent=text;});
 }
-function mpSaveCurrent(){
-if(!mpState)return;
+/* 分析成功即自動存檔：整組分析存進「已存紀錄」（同命主同方向更新同一筆），
+   命主與每位想問的人也各存一筆進「已算紀錄」（同姓名更新同一筆）。
+   在 renderMpResults 之前呼叫，結果區狀態才會顯示「✓ 已自動存檔」。 */
+function mpAutoSaveAnalysis(){
+if(!mpState)return true;
 var key=mpOwnerKey(mpState.mode,mpState.owner),list=mpLoadRecords();
-var hadExisting=!!key&&list.some(function(r){return mpRecordKey(r)===key;});
-/* 同命主同方向的舊筆先拿掉，換成這次完整內容（加的人都在裡面），永遠只剩一筆 */
 list=list.filter(function(r){return !key||mpRecordKey(r)!==key;});
 list.unshift({savedAt:Date.now(),mode:mpState.mode,
 owner:mpCloneEntry(mpState.owner),others:mpState.others.map(mpCloneEntry)});
-if(!mpStoreRecords(list)){
-mpSaveMsg("存檔失敗：這台裝置的瀏覽器不讓存（可能是無痕模式）。");return;
-}
+var ok=mpStoreRecords(list);
 renderMpSaved();
-renderMpResults(); /* 更新存檔按鈕成「已存檔 ✓」 */
-mpSaveMsg(hadExisting?"已更新同一筆存檔（同命主同方向不重複），在下方「已存紀錄」點開看。"
-:"已存檔，在下方「已存紀錄」點開看。");
+autoSavePeople([mpState.owner].concat(mpState.others).map(function(e){
+return {surname:e.surname,given:e.given,zodiac:e.zodiac||""};}));
+return ok&&!autoSaveFailed;
 }
 function mpSavedGridNote(mode,grids){
 var f=MP_FOCUS[mode];
@@ -10558,11 +10744,15 @@ var idx=f?f.idxs:[4,1]; /* 照身分主格輔格列：父母人格總格、公�
 return idx.map(function(i){return grids[i].name+" "+grids[i].value+"【"+grids[i].wx+"】";}).join(" ");
 }
 function renderMpSaved(){
-var box=$("mp-saved-list");if(!box)return;
+/* 上下兩個「★ 已存紀錄」入口共用同一份紀錄：同一份 HTML 塞進兩個容器，筆數同步 */
+var boxes=[$("mp-saved-list-top"),$("mp-saved-list")].filter(function(b){return !!b;});
+if(!boxes.length)return;
 var list=mpLoadRecords();
-var mc=$("mp-saved-count");if(mc)mc.textContent=list.length+" 筆";
+document.querySelectorAll(".mp-saved-count").forEach(function(mc){
+mc.textContent=list.length+" 筆";});
 if(!list.length){
-box.innerHTML='<p class="note">還沒有存檔。分析後按結果區的「存檔這次分析」，問過的就會存在這裡。</p>';
+boxes.forEach(function(box){
+box.innerHTML='<p class="note">還沒有存檔。按「開始分析」算出結果就會自動存進這裡，之後從上面或下面點開挑一筆帶入。</p>';});
 return;
 }
 var sums=list.map(function(rec){return mpComputeSummary(rec.mode,rec.owner,rec.others);});
@@ -10571,7 +10761,7 @@ var teamNos=sums.map(function(sum){
 var first=sum.ranked[0];
 return (first&&mpRowIsTeammate(first.badge,first.second))?++teamNo:0;
 });
-box.innerHTML=mpTeammateSummaryHTML(teamNo,sums.some(function(sum){return sum.rows.some(function(r){return r.second;});}))+list.map(function(rec,i){
+var savedHTML=mpTeammateSummaryHTML(teamNo,sums.some(function(sum){return sum.rows.some(function(r){return r.second;});}))+list.map(function(rec,i){
 var L=mpLabelsFor(rec.mode);
 var sum=sums[i];
 var o=sum.ownerRes;
@@ -10602,6 +10792,8 @@ html+='<div class="flexbtns"><button type="button" class="btn2" data-mp-load="'+
 +'<button type="button" class="btn2" data-mp-del="'+i+'">刪除這筆</button></div></details>';
 return html;
 }).join("");
+boxes.forEach(function(box){
+box.innerHTML=savedHTML;
 box.querySelectorAll("[data-mp-load]").forEach(function(btn){
 btn.addEventListener("click",function(){mpLoadRecord(Number(btn.getAttribute("data-mp-load")));});
 });
@@ -10611,7 +10803,8 @@ var list2=mpLoadRecords();
 list2.splice(Number(btn.getAttribute("data-mp-del")),1);
 mpStoreRecords(list2);
 renderMpSaved();
-if(mpState)renderMpResults(); /* 目前結果若剛被刪，存檔按鈕恢復可存 */
+if(mpState)renderMpResults(); /* 目前結果若剛被刪，狀態改回尚未存檔 */
+});
 });
 });
 }
@@ -10648,7 +10841,7 @@ $("mp-about").style.display="none";
 $("out-mp").scrollIntoView({block:"start"});
 }
 /* 清除全部：命主＋全部想問的名字（含生肖、方向/身分、結果、草稿記憶）一鍵回空白一組；
-   已存紀錄與命主資料不動。兩段確認防誤按。 */
+   已存紀錄與已算紀錄不動。兩段確認防誤按。 */
 var mpClearTimer=null;
 function mpClearAllResetBtn(){
   var btn=$("mp-clear-all");if(!btn)return;
@@ -10685,7 +10878,7 @@ function initMp(){
     var btn=$("mp-clear-all"),msg=$("mp-clear-msg");
     if(!btn.classList.contains("armed")){
       btn.classList.add("armed");btn.textContent="確定清除全部？";
-      if(msg)msg.textContent="再按一次才清（已存紀錄、命主資料不刪）。";
+      if(msg)msg.textContent="再按一次才清（已存紀錄、已算紀錄不刪）。";
       if(mpClearTimer)clearTimeout(mpClearTimer);
       mpClearTimer=setTimeout(function(){mpClearAllResetBtn();var m=$("mp-clear-msg");if(m)m.textContent="";},5000);
       return;
@@ -10965,7 +11158,7 @@ function exportCleanClone(src,secId){
     form.remove();
   }
   /* 按鈕：術語與星名留文字、組合名字留成標籤，操作按鈕拿掉 */
-  var actionRe=/存檔|儲存|存為命主|新增命主|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
+  var actionRe=/存檔|儲存|新增紀錄|看這一年|重新|再加|加一位|收合|載入|刪除|分析這個|看屬|修正|清除|點我|開始|鑑定|排盤|合盤|加入比較|分析解釋|依據|關閉|切換|顯示中|隱藏中|運勢|查生肖|查詢|帶入|延用|不用|保留|清空/;
   clone.querySelectorAll("button").forEach(function(btn){
     var cls=btn.className||"",txt=(btn.textContent||"").trim();
     if(/nm-combo/.test(cls)){
@@ -11319,6 +11512,13 @@ if(typeof window!=="undefined"){
     }
   });
 }
+if(typeof document!=="undefined"&&$("site-info-btn")){
+  $("site-info-btn").addEventListener("click",function(){
+    openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
+      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；有金色底線的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。任一分頁分析成功，姓名生辰就自動存進「已算紀錄」（右上角「📋 紀錄」），八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤，不用重填，也不用按存檔；神豬鑑定整組分析自動存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。輸入會自動保留在這台裝置，關掉重開還在。分析算好後，按右上角「🖨️ 匯出 / 存 PDF」可先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印；可勾選段落），再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
+  });
+}
 if(typeof document!=="undefined"&&$("export-all-btn")){
   $("export-all-btn").addEventListener("click",exportOpenPreview);
   $("export-close-btn").addEventListener("click",exportClosePreview);
@@ -11394,13 +11594,14 @@ function init(){
   window.addEventListener("beforeunload",function(){draftSave();});
   $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k){
     return "<li>"+termBtn(k)+'：<span data-no-term="1">'+esc(GLOSSARY[k])+"</span></li>";}).join("");
-  document.querySelectorAll("#tabs button").forEach(function(b){
+  document.querySelectorAll("#tabs button, #saved-tab-btn").forEach(function(b){
     b.addEventListener("click",function(){switchTab(b.getAttribute("data-tab"));});
   });
   $("form-bz").addEventListener("submit",function(e){
     e.preventDefault();
     shareCapture("bz");
     var r=computeFromForm("bz",true);if(!r)return;
+    autoSavePeople([r.inp]);
     renderBazi(r.bazi,r.inp);
   });
   $("hp-go").addEventListener("click",renderHepan);
@@ -11414,12 +11615,12 @@ function init(){
     var z=calcZiwei(r0.birth);
     if(z.error){
       flagField($("zw-unknown"),z.error,$("zw-err"));$("out-zw").innerHTML="";return;}
-    $("zw-err").textContent="";renderZiwei(z);
+    $("zw-err").textContent="";autoSavePeople([r0.inp]);renderZiwei(z);
   });
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone91</div>
+<div class="standalone-marker" style="text-align:center;color:#a98a63;font-size:12px;padding:8px 0 18px">standalone92</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
