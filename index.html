@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <script>try{if(localStorage.getItem("xian-apps-gate-v1")!=="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"&&localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")!=="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("xian-gate-locked");}catch(e){document.documentElement.classList.add("xian-gate-locked");}</script>
 <style>
@@ -19,7 +20,6 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 @media print{#xian-gate,#xian-gate-lock{display:none!important;}}
 </style>
 
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -205,6 +205,7 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 #people-add{background:#245c2a;color:#fff;border:2px solid #245c2a;padding:10px 22px;min-height:2.9rem;font-size:1.08em;font-weight:900;box-shadow:0 2px 6px rgba(36,92,42,.35)}
 @media(max-width:560px){.people-bar{gap:6px;padding:9px}.people-lab{font-size:.98em}.people-bar .people-sel{flex-basis:80px}}
 .nm-summary-bar+.people-bar{margin-top:8px}
+.people-example-btn{background:#fff;color:#245c2a;border:2px solid #7fae7a;border-radius:999px;padding:6px 16px;font-size:1em;font-weight:900;cursor:pointer;min-height:2.9rem;white-space:nowrap}
 .people-new-btn,.clear-tab-btn{background:#fff;color:#b3261e;border:2px solid #d66a5e;border-radius:999px;padding:6px 18px;font-size:1em;font-weight:900;cursor:pointer;min-height:2.9rem;white-space:nowrap;box-shadow:0 1px 4px rgba(179,38,30,.18)}
 .save-ask-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .save-ask-btns .btn,.save-ask-btns .btn2{flex:1 1 140px;padding:12px 10px}
@@ -393,16 +394,18 @@ button.nm-zw-rel:focus-visible{outline:2px solid #2f6f9f;outline-offset:2px}
 .nm-rpt-advice li{background:#fff;border:1px solid #e3d5bd;border-radius:14px;padding:9px 13px 9px 34px;position:relative;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-rpt-advice li::before{content:"○";position:absolute;left:12px;color:#b83a26;font-weight:900}
 .nm-rpt-advice b{color:#8f3410}
-/* 五格短解橫向小卡：左格名・數理・吉凶徽章，右白話短解＋淡灰算式 */
-.nm-short-list{display:flex;flex-direction:column;gap:9px;margin:8px 0}
-.nm-short-card{display:grid;grid-template-columns:112px 1fr;background:#fffdf6;border:1px solid #e3d5bd;border-radius:16px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.nm-short-left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;background:#fdf0da;border-right:1px dashed #e0c491;text-align:center}
-.nm-short-left .g{font-weight:900;color:#4a3520;font-size:1.05em}
-.nm-short-left .num{font-weight:800;color:#8f3410;line-height:1.4}
-.nm-short-left .num small{display:block;color:#8a7a63;font-weight:700}
-.nm-short-right{padding:10px 14px;line-height:1.7;color:#333333;min-width:0}
-.nm-short-right .basis2{display:block;color:#999999;font-size:.86em;margin-top:3px}
-@media(max-width:560px){.nm-short-card{grid-template-columns:92px 1fr}.nm-short-right{padding:9px 11px}}
+/* 五格短解橫向小卡（2026-12-19 再壓）：格名・數・名稱・吉凶・算式五行全橫排一行標頭，
+   白話說明緊接下一行；不再左欄直疊四層拉高列距，卡高以兩行文字為準、不留白 */
+.nm-short-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.nm-short-card{background:#fffdf6;border:1px solid #e3d5bd;border-radius:12px;padding:6px 12px 7px;line-height:1.5;color:#333333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nm-short-head{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;line-height:1.45}
+.nm-short-head .g{font-weight:900;color:#4a3520}
+.nm-short-head .num{font-weight:800;color:#8f3410;white-space:nowrap}
+.nm-short-head .num small{margin-left:3px;color:#8a7a63;font-weight:700;font-size:.88em}
+.nm-short-head .luck,.nm-short-head .nm-judge{padding:0 9px;font-size:.85em;line-height:1.55}
+.nm-short-head .basis2{color:#999999;font-size:.86em;white-space:nowrap}
+.nm-short-body{line-height:1.55}
+@media(max-width:560px){.nm-short-card{padding:5px 10px 6px}.nm-short-head{gap:1px 5px;font-size:.88em}.nm-short-head .luck,.nm-short-head .nm-judge{padding:0 7px}}
 /* 剖析說明與依據條列卡 */
 .nm-analysis-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .nm-analysis-list li{background:#fffdf6;border:1px solid #ead9bd;border-radius:14px;padding:10px 14px;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -783,10 +786,10 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .nm-simple li::before{content:"○";position:absolute;left:0;color:#b83a26;font-weight:900}
 .nm-simple li b{color:#8f3410}
 .nm-simple .nm-warn{color:#b83a26;font-weight:900}
-/* 實務派綜合報告：三段條列，預設收合，標題先露三才判定（重點摘要只留上方簡單重點一份） */
+/* 實務派綜合報告：兩段條列（拆字／建議），預設收合；81靈數論述與三才解析在主卡片最下方折疊、預設收合 */
 details.nm-report{border:2px solid #b83a26;background:#fff8ec;border-radius:12px;padding:4px 14px 10px;margin:10px 0}
 details.nm-report>summary{cursor:pointer;font-weight:900;color:#8f3410;font-size:1.12em;padding:9px 2px;line-height:1.55}
-details.nm-report h4{background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;color:#8f3410;font-size:1.08rem;padding:7px 12px;margin:.9em 0 .45em;line-height:1.45}
+details.nm-report h4,h4.nm-81-h{background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;color:#8f3410;font-size:1.08rem;padding:7px 12px;margin:.9em 0 .45em;line-height:1.45}
 details.nm-report p{margin:.4em 0;line-height:1.75}
 details.nm-report li{line-height:1.75;margin:.4em 0}
 details.nm-report .nm-warn{color:#b83a26;font-weight:900}
@@ -1400,7 +1403,7 @@ function xianSha256(input){
 <section class="panel on" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
 <details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">進網頁輸入空白全新開始，不會自動帶入最後一組。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">進網頁會自動帶回上次填的這一組並重新分析，不用重打；按清除本頁才清。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-saved-list-top"></div>
 <button class="btn2" type="button" data-close="details">收合</button></details>
 <details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析成功自動存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
@@ -1416,7 +1419,7 @@ function xianSha256(input){
 <li><b>資料來源（收合註明）：</b>五行取象、生多反害、相乘相侮、通關制化，依公開五行生剋與姓名五格資料整理，白話重寫；家庭裡夫妻與男女朋友地格、外格的派別說法，參考福山堂姓名學課程與公開姓名學講稿，白話重寫。僅供參考。</li>
 <li><b>結果分兩步、先講人話，細節預設收合、版面乾淨。</b>每位想問的名字先顯示「名字本身」（尾數格局加生肖姓名學字根），主旨直接給百分比加判定一句話，嫻嫻派主要是看與命主的合比，第一步詳細資料（四格各一句主旨、三格同五行優缺點主旨（有才列）、字根主旨、拆字生肖姓名學逐字判讀、五格卡、81數理、尾數核算、尾數深度解析）預設收合、需要再點開，外格格局為凶仍直接特別註明會影響婚姻；再顯示「與命主關係」（五格生剋加生肖關係）的判定一句話與四塊卡片（總評、生肖關係、互補與雷點、實務建議），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」；更細的姓名分析細節（分層力道、五格、生肖層、通關）在下方「分析解釋」，點開看、收合回原文。總覽排序放在結果上方，照契合度總分由高到低排，一眼可見，分數跟每位「與命主關係」頂部是同一個。</li>
 <li><b>每位都有四塊卡片</b>：依方向（家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係）用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖講總評、生肖關係、互補與加分點、最容易卡關的雷點與實務建議（家庭照身分講（自己父母敬重照顧、公婆講婆媳相處、岳父母講敬重與支援、子女親子陪伴管教、哥哥姐姐／弟弟妹妹照長幼講手足相處、夫妻講婚姻家庭子女；清除輩份後不論輩份、照不論輩份講（沒有輩份緩和、照實講））、親戚照實講往來人情、朋友同學講相處、男女朋友講感情、同事講工作配合、合夥人講分工錢與決定權、雇傭講工作分配），直白講。每位可再加第二身分（選填，例：主身分夫妻、第二身分同事）：結果分開兩段判定，家裡照夫妻規則、工作照同事規則，各有自己的契合度總分與權重，不合成一個總分、不改單身分計算；總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號，存檔與匯出兩段都保留。結果出來後按「再加一個想問的名字」就能接續編號加人，不用重填命主（我）與已有名字，新名字會併入結果與總覽排序；要重新算另一組人，按結果上方或下方都有的「重新算另一組」，清空對方回到輸入重填，命主可保留只換對方、也可連命主一起清空全部重填（已存紀錄不會刪）。</li>
-<li><b>最多 20 人、全新資料自動存新一筆。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。進網頁輸入空白全新開始，不會自動帶入最後一組；全新一組按「開始分析」就自動存成新的一筆（不上傳、不跳問）。載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存；結果出來後再加人是接續同一組更新。頁面上方或下方「★ 已存紀錄」點開可看摘要、載入重新分析或刪除（上下是同一份紀錄）。清除瀏覽器資料會一併刪掉。</li>
+<li><b>最多 20 人、全新資料自動存新一筆。</b>想問的名字（朋友模式是朋友）最多 20 人（A–T）。進網頁會自動帶回上次填的這一組並重新分析，不用重打，按清除本頁才清；全新一組按「開始分析」就自動存成新的一筆（不上傳、不跳問）。載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存；結果出來後再加人是接續同一組更新。頁面上方或下方「★ 已存紀錄」點開可看摘要、載入重新分析或刪除（上下是同一份紀錄）。清除瀏覽器資料會一併刪掉。</li>
 <li>筆畫用本站康熙筆畫資料庫，結果裡每個字都能修正；查不到的字會明說，請自己填筆畫，不亂猜。名字只是參考，人合不合還是看實際相處。</li>
 </ol>
 <button class="btn2" type="button" data-close="details">收合</button></details>
@@ -1455,7 +1458,7 @@ function xianSha256(input){
 <div id="out-mp"></div>
 <div id="mp-quick-add"></div>
 <details id="mp-saved-box"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">進網頁輸入空白全新開始，不會自動帶入最後一組。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。上面也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">進網頁會自動帶回上次填的這一組並重新分析，不用重打；按清除本頁才清。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。上面也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-saved-list"></div>
 <button class="btn2" type="button" data-close="details">收合</button></details>
 </div>
@@ -1463,7 +1466,7 @@ function xianSha256(input){
 
 <section class="panel" id="panel-saved">
 <div class="card saved-card"><h2 class="saved-h2"><span>已算紀錄</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：進網頁輸入框空白全新開始，不會自動帶入最後一筆；紀錄都在這裡，要用再手動帶入。全新資料按分析自動存成新一筆（不跳問）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存。輸入區上方「快速帶入」可選一筆帶入、「清除本頁」清空這一頁目前填的資料與結果（不刪紀錄）；下方每筆也能編輯、刪除、或一鍵帶入各分頁。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定的「已存紀錄」是整組分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：進網頁會自動帶回各分頁上次填的姓名／性別／生辰／方向並重新分析顯示結果，不用重打；按各頁「清除本頁」才清那一頁，紀錄不刪。全新資料按分析自動存成新一筆（不跳問）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存。輸入區上方「快速帶入」可選一筆帶入、「清除本頁」清空這一頁目前填的資料與結果（不刪紀錄）；下方每筆也能編輯、刪除、或一鍵帶入各分頁。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定的「已存紀錄」是整組分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -3729,6 +3732,7 @@ function flagField(el,msg,errEl){
   el.classList.remove("field-error");
   void el.offsetWidth;
   el.classList.add("field-error");
+  if(typeof draftRestoring!=="undefined"&&draftRestoring)return;
   el.scrollIntoView({block:"center"});
   if(el.focus)try{el.focus({preventScroll:true});}catch(e){}
   var clear=function(){el.classList.remove("field-error");};
@@ -4686,22 +4690,44 @@ function wireShare(){
   });
   shareNotes();
 }
-/* ============ 進網頁空白全新開始：不自動帶入最後一筆 ============
-   冷開啟／重新整理時輸入框一律空白；已存紀錄保留在「📋 紀錄」與神豬「★ 已存紀錄」，
-   要用再手動帶入。舊版自動草稿一進頁就清掉，不再寫入。 */
+/* ============ 記住上次輸入（2026-12-19 改版）============
+   使用者反映預覽每次都要重鍵人名時辰、改幾次就輸入幾次，無法檢查版面：
+   各分頁姓名／性別／生辰／方向選擇存這台裝置 localStorage 草稿，重新整理／
+   預覽更新後自動帶回並自動重新分析顯示結果，不用重打；按「清除本頁」才清
+   那一頁（草稿同步更新，其他頁不動）。已算紀錄／神豬已存紀錄不刪，密碼門
+   不動。改字當下只存草稿，絕不即時覆寫已存紀錄。 */
 var DRAFT_KEY="xianxian-suan-suan-draft-v1";
 var draftReady=false;
-function draftSave(){ /* 不再存草稿：改字只是目前這次的輸入，不動已存紀錄 */ }
-function draftClearOld(){
-  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+var draftRestoring=false; /* 開頁自動重算中：不捲動、不跳存檔詢問 */
+var suppressAutoSave=false; /* 範例一鍵帶入／範例草稿重算：只看結果，不存進已算紀錄 */
+var draftExampleMode=false;
+var draftNmOverrides=[];
+var draftTimer=null;
+function draftSave(){
+  if(!draftReady)return;
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draftCollect()));}catch(e){}
+}
+function draftSaveSoon(){
+  if(!draftReady)return;
+  if(draftTimer)clearTimeout(draftTimer);
+  draftTimer=setTimeout(function(){draftTimer=null;draftSave();},250);
 }
 function draftCollect(){
-  var d={v:1,forms:{},shareOptOut:shareOptOut,sharedBirth:sharedBirth,
-    hpRel:$("hp-rel")?$("hp-rel").value:"",nm:null,mp:null};
+  var onPanel=document.querySelector(".panel.on");
+  var d={v:2,tab:onPanel?onPanel.id.replace("panel-",""):"xianxian",
+    example:!!draftExampleMode,
+    forms:{},shareOptOut:shareOptOut,sharedBirth:sharedBirth,
+    hpRel:$("hp-rel")?$("hp-rel").value:"",nm:null,mp:null,
+    nmPurpose:(typeof nmPurpose!=="undefined"?nmPurpose:"圓滿均衡"),
+    purposeOpenCat:(typeof purposeOpenCat!=="undefined"?purposeOpenCat:"福"),
+    bzXiManual:(typeof bzXiManual!=="undefined"?bzXiManual:null),
+    nmXiManual:(typeof nmXiManual!=="undefined"?nmXiManual:null)};
   ["bz","hpa","hpb","zw"].forEach(function(p){d.forms[p]=readForm(p);});
   d.nm={names:[0,1,2].map(function(i){
       return {sur:$("nm-sur-"+i).value,giv:$("nm-giv-"+i).value,
-        shown:$("nm-group-"+i).style.display!=="none"};}),
+        shown:$("nm-group-"+i).style.display!=="none",
+        overrides:(typeof nmState!=="undefined"&&nmState&&nmState.names&&nmState.names[i])
+          ?(nmState.names[i].overrides||{}):{}};}),
     gender:segValue("nm-gender"),
     y:$("nm-y").value,m:$("nm-m").value,d:$("nm-d").value,
     hh:$("nm-hh").value,mm:$("nm-mm").value,unknown:$("nm-unknown").checked,
@@ -4724,7 +4750,14 @@ function draftCollect(){
 function draftRestore(){
   var d=null;
   try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");}catch(e){}
-  if(!d||typeof d!=="object"){shareNotes();return;}
+  if(!d||typeof d!=="object"){shareNotes();return null;}
+  draftExampleMode=!!d.example;
+  if(typeof XI_PURPOSES!=="undefined"&&XI_PURPOSES.indexOf(d.nmPurpose)>=0)nmPurpose=d.nmPurpose;
+  if(["福","祿","壽","喜"].indexOf(d.purposeOpenCat)>=0)purposeOpenCat=d.purposeOpenCat;
+  else purposeOpenCat=purposeCat(nmPurpose);
+  bzXiManual=(d.bzXiManual&&d.bzXiManual.xi&&d.bzXiManual.xi.length)?d.bzXiManual:null;
+  nmXiManual=(d.nmXiManual&&d.nmXiManual.xi&&d.nmXiManual.xi.length)?d.nmXiManual:null;
+  draftNmOverrides=(d.nm&&d.nm.names)?d.nm.names.map(function(n){return (n&&n.overrides)||{};}):[];
   shareOptOut=(d.shareOptOut&&typeof d.shareOptOut==="object")?d.shareOptOut:{};
   ["bz","hpa","hpb","zw"].forEach(function(p){
     if(d.forms&&d.forms[p])fillForm(p,d.forms[p]);
@@ -4754,7 +4787,8 @@ function draftRestore(){
   }
   if(d.mp){
     var draftGen=["parents","inlawsH","inlawsW","child","sibling","couple"].indexOf(d.mp.mode)>=0?d.mp.mode:"";
-    mpMode="friend"; /* 進入嫻嫻派方向預設朋友：草稿名字/生肖/輩分保留，方向不還原舊的（舊草稿全是親戚的轉親戚方向，免得身分遺失） */
+    mpMode=["family","relative","friend","classmate","dating","couple","colleague","partner","staff"]
+      .indexOf(d.mp.mode)>=0?d.mp.mode:"friend"; /* 方向照上次選的還原（2026-12-19 記住上次） */
     if(d.mp.owner){
       mpFillNameField($("mp-owner-name"),$("mp-owner-double"),d.mp.owner);
       mpSetZodiacField($("mp-owner-zodiac")?$("mp-owner-zodiac").closest(".mp-zodiac"):null,
@@ -4762,7 +4796,6 @@ function draftRestore(){
       if(d.mp.owner.ov)$("mp-owner-name").dataset.ov=d.mp.owner.ov;
     }
     var others=(d.mp.others&&d.mp.others.length)?d.mp.others:[{name:"",double:false,zodiac:"",ov:""}];
-    if(d.mp.mode==="relative"||(d.mp.mode==="family"&&others.length&&others.every(function(o){return o&&o.gen==="relative";})))mpMode="relative";
     var box=$("mp-others");box.innerHTML="";
     others.slice(0,20).forEach(function(entry){
       box.insertAdjacentHTML("beforeend",mpOtherRowHTML());
@@ -4790,11 +4823,12 @@ function draftRestore(){
     });
   }
   shareNotes();
+  return d;
 }
 /* ============ 已算紀錄：全 App 通用（一筆姓名＋性別＋生辰＋生肖） ============
    存檔規則：全新資料按分析自動存成新一筆（不跳問）；帶入／沿用上一筆後有修正，
    按分析跳問「蓋過上一筆／存成新的一筆」；完全沒改直接分析不跳問、不重複存。
-   改字當下只是草稿，絕不即時覆寫已存紀錄。進網頁輸入空白，紀錄手動帶入。
+   改字當下只是草稿，絕不即時覆寫已存紀錄。進網頁自動帶回上次草稿並重算，紀錄也可手動帶入。
    只存這台裝置 localStorage，不上傳。嫻嫻派「已存紀錄」是整組分析紀錄，同規則。 */
 var PEOPLE_KEY="xianxian-people-v1";
 var OLD_SAVED_KEY="bazi-saved-charts-v1";
@@ -4958,6 +4992,7 @@ function savePerson(raw,opts){
    沒姓名也沒生辰的不存（沒東西可帶入）。 */
 var autoSaveFailed=false;
 function autoSavePeople(raws,optsList){
+  if(suppressAutoSave){autoSaveFailed=false;return [];}
   var out=[];
   (raws||[]).forEach(function(raw,i){
     if(!raw)return;
@@ -5093,6 +5128,7 @@ function peopleBarHTML(target){
     +'<span class="people-lab">快速帶入</span>'
     +'<select class="people-sel" data-people-target="'+target+'" aria-label="選已算紀錄直接帶入排盤">'
     +'<option value="">選紀錄帶入…</option></select>'
+    +'<button type="button" class="people-example-btn" data-example-target="'+target+'" style="display:none" aria-label="一鍵帶入範例資料直接看結果，不用打字">範例</button>'
     +'<button type="button" class="people-new-btn" data-new-target="'+target+'" aria-label="清除這一欄目前填的資料與結果，不刪已算紀錄">'
     +(target==="hpa"||target==="hpb"?"清除":"清除本頁")+'</button>'
     +'<span class="people-msg" role="status"></span></div>';
@@ -5107,6 +5143,8 @@ function refreshPeopleUI(){
     sel.disabled=!list.length;
     if(cur)sel.value=cur;
   });
+  document.querySelectorAll(".people-example-btn").forEach(function(b){
+    b.style.display=list.length?"none":"";});
   var c1=$("saved-tab-count"),c2=$("saved-panel-count");
   if(c1)c1.textContent=list.length;
   if(c2)c2.textContent=list.length+" 筆";
@@ -5163,7 +5201,7 @@ function clearSlotInput(target,opts){
     $("nm-summary").style.display="none";$("nm-summary").innerHTML="";
     $("form-nm").style.display="";$("nm-rules").style.display="";$("nm-intro").style.display="";
     $("out-nm").innerHTML="";$("nm-err").textContent="";
-    clearSlotBase("nm");shareNotes();
+    clearSlotBase("nm");shareNotes();draftSave();
     if(!opts.silent){
       peopleMsg("nm","已清除本頁。已算紀錄還在右上角「📋 紀錄」，要用再帶入。");
       $("nm-sur-0").focus();
@@ -5178,7 +5216,7 @@ function clearSlotInput(target,opts){
   if(target==="bz")$("out-bz").innerHTML="";
   if(target==="zw")$("out-zw").innerHTML="";
   if(target==="hpa"||target==="hpb"){$("out-hp").innerHTML="";$("hp-err").textContent="";}
-  clearSlotBase(target);shareNotes();
+  clearSlotBase(target);shareNotes();draftSave();
   if(!opts.silent){
     peopleMsg(target,"已清除。已算紀錄還在右上角「📋 紀錄」，要用再帶入。");
     $(target+"-name").focus();
@@ -5190,39 +5228,141 @@ function clearHepanTab(opts){
   clearSlotInput("hpa",{silent:true,all:opts.all});
   clearSlotInput("hpb",{silent:true,all:opts.all});
   if($("hp-rel"))$("hp-rel").value="夫妻";
-  $("out-hp").innerHTML="";$("hp-err").textContent="";
+  $("out-hp").innerHTML="";$("hp-err").textContent="";draftSave();
   if(!opts.silent){
     peopleMsg("hpa","已清除本頁。已算紀錄還在右上角「📋 紀錄」，要用再帶入。");
     $("hpa-name").focus();
   }
 }
-/* 進網頁／F5／重新整理：五個分頁一律回清除狀態——資料欄全空白、結果全清、
-   共用生辰與存檔基準全清；已算紀錄與神豬已存紀錄保留，要用再手動帶入。
-   瀏覽器在 F5 時可能還原欄位值或用 bfcache 整頁還原，所以載入與 pageshow 都強制歸零。 */
-function resetAllToBlank(){
-  draftClearOld();
-  sharedBirth=null;shareOptOut={};slotBase={};
-  clearSlotInput("mp",{silent:true,all:true});
-  clearSlotInput("bz",{silent:true,all:true});
-  clearHepanTab({silent:true,all:true});
-  clearSlotInput("zw",{silent:true,all:true});
-  clearSlotInput("nm",{silent:true,all:true});
-  document.querySelectorAll(".people-sel").forEach(function(sel){sel.value="";});
-  document.querySelectorAll(".people-msg").forEach(function(el){el.textContent="";});
-  var cm=$("mp-clear-msg");if(cm)cm.textContent="";
-  var em=$("export-bar-msg");if(em)em.textContent="";
-  var eb=$("export-back");if(eb)eb.hidden=true;
-  var ed=$("export-doc");if(ed)ed.innerHTML="";
-  document.querySelectorAll("details[open]").forEach(function(d){d.removeAttribute("open");});
-  document.querySelectorAll("#tabs button, #saved-tab-btn").forEach(function(b){
-    b.classList.toggle("on",b.getAttribute("data-tab")==="xianxian");});
-  document.querySelectorAll(".panel").forEach(function(pn){
-    pn.classList.toggle("on",pn.id==="panel-xianxian");});
-  refreshPeopleUI();renderPeople();renderMpSaved();shareNotes();
-  if(window.scrollTo)window.scrollTo(0,0);
+/* 進網頁／F5／重新整理（2026-12-19 改版）：自動帶回上次草稿，各分頁資料齊了
+   就自動重新分析顯示結果，不用重鍵人名時辰；不捲動、不跳存檔詢問。
+   完全相同自動併同一筆不重複存；範例草稿只顯示結果、不存進已算紀錄。
+   按各頁「清除本頁」才清那一頁。已算紀錄／神豬已存紀錄與密碼門不動。 */
+function draftFormReady(p){
+  var r=readForm(p);
+  return !!(r.gender&&r.y&&r.m&&r.d&&(r.unknownTime||r.hh!=null));
+}
+function draftAutoRun(){
+  draftRestoring=true;
+  if(draftExampleMode)suppressAutoSave=true;
+  try{
+    if(draftFormReady("bz")){
+      var r=computeFromForm("bz",true);
+      if(r){
+        var res=autoSavePeople([r.inp],[undefined]);
+        updateSlotBases([{slot:"bz",raw:r.inp}],res);
+        if(res[0])propagateShareBases("bz",res[0].person.id,res[0].person.name);
+        renderBazi(r.bazi,r.inp,true);
+      }
+    }
+    if(draftFormReady("hpa")&&draftFormReady("hpb"))renderHepan({});
+    if(draftFormReady("zw")&&!readForm("zw").unknownTime){
+      var r0=computeFromForm("zw",true);
+      if(r0){
+        var z=calcZiwei(r0.birth);
+        if(!z.error){
+          var res2=autoSavePeople([r0.inp],[undefined]);
+          updateSlotBases([{slot:"zw",raw:r0.inp}],res2);
+          if(res2[0])propagateShareBases("zw",res2[0].person.id,res2[0].person.name);
+          renderZiwei(z);
+        }
+      }
+    }
+    if($("nm-sur-0").value.trim()&&$("nm-giv-0").value.trim()){
+      var keepManual=nmXiManual;
+      submitName({});
+      if(nmState){
+        var hasOv=false;
+        (draftNmOverrides||[]).forEach(function(ov,i){
+          if(nmState.names[i]&&ov&&Object.keys(ov).length){
+            nmState.names[i].overrides=ov;hasOv=true;}
+        });
+        if(keepManual||hasOv){nmXiManual=keepManual;renderNameResults(true);}
+      }
+    }
+    var mpOwner=$("mp-owner-name").value.trim();
+    var mpOther=Array.prototype.some.call(
+      document.querySelectorAll("#mp-others .mp-name"),
+      function(el){return !!el.value.trim();});
+    if(mpOwner&&mpOther)mpSubmit("new");
+    if(draftExampleMode){
+      ["bz","zw","nm","hpa"].forEach(function(t){
+        peopleMsg(t,"範例資料，沒有存進已算紀錄；按清除本頁可清掉。");});
+      var hm=$("hp-auto-msg");
+      if(hm)hm.textContent="範例資料，沒有存進已算紀錄；按清除本頁可清掉。";
+      var cm=$("mp-clear-msg");
+      if(cm)cm.textContent="範例資料，沒有存進已存紀錄；按清除本頁可清掉。";
+    }
+  }catch(e){}
+  suppressAutoSave=false;
+  draftRestoring=false;
+}
+/* 範例一鍵帶入：預覽／新裝置還沒有任何紀錄時，一按就看到結果不用打字。
+   範例只顯示結果、不存進已算紀錄；草稿會記住範例，重新整理也直接顯示。 */
+function loadExample(target){
+  draftExampleMode=true;
+  suppressAutoSave=true;
+  try{
+    if(target==="mp"){
+      mpMode="friend";mpBase=null;
+      mpSetNameField($("mp-owner-name"),$("mp-owner-double"),"陳","小明");
+      mpSetZodiacField($("mp-owner-zodiac").closest(".mp-zodiac"),"馬","1990");
+      delete $("mp-owner-name").dataset.ov;
+      var box=$("mp-others");box.innerHTML="";
+      box.insertAdjacentHTML("beforeend",mpOtherRowHTML());
+      var row=box.lastElementChild;
+      mpSetNameField(row.querySelector(".mp-name"),row.querySelector(".mp-double"),"林","小華");
+      mpSetZodiacField(row,"蛇","1989");
+      mpApplyModeUI();
+      mpSubmit("new");
+      var cm=$("mp-clear-msg");
+      if(cm)cm.textContent="範例資料（陳小明／林小華），沒有存進已存紀錄；按清除本頁可清掉。";
+    }else if(target==="nm"){
+      for(var i=1;i<3;i++){
+        $("nm-sur-"+i).value="";$("nm-giv-"+i).value="";
+        $("nm-group-"+i).style.display="none";
+      }
+      $("nm-add-compare").style.display="";
+      $("nm-sur-0").value="陳";$("nm-giv-0").value="小明";
+      segSet("nm-gender","女");segSet("nm-lny","lichun");segSet("nm-zodiac","馬");
+      $("nm-y").value=1990;$("nm-m").value=5;$("nm-d").value=12;
+      $("nm-hh").value=10;$("nm-mm").value=30;$("nm-unknown").checked=false;
+      nmPurpose="圓滿均衡";purposeOpenCat="福";draftNmOverrides=[];
+      shareCapture("nm");
+      submitName({});
+      peopleMsg("nm","範例資料（陳小明），沒有存進已算紀錄；按清除本頁可清掉。");
+    }else if(target==="hpa"||target==="hpb"){
+      fillForm("hpa",{name:"陳小明",gender:"女",cal:"solar",y:1990,m:5,d:12,leap:false,
+        hh:10,mm:30,unknownTime:false,tzIndex:0,trueSolar:false,lon:null,lunarNewYear:false});
+      fillForm("hpb",{name:"林大文",gender:"男",cal:"solar",y:1988,m:8,d:8,leap:false,
+        hh:14,mm:0,unknownTime:false,tzIndex:0,trueSolar:false,lon:null,lunarNewYear:false});
+      if($("hp-rel"))$("hp-rel").value="夫妻";
+      shareCapture("hpa");
+      renderHepan({});
+      var hm=$("hp-auto-msg");
+      if(hm)hm.textContent="範例資料（陳小明／林大文），沒有存進已算紀錄；按清除本頁可清掉。";
+    }else if(target==="bz"||target==="zw"){
+      fillForm(target,{name:"陳小明",gender:"女",cal:"solar",y:1990,m:5,d:12,leap:false,
+        hh:10,mm:30,unknownTime:false,tzIndex:0,trueSolar:false,lon:null,lunarNewYear:false});
+      shareCapture(target);
+      var r=computeFromForm(target,true);
+      if(r){
+        if(target==="bz")renderBazi(r.bazi,r.inp);
+        else{
+          var z=calcZiwei(r.birth);
+          if(!z.error)renderZiwei(z);
+        }
+      }
+      peopleMsg(target,"範例資料（陳小明），沒有存進已算紀錄；按清除本頁可清掉。");
+    }
+  }catch(e){}
+  suppressAutoSave=false;
+  draftSave();
 }
 if(typeof document!=="undefined"){
   document.addEventListener("click",function(e){
+    var ex=e.target.closest?e.target.closest("[data-example-target]"):null;
+    if(ex){loadExample(ex.getAttribute("data-example-target"));return;}
     var btn=e.target.closest?e.target.closest("[data-new-target]"):null;
     if(btn)clearSlotInput(btn.getAttribute("data-new-target"));
   });
@@ -5957,7 +6097,7 @@ function renderHepan(saveOpts){
   updateSlotBases(hpSlots,hpRes);
   if(hpRes[0])propagateShareBases("hpa",hpRes[0].person.id,hpRes[0].person.name);
   $("hp-auto-msg").textContent=autoSaveNoteText();
-  $("out-hp").scrollIntoView({block:"start"});
+  if(!draftRestoring)$("out-hp").scrollIntoView({block:"start"});
 }
 function ziweiPalaceYears(z,p){return (z.birth.solar.y+p.ageFrom-1)+"–"+(z.birth.solar.y+p.ageTo-1)+"年";}
 /* ============ 紫微全盤互看：主星亮度／三方四正會照／對宮沖照／夾宮／四化飛入／吉煞小星增減／空亡打折 ============
@@ -7156,7 +7296,7 @@ btn.textContent=label+"："+(off?"已隱藏（點一下顯示）":"顯示中（�
 }
 wireToggle("zw-toggle-misc","hide-misc","雜曜小星");
 wireToggle("zw-toggle-rings","hide-rings","十二神");
-$("out-zw").scrollIntoView({block:"start"});
+if(!(typeof draftRestoring!=="undefined"&&draftRestoring))$("out-zw").scrollIntoView({block:"start"});
 }
 
 /* 秤骨不設分頁：排八字時依同一組生辰順道算出，放在命盤下方 */
@@ -7825,12 +7965,12 @@ function nmGridsShortHTML(res){
     var body=isTian
       ?"只列出、不另外算分（祖上、由姓氏筆畫決定，不能改；數字供算外格，三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說）。"
       :esc(g.text)+"（"+esc(g.role)+"）";
-    return '<div class="nm-short-card"><div class="nm-short-left">'
+    return '<div class="nm-short-card"><div class="nm-short-head">'
       +'<span class="g">'+esc(g.name)+'</span>'
       +'<span class="num">'+g.value+'數<small>「'+esc(g.numName)+"」"+(g.value>81?"減80查"+g.luck.n+"數":"")+"</small></span>"
-      +badge+"</div>"
-      +'<div class="nm-short-right">'+body
-      +'<span class="basis2">算式 '+esc(g.formula)+"・五行"+wxSpan(g.wx,g.wx)+"</span></div></div>";
+      +badge
+      +'<span class="basis2">算式 '+esc(g.formula)+"・五行"+wxSpan(g.wx,g.wx)+"</span></div>"
+      +'<div class="nm-short-body">'+body+"</div></div>";
   }).join("");
   var sw=(typeof mpSameWxInfo==="function")?mpSameWxInfo(res.grids.slice(1)):null;
   var sameBar=sw?'<div class="nm-rpt-bar b-purple"><span class="lab">'
@@ -9578,7 +9718,7 @@ function submitName(saveOpts){
   updateSlotBases(nmSlots,nmRes.slice(0,1));
   if(nmRes[0])propagateShareBases("nm",nmRes[0].person.id,nmRes[0].person.name);
   peopleMsg("nm",autoSaveNoteText());
-  if($("out-nm").innerHTML)$("out-nm").scrollIntoView({block:"start"});
+  if(!draftRestoring&&$("out-nm").innerHTML)$("out-nm").scrollIntoView({block:"start"});
 }
 function nmCollapseInput(summaryText){
   $("nm-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summaryText)
@@ -9889,7 +10029,7 @@ function mpFormHTML(){
     +'<button type="button" data-v="colleague">同事</button>'
     +'<button type="button" data-v="partner">合夥人</button>'
     +'<button type="button" data-v="staff">雇傭關係</button></span>'
-    +'<span class="mp-mode-actions"><button class="btn2 mp-clear-all" type="button" id="mp-clear-all" aria-label="清除神豬鑑定目前填的資料與結果，不刪已存紀錄">清除本頁</button></span>'
+    +'<span class="mp-mode-actions"><button class="btn2" type="button" id="mp-example" style="display:none" aria-label="一鍵帶入範例資料直接看結果，不用打字">範例</button> <button class="btn2 mp-clear-all" type="button" id="mp-clear-all" aria-label="清除神豬鑑定目前填的資料與結果，不刪已存紀錄">清除本頁</button></span>'
     +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
     +'<div class="mp-cols">'
     +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
@@ -10057,7 +10197,7 @@ if(entry){mpApplyDatasetOv(rows[i],entry);others.push(entry);}
   $("form-mp").style.display="none";
   $("mp-intro").style.display="none";
   $("mp-about").style.display="none";
-  $("out-mp").scrollIntoView({block:"start"});
+  if(!draftRestoring)$("out-mp").scrollIntoView({block:"start"});
 }
 /* 以「我」為準：對方五行相對我的關係 */
 function mpRel(selfWx,otherWx){
@@ -12784,6 +12924,7 @@ document.querySelectorAll(".mp-save-msg").forEach(function(el){el.textContent=te
    結果區再加人／改筆畫是接續同一組，照基準那筆更新，不另開新筆。
    命主與每位想問的人也各存一筆進「已算紀錄」（完全相同才併，改字就是新的一筆）。 */
 function mpAutoSaveAnalysis(choice){
+if(suppressAutoSave)return true;
 if(!mpState)return true;
 var sig=mpRecordSig(mpState);
 var list=mpLoadRecords();
@@ -12825,6 +12966,8 @@ function renderMpSaved(){
 var boxes=[$("mp-saved-list-top"),$("mp-saved-list")].filter(function(b){return !!b;});
 if(!boxes.length)return;
 var list=mpLoadRecords();
+var exBtn=$("mp-example");
+if(exBtn)exBtn.style.display=(!list.length&&!migratePeople().length)?"":"none";
 document.querySelectorAll(".mp-saved-count").forEach(function(mc){
 mc.textContent=list.length+" 筆";});
 if(!list.length){
@@ -12955,6 +13098,7 @@ function initMp(){
   wireSeg("mp-mode",mpSetMode);
   $("mp-add").addEventListener("click",mpAddOther);
   $("mp-clear-all").addEventListener("click",function(){mpClearAll();});
+  $("mp-example").addEventListener("click",function(){loadExample("mp");});
   $("mp-others").addEventListener("click",function(e){
     if(!e.target.classList.contains("mp-del"))return;
     var rows=document.querySelectorAll("#mp-others .mp-emp");
@@ -13710,7 +13854,7 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"&&$("site-info-btn")){
   $("site-info-btn").addEventListener("click",function(){
     openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
-      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；藍色字的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。進網頁輸入框空白全新開始，不會自動帶入最後一筆。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；神豬鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；藍色字的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。進網頁會自動帶回上次填的資料並重新分析顯示結果，不用重打，按「清除本頁」才清。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；神豬鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
       +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
   });
 }
@@ -13809,10 +13953,24 @@ function init(){
   initMp();
   migratePeople();refreshPeopleUI();renderPeople();
   $("hp-clear").addEventListener("click",function(){clearHepanTab();});
-  resetAllToBlank(); /* 進網頁預設清除狀態：五頁全空白，不帶入最後一筆／草稿／延用生辰 */
+  var restoredDraft=draftRestore(); /* 記住上次：帶回各分頁姓名／性別／生辰／方向 */
+  draftAutoRun(); /* 資料齊了自動重新分析顯示結果，不用重鍵 */
+  if(restoredDraft&&restoredDraft.tab
+    &&document.getElementById("panel-"+restoredDraft.tab))
+    switchTab(restoredDraft.tab); /* 回到上次看的那一頁 */
   draftReady=true;
-  /* F5 後瀏覽器還原欄位、或 bfcache 整頁還原時，再強制歸零一次 */
-  window.addEventListener("pageshow",function(){resetAllToBlank();});
+  draftSave();
+  /* 之後打字、點選、切方向都即時存草稿；離開頁面再存一次 */
+  document.addEventListener("input",function(){
+    draftExampleMode=false;draftSaveSoon();});
+  document.addEventListener("change",function(){
+    draftExampleMode=false;draftSaveSoon();});
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-example-target],#mp-example"))return;
+    draftSaveSoon();
+  });
+  window.addEventListener("pagehide",function(){draftSave();});
+  window.addEventListener("pageshow",function(e){if(e.persisted)draftSave();});
   $("glossary").innerHTML=Object.keys(GLOSSARY).map(function(k){
     return "<li>"+termBtn(k)+'：<span data-no-term="1">'+esc(GLOSSARY[k])+"</span></li>";}).join("");
   document.querySelectorAll("#tabs button, #saved-tab-btn").forEach(function(b){
@@ -13853,6 +14011,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone114 -->
+<!-- standalone115 -->
 </body>
 </html>
