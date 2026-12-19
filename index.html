@@ -6168,7 +6168,7 @@ lines.push({label:"重點",html:'<span class="zw-pal-title">【'+p.name+"】力�
 if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看力量與提醒"});
 else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"（對宮也無主星）")+"力量較受環境與對方影響，選對環境就是助力"});
 if(base.bright.length)lines.push({label:"亮度",html:esc(base.bright.map(function(x){return x.star+x.level;}).join("、"))
-+"・"+esc(base.bright.map(function(x){return ZW_BRIGHT_PLAIN[x.level];}).join("；"))
++"・"+esc(Array.from(new Set(base.bright.map(function(x){return ZW_BRIGHT_PLAIN[x.level];}))).join("；"))
 +(base.brightDelta>0.05?"，評分加分":base.brightDelta<-0.05?"，評分扣分":"，評分不加不扣")
 +(base.borrowed?"（借對宮主星，亮度只算一半）":"")
 +(n.floored?"。主星廟旺又帶生年化祿／化權／化科，本身有底氣，雖見煞星或對宮化忌，評級下限維持中等、不判偏弱":"")});
@@ -6205,9 +6205,9 @@ var feiParts=[];
 var jiIn=into.filter(function(f){return f.type==="化忌";});
 var luIn=into.filter(function(f){return f.type==="化祿";});
 var qkIn=into.filter(function(f){return f.type==="化權"||f.type==="化科";});
-if(jiIn.length)feiParts.push("飛忌入←"+jiIn.map(function(f){return f.from.name;}).join("、")+"（在意投入落這裡，學抓放）");
-if(luIn.length)feiParts.push("飛祿入←"+luIn.map(function(f){return f.from.name;}).join("、")+"（好處流進來）");
-if(qkIn.length)feiParts.push("飛權科入←"+qkIn.map(function(f){return f.from.name;}).join("、")+"（力量名聲加強）");
+if(jiIn.length)feiParts.push("飛忌入←"+Array.from(new Set(jiIn.map(function(f){return f.from.name;}))).join("、")+"（在意投入落這裡，學抓放）");
+if(luIn.length)feiParts.push("飛祿入←"+Array.from(new Set(luIn.map(function(f){return f.from.name;}))).join("、")+"（好處流進來）");
+if(qkIn.length)feiParts.push("飛權科入←"+Array.from(new Set(qkIn.map(function(f){return f.from.name;}))).join("、")+"（力量名聲加強）");
 self.forEach(function(f){
 feiParts.push("自化"+f.type.slice(1)+"（"+f.star+"）"+(f.type==="化忌"?"投入深、責任感強，學抓放別內耗"
 :f.type==="化祿"?"好處自己會生出來":"力量自己加強"));
@@ -13546,8 +13546,14 @@ function exportDownloadHTML(){
   msg.textContent="正在產生預覽檔，馬上開始下載。";
   var url=null;
   try{
-    var styleEl=document.querySelector("style");
-    var style=styleEl?styleEl.textContent:"";
+    /* 全站樣式合併打包：頁面有多段 <style>（主樣式＋密碼門＋字型），
+       只抓第一段會漏掉排版、卡片、十二宮格與流年樣式；密碼門那段排除，
+       不然匯出檔會被 html:not(.gate-open) 鎖住捲動、內容也藏起來 */
+    var style=Array.from(document.querySelectorAll("style")).map(function(el){
+      return el.textContent||"";
+    }).filter(function(css){
+      return css&&!/#xian-gate|#gate\b|\.gate-open|gate-card|gate-lock/.test(css);
+    }).join("\n");
     var docClone=$("export-doc").cloneNode(true);
     docClone.querySelectorAll(".export-sec").forEach(function(sec){
       if(sec.style&&sec.style.display==="none")sec.remove();
@@ -13790,6 +13796,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone110 -->
+<!-- standalone111 -->
 </body>
 </html>
